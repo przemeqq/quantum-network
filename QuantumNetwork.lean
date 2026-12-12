@@ -1,3 +1,4 @@
+import QuantumNetwork.Example
 import QuantumNetwork.Gap
 import QuantumNetwork.Witness
 import QuantumNetwork.Graph
@@ -34,3 +35,4 @@ end QuantumNetwork
 #print axioms QuantumNetwork.uniformEighth
 #print axioms QuantumNetwork.strongGapFactor
 #print axioms QuantumNetwork.gapFactor
+#print axioms QuantumNetwork.Example.bound

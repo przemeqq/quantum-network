@@ -95,6 +95,7 @@ To typeset the drafts with TeX Live, run `cd paper` and then `pdflatex uniform.t
 | [Transport](QuantumNetwork/Transport.lean) | Alignment and cost of a return permutation on triples |
 | [Uniform](QuantumNetwork/Uniform.lean) | Extending a consistent colouring and handling disconnected components |
 | [Gap](QuantumNetwork/Gap.lean) | Supremum bound for graphs presented by triangle partitions |
+| [Example](QuantumNetwork/Example.lean) | The seven-vertex graph in §3 of the uniform paper, including its non-colourability and the bound 283/32 |
 | [Witness](QuantumNetwork/Witness.lean) | Three-class metric, sum-of-squares certificate and exact witness value |
 | [QuantumNetwork](QuantumNetwork.lean) | Supremum bounds and axiom reports |
 
