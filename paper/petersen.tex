@@ -2,12 +2,15 @@
 \usepackage[margin=26mm,top=24mm,bottom=25mm,headheight=14pt]{geometry}
 \usepackage{amsmath,amssymb,amsthm,booktabs,tikz,lmodern}
 \usepackage[expansion=false]{microtype}
+\usepackage[T1,OT1]{fontenc}
 \usepackage{fancyhdr}
 \usepackage{hyperref}
 \definecolor{navy}{HTML}{15334B}
 \definecolor{teal}{HTML}{006C70}
+\newcommand{\paperauthor}{Przemysław Lepiarz}
+\author{\paperauthor}
 \hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
-  pdftitle={A Ptolemaic gap for the line graph of the Petersen graph},pdfauthor={}}
+  pdftitle={A Ptolemaic gap for the line graph of the Petersen graph},pdfauthor={\paperauthor}}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\color{navy}Ptolemaic bounds for the Petersen line graph}
 \fancyhead[R]{\small\color{teal}Research draft}
@@ -30,7 +33,9 @@
 \thispagestyle{plain}
 \begin{center}
 {\LARGE\bfseries\color{navy} A Ptolemaic gap for the line graph\\[3pt] of the Petersen graph\par}
-\vspace{7pt}
+\vspace{6pt}
+{\large\fontencoding{T1}\selectfont\paperauthor\par}
+\vspace{4pt}
 {\small Research draft \enspace$\cdot$\enspace 12 December 2026}
 \end{center}
 \begin{abstract}

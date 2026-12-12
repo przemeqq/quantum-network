@@ -37,4 +37,4 @@ Każdy trójkąt ma obwód najwyżej 9/4. Dodanie dziesięciu osobnych oszacowa�
 
 Osobny wniosek w sekcji 4 preprintu wzmacnia ogólny odstęp od 9t/4 z 0,000001 do 1/8 dla grafów niekolorowalnych trzema kolorami, których krawędzie rozkładają się na t trójkątów. Ten ogólny argument ma dowód na papierze. Formalizacja obejmuje główne twierdzenie dla konkretnej sieci.
 
-Przed zgłoszeniem do publikacji pozostają niezależna ocena pierwszeństwa, decyzja o autorstwie i wybór licencji. Wersja robocza zawiera informację o udziale modelu w przygotowaniu pracy.
+Przed zgłoszeniem do publikacji pozostają niezależna ocena pierwszeństwa i wybór licencji. Wersja robocza zawiera informację o udziale modelu w przygotowaniu pracy.
