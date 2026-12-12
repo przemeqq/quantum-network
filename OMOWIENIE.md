@@ -1,18 +1,32 @@
 # Co udało się udowodnić
 
-[Preprint po angielsku](paper/petersen.pdf) · [Główne twierdzenie w Lean](QuantumNetwork.lean) · [Instrukcja odtworzenia](README.md)
+[Twierdzenie ogólne (PDF)](paper/uniform.pdf) · [Graf liniowy Petersena (PDF)](paper/petersen.pdf) · [Główne twierdzenie w Lean](QuantumNetwork.lean) · [Instrukcja odtworzenia](README.md)
 
-## 1. Wynik geometryczny
+## 1. Ogólna granica dla grafów z rozkładem na trójkąty
+
+Załóżmy, że każda krawędź skończonego grafu prostego należy do dokładnie jednego z t wybranych trójkątów. Jeżeli nie da się poprawnie pokolorować jego wierzchołków trzema kolorami, to **κₚ(G) ≤ 9t/4 − 5/32**. Gwarantowany odstęp od 9t/4 jest niezależny od liczby trójkątów.
+
+| Wynik | Gwarantowany odstęp | Względem pierwszego wiersza |
+| --- | ---: | ---: |
+| [Tomar, wersja 4, propozycja 8.25](https://hexagonmath.org/pdf/2612.00226v4#page=41) | 0,000001 | 1× |
+| [Pierwszy dowód, propozycja 5](paper/petersen.pdf) | 1/8 | 125 000× |
+| [Wzmocniony dowód, twierdzenie 1](paper/uniform.pdf) | 5/32 | 156 250× |
+
+Co zmieniło wynik? Dwa trójkąty ze wspólnym wierzchołkiem można dopasować na dwa sposoby, trzymając ten wierzchołek w miejscu. Dodatkowy test z wagą 5/2 w tym punkcie obniża ograniczenie kosztu tańszego dopasowania z 4Δ do 3Δ dla Δ ≤ 5/32. Tutaj Δ to łączny deficyt obu trójkątów. Jeżeli po obejściu pętli kolory się zamienią, koszt ich przemieszczenia wymusza łączny deficyt co najmniej 5/32. Jeśli wszystkie pętle zachowują kolory, można poprawnie pokolorować cały graf.
+
+[Lean sprawdza oba oszacowania](QuantumNetwork/Gap.lean), w tym przejście do supremum po wszystkich dopuszczalnych pseudometrykach. Wzrost o 25% z 1/8 do 5/32 dotyczy gwarantowanego odstępu. Nie znamy jego optymalnej wartości.
+
+## 2. Graf liniowy Petersena
 
 Badamy sumę odległości po 30 krawędziach grafu liniowego Petersena. Przy ograniczeniach opisanych poniżej jej supremum mieści się między 64/3 a 1241/56. **Górna granica zmalała o 1,51%** względem ogólnego oszacowania Tomara dla dziesięciu trójkątów. Szerokość przedziału spadła o 29,08% i wynosi teraz 139/168. Nie znamy dokładnego optimum.
 
-## 2. Skąd bierze się geometria
+### Skąd bierze się geometria
 
 Laboratoria odpowiadają 15 krawędziom grafu Petersena. Dwie krawędzie stykające się w wierzchołku oznaczają jedno połączenie. Każdy z dziesięciu wierzchołków wyznacza więc trójkąt laboratoriów. Każde połączenie należy do dokładnie jednego takiego trójkąta.
 
 Każdej parze laboratoriów przypisujemy rzeczywistą odległość. Wymagamy symetrii, nieujemności, zera na przekątnej, nierówności trójkąta i nierówności Ptolemeusza. Dwa różne laboratoria mogą mieć odległość zero. Dla dowolnego rozkładu prawdopodobieństwa na laboratoriach średnia odległość dwóch niezależnie wylosowanych punktów wynosi najwyżej 1/2. Szukamy największej możliwej sumy odległości po 30 połączeniach. Jej supremum oznaczamy przez κₚ.
 
-## 3. Gdzie jest poprawa
+### Gdzie jest poprawa
 
 Każdy trójkąt ma obwód najwyżej 9/4. Dodanie dziesięciu osobnych oszacowań daje 22,5. Aby tę liczbę osiągnąć, wszystkie trójkąty musiałyby jednocześnie osiągać własne maksima. Deficytem nazywamy różnicę między 9/4 a rzeczywistym obwodem.
 
@@ -27,15 +41,13 @@ Każdy trójkąt ma obwód najwyżej 9/4. Dodanie dziesięciu osobnych oszacowa�
 | Wstępny argument 355/16 | 22,18750 | 0,85417 |
 | Dowód w Lean 1241/56 | 22,16071 | 0,82738 |
 
-## 4. Co z tego wynika
+### Co z tego wynika
 
 **Twierdzenie geometryczne jest bezwarunkowe.** Lean sprawdził obie granice oraz zgodność celu z grafem. Węższy o 29,08% przedział wciąż dopuszcza, że dokładne optimum wynosi 64/3.
 
-Osobny wniosek w sekcji 4 preprintu wzmacnia ogólny odstęp od 9t/4 z 0,000001 do 1/8 dla grafów niekolorowalnych trzema kolorami, których krawędzie rozkładają się na t trójkątów. [Dowód w Lean](QuantumNetwork/Gap.lean) obejmuje również ten ogólny wynik. Gwarantowany odstęp jest 125 000 razy większy niż w propozycji 8.25 Tomara (wersja 4).
-
 Obie pętle obejmują wszystkie trójkąty. Pomijamy część ograniczeń z pozostałych pętli i z rozkładów na więcej niż pięciu punktach. W 3120 numerycznych próbach przesunięcia jednego punktu w przestrzeni euklidesowej żadna wartość nie przekroczyła 64/3. To nie rozstrzyga optymalności.
 
-## 5. Warunkowe zastosowanie do sieci kwantowej
+## 3. Warunkowe zastosowanie do sieci kwantowej
 
 Piętnaście laboratoriów ma przygotować po jednej parze Bella na każdym z 30 połączeń. Każde laboratorium ma czterech sąsiadów. Wspólnym zasobem jest stan GHZ obejmujący wszystkie 15 laboratoriów. Ile takich stanów potrzeba średnio na jedną sieć, gdy przygotowujemy bardzo wiele kopii?
 

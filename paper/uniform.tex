@@ -1,0 +1,277 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=24mm,bottom=25mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,tikz,lmodern}
+\usepackage[expansion=false]{microtype}
+\usepackage[T1,OT1]{fontenc}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\definecolor{navy}{HTML}{15334B}
+\definecolor{teal}{HTML}{006C70}
+\newcommand{\paperauthor}{Przemysław Lepiarz}
+\author{\paperauthor}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+  pdftitle={A uniform Ptolemaic gap for graphs with a triangle decomposition},pdfauthor={\paperauthor}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}A uniform Ptolemaic gap for triangle decompositions}
+\fancyhead[R]{\small\color{teal}Research draft}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\kp}{\kappa_{\mathrm P}}
+\newcommand{\G}{\Lambda(P)}
+\newcommand{\GHZ}{\mathrm{GHZ}}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ed}{\mathcal E}
+\newcommand{\lab}[1]{\texttt{#1}}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1.1em}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{navy} A uniform Ptolemaic gap for graphs\\[3pt]
+with a triangle decomposition\par}
+\vspace{7pt}
+{\large\fontencoding{T1}\selectfont\paperauthor\par}
+\vspace{4pt}
+{\small Research draft \enspace$\cdot$\enspace 12 December 2026}
+\end{center}
+\begin{abstract}
+Let the edges of a finite simple graph be partitioned into $t$ triangles.
+If the graph admits no proper three-colouring, we prove
+$\kp(G)\le 9t/4-5/32$ for the normalized Ptolemaic edge sum.
+Two choices of weight at a shared vertex give a local matching cost at
+most three times the combined perimeter deficit. A failure to transport
+three colours consistently forces a fixed total deficit, independently
+of the number of triangles. Lean~4 verifies the bound for all finite
+triangle partitions under the full quadratic constraint.
+\end{abstract}
+
+\section{The geometric problem}
+Let $G=(V,E)$ be finite and simple. A pseudometric $d$ on $V$ is nonnegative,
+symmetric, zero on the diagonal and satisfies the triangle inequality.
+Write $d_{ab}=d(a,b)$. Require Ptolemy's inequality and a normalization
+on ordered pairs,
+\begin{align}
+ d_{ab}d_{ce}&\le d_{ac}d_{be}+d_{ae}d_{bc}
+      &&(a,b,c,e\in V),\label{pt}\\
+ 2\sum_{u,v\in V} w_u w_v d_{uv}&\le \Big(\sum_{u\in V}w_u\Big)^2
+      &&(w\in\RR_{\ge0}^V).\label{mass}
+\end{align}
+The supremum of $\sum_{\{u,v\}\in E}d_{uv}$ over these $d$ is $\kp(G)$.
+A triangle $Q$ has perimeter $s_Q\le9/4$ by \eqref{mass} with three unit
+weights. Define its deficit $\delta_Q=9/4-s_Q$. For an edge partition
+$\mathcal T$ into $t$ triangles, the gap from $9t/4$ for a fixed $d$ is
+exactly $\sum_{Q\in\mathcal T}\delta_Q$.
+
+\begin{thm}\label{main}
+If $G$ has such a partition and has no proper three-colouring, then
+\[
+  \boxed{\displaystyle \kp(G)\ \le\ \frac{9t}{4}-\frac5{32}.}
+\]
+\end{thm}
+
+Tomar \cite[Theorem 8.23 and Proposition 8.25]{tomar} proves gaps
+$1/(200t^2)$ and $10^{-6}$ under these hypotheses. Our comparison is to
+the second, uniform constant. The earlier argument in \cite[Proposition 5]{pet}
+gives $1/8$. The improvement to $5/32$ comes from a second test on five
+points. It increases the guaranteed additive gap by $25\%$ over $1/8$.
+The ratio $(5/32)/10^{-6}=156\,250$ compares two guarantees on the gap.
+The relative change of the upper endpoint tends to zero as $t$ grows.
+The best uniform constant remains open here.
+
+\paragraph{Why a fixed loss?}
+A nearly maximal triangle has three well separated vertices. If two
+such triangles meet, one can match their remaining vertices at small
+cost. Transporting three distinct colours along a cycle must then return
+each colour to its original vertex unless the cycle has accumulated
+enough deficit to pay for a permutation.
+
+\newpage
+\section{Two tests at the shared vertex}
+Let $Q=\{x,a,b\}$ and $R=\{x,c,e\}$ be distinct intersecting triangles
+of the partition. They share only $x$, since a second common vertex
+would repeat an edge. Set
+\[
+ A=d_{ab},\quad B=d_{ce},\quad S=A+B,\quad \Delta=\delta_Q+\delta_R .
+\]
+The two matches fixing $x$ cost $d_{ac}+d_{be}$ and $d_{ae}+d_{bc}$.
+Write $h\le u$ for these costs in increasing order and $\sigma=h+u$.
+
+\begin{lem}\label{match}
+Every side of $Q$ has length at least $5/8-3\delta_Q$.
+If $\Delta\le5/32$, then $h\le3\Delta$.
+\end{lem}
+\begin{proof}
+Place weights $2,2$ at the endpoints of a side $A$ and $3$ opposite.
+Then $4(4A+6(s_Q-A))\le49$, which gives the side bound. Consequently
+\begin{equation}
+ S\ge 5/4-3\Delta\ge5\Delta\qquad(\Delta\le5/32).\label{side}
+\end{equation}
+In \eqref{mass} put weight $m$ at $x$ and weight one at each other vertex.
+The four distances to $x$ sum to $9/2-\Delta-S$, hence
+\[
+ m(9/2-\Delta-S)+S+\sigma\le (m+4)^2/4.
+\]
+Using $m=2$ and $m=5/2$ in turn gives
+\begin{equation}
+ \sigma\le S+2\Delta,\qquad
+ \sigma\le \tfrac32 S+\tfrac52\Delta-\tfrac{11}{16}.\label{two}
+\end{equation}
+The triangle inequality gives $2\max(A,B)\le\sigma$. Ptolemy's
+inequality \eqref{pt} and $4vw\le(v+w)^2$ give $4AB\le h^2+u^2$.
+
+Suppose $h>3\Delta$. For any bound $\sigma\le S+\rho\Delta$ we have
+$|A-B|\le \rho\Delta$. The function $z^2+(\sigma-z)^2$ is strictly
+decreasing on $[0,\sigma/2]$. As $3\Delta<h\le\sigma/2$,
+\begin{align}
+ 0&<9\Delta^2+(S+(\rho-3)\Delta)^2-4AB \notag\\
+  &\le [9+(\rho-3)^2+\rho^2]\Delta^2-2(3-\rho)S\Delta.\label{compare}
+\end{align}
+Here the replacement of $\sigma-3\Delta$ by its upper bound preserves
+the inequality because both quantities are nonnegative.
+
+If $S\ge7\Delta$, take $\rho=2$ in \eqref{compare}. The right side
+is $14\Delta^2-2S\Delta\le0$. If $S<7\Delta$, the second test in
+\eqref{two} gives
+\[
+ \sigma-S\le \tfrac12 S+\tfrac52\Delta-\tfrac{11}{16}
+ \le 6\Delta-\tfrac{11}{16}\le\tfrac85\Delta,
+\]
+where the last step uses $\Delta\le5/32$. Now $\rho=8/5$ gives at most
+$\frac{338}{25}\Delta^2-\frac{14}{5}S\Delta
+\le-\frac{12}{25}\Delta^2$ by \eqref{side}. Both cases contradict
+\eqref{compare}, including when $\Delta=0$.
+\end{proof}
+
+\paragraph{Role of the second test.}
+With only $\sigma\le S+2\Delta$ the same comparison at $4\Delta$
+yields the unconditional $h\le4\Delta$ of \cite[Lemma 2]{pet}. Indeed,
+$h>4\Delta$ would imply $S>6\Delta$ and
+$0<24\Delta^2-4S\Delta\le0$. The extra test gives the coefficient
+three throughout the range needed below.
+\newpage
+\section{Transport around a cycle}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Fix an admissible $d$. Suppose $\sum_{Q\in\mathcal T}\delta_Q<5/32$.
+The auxiliary graph has one vertex per triangle of the partition.
+Join two distinct triangles if they meet. On every auxiliary edge choose
+a cheaper match fixing the common vertex, breaking ties arbitrarily,
+and use its inverse in the reverse direction. Lemma~\ref{match} applies
+on every edge since all deficits are nonnegative.
+
+Give one triangle in each component the colours $1,2,3$ in any order.
+Take a spanning tree of the component. Copy the three colours along
+each tree edge by the chosen match, starting at the root. This gives
+each triangle a bijection from its three vertices to the colour set.
+
+If the product of matches around every simple cycle is the identity,
+every edge outside the tree also preserves the assigned colours.
+Indeed, its endpoints are joined by a unique tree path, and that path
+followed by the reverse edge is a simple cycle. Thus the match on the
+edge must be the same bijection as the product along the path.
+All copies of a vertex now have the same colour, since any two triangles
+containing it are adjacent and their match fixes it. Assign isolated
+vertices an arbitrary colour. This gives a proper three-colouring of $G$.
+
+Consequently, a graph with no such colouring has a simple cycle with
+nonidentity product. Let $D$ be the sum of its triangle deficits and
+$r$ their minimum. The cycle has length at least three, so $r\le D/3$.
+Start at a triangle of deficit $r$. Changing the starting triangle
+conjugates the product, preserving nonidentity. Let $H$ be the sum of
+the costs of all the matches on this cycle. Each deficit occurs twice
+in the sum of adjacent deficits, so $H\le6D$.
+
+At least two labels return to different slots. Each of their paths has
+length at least the distance between its endpoints by the triangle
+inequality, even if several consecutive matches fix the same vertex.
+The side estimate therefore gives
+\[
+  \frac54-2D \ \le\ \frac54-6r\ \le\ H\ \le\ 6D .
+\]
+This forces $D\ge5/32$, contradicting the assumed total deficit.
+The bound holds for every admissible $d$, hence for their supremum.
+\end{proof}
+
+\paragraph{Example.}
+Start with the complete graph on $a,b,c,d$. Add vertices $x,y,z$ with
+neighbour sets $\{a,d\},\{b,d\},\{c,d\}$ respectively. The four triangles
+$abc,adx,bdy,cdz$ partition the twelve edges.
+The vertex $d$ occurs three times. The complete subgraph on $a,b,c,d$
+precludes a proper three-colouring, so the bound is $9-5/32=283/32$.
+This illustrates the hypotheses, without asserting sharpness.
+
+\paragraph{Cubic graphs.}
+In the line graph of a simple cubic graph $X$, the triples of edges
+incident to the vertices of $X$ partition the line graph's edges into
+triangles. A proper three-colouring would give a three-edge-colouring
+of $X$. If that is impossible, Theorem~\ref{main} applies with
+$t=|V(X)|$. For Petersen the additional cycle information in
+\cite{pet} gives the stronger gap $19/56$.
+
+\newpage
+\section{The proof checked in Lean}
+The formal proof replaces the choice of a spanning tree by induction
+on finite sets. A frame lists the vertices of a triangle in three slots.
+For two ordered frames put $M(U,V)=\sum_{i=1}^{3}d(U_i,V_i)$.
+Simultaneous permutation of the slots preserves $M$. A nonidentity
+permutation $p$ satisfies $M(U,U\circ p)\ge5/4-6\delta_U$.
+
+Let $B(F)=\sum_{Q\in F}\delta_Q$. Within a component, maintain consistent
+orders on a set $F$ of triangles. A shared vertex must have the same slot
+wherever it occurs. For any two of the ordered triangles also require
+\begin{equation}
+ M(U,V)\le6B(F)-3\delta_U-3\delta_V.\label{invariant}
+\end{equation}
+This holds on a singleton. To add $Z$ touching $U$, align $Z$ with $U$
+using Lemma~\ref{match}. The triangle inequality via $U$ gives
+\eqref{invariant} for every new pair with $B(F)$ replaced by
+$D=B(F)+\delta_Z$. The old bounds only weaken.
+
+Suppose $Z$ also meets $V\ne U$ in $F$. Align it independently with
+$V$, obtaining a second order $Z'=Z\circ p$. The two alignments and
+\eqref{invariant} give
+\[
+ L=M(Z,U)+M(U,V)+M(V,Z')\le6D .
+\]
+If $p$ is nonidentity, the triangle inequality gives
+$5/4-6\delta_Z\le L$. The same bound with $\delta_U$ follows from the
+path $U,V,Z',U\circ p$, whose length is also $L$. For $V$ use the path
+$V,Z',U\circ p,V\circ p$. Adding yields
+\[
+ 15/4-6D\le15/4-6(\delta_Z+\delta_U+\delta_V)\le3L\le18D .
+\]
+Thus $D\ge5/32$, impossible under the small-deficit assumption.
+The two orders agree. This checks every contact, even when the shared
+vertices at the two contacts coincide. A maximal such $F$ has no
+contact with the remaining triangles. Induction colours the remainder.
+
+\begingroup\raggedright
+\paragraph{Formal statement and reproduction.}
+\lab{TrianglePartition} requires injective triples meeting pairwise
+in at most one vertex. The graph is represented by their union of edges.
+\lab{ThreeColourable} asks for a vertex map injective on each triple.
+\lab{uniformBound} bounds the supremum \lab{partitionKappa} under
+\eqref{pt}--\eqref{mass}. The zero pseudometric witnesses nonemptiness.
+Run \lab{python3 scripts/verify.py} in the
+\href{https://github.com/przemeqq/quantum-network}{repository} with
+elan, Python and Node.js. The theorem uses only \lab{propext},
+\lab{Classical.choice} and \lab{Quot.sound}.\par\endgroup
+
+\paragraph{Preparation.}
+An OpenAI model assisted with the argument, formalization and writing.
+The comparison refers to the cited versions. Priority has not been established.
+
+\begingroup\footnotesize\raggedright
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{tomar} T.\,S. Tomar. \emph{Euclidean prices for tensors and graphs}.
+\href{https://hexagonmath.org/2612.00226v4}{Hexagon 2612.00226v4}, 2026.
+\bibitem{pet} P. Lepiarz. \emph{A Ptolemaic gap for the line graph of the Petersen graph}.
+\href{https://github.com/przemeqq/quantum-network/blob/main/paper/petersen.pdf}{Research draft}, 2026.
+\end{thebibliography}
+\endgroup
+\end{document}

@@ -264,9 +264,9 @@ bound in Theorem~\ref{main}. The value $64/3$ already appears as the
 three-block bound in \cite[Proposition 8.22]{tomar}.
 
 \subsection*{A uniform gap for triangle decompositions}
-The following separate consequence needs no enumeration. Its graph argument
-is given here in ordinary mathematical form and lies outside the Lean
-theorem for $\G$.
+This consequence needs no enumeration. The companion
+\href{https://github.com/przemeqq/quantum-network/blob/main/paper/uniform.pdf}{note on triangle decompositions}
+strengthens $1/8$ to $5/32$ and gives the argument checked in Lean.
 
 \begin{prop}\label{general}
 If the edges of a finite simple graph $G$ partition into $t$ triangles and
@@ -278,8 +278,9 @@ Adjacent triangles have exactly one common vertex, by the edge partition.
 Choose matches as in Lemma~\ref{match}. If every simple cycle has identity
 return, give a root triangle in each component three distinct colours.
 Transport those colours along a spanning tree. Every non-tree edge closes
-a simple cycle, so its match also preserves the assigned colours. Since
-matches fix shared vertices, all occurrences of every vertex agree.
+a simple cycle. Its match equals the product along the unique tree path,
+so it too preserves colours. Any two triangles containing the same vertex
+are adjacent and their match fixes it, even when many triangles share it.
 Colour isolated vertices arbitrarily. This contradicts the hypothesis.
 
 Take a bad simple cycle, with total deficit $D$ and minimum deficit $r$.
@@ -293,9 +294,9 @@ The two moved labels and Lemma~\ref{match} give
 \]
 Thus $D\ge1/8$. The total deficit of the partition is at least $D$.
 \end{proof}
-This improves the uniform gap $10^{-6}$ of \cite[Proposition 8.25]{tomar}.
-In particular the argument applies to the stars of a cubic graph that is
-not three-edge-colourable.
+Compared with $10^{-6}$ in \cite[Proposition 8.25]{tomar}, the guaranteed
+additive gap is $125\,000$ times as large. The stronger $5/32$ uses a
+second weight at the common vertex.
 
 \newpage
 \section{Tensor consequences and their assumptions}
@@ -444,9 +445,9 @@ three-point construction, including the sum of squares.\\
 \noindent The computation in \lab{obstruction} uses \lab{decide +kernel}.
 Its axiom list is empty. The proof of \lab{bounds} uses only
 \lab{propext}, \lab{Classical.choice} and \lab{Quot.sound}.
-The external tensor theorems, the operational interpretation of
-Corollary~\ref{quantum} and the general colouring argument in
-Proposition~\ref{general} are outside this formalization.
+In \lab{Gap}, \lab{uniformBound} proves the $5/32$ gap and
+\lab{uniformEighth} gives Proposition~\ref{general}. The external tensor
+results and the interpretation of Corollary~\ref{quantum} remain unformalized.
 
 \paragraph{Reproduction.}
 Run \lab{lake exe cache get} and \lab{lake build} at the project root.
