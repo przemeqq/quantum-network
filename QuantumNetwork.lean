@@ -1,0 +1,26 @@
+import QuantumNetwork.Witness
+
+/-! The normalized Ptolemaic optimum on the specified 15 laboratories.
+The endpoints are purely geometric. No theorem about tensor rank is imported. -/
+
+namespace QuantumNetwork
+
+def values : Set ℝ := {s | ∃ d : Dist, Admissible d ∧ score d id = s}
+noncomputable def kappaP : ℝ := sSup values
+
+theorem bounds : 64/3 ≤ kappaP ∧ kappaP ≤ 1241/56 := by
+  have lower : (64:ℝ)/3 ∈ values := ⟨witness, feasible, witnessScore⟩
+  have cap : ∀ s ∈ values, s ≤ 1241/56 := by
+    rintro _ ⟨d, h, rfl⟩
+    exact upper h
+  exact ⟨le_csSup ⟨_, cap⟩ lower, csSup_le ⟨_, lower⟩ cap⟩
+
+theorem originalBound : kappaP ≤ 355/16 := by
+  linarith only [bounds.2]
+
+end QuantumNetwork
+
+#print axioms QuantumNetwork.obstruction
+#print axioms QuantumNetwork.petersen
+#print axioms QuantumNetwork.bounds
+#print axioms QuantumNetwork.originalBound
