@@ -31,4 +31,6 @@ end QuantumNetwork
 #print axioms QuantumNetwork.Space.colourOfSmall
 #print axioms QuantumNetwork.Space.uniformGap
 #print axioms QuantumNetwork.uniformBound
+#print axioms QuantumNetwork.uniformEighth
+#print axioms QuantumNetwork.strongGapFactor
 #print axioms QuantumNetwork.gapFactor

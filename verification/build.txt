@@ -8,21 +8,21 @@ SHA-256 of proof inputs and verification scripts
 42779d67b81608af8a12aa4328d2ab47ca201925b3b2bd68369587b5340bb434  lean-toolchain
 225cb68604b5871483374f0bdc595397225a575d6cf24f80e2d975481adf5dd7  lakefile.toml
 9f9aaf38b7569e348d45940ee6b26ff923077d1e86248eb101202a2006fc3095  lake-manifest.json
-bebb052fecf2baab79b648aa52adce5c815042da2da3cb18cfd9871bb83566da  QuantumNetwork.lean
-91a5de8c1ca144fb4e8581721a2e057707ad44e03fa89393889cba95235a80d8  QuantumNetwork/Gap.lean
-de5cc6e2fac771f592b89f31ded717848952ad2504fe8ed9a267d9f3ba3a4fdc  QuantumNetwork/Geometry.lean
+a2b6bc541ae37db2030a5a24cb7d4510801b4815ffe245fb338c49423d80d6a3  QuantumNetwork.lean
+653d6cf7073501d4f0cf0ce3fdd854da39325e8040905c2db45501a08cc23c51  QuantumNetwork/Gap.lean
+dd96a7294401ee12015bd274d55187bc1775170439eb672a157850f7e8997fc8  QuantumNetwork/Geometry.lean
 e28ac0183c4b009f83d233deede1fdb51602b932e235fe6c077694357ca10935  QuantumNetwork/Graph.lean
 497608909e402bfdd807aa3f3790396eec963910788354acb5f4ca6688403b11  QuantumNetwork/Mass.lean
 49fe723977c1dea13d49d1588b9253a9b7f72fb3a46be82bbfdbec1e79b27b4e  QuantumNetwork/Obstruction.lean
-1df6f74a87e2819f7b690cf67b6d068dde112ab5e95254e6a6362899d8f6a459  QuantumNetwork/Pentagon.lean
+316bc0c17e3516846ae1d2fb03f1a56a759e3b8598d9a7f7e6b61041a0fc1c04  QuantumNetwork/Pentagon.lean
 87b1b0517d347981c7bdd2313c5ee89e545aad92853f5463600b851dd3c072c7  QuantumNetwork/Petersen.lean
-fe15c6c802256e0b2a9e6d9c008b2e63388422c207609a9685da1ef323f82ff0  QuantumNetwork/Transport.lean
-080f865386e06e76bd96db5602c52a99157fbfcb86b47d4556f7292413c6b019  QuantumNetwork/Uniform.lean
+cf33bd998871a31912574010ff037ba2b2b65e54fd27e8992e428f01fddb7883  QuantumNetwork/Transport.lean
+48d934452f9288e465932dec96c8984bbff596adc7e43412b646ec167f8bc14b  QuantumNetwork/Uniform.lean
 53ff3dd0a917c60fd38f04135220c09a3a6663e6f041ab1d174bc4423cde7451  QuantumNetwork/Witness.lean
 781220d26b23e4343724bc353301ed08e3fe40293c909f5c23427f687f80ef24  scripts/check.py
 9614fd2bcbf44bf4ac42b6937deba0281634ad175b0f39fcab14efccb036d161  scripts/generate.py
 ef31201b757d8d14bfaa7757871fda02c44da4f0966859666639336c2499438d  scripts/probe.py
-bfa04c637895ee3e74abd9fc02e02fffa7ddfdc21ca9c834a57c843cfb19ca41  scripts/verify.py
+4eabfaa8cec0189313e3b04d4dc898cc4495cf9d31c5d046b1514571d7b54c75  scripts/verify.py
 96fa58178305c2a3c777af65befda6ac2233f4d307205ba35671366a9d9e03d9  scripts/grouping.cjs
 $ python3 scripts/verify.py
 KG(5,2): 15 labs, 30 links, 12 pentagons, 6 complementary pairs.
@@ -31,17 +31,17 @@ Maximum cut 20 with witness 000001001011101
 Upper endpoint decreases by 1.5077%.
 Grouping profile (8,12,8), width 139/168, width decreases by 29.0786%.
 4782969 assignments fixing lab 0. Maximum 64/3 at 012221120200100 [ 8, 12, 8 ]
-✔ [977/988] Built QuantumNetwork.Geometry (2.6s)
+✔ [977/988] Built QuantumNetwork.Geometry (4.6s)
 ✔ [978/988] Built QuantumNetwork.Pentagon (18s)
 ✔ [979/988] Built QuantumNetwork.Transport (1.8s)
-✔ [980/988] Built QuantumNetwork.Uniform (1.7s)
+✔ [980/988] Built QuantumNetwork.Uniform (1.8s)
 ✔ [981/988] Built QuantumNetwork.Obstruction (5.1s)
-✔ [982/988] Built QuantumNetwork.Petersen (5.2s)
-✔ [983/988] Built QuantumNetwork.Mass (1.4s)
-✔ [984/988] Built QuantumNetwork.Graph (2.1s)
+✔ [982/988] Built QuantumNetwork.Petersen (5.1s)
+✔ [983/988] Built QuantumNetwork.Mass (1.5s)
+✔ [984/988] Built QuantumNetwork.Graph (2.2s)
 ✔ [985/988] Built QuantumNetwork.Gap (1.6s)
-✔ [986/988] Built QuantumNetwork.Witness (4.6s)
-ℹ [987/988] Built QuantumNetwork (2.4s)
+✔ [986/988] Built QuantumNetwork.Witness (4.7s)
+ℹ [987/988] Built QuantumNetwork (2.0s)
 info: QuantumNetwork.lean:25:0: 'QuantumNetwork.obstruction' does not depend on any axioms
 info: QuantumNetwork.lean:26:0: 'QuantumNetwork.petersen' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: QuantumNetwork.lean:27:0: 'QuantumNetwork.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -51,7 +51,9 @@ info: QuantumNetwork.lean:30:0: 'QuantumNetwork.score_eq_sum' depends on axioms:
 info: QuantumNetwork.lean:31:0: 'QuantumNetwork.Space.colourOfSmall' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: QuantumNetwork.lean:32:0: 'QuantumNetwork.Space.uniformGap' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: QuantumNetwork.lean:33:0: 'QuantumNetwork.uniformBound' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: QuantumNetwork.lean:34:0: 'QuantumNetwork.gapFactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: QuantumNetwork.lean:34:0: 'QuantumNetwork.uniformEighth' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: QuantumNetwork.lean:35:0: 'QuantumNetwork.strongGapFactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: QuantumNetwork.lean:36:0: 'QuantumNetwork.gapFactor' depends on axioms: [propext, Classical.choice, Quot.sound]
 Build completed successfully (988 jobs).
 'QuantumNetwork.obstruction' does not depend on any axioms
 'QuantumNetwork.petersen' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -62,6 +64,8 @@ Build completed successfully (988 jobs).
 'QuantumNetwork.Space.colourOfSmall' depends on axioms: [propext, Classical.choice, Quot.sound]
 'QuantumNetwork.Space.uniformGap' depends on axioms: [propext, Classical.choice, Quot.sound]
 'QuantumNetwork.uniformBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumNetwork.uniformEighth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumNetwork.strongGapFactor' depends on axioms: [propext, Classical.choice, Quot.sound]
 'QuantumNetwork.gapFactor' depends on axioms: [propext, Classical.choice, Quot.sound]
 
 PASS: generated sources, independent graph check, grouping and Lean axiom audit.

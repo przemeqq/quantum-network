@@ -24,7 +24,8 @@ audit = run('lake', 'env', 'lean', 'QuantumNetwork.lean', capture=True)
 print(audit)
 allowed = {'propext', 'Classical.choice', 'Quot.sound'}
 for name in ['obstruction', 'lineGraph', 'score_eq_sum', 'petersen', 'bounds', 'originalBound',
-             'Space.colourOfSmall', 'Space.uniformGap', 'uniformBound', 'gapFactor']:
+             'Space.colourOfSmall', 'Space.uniformGap', 'uniformBound', 'uniformEighth',
+             'strongGapFactor', 'gapFactor']:
     line, = [s for s in audit.splitlines() if f"'QuantumNetwork.{name}'" in s]
     if line.endswith('does not depend on any axioms'):
         continue

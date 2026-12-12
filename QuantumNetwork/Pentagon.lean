@@ -92,7 +92,7 @@ private theorem saving {C a b p H : ℝ} (cp : Cheap C (a+b) p)
     p + (19/14*C-H)/3 ≤ 4*(a+b) ∨ (19/224*C < a+b ∧ p ≤ 4*(a+b)) := by
   rcases le_or_gt (a+b) (19/224*C) with h | h
   · left
-    linarith only [cp.2 h, fa, fb]
+    linarith only [cp.2.1 h, fa, fb]
   · exact Or.inr ⟨h, cp.1⟩
 
 set_option maxHeartbeats 1500000 in

@@ -40,12 +40,6 @@ theorem relabelLoss (u : Frame X) (p : Equiv.Perm Slot) : g.loss (u ∘ p) = g.l
   apply permCases (P := fun i j k => g.gap (u j) (u i) (u k) = g.loss u) p <;>
     simp only [loss, gap, g.sym] <;> ring
 
-theorem sideUniform (x a b : X) : 5/8*g.C - 3*g.gap x a b ≤ g.d a b := by
-  have h := g.mass x a b x x 3 2 2 0 0 (by norm_num) (by norm_num)
-    (by norm_num) (by norm_num) (by norm_num)
-  unfold gap
-  linarith only [h]
-
 private theorem movedUniform (u : Frame X) (i j : Slot) (h : j ≠ i) :
     5/8*g.C - 3*g.loss u ≤ g.d (u i) (u j) := by
   have a := g.sideUniform (u O) (u I) (u S)
@@ -75,25 +69,27 @@ theorem returnCost (u : Frame X) (p : Equiv.Perm Slot) (h : p ≠ Equiv.refl _) 
 
 private theorem alignFirst (u v : Frame X) (h : u I = v I) :
     ∃ p : Equiv.Perm Slot, p I = I ∧
-      g.dist3 u (v ∘ p) ≤ 4*(g.loss u + g.loss v) := by
+      (g.loss u + g.loss v ≤ 5/32*g.C → g.dist3 u (v ∘ p) ≤ 3*(g.loss u + g.loss v)) := by
   have f (w : Frame X) : g.loss w = g.gap (w I) (w O) (w S) :=
     (g.turn (w O) (w I) (w S)).trans (g.swap (w I) (w S) (w O))
   obtain ⟨z, hz⟩ := g.chooseLink (u I) (u O) (u S) (v O) (v S)
-  have e := hz.1
+  have e := hz.2.2
   rw [f u, f v, ← h]
   cases z
   · refine ⟨Equiv.swap O S, by decide, ?_⟩
+    intro small
     change g.d (u I) (v I) + g.d (u O) (v S) + g.d (u S) (v O) ≤ _
     rw [← h, g.diag, zero_add]
-    exact e
+    exact e small
   · refine ⟨Equiv.refl _, rfl, ?_⟩
+    intro small
     change g.d (u I) (v I) + g.d (u O) (v O) + g.d (u S) (v S) ≤ _
     rw [← h, g.diag, zero_add]
-    exact e
+    exact e small
 
 theorem align (u v : Frame X) (i j : Slot) (h : u i = v j) :
     ∃ p : Equiv.Perm Slot, p i = j ∧
-      g.dist3 u (v ∘ p) ≤ 4*(g.loss u + g.loss v) := by
+      (g.loss u + g.loss v ≤ 5/32*g.C → g.dist3 u (v ∘ p) ≤ 3*(g.loss u + g.loss v)) := by
   let a := Equiv.swap I i
   let b := Equiv.swap I j
   have eq : (u ∘ a) I = (v ∘ b) I := by simpa [a, b]
