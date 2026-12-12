@@ -2,11 +2,9 @@
 
 [Preprint po angielsku](paper/petersen.pdf) · [Główne twierdzenie w Lean](QuantumNetwork.lean) · [Instrukcja odtworzenia](README.md)
 
-## 1. Pytanie fizyczne
+## 1. Wynik geometryczny
 
-Piętnaście laboratoriów ma przygotować po jednej parze Bella na każdym z 30 połączeń. Każde laboratorium ma czterech sąsiadów. Wspólnym zasobem jest stan GHZ obejmujący wszystkie 15 laboratoriów. Ile takich stanów potrzeba średnio na jedną sieć, gdy przygotowujemy bardzo wiele kopii?
-
-W modelu dokładnej konwersji SLOCC wystarczy dowolnie małe dodatnie prawdopodobieństwo sukcesu. Liczymy koszt udanej gałęzi. Dla n kopii jest to logarytm dwójkowy rangi tensora tych kopii, zaokrąglony w górę. Wynika to z faktu, że k stanów GHZ dostarcza 2^k składników produktowych. W drugą stronę lokalne mapy mogą przypisać każdemu indeksowi czynniki dowolnego rozkładu, a zbędne składniki wyzerować. Koszt powtórzeń po nieudanych próbach może być ogromny.
+Badamy sumę odległości po 30 krawędziach grafu liniowego Petersena. Przy ograniczeniach opisanych poniżej jej supremum mieści się między 64/3 a 1241/56. **Górna granica zmalała o 1,51%** względem ogólnego oszacowania Tomara dla dziesięciu trójkątów. Szerokość przedziału spadła o 29,08% i wynosi teraz 139/168. Nie znamy dokładnego optimum.
 
 ## 2. Skąd bierze się geometria
 
@@ -33,8 +31,18 @@ Każdy trójkąt ma obwód najwyżej 9/4. Dodanie dziesięciu osobnych oszacowa�
 
 **Twierdzenie geometryczne jest bezwarunkowe.** Lean sprawdził obie granice oraz zgodność celu z grafem. Węższy o 29,08% przedział wciąż dopuszcza, że dokładne optimum wynosi 64/3.
 
-**Wniosek o koszcie GHZ zależy od wyników zewnętrznych.** Do górnej granicy potrzebne są założenia H1, H5, H6 i H14 z pracy Tomara. Do dolnej potrzebne jest H13, dotyczące mnożenia macierzy prostokątnych. Sama konstrukcja geometryczna dolnego końca nie wystarcza do wykazania kosztu fizycznego.
-
 Osobny wniosek w sekcji 4 preprintu wzmacnia ogólny odstęp od 9t/4 z 0,000001 do 1/8 dla grafów niekolorowalnych trzema kolorami, których krawędzie rozkładają się na t trójkątów. Ten ogólny argument ma dowód na papierze. Formalizacja obejmuje główne twierdzenie dla konkretnej sieci.
+
+Obie pętle obejmują wszystkie trójkąty. Pomijamy część ograniczeń z pozostałych pętli i z rozkładów na więcej niż pięciu punktach. W 3120 numerycznych próbach przesunięcia jednego punktu w przestrzeni euklidesowej żadna wartość nie przekroczyła 64/3. To nie rozstrzyga optymalności.
+
+## 5. Warunkowe zastosowanie do sieci kwantowej
+
+Piętnaście laboratoriów ma przygotować po jednej parze Bella na każdym z 30 połączeń. Każde laboratorium ma czterech sąsiadów. Wspólnym zasobem jest stan GHZ obejmujący wszystkie 15 laboratoriów. Ile takich stanów potrzeba średnio na jedną sieć, gdy przygotowujemy bardzo wiele kopii?
+
+W modelu dokładnej konwersji SLOCC wystarczy dowolnie małe dodatnie prawdopodobieństwo sukcesu. Liczymy koszt udanej gałęzi. Dla n kopii jest to logarytm dwójkowy rangi tensora tych kopii, zaokrąglony w górę. Wynika to z faktu, że k stanów GHZ dostarcza 2^k składników produktowych. W drugą stronę lokalne mapy mogą przypisać każdemu indeksowi czynniki dowolnego rozkładu, a zbędne składniki wyzerować. Koszt powtórzeń po nieudanych próbach może być ogromny.
+
+Bez dodatkowych założeń mamy 20 ≤ τ ≤ 10ω. Maksymalny przekrój ma 20 krawędzi, a dziesięć trójkątów można rozpatrywać oddzielnie. Każdy odpowiada mnożeniu macierzy z wykładnikiem ω. Z τ ≥ 64/3 wynikałoby ω ≥ 32/15 > 2. Samo ω > 2 nie daje w tym rozumowaniu takiego oszacowania.
+
+**Wniosek o węższym przedziale dla kosztu GHZ zależy od wyników zewnętrznych.** Do górnej granicy potrzebne są założenia H1, H5, H6 i H14 z pracy Tomara. Do dolnej potrzebne jest H13, dotyczące mnożenia macierzy prostokątnych. Sama konstrukcja geometryczna dolnego końca nie wystarcza do wykazania kosztu fizycznego.
 
 Przed zgłoszeniem do publikacji pozostają niezależna ocena pierwszeństwa i wybór licencji. Wersja robocza zawiera informację o udziale modelu w przygotowaniu pracy.

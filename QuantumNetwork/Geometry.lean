@@ -106,6 +106,10 @@ theorem linkRight {x a b c e : X} {z : Bool} (h : g.link x a b c e z) :
   rw [g.swap x e c]
   cases z <;> exact h
 
+theorem linkBoth {x a b c e : X} {z : Bool} (h : g.link x a b c e z) :
+    g.link x b a e c z := by
+  simpa only [Bool.not_not] using g.linkRight (g.linkLeft h)
+
 private theorem straight (x a b c e : X)
     (h : g.d a c + g.d b e ≤ g.d a e + g.d b c) :
     g.link x a b c e true := by

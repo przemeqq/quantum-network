@@ -63,10 +63,10 @@ theorem petersen {X : Type} (g : Space X) (f : Fin 15 → X) :
       (g.hop (g.linkReverse h2))
       leftBad
     have rightLoss := g.pentagon
-      (g.hop (g.linkRight (g.linkLeft h9)))
+      (g.hop (g.linkBoth h9))
       (g.hop (g.linkRight h14))
       (g.hop (g.linkLeft h13))
-      (g.hop (g.linkRight (g.linkLeft h4)))
+      (g.hop (g.linkBoth h4))
       (g.hop (g.linkRight (g.linkReverse h11)))
       rightBad
     simp only [Space.loss, frame, Space.gap, score, g.sym] at leftLoss rightLoss ⊢
@@ -83,24 +83,24 @@ theorem petersen {X : Type} (g : Space X) (f : Fin 15 → X) :
       (g.hop (g.linkLeft h6))
       (g.hop (g.linkRight h9))
       (g.hop h14)
-      (g.hop (g.linkRight (g.linkLeft (g.linkReverse h7))))
-      (g.hop (g.linkRight (g.linkLeft (g.linkReverse h8))))
+      (g.hop (g.linkBoth (g.linkReverse h7)))
+      (g.hop (g.linkBoth (g.linkReverse h8)))
       rightBad
     simp only [Space.loss, frame, Space.gap, score, g.sym] at leftLoss rightLoss ⊢
     linarith only [leftLoss, rightLoss]
   · -- [0, 1, 6, 9, 4] and [2, 3, 8, 5, 7]
     have leftLoss := g.pentagon
-      (g.hop (g.linkRight (g.linkLeft h0)))
+      (g.hop (g.linkBoth h0))
       (g.hop (g.linkRight h5))
-      (g.hop (g.linkRight (g.linkLeft (g.linkReverse h13))))
-      (g.hop (g.linkRight (g.linkLeft (g.linkReverse h14))))
+      (g.hop (g.linkBoth (g.linkReverse h13)))
+      (g.hop (g.linkBoth (g.linkReverse h14)))
       (g.hop (g.linkLeft h12))
       leftBad
     have rightLoss := g.pentagon
-      (g.hop (g.linkRight (g.linkLeft h6)))
+      (g.hop (g.linkBoth h6))
       (g.hop (g.linkRight h11))
       (g.hop (g.linkLeft h10))
-      (g.hop (g.linkRight (g.linkLeft h1)))
+      (g.hop (g.linkBoth h1))
       (g.hop (g.linkRight (g.linkReverse h8)))
       rightBad
     simp only [Space.loss, frame, Space.gap, score, g.sym] at leftLoss rightLoss ⊢
@@ -109,22 +109,22 @@ theorem petersen {X : Type} (g : Space X) (f : Fin 15 → X) :
     have leftLoss := g.pentagon
       (g.hop (g.linkLeft (g.linkReverse h12)))
       (g.hop (g.linkRight (g.linkReverse h9)))
-      (g.hop (g.linkRight (g.linkLeft h11)))
-      (g.hop (g.linkRight (g.linkLeft h10)))
-      (g.hop (g.linkRight (g.linkLeft (g.linkReverse h2))))
+      (g.hop (g.linkBoth h11))
+      (g.hop (g.linkBoth h10))
+      (g.hop (g.linkBoth (g.linkReverse h2)))
       leftBad
     have rightLoss := g.pentagon
-      (g.hop (g.linkRight (g.linkLeft h3)))
+      (g.hop (g.linkBoth h3))
       (g.hop (g.linkRight h8))
       (g.hop (g.linkLeft h7))
       (g.hop (g.linkRight h13))
-      (g.hop (g.linkRight (g.linkLeft (g.linkReverse h5))))
+      (g.hop (g.linkBoth (g.linkReverse h5)))
       rightBad
     simp only [Space.loss, frame, Space.gap, score, g.sym] at leftLoss rightLoss ⊢
     linarith only [leftLoss, rightLoss]
   · -- [0, 4, 9, 7, 5] and [1, 2, 3, 8, 6]
     have leftLoss := g.pentagon
-      (g.hop (g.linkRight (g.linkLeft (g.linkReverse h12))))
+      (g.hop (g.linkBoth (g.linkReverse h12)))
       (g.hop (g.linkLeft h14))
       (g.hop (g.linkLeft (g.linkReverse h7)))
       (g.hop (g.linkReverse h1))

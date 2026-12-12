@@ -9,14 +9,14 @@ theorem obstruction : ∀ b0 b1 b2 b3 b4 b5 b6 b7 b8 b9 b10 b11 b12 b13 b14 : Bo
     (bad (!b0) b3 b6 b9 b12 = true ∧
      bad (!b1) b7 b13 (!b4) b10 = true) ∨
     (bad b0 (!b3) b8 (!b1) b2 = true ∧
-     bad (!(!b9)) (!b14) (!b13) (!(!b4)) (!b11) = true) ∨
+     bad b9 (!b14) (!b13) b4 (!b11) = true) ∨
     (bad (!b0) b5 b4 (!b10) (!b2) = true ∧
-     bad (!b6) (!b9) b14 (!(!b7)) (!(!b8)) = true) ∨
-    (bad (!(!b0)) (!b5) (!(!b13)) (!(!b14)) (!b12) = true ∧
-     bad (!(!b6)) (!b11) (!b10) (!(!b1)) (!b8) = true) ∨
-    (bad (!b12) (!b9) (!(!b11)) (!(!b10)) (!(!b2)) = true ∧
-     bad (!(!b3)) (!b8) (!b7) (!b13) (!(!b5)) = true) ∨
-    (bad (!(!b12)) (!b14) (!b7) b1 (!b2) = true ∧
+     bad (!b6) (!b9) b14 b7 b8 = true) ∨
+    (bad b0 (!b5) b13 b14 (!b12) = true ∧
+     bad b6 (!b11) (!b10) b1 (!b8) = true) ∨
+    (bad (!b12) (!b9) b11 b10 b2 = true ∧
+     bad b3 (!b8) (!b7) (!b13) b5 = true) ∨
+    (bad b12 (!b14) (!b7) b1 (!b2) = true ∧
      bad (!b3) (!b6) b11 (!b4) (!b5) = true) := by
   decide +kernel
 

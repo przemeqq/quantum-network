@@ -109,9 +109,11 @@ For the line graph of the Petersen graph,
        = \frac{45}{2}-\frac{19}{56}.}
 \]
 \end{thm}
-\noindent Our argument leaves the exact value open. The baseline is \cite[Theorem 8.23 and
-\S10.2]{tomar} with ten triangles. The graph $P$ itself is a different
-instance, treated in \cite{bronder}.
+\noindent Tomar's gap $1/(200t^2)$ gives $1/20000$ for $t=10$,
+also explicit on p.~43 of \cite{tomar}. The upper endpoint falls by
+$1.51\%$, from $22.49995$ to $22.160714\ldots$. With $64/3$ fixed, the
+interval narrows by $29.08\%$ to width $139/168$. The optimum remains open
+here. The graph $P$ itself is a different instance \cite{bronder}.
 
 \newpage
 \section{Transport between two triangles}
@@ -296,17 +298,10 @@ In particular the argument applies to the stars of a cubic graph that is
 not three-edge-colourable.
 
 \newpage
-\section{A conditional quantum-network bound}
-Consider fifteen laboratories indexed by $V(\G)$. One resource unit is a
-binary GHZ state shared by all fifteen. The target $T$ consists of one
-Bell pair per edge of $\G$, with four qubits at each laboratory. Omitting
-nonzero scalar factors, this is the graph tensor
-\[
- T=\bigotimes_{\{i,j\}\in E(\G)}
-      \bigl(\lvert 0\rangle_i\lvert 0\rangle_j+
-            \lvert 1\rangle_i\lvert 1\rangle_j\bigr),
-\]
-with distinct local factors for different links, regrouped by laboratory.
+\section{Tensor consequences and their assumptions}
+For fifteen laboratories indexed by $V(\G)$, let $T$ contain one Bell pair
+per edge, with the four qubits at each vertex grouped together. A resource
+unit is a binary GHZ state shared by all fifteen.
 
 \paragraph{Conversion model.}
 We work over $\mathbb C$. Exact conversion by stochastic local operations
@@ -325,12 +320,25 @@ asymptotic cost
 This rate leaves both the probability of success and the cost of repetitions
 uncontrolled. It gives no deterministic or vanishing-error LOCC protocol.
 
-\begin{cor}[Conditional]\label{quantum}
-Under (H1), (H5), (H6) and (H14) as specified in
-\cite[\S\S2.3 and 8.1]{tomar}, $\tau(\G)\le1241/56$. With (H13) as well,
+\paragraph{Unconditional comparison.}
+Each star triangle contributes at most two edges to a cut.
+The bit string \lab{000001001011101} attains two in each, so the maximum
+cut is $20$. Flattening $T^{\otimes n}$ across this cut gives matrix rank
+$2^{20n}$, since internal pairs are local vectors.
+Conversely, $T$ is the product of the ten triangle tensors followed by
+regrouping. Each triangle has asymptotic rank exponent $\omega$, the
+ordinary square matrix multiplication exponent \cite{cvz}. Taking products
+of rank decompositions and regrouping therefore gives
 \[
- \frac{64}{3}\ \le\ \tau(\G)\ \le\ \frac{1241}{56}.
+ 20\le\tau(\G)\le10\omega .
 \]
+Thus $\omega=2$ would force $\tau=20$. The claim $\tau\ge64/3$
+would imply $\omega\ge32/15>2$. Merely assuming $\omega>2$ supplies no
+such quantitative lower bound.
+
+\begin{cor}[Conditional]\label{quantum}
+Under (H1), (H5), (H6) and (H14) of \cite{tomar} we obtain
+$\tau(\G)\le1241/56$. Separately, (H13) implies $\tau(\G)\ge64/3$.
 \end{cor}
 \begin{proof}
 By \cite[equation (18) and Proposition 8.4]{tomar}, the exponent is
@@ -351,10 +359,58 @@ and \cite[Definition 8.1 and Proposition 8.2]{tomar} give
  \tau\ge\frac{(8\cdot12+12\cdot8+8\cdot8)^2}{4\cdot8\cdot12\cdot8}=64/3 .
 \]
 \end{proof}
-The geometric lower witness alone does not imply a lower bound on
-$\tau$. The conditional interval has width $139/168$, about $29.08\%$
-smaller than the width in \cite[\S10.2]{tomar}. This percentage measures
-the narrowing of the interval. The actual optimal cost remains unknown.
+The full rectangular input goes beyond a claim about square multiplication.
+The geometric witness alone yields no such tensor lower bound.
+
+\newpage
+\section{Comparison and limitations}
+\paragraph{Which comparison is relevant?}
+The estimate in \cite[Theorem 8.23]{tomar} applies to any graph with an
+edge partition into $t$ triangles and no proper three-colouring. The baseline
+in Theorem~\ref{main} is its direct specialization. No separate numerical
+optimization enters that estimate. For $L=64/3$,
+$U_0=45/2-1/20000$ and $U_1=1241/56$, the two relative changes are
+\[
+  \frac{U_0-U_1}{U_0}=1.5077\ldots\%,\qquad
+  \frac{U_0-U_1}{U_0-L}=29.0785\ldots\%.
+\]
+Neither percentage quantifies physical resource savings.
+
+\paragraph{Related relaxation.}
+For unit weights, the Ptolemy--Zhou objective $B_{\rm PZ}$ of
+Wang, Cao, Li and Gao \cite[\S2.3]{wang} is exactly $\kp$.
+Their Theorem 23 applied to the ten triangles, with total weight $W=30$
+and packing weight $b=10$, gives
+$W-b+b^2/(4(W-2b))=45/2$. This is the largest possible packing
+weight because each packed odd cycle uses at least three edges.
+Their Theorem 30 on nonnegative triangle combinations requires that
+deleting at most two edges make the support bipartite. Here at least ten
+deletions are necessary by the disjoint edge sets of the triangles, and the cut in Section~5
+shows that ten suffice. Thus that exactness theorem does not apply.
+We compare specific statements in the cited versions without asserting priority.
+
+\paragraph{Where information is lost.}
+The upper estimate uses only mass tests supported on at most five points.
+It selects a single minimum matching on each adjacency and replaces several
+local costs by common worst-case estimates. The two complementary pentagons
+account for \emph{all} ten triangles. What the argument discards is the
+simultaneous system of constraints from the other pentagons and from
+larger supports. A method using these constraints could improve the estimate.
+
+\paragraph{A limited numerical probe.}
+We realized the three classes of Section~4 at
+\[
+ (-4/9,0,0),\quad (0,\sqrt{20}/9,0),\quad (4/9,0,0).
+\]
+Moving one vertex at a time
+along each of the 26 normalized nonzero directions in $\{-1,0,1\}^3$
+at eight radii from $1/1024$ to $2$ gives $3\,120$ four-position candidates.
+For each one, the script \lab{scripts/probe.py} divides the edge sum by the
+largest quadratic mass found by solving the stationarity equations on
+each face of the probability simplex. The largest observed value was
+$21.332839$ (rounded), below $64/3$. These floating-point tests sample
+only one-point perturbations in Euclidean space. They establish neither
+local nor global optimality over Ptolemaic pseudometrics.
 
 \newpage
 \section{Formal verification and reproduction}
@@ -405,7 +461,7 @@ An OpenAI model assisted with the mathematical argument, formalization,
 computation and drafting. This draft is for independent review. It makes
 no claim of priority beyond comparison with the cited versions.
 
-\begingroup\small\raggedright
+\begingroup\footnotesize\raggedright
 \begin{thebibliography}{9}
 \setlength{\itemsep}{2pt}
 \bibitem{tomar} T.\,S. Tomar. \emph{Euclidean prices for tensors and
@@ -420,6 +476,11 @@ via completely positive bounds}. \href{https://arxiv.org/abs/2610.34273v3}{arXiv
 \bibitem{rectangle} OpenAI. \emph{The matrix multiplication exponent is
 nine fourths}. \href{https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/LinearAlgebra/MatrixExponent/Rectangle/Consequences.lean}{Companion Lean proof, Rectangle.Consequences.minimum},
 commit 3344da5, 24 November 2026.
+\bibitem{cvz} M. Christandl and J. Zuiddam. \emph{Tensor surgery and tensor rank}.
+\href{https://arxiv.org/abs/1606.04085}{arXiv:1606.04085}.
+\bibitem{wang} Z. Wang, Y. Cao, H. Li and X.-S. Gao. \emph{Three-Block Bounds
+for the Asymptotic Rank of Weighted Graph Tensors}.
+\href{https://arxiv.org/abs/2611.37796v1}{arXiv:2611.37796v1}, 2026.
 \end{thebibliography}
 \endgroup
 \end{document}

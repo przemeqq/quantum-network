@@ -43,12 +43,13 @@ def steps(p):
         term, bit = f'h{i}', f'b{i}'
         if EDGES[i] != (u, v):
             term = f'(g.linkReverse {term})'
-        if others(u, i)[0] != edge(p[j-1], u):
-            term = f'(g.linkLeft {term})'
-            bit = f'(!{bit})'
-        if others(v, i)[0] != edge(v, p[(j+2) % 5]):
-            term = f'(g.linkRight {term})'
-            bit = f'(!{bit})'
+        left = others(u, i)[0] != edge(p[j-1], u)
+        right = others(v, i)[0] != edge(v, p[(j+2) % 5])
+        if left and right:
+            term = f'(g.linkBoth {term})'
+        elif left or right:
+            swap = 'linkLeft' if left else 'linkRight'
+            term, bit = f'(g.{swap} {term})', f'(!{bit})'
         yield term, bit
 
 

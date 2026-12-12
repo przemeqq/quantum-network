@@ -86,6 +86,16 @@ assert sum(profile[c+c] for c in '012') == 2
 assert 16*F(2, 3) + 12*F(8, 9) == F(64, 3)
 assert F(19, 14) - 15*F(19, 224) > 0
 assert F(45, 2) - 2*F(19, 112) == F(1241, 56) < F(355, 16)
-width = F(1241, 56) - F(64, 3)
-old = F(45, 2) - F(1, 20000) - F(64, 3)
-print(f"Grouping profile (8,12,8), width {width}, reduction {100*float(1-width/old):.4f}%.")
+# A triangle contributes at most two cut edges. This cut attains all ten maxima.
+cut = "000001001011101"
+assert sum(cut[i] != cut[j] for i, j in pairs) == 20
+assert max(sum(((m >> i) ^ (m >> j)) & 1 for i, j in pairs)
+           for m in range(0, 1 << 15, 2)) == 20
+baseline = F(45, 2) - F(1, 20000)
+cap = F(1241, 56)
+width = cap - F(64, 3)
+old = baseline - F(64, 3)
+assert width == F(139, 168)
+print("Maximum cut 20 with witness", cut)
+print(f"Upper endpoint decreases by {100*float(1-cap/baseline):.4f}%.")
+print(f"Grouping profile (8,12,8), width {width}, width decreases by {100*float(1-width/old):.4f}%.")
