@@ -31,7 +31,7 @@ Każdy trójkąt ma obwód najwyżej 9/4. Dodanie dziesięciu osobnych oszacowa�
 
 **Twierdzenie geometryczne jest bezwarunkowe.** Lean sprawdził obie granice oraz zgodność celu z grafem. Węższy o 29,08% przedział wciąż dopuszcza, że dokładne optimum wynosi 64/3.
 
-Osobny wniosek w sekcji 4 preprintu wzmacnia ogólny odstęp od 9t/4 z 0,000001 do 1/8 dla grafów niekolorowalnych trzema kolorami, których krawędzie rozkładają się na t trójkątów. Ten ogólny argument ma dowód na papierze. Formalizacja obejmuje główne twierdzenie dla konkretnej sieci.
+Osobny wniosek w sekcji 4 preprintu wzmacnia ogólny odstęp od 9t/4 z 0,000001 do 1/8 dla grafów niekolorowalnych trzema kolorami, których krawędzie rozkładają się na t trójkątów. [Dowód w Lean](QuantumNetwork/Gap.lean) obejmuje również ten ogólny wynik. Gwarantowany odstęp jest 125 000 razy większy niż w propozycji 8.25 Tomara (wersja 4).
 
 Obie pętle obejmują wszystkie trójkąty. Pomijamy część ograniczeń z pozostałych pętli i z rozkładów na więcej niż pięciu punktach. W 3120 numerycznych próbach przesunięcia jednego punktu w przestrzeni euklidesowej żadna wartość nie przekroczyła 64/3. To nie rozstrzyga optymalności.
 

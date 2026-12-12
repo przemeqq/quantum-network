@@ -1,7 +1,8 @@
+import QuantumNetwork.Gap
 import QuantumNetwork.Witness
 import QuantumNetwork.Graph
 
-/-! The normalized Ptolemaic optimum on the specified 15 laboratories.
+/-! The Ptolemaic optimum for triangle partitions and the Petersen line graph.
 The endpoints are purely geometric. No theorem about tensor rank is imported. -/
 
 namespace QuantumNetwork
@@ -27,3 +28,7 @@ end QuantumNetwork
 #print axioms QuantumNetwork.originalBound
 #print axioms QuantumNetwork.lineGraph
 #print axioms QuantumNetwork.score_eq_sum
+#print axioms QuantumNetwork.Space.colourOfSmall
+#print axioms QuantumNetwork.Space.uniformGap
+#print axioms QuantumNetwork.uniformBound
+#print axioms QuantumNetwork.gapFactor

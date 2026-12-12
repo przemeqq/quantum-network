@@ -1,0 +1,229 @@
+import QuantumNetwork.Transport
+import Mathlib.Data.Finset.Max
+import Mathlib.Data.Finset.Powerset
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
+
+/-!
+A uniform gap for graphs presented by a partition into triangles.
+A frame lists the three vertices of a triangle in any initial order.
+The proof builds a consistently labelled component, then removes it.
+No assumption on the number of triangles through a vertex is needed.
+-/
+namespace QuantumNetwork
+open Slot Classical
+variable {X : Type}
+
+/-- Within each triple the vertices are distinct. Distinct triples meet
+in at most one vertex, so each represented edge occurs exactly once. -/
+structure TrianglePartition (s : Finset (Frame X)) : Prop where
+  inj : ∀ q ∈ s, Function.Injective q
+  meet : ∀ q ∈ s, ∀ r ∈ s, q ≠ r → ∀ i j k l, q i = r j → q k = r l → i = k
+
+/-- All three edges of each triangle have differently coloured ends. -/
+def ThreeColourable (s : Finset (Frame X)) : Prop :=
+  ∃ c : X → Slot, ∀ q ∈ s, Function.Injective (c ∘ q)
+
+private def Agree (u v : Frame X) := ∀ i j, u i = v j → i = j
+
+private theorem agreesSelf {q : Frame X} (h : Function.Injective q) (p : Equiv.Perm Slot) :
+    Agree (q ∘ p) (q ∘ p) := fun _ _ e => p.injective (h e)
+
+private theorem shared {s : Finset (Frame X)} (hs : TrianglePartition s)
+    {x z : Frame X} (hx : x ∈ s) (hz : z ∈ s) (hne : x ≠ z)
+    (a p : Equiv.Perm Slot) (i j : Slot) (h : (x ∘ a) i = z j) (hp : p i = j) :
+    Agree (x ∘ a) (z ∘ p) := by
+  intro k l e
+  have t := a.injective (hs.meet x hx z hz hne (a k) (p l) (a i) j e h)
+  subst k
+  exact p.injective (hp.trans (hs.inj z hz (h.symm.trans e)))
+
+namespace Space
+variable (g : Space X)
+
+private def Good (s : Finset (Frame X)) : Prop :=
+  ∃ f : Frame X → Frame X,
+    (∀ x ∈ s, ∃ p : Equiv.Perm Slot, f x = x ∘ p) ∧
+    ∀ x ∈ s, ∀ y ∈ s, Agree (f x) (f y) ∧
+      g.dist3 (f x) (f y) ≤ 8*(∑ q ∈ s, g.loss q) - 4*g.loss x - 4*g.loss y
+
+private theorem monoLoss {s t : Finset (Frame X)} (h : s ⊆ t) :
+    ∑ q ∈ s, g.loss q ≤ ∑ q ∈ t, g.loss q :=
+  Finset.sum_le_sum_of_subset_of_nonneg h (fun _ _ _ => g.nonneg _ _ _)
+
+/-- If two alignments of z disagree, the broken path z → x → y → z
+gives a nonidentity permutation. Rotate this path to each of its three
+starting points. The middle segment may stand for many old triangles. -/
+private theorem uniqueOrder (x y z : Frame X) (p r : Equiv.Perm Slot)
+    {D : ℝ} (hd : g.loss z + g.loss x + g.loss y ≤ D) (small : D < g.C/8)
+    (low : g.dist3 (z ∘ p) x + g.dist3 x y + g.dist3 y (z ∘ r) ≤ 8*D) : p = r := by
+  by_contra hn
+  let a := r.trans p.symm
+  have ha : a ≠ Equiv.refl _ := by
+    intro he
+    apply hn
+    ext i
+    have e : p (a i) = p i := by rw [he]; rfl
+    simpa [a] using e.symm
+  let w := z ∘ p
+  have eq : w ∘ a = z ∘ r := by funext i; simp [w, a]
+  have hw := g.returnCost w a ha
+  have hx := g.returnCost x a ha
+  have hy := g.returnCost y a ha
+  have e : g.loss w = g.loss z := g.relabelLoss z p
+  rw [e] at hw
+  rw [← eq] at low
+  have wx := g.relabel3 w x a
+  have xy := g.relabel3 x y a
+  have loop (b c d e : Frame X) :
+      g.dist3 b e ≤ g.dist3 b c + g.dist3 c d + g.dist3 d e := by
+    linarith only [g.tri3 b c e, g.tri3 c d e]
+  have lw := loop w x y (w ∘ a)
+  have lx := loop x y (w ∘ a) (x ∘ a)
+  have ly := loop y (w ∘ a) (x ∘ a) (y ∘ a)
+  rw [wx] at lx
+  rw [wx, xy] at ly
+  change g.dist3 w x + g.dist3 x y + g.dist3 y (w ∘ a) ≤ 8*D at low
+  linarith only [hw, hx, hy, lw, lx, ly, hd, small, low]
+
+private theorem singleGood {x : Frame X} (h : Function.Injective x) : g.Good {x} := by
+  refine ⟨id, fun _ _ => ⟨Equiv.refl _, rfl⟩, ?_⟩
+  simp only [Finset.mem_singleton, Finset.sum_singleton, id_eq]
+  rintro _ rfl _ rfl
+  refine ⟨fun _ _ e => h e, ?_⟩
+  rw [g.self3]
+  linarith
+
+/-- Extend across one common vertex. At any other contact, compare the
+two candidate orders on z using the cost of the old pair x,y. -/
+private theorem extend {t s : Finset (Frame X)} (ht : TrianglePartition t)
+    (small : ∑ q ∈ t, g.loss q < g.C/8) (sub : s ⊆ t) (good : g.Good s)
+    {x z : Frame X} (hx : x ∈ s) (hz : z ∈ t) (out : z ∉ s)
+    {i j : Slot} (edge : x i = z j) : g.Good (insert z s) := by
+  obtain ⟨f, order, pairs⟩ := good
+  obtain ⟨a, ha⟩ := order x hx
+  have eq : f x (a.symm i) = z j := by simp [ha, edge]
+  obtain ⟨p, hp, cp⟩ := g.align (f x) z _ _ eq
+  have norm (y : Frame X) (hy : y ∈ s) : g.loss (f y) = g.loss y := by
+    obtain ⟨b, hb⟩ := order y hy
+    rw [hb, g.relabelLoss]
+  rw [norm x hx] at cp
+  have ne (y : Frame X) (hy : y ∈ s) : y ≠ z := by rintro rfl; contradiction
+  let D := ∑ q ∈ insert z s, g.loss q
+  have sumD : D = g.loss z + ∑ q ∈ s, g.loss q := Finset.sum_insert out
+  have dt : D < g.C/8 := lt_of_le_of_lt (g.monoLoss (Finset.insert_subset hz sub)) small
+  have compat (y : Frame X) (hy : y ∈ s) : Agree (f y) (z ∘ p) := by
+    by_cases h : x = y
+    · subst y
+      rw [ha] at eq ⊢
+      exact shared ht (sub hx) hz (ne x hx) a p _ _ eq hp
+    intro k l e
+    obtain ⟨r, hr, cr⟩ := g.align (f y) z k (p l) e
+    rw [norm y hy] at cr
+    have budget : g.loss z + g.loss (f x) + g.loss (f y) ≤ D := by
+      have sub2 : ({x,y} : Finset (Frame X)) ⊆ s := by
+        exact Finset.insert_subset hx (Finset.singleton_subset_iff.mpr hy)
+      have bound := g.monoLoss sub2
+      rw [Finset.sum_insert (by simpa using h), Finset.sum_singleton] at bound
+      rw [sumD, norm x hx, norm y hy, add_assoc]
+      exact add_le_add_left bound _
+    have same := g.uniqueOrder (f x) (f y) z p r budget dt (by
+      rw [g.sym3 (z ∘ p), sumD]
+      linarith only [cp, cr, (pairs x hx y hy).2])
+    rw [← same] at hr
+    exact p.injective hr
+  have cross (y : Frame X) (hy : y ∈ s) :
+      g.dist3 (f y) (z ∘ p) ≤ 8*D - 4*g.loss y - 4*g.loss z := by
+    have h := g.tri3 (f y) (f x) (z ∘ p)
+    have h0 : 0 ≤ g.loss z := g.nonneg _ _ _
+    linarith only [sumD, cp, h, h0, (pairs y hy x hx).2]
+  let F := fun q => if q = z then z ∘ p else f q
+  have old (y : Frame X) (hy : y ∈ s) : F y = f y := if_neg (ne y hy)
+  have new : F z = z ∘ p := if_pos rfl
+  refine ⟨F, ?_, ?_⟩
+  · intro y hy
+    rcases Finset.mem_insert.mp hy with rfl | hy
+    · exact ⟨p, new⟩
+    · rw [old y hy]
+      exact order y hy
+  intro u hu v hv
+  change Agree (F u) (F v) ∧ g.dist3 (F u) (F v) ≤ 8*D - 4*g.loss u - 4*g.loss v
+  rcases Finset.mem_insert.mp hu with eqU | hu <;> rcases Finset.mem_insert.mp hv with eqV | hv
+  · subst u; subst v
+    rw [new, g.self3]
+    refine ⟨agreesSelf (ht.inj z hz) p, ?_⟩
+    have sn : 0 ≤ ∑ q ∈ s, g.loss q := Finset.sum_nonneg fun _ _ => g.nonneg _ _ _
+    linarith only [sumD, sn]
+  · subst u
+    rw [new, old v hv, g.sym3]
+    exact ⟨fun k l e => (compat v hv l k e.symm).symm, by linarith only [cross v hv]⟩
+  · subst v
+    rw [new, old u hu]
+    exact ⟨compat u hu, cross u hu⟩
+  · rw [old u hu, old v hv]
+    have h0 : 0 ≤ g.loss z := g.nonneg _ _ _
+    exact ⟨(pairs u hu v hv).1, by linarith only [(pairs u hu v hv).2, h0, sumD]⟩
+
+private theorem colourGood {s : Finset (Frame X)} (h : g.Good s) : ThreeColourable s := by
+  obtain ⟨f, order, pairs⟩ := h
+  let seen (v : X) := ∃ i : Slot, ∃ q ∈ s, f q i = v
+  let c (v : X) : Slot := if h : seen v then h.choose else I
+  have lab (q : Frame X) (hq : q ∈ s) (i : Slot) : c (f q i) = i := by
+    have e : seen (f q i) := ⟨i, q, hq, rfl⟩
+    unfold c
+    rw [dif_pos e]
+    obtain ⟨r, hr, eq⟩ := e.choose_spec
+    exact (pairs r hr q hq).1 _ _ eq
+  refine ⟨c, ?_⟩
+  intro q hq i j eq
+  obtain ⟨p, hp⟩ := order q hq
+  have l (k : Slot) : c (q k) = p.symm k := by simpa [hp] using lab q hq (p.symm k)
+  exact p.symm.injective ((l i).symm.trans (eq.trans (l j)))
+
+/-- Grow a maximal consistently labelled component. Any remaining
+triangle must be vertex-disjoint from it, so colours can be combined. -/
+theorem colourOfSmall (s : Finset (Frame X)) (hs : TrianglePartition s)
+    (small : ∑ q ∈ s, g.loss q < g.C/8) : ThreeColourable s := by
+  induction s using Finset.strongInductionOn with
+  | _ s ih =>
+    by_cases h : s.Nonempty
+    · obtain ⟨x, hx⟩ := h
+      let sets := s.powerset.filter (fun t => x ∈ t ∧ g.Good t)
+      have ne : sets.Nonempty := by
+        refine ⟨{x}, Finset.mem_filter.mpr ⟨Finset.mem_powerset.mpr ?_, ?_⟩⟩
+        · exact Finset.singleton_subset_iff.mpr hx
+        · exact ⟨Finset.mem_singleton_self _, g.singleGood (hs.inj x hx)⟩
+      obtain ⟨t, ht, maxT⟩ := Finset.exists_max_image sets Finset.card ne
+      obtain ⟨st, xt, good⟩ := Finset.mem_filter.mp ht
+      have sub := Finset.mem_powerset.mp st
+      let used (v : X) := ∃ q ∈ t, ∃ i, q i = v
+      have apart (z : Frame X) (hz : z ∈ s \ t) (j : Slot) : ¬used (z j) := by
+        rintro ⟨y, hy, i, eq⟩
+        obtain ⟨inS, out⟩ := Finset.mem_sdiff.mp hz
+        have ext := g.extend hs small sub good hy inS out eq
+        have bigger : insert z t ∈ sets := Finset.mem_filter.mpr
+          ⟨Finset.mem_powerset.mpr (Finset.insert_subset inS sub), Finset.mem_insert_of_mem xt, ext⟩
+        exact (Finset.card_lt_card (Finset.ssubset_insert out)).not_ge (maxT _ bigger)
+      have rest : s \ t ⊆ s := Finset.sdiff_subset
+      have hr : TrianglePartition (s \ t) :=
+        ⟨fun q hq => hs.inj q (rest hq),
+          fun q hq r hr => hs.meet q (rest hq) r (rest hr)⟩
+      obtain ⟨c, hc⟩ := g.colourGood good
+      obtain ⟨b, hb⟩ := ih (s \ t) (Finset.sdiff_ssubset sub ⟨x, xt⟩) hr
+        (lt_of_le_of_lt (g.monoLoss rest) small)
+      refine ⟨fun v => if used v then c v else b v, ?_⟩
+      intro q hq i j eq
+      by_cases qt : q ∈ t
+      · have u (k : Slot) : used (q k) := ⟨q, qt, k, rfl⟩
+        simp only [Function.comp_apply, if_pos (u _)] at eq
+        exact hc q qt eq
+      · have qr := Finset.mem_sdiff.mpr ⟨hq, qt⟩
+        simp only [Function.comp_apply, if_neg (apart q qr _)] at eq
+        exact hb q qr eq
+    · exact ⟨fun _ => I, fun q hq => (h ⟨q, hq⟩).elim⟩
+
+theorem uniformGap (s : Finset (Frame X)) (hs : TrianglePartition s)
+    (bad : ¬ThreeColourable s) : g.C/8 ≤ ∑ q ∈ s, g.loss q :=
+  le_of_not_gt (fun h => bad (g.colourOfSmall s hs h))
+
+end Space
+end QuantumNetwork

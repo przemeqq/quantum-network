@@ -19,7 +19,7 @@ $$
 | The explicit objective is the sum over the line graph | Lean checks the edge list, its cardinality, lack of duplicates, incidence and equality to the objective. |
 | Upper and lower geometric bounds in Theorem 1 | Lean checks both for the supremum over all real pseudometrics satisfying Ptolemy and the all-weights inequality. |
 | The initial target of 355/16 | Lean derives it as a weaker corollary, `originalBound`. |
-| General gap 1/8 for non-three-colourable graphs with a triangle partition | Separate mathematical proof in Proposition 5, outside the formalization. |
+| General gap 1/8 for non-three-colourable graphs with a triangle partition | Lean proves [uniformBound](QuantumNetwork/Gap.lean) for arbitrary finite vertex types. The additive gap 1/8 is 125,000 times the uniform constant in [Tomar v4, Proposition 8.25](https://hexagonmath.org/pdf/2612.00226v4#page=41). |
 | GHZ cost for fifteen laboratories under exact SLOCC | Conditional Corollary 6. The upper bound uses Tomar's H1, H5, H6 and H14. The lower bound uses H13. These external results are not imported into the Lean proof. |
 
 Unconditionally, the tensor exponent obeys $20\le\tau\le10\omega$. The maximum cut is 20 and the network decomposes into ten matrix multiplication tensors. Thus $\tau\ge64/3$ would imply $\omega\ge32/15>2$. No converse follows from this argument. H13 is the full rectangular input. The geometric witness does not give a tensor lower bound by itself.
@@ -39,7 +39,7 @@ The two cycles use all ten triangles, but ignore constraints from other cycles a
 Install [elan](https://github.com/leanprover/elan) and Git. Run these commands from the repository root. Lean 4.24.0 and the Mathlib revision are pinned in the project.
 
 ```sh
-lake exe cache get Mathlib.Data.Real.Archimedean Mathlib.Tactic.Linarith Mathlib.Tactic.Ring Mathlib.Tactic.NormNum Mathlib.Algebra.BigOperators.Ring.Finset Mathlib.Data.Fintype.BigOperators
+lake exe cache get Mathlib.Data.Real.Archimedean Mathlib.Tactic.Linarith Mathlib.Tactic.Ring Mathlib.Tactic.NormNum Mathlib.Algebra.BigOperators.Ring.Finset Mathlib.Data.Fintype.BigOperators Mathlib.Data.Finset.Max Mathlib.Data.Finset.Powerset Mathlib.Algebra.Order.BigOperators.Group.Finset Mathlib.Logic.Equiv.Basic
 lake build
 lake env lean QuantumNetwork.lean
 ```
@@ -67,7 +67,10 @@ To typeset the draft with a standard TeX Live installation run `cd paper` follow
 | [Obstruction](QuantumNetwork/Obstruction.lean) | Kernel proof of the Boolean obstruction for six complementary pairs |
 | [Petersen](QuantumNetwork/Petersen.lean) | Applying the local choices to the explicit thirty-term score |
 | [Graph](QuantumNetwork/Graph.lean) | Incidence in the generalized Petersen graph G(5,2) |
-| [Mass](QuantumNetwork/Mass.lean) | Reduction from all nonnegative weights on fifteen points to five-slot tests |
+| [Mass](QuantumNetwork/Mass.lean) | Reduction from all nonnegative weights on any finite vertex set to five-slot tests |
+| [Transport](QuantumNetwork/Transport.lean) | Alignment and cost of a return permutation on triples |
+| [Uniform](QuantumNetwork/Uniform.lean) | Extending a consistent colouring and handling disconnected components |
+| [Gap](QuantumNetwork/Gap.lean) | Supremum bound for graphs presented by triangle partitions |
 | [Witness](QuantumNetwork/Witness.lean) | Three-class metric, sum-of-squares certificate and exact witness value |
 | [QuantumNetwork](QuantumNetwork.lean) | Supremum bounds and axiom reports |
 
