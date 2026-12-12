@@ -1,4 +1,5 @@
 import QuantumNetwork.Witness
+import QuantumNetwork.Graph
 
 /-! The normalized Ptolemaic optimum on the specified 15 laboratories.
 The endpoints are purely geometric. No theorem about tensor rank is imported. -/
@@ -24,3 +25,5 @@ end QuantumNetwork
 #print axioms QuantumNetwork.petersen
 #print axioms QuantumNetwork.bounds
 #print axioms QuantumNetwork.originalBound
+#print axioms QuantumNetwork.lineGraph
+#print axioms QuantumNetwork.score_eq_sum

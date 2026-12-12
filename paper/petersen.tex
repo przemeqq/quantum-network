@@ -1,0 +1,420 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=24mm,bottom=25mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,tikz,lmodern}
+\usepackage[expansion=false]{microtype}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\definecolor{navy}{HTML}{15334B}
+\definecolor{teal}{HTML}{006C70}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+  pdftitle={A Ptolemaic gap for the line graph of the Petersen graph},pdfauthor={}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Ptolemaic bounds for the Petersen line graph}
+\fancyhead[R]{\small\color{teal}Research draft}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\kp}{\kappa_{\mathrm P}}
+\newcommand{\G}{\Lambda(P)}
+\newcommand{\GHZ}{\mathrm{GHZ}}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ed}{\mathcal E}
+\newcommand{\lab}[1]{\texttt{#1}}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1.1em}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{navy} A Ptolemaic gap for the line graph\\[3pt] of the Petersen graph\par}
+\vspace{7pt}
+{\small Research draft \enspace$\cdot$\enspace 12 December 2026}
+\end{center}
+\begin{abstract}
+We bound the normalized Ptolemaic edge sum of the line graph of the Petersen
+graph between $64/3$ and $1241/56$. The upper bound improves the estimate
+$45/2-1/20000$ in Tomar, version 4. We match the vertices of incident triangles
+and charge a nonidentity permutation around a pentagon to the deficits of its
+five triangles. Every choice of matches has two vertex-disjoint such pentagons
+in the underlying Petersen graph. A Lean~4 proof verifies both geometric
+bounds. A consequence for the asymptotic cost of preparing a network of Bell
+pairs depends on external tensor results.
+\end{abstract}
+
+\section{The geometric problem}
+Let $G=(V,E)$ be finite and simple. A pseudometric $d$ on $V$ is nonnegative,
+symmetric, zero on the diagonal, and satisfies the triangle inequality.
+Distinct vertices may have distance zero. We require Ptolemy's inequality
+for all ordered quadruples and a quadratic bound for all $w\in\RR_{\ge0}^V$,
+\begin{align}
+ d(a,b)d(c,e)&\le d(a,c)d(b,e)+d(a,e)d(b,c),\label{eq:pt}\\
+ 2\sum_{u,v\in V} w_u w_v d(u,v)&\le \Big(\sum_{u\in V} w_u\Big)^2.\label{eq:mass}
+\end{align}
+Define $\ed_G(d)=\sum_{\{u,v\}\in E}d(u,v)$ and let $\kp(G)$ be its supremum
+under these conditions. Equation~\eqref{eq:mass} counts ordered pairs. For
+probability weights it says $4\sum_{u<v}w_u w_v d(u,v)\le1$. This gives the
+normalization of \cite[\S8.1]{tomar} by homogeneity. Every nonzero
+pseudometric has positive mass maximum, as a two-point test shows.
+
+\begin{minipage}[c]{0.35\linewidth}
+\centering
+\begin{tikzpicture}[scale=1.02, every node/.style={font=\small}]
+\foreach \i in {0,...,4}{
+  \coordinate (a\i) at ({90-72*\i}:2.02);
+  \coordinate (b\i) at ({90-72*\i}:1.07);
+}
+\foreach \i in {0,...,4}{
+  \pgfmathtruncatemacro{\j}{mod(\i+1,5)}
+  \pgfmathtruncatemacro{\k}{mod(\i+2,5)}
+  \draw[navy,line width=1.15pt] (a\i)--(a\j);
+  \draw[teal,line width=1.15pt] (b\i)--(b\k);
+  \draw[gray] (a\i)--(b\i);
+}
+\foreach \i in {0,...,4}{
+  \pgfmathtruncatemacro{\j}{\i+5}
+  \node[fill=navy,circle,inner sep=1.8pt,text=white] at (a\i) {\i};
+  \node[fill=teal,circle,inner sep=1.8pt,text=white] at (b\i) {\j};
+}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.62\linewidth}
+In the Petersen graph $P$, number the outer and inner
+vertices $i$ and $5+i$ respectively for $i\in\mathbb Z/5$.
+Number its edges by
+\[
+\begin{array}{ll}
+3i     & \{i,i+1\},\\
+3i+1   & \{5+i,5+(i+2)\},\\
+3i+2   & \{i,5+i\}.
+\end{array}
+\]
+Reduce ring indices modulo five before adding the offset.
+Each edge is one vertex of $\G$. Two are adjacent
+when they meet in $P$. The ten stars of $P$ give ten
+triangles partitioning the 30 edges of $\G$.
+\end{minipage}
+
+\begin{thm}\label{main}
+For the line graph of the Petersen graph,
+\[
+\boxed{\displaystyle \frac{64}{3}\ \le\ \kp(\G)\ \le\ \frac{1241}{56}
+       = \frac{45}{2}-\frac{19}{56}.}
+\]
+\end{thm}
+\noindent Our argument leaves the exact value open. The baseline is \cite[Theorem 8.23 and
+\S10.2]{tomar} with ten triangles. The graph $P$ itself is a different
+instance, treated in \cite{bronder}.
+
+\newpage
+\section{Transport between two triangles}
+For a triangle $Q$ write $s_Q$ for its perimeter and $\delta_Q=9/4-s_Q$ for
+its deficit. Equal weights on the three vertices in \eqref{eq:mass} give
+$\delta_Q\ge0$. If $A$ is a side, put weights $7,7$ on its endpoints and $9$
+on the remaining point. Then $4(49A+63(s_Q-A))\le23^2$, so
+\begin{equation}
+ A\ \ge\ \frac{19}{28}-\frac92\delta_Q .\label{eq:side}
+\end{equation}
+The use of fixed integer weights will keep every estimate rational.
+
+Consider $Q=\{x,a,b\}$ and $Q'=\{x,c,e\}$, sharing only $x$. We match
+$x$ to itself. For the other two vertices the costs are
+$d(a,c)+d(b,e)$ and $d(a,e)+d(b,c)$. Denote these by $h,t$ in increasing
+order. Set $A=d(a,b)$, $B=d(c,e)$, $S=A+B$, $\sigma=h+t$ and
+$\Delta=\delta_Q+\delta_{Q'}$.
+
+\begin{lem}[Matching estimate]\label{match}
+One has
+\[
+ h\le4\Delta,\qquad
+ h\le\frac52\Delta \quad\text{if}\quad \Delta\le\frac{19}{224}.
+\]
+\end{lem}
+\begin{proof}
+Following the two-triangle test of \cite[Theorem 8.23(b)]{tomar}, take
+weights $2,1,1,1,1$ on $x,a,b,c,e$. This gives
+$2(s_Q+s_{Q'})-S+\sigma\le9$. Two triangle inequalities through $c,e$
+give $\sigma\ge2A$, and the other pairing gives $\sigma\ge2B$. Thus
+\begin{equation}
+  2\max(A,B)\le\sigma\le S+2\Delta,\qquad |A-B|\le 2\Delta.
+  \label{eq:sigma}
+\end{equation}
+By \eqref{eq:pt}, applied to the two opposite sides, and $4uv\le(u+v)^2$,
+\[
+ 4AB\le h^2+t^2 .
+\]
+Suppose $h>k\Delta$ with $k>2$. Since $h\le\sigma/2$, the function
+$z^2+(\sigma-z)^2$ strictly decreases from $k\Delta$ to $h$.
+By \eqref{eq:sigma}, $S>2(k-1)\Delta$ and
+\begin{align*}
+ 0&<(k\Delta)^2+\big(S+(2-k)\Delta\big)^2-4AB\\
+  &\le \big[4+k^2+(k-2)^2\big]\Delta^2-2(k-2)S\Delta .
+\end{align*}
+Here $\sigma-k\Delta$ is positive, so replacing $\sigma$ by its upper bound preserves the inequality. For $k=4$ the last line is $4\Delta(6\Delta-S)\le0$.
+For $k=5/2$ it is $\Delta(21\Delta/2-S)$. In the stated range,
+\[
+ S\ge\frac{19}{14}-\frac92\Delta\ge\frac{21}{2}\Delta
+ \qquad\left(15\cdot\frac{19}{224}\le\frac{19}{14}\right)
+\]
+by \eqref{eq:side}. Both cases contradict strict positivity. This also covers
+$\Delta=0$, since the last line then vanishes.
+\end{proof}
+
+Choose a minimizing match once on each adjacency, breaking ties arbitrarily.
+Use its inverse for the reverse direction. Each match is a bijection of
+three slots, even if some distances vanish. The estimates concern the sum
+of the three travel distances, of which one is zero.
+
+\newpage
+\section{The cost of a nonidentity return}
+Follow three labels along a cycle of incident triangles. Call the cycle
+\emph{bad} if the composed bijection is not the identity. Moving the starting
+triangle conjugates the product, and reversal inverts it. Badness is therefore
+independent of these choices.
+
+\begin{lem}\label{pent}
+A bad pentagon has total deficit $D\ge19/112$.
+\end{lem}
+\begin{proof}
+Let $\delta_i$ be the five deficits, $r=\min_i\delta_i$,
+$\Delta_i=\delta_i+\delta_{i+1}$ and $D=\sum_i\delta_i$.
+The total travel $H=\sum_i h_i$ is the sum of all label path lengths.
+Start at a triangle of deficit $r$. At least two labels return to different
+slots. The triangle inequality along each path and \eqref{eq:side} imply
+\[
+ H\ \ge\ 2(19/28-9r/2)=19/14-9r .
+\]
+Assume $D<19/112$. Any two edges with $\Delta_i>19/224$ must meet,
+since disjoint ones would already exceed the budget $D$. A pentagon has
+at most two pairwise intersecting edges. Thus at least three edges qualify
+for the second estimate of Lemma~\ref{match}. Each saves at least
+$(4-5/2)\Delta_i\ge3r$ compared with $4\Delta_i$. Consequently
+\[
+ H\le4\sum_i\Delta_i-9r=8D-9r<19/14-9r,
+\]
+a contradiction. The choice of weights in \eqref{eq:side} makes the two
+coefficients of $r$ cancel.
+\end{proof}
+
+\begin{lem}[Finite obstruction]\label{finite}
+Every choice of the fifteen bijections fixing their common slots has two
+vertex-disjoint bad pentagons in $P$.
+\end{lem}
+\begin{proof}
+The following finite verification is included in the Lean proof. For each
+edge of $P$ order the two other incident edges at either endpoint by their
+numbers on page~1. One bit chooses the order-preserving or order-reversing
+bijection of these two lists. Enumerate simple pentagons, starting at their
+smallest vertex and requiring the second vertex to be smaller than the last.
+There are twelve, forming six complementary pairs. For each of $2^{15}$
+bit strings, compose the five bijections in each pentagon and count pairs
+where both products move at least one slot. The counts are
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Bad pairs & 0 & 1 & 2 & 3 & 4 & 5 & 6\\
+\midrule
+Assignments & 0 & 12 & 1\,920 & 5\,800 & 11\,640 & 8\,220 & 5\,176\\
+\bottomrule
+\end{tabular}
+\end{center}
+The zero in the first column is the Boolean theorem \lab{obstruction}.
+The remaining counts are independent checks. In the Lean encoding each
+triangle uses incoming, outgoing and spare slots $(I,O,S)$. The shared
+slot maps $O\mapsto I$. The other two images are $(O,S)$ or $(S,O)$
+for $(I,S)$, with the bit toggled for each reversal of a local ordering.
+\end{proof}
+
+For clarity, the first complementary pair is $(0,1,2,3,4)$ and
+$(5,7,9,6,8)$, the two coloured circuits on page~1. Each pair partitions
+the ten vertices of $P$. The two bad pentagons therefore count disjoint
+sets of triangles. Their deficits sum to at least $2(19/112)=19/56$.
+Subtracting this from $10(9/4)$ proves the upper bound in Theorem~\ref{main}.
+
+\newpage
+\section{Lower witness and a general consequence}
+Read \lab{012221120200100} as the class labels of vertices $0,\ldots,14$ in order.
+The numbers of links between classes $(01,02,12)$ are $(8,12,8)$. Two further links lie within classes.
+Give the three classes mutual distances
+\[
+ d_{01}=d_{12}=2/3,\qquad d_{02}=8/9.
+\]
+Pull this metric back to the fifteen vertices. The triangle inequality holds
+on the three classes. Ptolemy follows because among four classes two must
+coincide, making one product zero and the other two equal.
+To check the mass constraint, define $x=(-1,3,-1)$ and $y=(1,0,-1)$ on
+the classes and pull them back by the same assignment. Direct substitution
+gives $9(1-2d_{ij})=x_i x_j+8y_i y_j$. Hence
+\[
+9\left[\left(\sum_i w_i\right)^2-2\sum_{i,j}w_i w_j d_{ij}\right]
+=\left(\sum_i w_i x_i\right)^2+8\left(\sum_i w_i y_i\right)^2\ge0 .
+\]
+This witness has edge sum $16(2/3)+12(8/9)=64/3$, proving the lower
+bound in Theorem~\ref{main}. The value $64/3$ already appears as the
+three-block bound in \cite[Proposition 8.22]{tomar}.
+
+\subsection*{A uniform gap for triangle decompositions}
+The following separate consequence needs no enumeration. Its graph argument
+is given here in ordinary mathematical form and lies outside the Lean
+theorem for $\G$.
+
+\begin{prop}\label{general}
+If the edges of a finite simple graph $G$ partition into $t$ triangles and
+$G$ has no proper three-colouring, then $\kp(G)\le9t/4-1/8$.
+\end{prop}
+\begin{proof}
+Form an auxiliary simple graph on the triangles, joining those that meet.
+Adjacent triangles have exactly one common vertex, by the edge partition.
+Choose matches as in Lemma~\ref{match}. If every simple cycle has identity
+return, give a root triangle in each component three distinct colours.
+Transport those colours along a spanning tree. Every non-tree edge closes
+a simple cycle, so its match also preserves the assigned colours. Since
+matches fix shared vertices, all occurrences of every vertex agree.
+Colour isolated vertices arbitrarily. This contradicts the hypothesis.
+
+Take a bad simple cycle, with total deficit $D$ and minimum deficit $r$.
+Its length is at least three, so $r\le D/3$. A second three-point test,
+with weights $2,2$ at the endpoints of a side $A$ and $3$ opposite,
+gives $4(4A+6(s_Q-A))\le49$, or $A\ge5/8-3\delta_Q$.
+As in Lemma~\ref{pent}, start at a triangle of deficit $r$.
+The two moved labels and Lemma~\ref{match} give
+\[
+  5/4-2D\le 5/4-6r\le H\le 8D .
+\]
+Thus $D\ge1/8$. The total deficit of the partition is at least $D$.
+\end{proof}
+This improves the uniform gap $10^{-6}$ of \cite[Proposition 8.25]{tomar}.
+In particular the argument applies to the stars of a cubic graph that is
+not three-edge-colourable.
+
+\newpage
+\section{A conditional quantum-network bound}
+Consider fifteen laboratories indexed by $V(\G)$. One resource unit is a
+binary GHZ state shared by all fifteen. The target $T$ consists of one
+Bell pair per edge of $\G$, with four qubits at each laboratory. Omitting
+nonzero scalar factors, this is the graph tensor
+\[
+ T=\bigotimes_{\{i,j\}\in E(\G)}
+      \bigl(\lvert 0\rangle_i\lvert 0\rangle_j+
+            \lvert 1\rangle_i\lvert 1\rangle_j\bigr),
+\]
+with distinct local factors for different links, regrouped by laboratory.
+
+\paragraph{Conversion model.}
+We work over $\mathbb C$. Exact conversion by stochastic local operations
+and classical communication (SLOCC) permits any positive success probability. Write $R$
+for tensor rank. The minimum number of resource units for $n$ copies is
+$\lceil\log_2 R(T^{\otimes n})\rceil$. Indeed, $k$ GHZ states give a diagonal
+tensor of size $2^k$. Each successful product branch maps it to a sum of
+at most $2^k$ product terms. Conversely, map each shared index locally to
+the corresponding factors in a rank decomposition, killing unused terms.
+Rescaling each map to a contraction realizes a successful filtering branch.
+Submultiplicativity of rank and subadditivity of its logarithm yield the
+asymptotic cost
+\[
+ \tau(\G)=\lim_{n\to\infty}\frac{\log_2 R(T^{\otimes n})}{n}.
+\]
+This rate leaves both the probability of success and the cost of repetitions
+uncontrolled. It gives no deterministic or vanishing-error LOCC protocol.
+
+\begin{cor}[Conditional]\label{quantum}
+Under (H1), (H5), (H6) and (H14) as specified in
+\cite[\S\S2.3 and 8.1]{tomar}, $\tau(\G)\le1241/56$. With (H13) as well,
+\[
+ \frac{64}{3}\ \le\ \tau(\G)\ \le\ \frac{1241}{56}.
+\]
+\end{cor}
+\begin{proof}
+By \cite[equation (18) and Proposition 8.4]{tomar}, the exponent is
+bounded above by the supremum for configurations in CAT(0) spaces.
+The price calculus, geodesic extension and curvature inputs (H1), (H5),
+(H6) come from \cite[\S2.2, Corollary 3.4, Theorem 4.3]{geometry}.
+These configurations satisfy
+\eqref{eq:pt}. Zhou's mass bound (H14) supplies \eqref{eq:mass} for the
+spectral prices \cite[Lemma 5.1]{zhou}. Thus $\tau\le\kp$ and
+Theorem~\ref{main} applies.
+
+For the other direction, group the laboratories by the assignment in
+Section~4. Grouping cannot increase rank. The three resulting parties have
+wire multiplicities $8,12,8$, and internal links are local vectors.
+The rectangular matrix multiplication input (H13) of \cite{rectangle}
+and \cite[Definition 8.1 and Proposition 8.2]{tomar} give
+\[
+ \tau\ge\frac{(8\cdot12+12\cdot8+8\cdot8)^2}{4\cdot8\cdot12\cdot8}=64/3 .
+\]
+\end{proof}
+The geometric lower witness alone does not imply a lower bound on
+$\tau$. The conditional interval has width $139/168$, about $29.08\%$
+smaller than the width in \cite[\S10.2]{tomar}. This percentage measures
+the narrowing of the interval. The actual optimal cost remains unknown.
+
+\newpage
+\section{Formal verification and reproduction}
+The accompanying Lean project uses Lean and Mathlib v4.24.0. All theorem
+names below are in the namespace \lab{QuantumNetwork}. The main result
+\lab{bounds} concerns the supremum of normalized pseudometric scores.
+The exact numbers are real-valued rational expressions throughout.
+\begin{center}
+\small
+\begin{tabular}{@{}lp{0.65\linewidth}@{}}
+\toprule
+Source module & Content\\
+\midrule
+\lab{Graph} & \lab{lineGraph} checks the 30 distinct pairs.
+\lab{score\_eq\_sum} identifies their sum with the explicit objective.\\
+\lab{Geometry} & The side estimate and a choice of transport satisfying
+both bounds in Lemma~\ref{match}.\\
+\lab{Pentagon} & The cost of a path, the displacement under a nonidentity
+return and the five-deficit estimate.\\
+\lab{Obstruction} & Kernel evaluation of the finite Boolean statement for
+all $2^{15}$ assignments.\\
+\lab{Petersen} & \lab{petersen} combines the twelve cycles with the
+transport estimates and an arbitrary mass scale.\\
+\lab{Mass} & \lab{Admissible.space} derives the five-slot tests by
+summing weighted point masses, including repeated slots.\\
+\lab{Witness} & \lab{feasible} and \lab{witnessScore} verify the
+three-point construction, including the sum of squares.\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent The computation in \lab{obstruction} uses \lab{decide +kernel}.
+Its axiom list is empty. The proof of \lab{bounds} uses only
+\lab{propext}, \lab{Classical.choice} and \lab{Quot.sound}.
+The external tensor theorems, the operational interpretation of
+Corollary~\ref{quantum} and the general colouring argument in
+Proposition~\ref{general} are outside this formalization.
+
+\paragraph{Reproduction.}
+Run \lab{lake exe cache get} and \lab{lake build} at the project root.
+For the full check run \lab{python3 scripts/verify.py} with Node.js available.
+It compares the generated Lean files, reconstructs $P$ as the disjointness
+graph on the two-subsets of a five-element set, checks the histogram,
+enumerates all $3^{14}$ groupings with the first colour fixed, and audits
+the Lean dependencies. These programs are dispensable for the kernel proof.
+
+\paragraph{Preparation.}
+An OpenAI model assisted with the mathematical argument, formalization,
+computation and drafting. This draft is for independent review. It makes
+no claim of priority beyond comparison with the cited versions.
+
+\begingroup\small\raggedright
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{tomar} T.\,S. Tomar. \emph{Euclidean prices for tensors and
+graphs}. \href{https://hexagonmath.org/2612.00226v4}{Hexagon 2612.00226v4}, 2026.
+\bibitem{bronder} J. Bronder. \emph{A sharp four-point CAT(0)-copositive
+bound on the Petersen graph and its conditional consequence for graph tensor
+rank}. \href{https://arxiv.org/abs/2612.10117}{arXiv:2612.10117}, 2026.
+\bibitem{geometry} OpenAI. \emph{Euclidean geometry in the asymptotic
+spectrum of tensors}. \href{https://github.com/openai/math/tree/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026}{OpenAI Math Release}, 24 November 2026, \S\S2--4.
+\bibitem{zhou} H. Zhou. \emph{Asymptotic rank of weighted graph tensors
+via completely positive bounds}. \href{https://arxiv.org/abs/2610.34273v3}{arXiv:2610.34273v3}, 2026.
+\bibitem{rectangle} OpenAI. \emph{The matrix multiplication exponent is
+nine fourths}. \href{https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/LinearAlgebra/MatrixExponent/Rectangle/Consequences.lean}{Companion Lean proof, Rectangle.Consequences.minimum},
+commit 3344da5, 24 November 2026.
+\end{thebibliography}
+\endgroup
+\end{document}
