@@ -2,7 +2,7 @@
 
 Distances in this test are formal variables. The grid contains the origin,
 each unit vector and every sum of two unit vectors, allowing repetition.
-All values are multiplied by 80 for linear forms and by 6400 for quadratics.
+All values are multiplied by 400 for linear forms and by 160000 for quadratics.
 """
 
 from pathlib import Path
@@ -23,7 +23,10 @@ def check(path):
     triples = [tuple(map(int, t)) for t in ts.split()]
     maps = [list(map(int, p)) for p in perm.split()]
     rows = [(int(w), a) for w, *a in (row.split() for row in rows)]
-    margin = path.stem.startswith("margin")
+    family = path.stem.rstrip('0123456789')
+    # Twice the reference coefficient, then the distance coefficient
+    # and target constant in units of 1/400.
+    parameters = {'margin': (5, 100, 60), 'ten': (3, 84, 50)}
     for x, y in combinations_with_replacement(range(16), 2):
         matrix = [[0] * 6 for _ in range(6)]
         for idx in (x, y):
@@ -39,52 +42,54 @@ def check(path):
 
             def deficit(t):
                 i, j, k = t
-                return 180 - 80 * (d(i, j) + d(i, k) + d(j, k))
+                return 900 - 400 * (d(i, j) + d(i, k) + d(j, k))
 
-            if margin:
+            if family in parameters:
+                k, b, threshold = parameters[family]
                 target = (
                     deficit((3, 4, 5))
-                    + 5 * deficit((0, 1, 2)) // 2
-                    + 20 * (d(1, 3) - d(0, 3))
-                    + 5 * (d(0, 2) - d(1, 2))
-                    - 12
+                    + k * deficit((0, 1, 2)) // 2
+                    + b * (d(1, 3) - d(0, 3))
+                    + 25 * (d(0, 2) - d(1, 2))
+                    - threshold
                 )
             else:
-                target = sum(deficit(t) for t in triples) - 44
+                assert family == 'six'
+                target = sum(deficit(t) for t in triples) - 220
 
             def factor(s):
                 if s == 'bad':
                     return -target
                 if s == '1':
-                    return 80
+                    return 400
                 if ':' in s:
                     ij, r = s.split(':')
                     i, j = map(int, ij.lstrip('-'))
-                    threshold = 80 * Fraction(r)
+                    threshold = 400 * Fraction(r)
                     assert threshold.denominator == 1
                     return (1 if ij[0] != '-' else -1) * (
-                        80 * d(i, j) - threshold.numerator
+                        400 * d(i, j) - threshold.numerator
                     )
                 digits = list(map(int, s[1:]))
                 if s[0] == 'e':
                     if digits == [0]:
                         return deficit((3, 4, 5)) - deficit((0, 1, 2))
                     alt = list(permutations((3, 4, 5)))[digits[0]]
-                    return 80 * sum(d(i, alt[i]) - d(i, i + 3) for i in range(3))
+                    return 400 * sum(d(i, alt[i]) - d(i, i + 3) for i in range(3))
                 if s[0] == 'm':
-                    return 20 * sum(digits) ** 2 - 40 * sum(
+                    return 100 * sum(digits) ** 2 - 200 * sum(
                         digits[i] * digits[j] * d(i, j)
                         for i in range(6)
                         for j in range(6)
                     )
                 if s[0] == 't':
                     i, j, k = digits
-                    return 80 * (d(i, j) + d(j, k) - d(i, k))
+                    return 400 * (d(i, j) + d(j, k) - d(i, k))
                 i, j = digits
                 assert s[0] in 'ud'
-                return 80 * (d(i, j) if s[0] == 'd' else 1 - d(i, j))
+                return 400 * (d(i, j) if s[0] == 'd' else 1 - d(i, j))
 
-            value -= den * 80 * target
+            value -= den * 400 * target
             for w, args in rows:
                 if len(args) == 2:
                     value += w * factor(args[0]) * factor(args[1])
@@ -103,15 +108,15 @@ def check(path):
                     else:
                         assert a[0] == 'a'
                         q = (
-                            d(j, k) * deficit((i, j, k)) // 20
+                            d(j, k) * deficit((i, j, k)) // 100
                             - (d(i, j) - d(i, k)) ** 2
                         )
-                value += 6400 * w * q
+                value += 160000 * w * q
         assert value == 0, (path, x, y, value)
 
 
 if __name__ == '__main__':
-    for name, count in [('six', 8), ('margin', 5)]:
+    for name, count in [('six', 8), ('margin', 5), ('ten', 7)]:
         for i in range(count):
-            check(folder / (name + str(i + (name == 'margin')) + '.cert'))
-    print('PASS: 13 quadratic identities at 136 interpolation nodes each.')
+            check(folder / (name + str(i + (name != 'six')) + '.cert'))
+    print('PASS: 20 quadratic identities at 136 interpolation nodes each.')

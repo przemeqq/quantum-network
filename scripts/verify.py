@@ -24,6 +24,7 @@ run(sys.executable, 'scripts/check.py')
 run(sys.executable, 'scripts/sharpened.py')
 run(sys.executable, 'scripts/certificates.py')
 run(sys.executable, 'scripts/margins.py')
+run(sys.executable, 'scripts/cubic.py')
 run(sys.executable, 'scripts/interpolate.py')
 run('node', 'scripts/grouping.cjs')
 # Serialize the two largest kernel reductions on a clean build.

@@ -1,8 +1,8 @@
 # Ptolemaic bounds for graphs with a triangle decomposition
 
-## Research branch · A uniform gap of 3/10
+## Research branch · Uniform gap 3/10 and a gap of 1/2 for line graphs of class-two cubic graphs
 
-[New four-page draft](paper/margins.pdf) · [LaTeX source](paper/margins.tex) · [Clique and seven-vertex results](paper/clique.pdf) · [Petersen draft](paper/sharpened.pdf) · [Rational certificates](certificates)
+[Line graphs of class-two cubic graphs](paper/cubic.pdf) · [Uniform gap](paper/margins.pdf) · [Clique and seven-vertex results](paper/clique.pdf) · [Earlier Petersen draft](paper/sharpened.pdf) · [Rational certificates](certificates)
 
 This branch extends [v1.0](https://github.com/przemeqq/quantum-network/tree/v1.0). The archived papers below retain their original statements. The results apply to the normalized geometric problem.
 
@@ -10,15 +10,27 @@ This branch extends [v1.0](https://github.com/przemeqq/quantum-network/tree/v1.0
 | --- | --- | --- | --- |
 | Best universal gap $c_*$ for non-three-colourable graphs with a triangle partition | $[5/32,7/6]$ | **$[3/10,11/20]$** | [Matching argument](paper/margins.pdf) and [Example.ceiling](QuantumNetwork/Seven.lean) |
 | Seven-vertex example $\kappa_{\mathrm P}$ | upper bound $283/32$ | **exactly $169/20$** | [Example.exactSeven](QuantumNetwork/Seven.lean) |
-| Petersen line graph $\kappa_{\mathrm P}(\Lambda(P))$ | $[64/3,1241/56]$ | $[64/3,2209/100]$ | [improvedBounds](QuantumNetwork.lean) |
+| Petersen line graph $\kappa_{\mathrm P}(\Lambda(P))$ | $[64/3,1241/56]$ | **$[64/3,22]$** | [Petersen witness](QuantumNetwork/Witness.lean) and [two disjoint conflicts](paper/cubic.pdf) |
 
 The guaranteed gap rises by **60%** from $3/16$ in the preceding draft and by **92%** from $5/32$ in v1.0. The width of the interval for $c_*$ falls from $97/96$ in v1.0 to $1/4$, a **75.26%** reduction. The exact universal gap and Petersen optimum remain open here.
+
+### Line graphs of class-two cubic graphs
+
+For every finite simple cubic graph $X$ on $t$ vertices without a proper three-edge-colouring, the [two-page proof](paper/cubic.pdf) gives
+
+$$
+\frac{9t}{4}-\kappa_{\mathrm P}(\Lambda(X)) \ge \min\left\{\frac{t+10}{40},\frac35\right\}\ge\frac12.
+$$
+
+Parity forces two vertex-disjoint edges where local colours disagree. The resulting gap is at least $11/20$ for $t\ge12$ and $3/5$ for $t\ge14$. For Petersen the upper endpoint falls from $2209/100$ in the [previous Lean result](QuantumNetwork.lean) to $22$. The width is now $2/3$, a reduction of $27/227$ (11.89%) from that result and $27/139$ (19.42%) from v1.0.
+
+[LaTeX source for cubic graphs](paper/cubic.tex) · [LaTeX source for the uniform gap](paper/margins.tex)
 
 ### Matching to a common triangle
 
 Take a triangle of least deficit $s$ and match each partition triangle to it at minimum cost. A shared vertex must receive different local colours somewhere, since consistent colours would give a three-colouring. Adding two inequalities at such a vertex cancels a signed correction and gives $\delta_T+\delta_U+5s\ge 3/10$. For seven or more triangles, the remaining triangles contribute at least $5s$. The [earlier draft](paper/clique.pdf) handles smaller partitions.
 
-Two disjoint conflicting pairs force a total deficit of at least $\min(3/5,3t/70)$. In particular, if $t\ge 14$ and achieving a three-colouring requires deleting at least three partition triangles, the gap is at least $3/5$. The [new draft](paper/margins.pdf) also gives an example limiting what one can prove by increasing the constant in the same local inequality.
+For $t\ge10$, two disjoint conflicting pairs give the same bound as in the cubic case. In particular this applies if at least three partition triangles must be deleted to allow a three-colouring. The [matching note](paper/margins.pdf) also gives an example limiting what one can prove by increasing the constant in the same local inequality.
 
 ### Where a smaller deficit could occur
 
@@ -28,9 +40,9 @@ The seven-vertex example attains deficit $11/20$. Each of the following restrict
 - **At most six partition triangles.** An exhaustive check visits 89,105 incidence patterns on six labelled triangle positions, including padded smaller cases. The 4,440 non-three-colourable patterns without a four-clique each contain one of five certified configurations.
 - **At most six metric points after identifying zero distances.** After treating zero-length edges in a minimal non-three-colourable subpartition, we check all 1,048,576 subsets of the 20 possible triangle types. The 312 minimal obstructions comprise 240 of size three and 72 of size five. The proof covers arbitrary multiplicities.
 
-Thus a smaller deficit requires a graph without a four-clique, at least seven partition triangles and at least seven distinct metric points. For $t\ge13$, all local conflicts would have to involve a common triangle or form the three edges of a triangle in the conflict graph.
+Thus a smaller deficit requires a graph without a four-clique, at least seven partition triangles and at least seven distinct metric points. For $t\ge12$, all local conflicts would have to involve a common triangle or form the three edges of a triangle in the conflict graph.
 
-**Verification.** The proofs of the new $3/10$ bound and the six-point result combine the written arguments with exact Python checks. [margins.py](scripts/margins.py) expands the 13 new identities over the rationals and checks the six-label enumeration. [interpolate.py](scripts/interpolate.py) independently evaluates each identity at 136 interpolation nodes. [certificates.py](scripts/certificates.py) checks the earlier identities and enumerations. Lean proves the earlier [uniform bound of 3/16](QuantumNetwork/Gap.lean), the [three-point theorem](QuantumNetwork/ThreeClass.lean), both clique inequalities and the seven-vertex optimum.
+**Verification.** The matching and cubic results combine written arguments with exact Python checks. [margins.py](scripts/margins.py) expands the identities over the rationals and checks the six-label enumeration. [cubic.py](scripts/cubic.py) verifies seven further certificates and constructs three-edge-colourings for all simple cubic graphs on fewer than ten vertices with a fixed neighbourhood at vertex 0. [interpolate.py](scripts/interpolate.py) independently evaluates all 20 identities at 136 interpolation nodes each. [certificates.py](scripts/certificates.py) checks the earlier identities and enumerations. Lean proves the earlier [uniform bound of 3/16](QuantumNetwork/Gap.lean), the [three-point theorem](QuantumNetwork/ThreeClass.lean), both clique inequalities and the seven-vertex optimum.
 
 Run `python3 scripts/verify.py` to check the generated sources, rational calculations, Lean proofs and theorem axioms. The largest kernel reduction can take several minutes. An OpenAI model developed the extensions, produced the verification files and wrote the drafts.
 
@@ -143,7 +155,7 @@ This runs the exact certificate, interpolation and enumeration checks described 
 
 To regenerate the four generated modules, run `python3 scripts/generate.py` and `python3 scripts/core_lean.py`. Lean checks the generated proofs. The core objective is independently identified with the line graph in [Graph.lean](QuantumNetwork/Graph.lean).
 
-To build the research drafts, run `pdflatex margins.tex`, `pdflatex clique.tex` and `pdflatex sharpened.tex` in `paper` until references stabilize. To typeset the preprints with TeX Live, run `cd paper` and then `pdflatex uniform.tex` and `pdflatex petersen.tex` twice each, or until references stabilize.
+To build the research drafts, run `pdflatex cubic.tex`, `pdflatex margins.tex`, `pdflatex clique.tex` and `pdflatex sharpened.tex` in `paper` until references stabilize. To typeset the preprints with TeX Live, run `cd paper` and then `pdflatex uniform.tex` and `pdflatex petersen.tex` twice each, or until references stabilize.
 
 ## Proof map
 

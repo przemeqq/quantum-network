@@ -45,7 +45,9 @@ def cost(t):
     return [(1, d(i, j)) for i, j in zip(REF, t)]
 
 
-def verify(name, margin=None, splits=()):
+def verify(
+    name, margin=None, splits=(), *, ref_weight=Q(5, 2), distance_weight=Q(1, 4)
+):
     lines = (ROOT / (name + '.cert')).read_text().splitlines()
     n, den = map(int, lines[0].split())
     assert n == 6 and den > 0
@@ -66,10 +68,10 @@ def verify(name, margin=None, splits=()):
         assert triples == (MATCH,) and maps == [POINTS]
         target = (
             loss(MATCH)
-            + scale(Q(5, 2), loss(REF))
+            + scale(ref_weight, loss(REF))
             + [
-                (Q(1, 4), d(1, 3)),
-                (-Q(1, 4), d(0, 3)),
+                (distance_weight, d(1, 3)),
+                (-distance_weight, d(0, 3)),
                 (Q(1, 16), d(0, 2)),
                 (-Q(1, 16), d(1, 2)),
                 (-margin, ONE),

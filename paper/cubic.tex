@@ -1,0 +1,152 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=26mm,top=24mm,bottom=25mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor,lmodern,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage[T1,OT1]{fontenc}
+\usepackage{fancyhdr,needspace,hyperref}
+\definecolor{navy}{HTML}{15334B}
+\definecolor{teal}{HTML}{006C70}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+  pdftitle={A Ptolemaic gap of one half for line graphs of class-two cubic graphs},
+  pdfsubject={Parity and two disjoint conflicts}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Two conflicts in cubic graphs}
+\fancyhead[R]{\small\color{teal}Research draft}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newcommand{\kp}{\kappa_{\mathrm P}}
+\newcommand{\G}{\Lambda(P)}
+\newcommand{\branch}{\href{https://github.com/przemeqq/quantum-network/tree/research/stronger-triangle-gaps}{research branch}}
+\newcommand{\vone}{\href{https://doi.org/10.5281/zenodo.25150237}{version 1.0}}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1.1em}
+\clubpenalty=10000 \widowpenalty=10000
+\raggedbottom
+\newcommand{\prior}{\href{https://github.com/przemeqq/quantum-network/blob/ee8769caa62c6d3a0000bb35ddb9f249b87181f4/paper/margins.pdf}{matching note}}
+\newcommand{\per}{\operatorname{per}}
+
+\newcommand{\dd}{\delta}
+\newcommand{\petersen}{\href{https://github.com/przemeqq/quantum-network/blob/ee8769caa62c6d3a0000bb35ddb9f249b87181f4/paper/sharpened.pdf}{previous Petersen draft}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{navy} A Ptolemaic gap of one half for line\\[4pt]
+graphs of class-two cubic graphs\par}
+\vspace{7pt}
+{\small\color{teal} Research draft \enspace$\cdot$\enspace 13 December 2026
+\enspace$\cdot$\enspace Supplement to the \prior}
+\end{center}
+
+\noindent
+Let $X$ be a finite simple cubic graph on $t$ vertices with no proper
+three-edge-colouring. The edges of its line graph $\Lambda(X)$ partition
+into $t$ triangles, one for each vertex of $X$. We use the normalized
+Ptolemaic optimum $\kp$ defined on page 1 of the \prior.
+
+\begin{thm}\label{main}
+For every such $X$,
+\[
+ \boxed{\displaystyle
+ \frac{9t}{4}-\kp(\Lambda(X))\ \ge\
+ \min\left\{\frac{t+10}{40},\,\frac35\right\}\ \ge\ \frac12.}
+\]
+In particular the gap is at least $11/20$ for $t\ge12$ and $3/5$ for $t\ge14$.
+For the Petersen graph $P$, the witness from \vone\ gives
+\[
+  \frac{64}{3}\ \le\ \kp(\G)\ \le\ 22 .
+\]
+\end{thm}
+
+\noindent The upper endpoint for Petersen was $2209/100$ in the
+\petersen. Its interval now has width $2/3$, a reduction of $27/227$
+relative to that draft. These are geometric bounds. We do not determine
+the tensor exponent or the exact geometric optimum.
+
+For completeness, the checker excludes a three-edge-colouring of Petersen
+by backtracking on its two five-cycles and five spokes. It tries each
+colour absent at both ends of the next edge.
+
+\section{Parity forces two disjoint conflicts}
+Independently at each vertex of $X$, assign the three colours bijectively
+to its incident edges. Call an edge a conflict if its ends disagree.
+At least one conflict exists. We claim two conflicts have disjoint endpoints.
+
+If all conflicts meet a vertex $v$, erase its assignments. Each colour
+occurs $t-1$ times elsewhere, an odd number since $3t$ is even. Each
+edge internal to the remainder contributes either zero or two copies.
+Thus each colour occurs an odd number of times on the three edges entering
+$v$, hence once. This gives a proper three-edge-colouring, a contradiction.
+
+If conflicts meet pairwise without a common endpoint, they form a triangle.
+Indeed an edge avoiding the common endpoint of two intersecting edges
+must join their other endpoints. Erase the assignments at the three
+vertices of this triangle. Now $t-3$ is odd, so again the three entering
+edges have distinct colours. Colour each triangle edge by the entering
+colour at its opposite vertex. This too gives a proper colouring.
+
+\newpage
+\section{Two estimates for the same matching}
+For an admissible pseudometric write $\dd_T=9/4-\per(T)$ and
+$B=\sum_T\dd_T$. Choose a triangle $R=(r_0,r_1,r_2)$ minimizing
+$s=\dd_R$. Order each triangle $T=(x_0,x_1,x_2)$ to minimize
+$\sum_i d(x_i,r_i)$, assigning its edge of $X$ represented by $x_i$
+the local colour $i$. Fix these choices for both estimates.
+
+For distinct $i,j,k$ in $\{0,1,2\}$ write
+\[
+ F^b_{ij}(v)=b\big(d(v,r_j)-d(v,r_i)\big)
+             +\frac{d(r_i,r_k)-d(r_j,r_k)}{16}.
+\]
+In each row, for every minimizing ordering we have
+$\dd_T+a s+F^b_{ij}(x_i)\ge q$.
+\begin{center}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+$a$ & $b$ & $q$ & Certificates\\
+\midrule
+$3/2$ & $21/100$ & $1/8$ & \texttt{ten1.cert} to \texttt{ten7.cert}\\
+$5/2$ & $1/4$ & $3/20$ & Lemma 2 of the \prior\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+At a conflict the corrections cancel because $F^b_{ji}=-F^b_{ij}$.
+Use two disjoint conflicts from Section 1. The four distinct triangles
+contribute at least $4q-4as$ and the remaining $t-4$ contribute at least
+$(t-4)s$. Thus
+\[
+ B\ge\tfrac12+(t-10)s,\qquad
+ B\ge\tfrac35+(t-14)s.
+\]
+For $10\le t\le14$ give the second bound weight $(t-10)/4$ and the first
+the remaining weight. The $s$ terms cancel, giving $(t+10)/40$. For
+$t\ge14$ use the second bound and $s\ge0$. Taking the infimum proves
+Theorem~\ref{main} once the small orders are excluded.
+
+\paragraph{Exact checks.}
+For the first row use the six slots and tests on page 3 of the \prior,
+with the new $a,b,q$. The first two comparisons are $d_{25}$ and $d_{14}$
+against $3/10$, in that order. Write $-$ for $\le$ and $+$ for $\ge$.
+Case $--$ gives file 1. In $-+$ split $d_{01}$ at $7/10$ for files 2 and 3.
+Case $+-$ gives file 4. In $++$ use file 5 for $d_{03}\le2/5$.
+For $d_{03}\ge2/5$ split $d_{13}$ at $9/20$ for files 6 and 7.
+The smaller side always comes first. The same nonnegative tests certify
+all seven inequalities.
+
+Every nonempty simple cubic graph has even order at least four. Fix the
+neighbours of vertex 0 to be $1,2,3$ by relabelling. In order of vertex
+labels, fill all missing incidences with higher labels of positive
+remaining degree. At orders $4,6,8$ this gives $1,7,553$ graphs,
+respectively. The script constructs and verifies a proper three-edge-colouring
+for each.
+
+\smallskip
+\noindent{\small\raggedright
+On the \branch, run \texttt{python3 scripts/verify.py}. The files
+\texttt{cubic.py}, \texttt{margins.py} and \texttt{interpolate.py}
+check the finite computations using exact arithmetic. An OpenAI model
+developed this extension to P.~Lepiarz's \vone, wrote this draft and
+produced its certificates.\par}
+\end{document}
