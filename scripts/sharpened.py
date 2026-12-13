@@ -67,3 +67,14 @@ for i, j, k, l in product(range(7), repeat=4):
 score = sum(d(i, j) for i, j in edges)
 assert score == F(169, 20) and 9-score == F(11, 20)
 print("Exact checks passed for all five local bounds, both loops and the seven-vertex witness.")
+
+# Independent check of the sharp three-point result on this graph. For a
+# repeated class, the perimeter is twice one distance. The four triangles
+# contribute at most 2d + 3P, where d is the largest side and P the sum
+# of the three class distances. Weights (5,5,3) on the classes give 169/20.
+assert F((5+5+3)**2, 4*5) == score
+for labels in product(range(3), repeat=7):
+    lengths = [F(distance[labels[i]][labels[j]], 100) for i, j in edges]
+    assert sum(lengths) <= score
+    assert any(len({labels[i] for i in t}) < 3 for t in triangles)
+print("All 2,187 maps into the witness metric checked.")

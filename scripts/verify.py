@@ -28,7 +28,7 @@ for name in ['obstruction', 'lineGraph', 'score_eq_sum', 'petersen', 'bounds', '
              'Space.colourOfSmall', 'Space.uniformGap', 'uniformBound', 'uniformEighth',
              'strongGapFactor', 'gapFactor', 'Example.bound',
              'improvedUniformBound', 'improvedBounds', 'Example.sevenFeasible',
-             'Example.sevenScore', 'Example.sevenLower', 'Example.ceiling']:
+             'Example.sevenScore', 'Example.sevenLower', 'Example.ceiling', 'threeClassBarrier']:
     line, = [s for s in audit.splitlines() if f"'QuantumNetwork.{name}'" in s]
     if line.endswith('does not depend on any axioms'):
         continue

@@ -39,7 +39,7 @@ vertices. We bound the cheaper match by testing Ptolemy on two more
 quadruples, then using a weighted mass test to control the difference
 between opposite sides. A lower bound on every deficit around a cycle
 makes the matching estimate stronger on the next pass. A separate
-seven-vertex construction gives an upper bound on the best uniform gap.
+seven-vertex construction gives the exact minimum deficit among maps into at most three points.
 
 \section{Results and normalization}
 Let $G$ be a finite simple graph whose edges partition into $t$ triangles.
@@ -73,8 +73,14 @@ respectively. Neither interval identifies the exact optimum.
 \paragraph{Scope.}
 The bounds concern the geometric optimization problem. Transferring
 upper bounds to tensor exponents requires additional hypotheses.
-Lean checks the geometric inequalities on the \branch. The original preprints and their proofs remain available in \vone.
+Lean checks the geometric inequalities on the \branch. Run \texttt{python3 scripts/verify.py} to reproduce the checks.
 
+\smallskip
+\noindent{\small\raggedright
+Based on P.~Lepiarz, \emph{Ptolemaic bounds for graphs with a triangle
+decomposition}, \vone, 2026. \href{https://doi.org/10.5281/zenodo.25150237}{doi:10.5281/zenodo.25150237}.\par\smallskip\noindent
+An OpenAI model developed the extensions, wrote this draft and formalized
+the proofs. This draft is separate from the archived release.\par}
 \newpage
 \section{Controlling the difference of the two opposite sides}
 For triangles $xab,xce$ put $\alpha=\delta_{xab}$, $\beta=\delta_{xce}$,
@@ -237,10 +243,7 @@ The final pass with $k=12/5$ gives the contradiction
 \newpage
 \section{Two explicit graphs}
 \paragraph{Petersen.}
-The ten stars of the cubic graph $P$ partition the edges of its line
-graph into ten triangles. The finite obstruction in the Petersen
-preprint of \vone\ applies to any choice of matches. Of the twelve
-pentagons in $P$, two disjoint ones must have nonidentity product.
+The ten stars of $P$ partition the edges of $\G$ into ten triangles. By the finite obstruction in \vone, two disjoint pentagons have nonidentity product for any choice of matches.
 Indeed, one bit per edge selects the match on its two unshared slots.
 Testing all $2^{15}$ choices against the six complementary pairs gives
 the counts below. A pair is bad if both products are nonidentity.
@@ -253,7 +256,6 @@ Assignments & 0 & 12 & 1\,920 & 5\,800 & 11\,640 & 8\,220 & 5\,176\\
 \bottomrule
 \end{tabular}
 \end{center}
-The zero case is excluded in Lean by \texttt{obstruction}.
 Each of the two pentagons contributes at least $41/200$, so
 $\kp(\G)\le 45/2-2(41/200)=2209/100$. The admissible three-class
 witness from \vone\ still gives $64/3$.
@@ -277,18 +279,23 @@ three $UV$, three $VW$ and one within a class. Thus the score is
 $5(91/100)+6(13/20)=169/20$. This gives
 $c_*\le9-169/20=11/20$ and completes the proof of Theorem~\ref{result}.
 
-\paragraph{Verification and provenance.}
-\begingroup\raggedright
-Run \texttt{python3 scripts/verify.py} on the \branch. The three Lean
-results in \texttt{QuantumNetwork} are \texttt{improvedUniformBound}, \texttt{improvedBounds}
-and \texttt{Example.ceiling}.
-The uniform formalization grows a labelled component while keeping
-the path estimate for every applicable $k$.\par\endgroup
+\paragraph{Sharpness with at most three points.}
+Any graph in the definition of $c_*$ has at least four triangles. Indeed,
+with at most three triangles there are at most three vertices shared by
+two or more triangles, one per intersecting pair at most. Colour these
+vertices distinctly, then complete each triangle independently.
 
-\smallskip
-\noindent{\small\raggedright
-Based on P.~Lepiarz, \emph{Ptolemaic bounds for graphs with a triangle
-decomposition}, \vone, 2026. \href{https://doi.org/10.5281/zenodo.25150237}{doi:10.5281/zenodo.25150237}.\par\smallskip\noindent
-An OpenAI model developed the extensions, wrote this draft and formalized
-the proofs. This draft is separate from the archived release.\par}
+Now suppose the distances come from at most three points, duplicating
+points if needed. Let $a$ be a longest side and $b,c$ the other two.
+Some triangle repeats a point, since otherwise the map is a proper
+colouring. Its perimeter is at most $2a$. Every other perimeter is at
+most $a+b+c$ by the triangle inequality. Place masses $5,5$ at the ends
+of $a$ and $3$ at the remaining point. By \eqref{mass}, the first triangle
+and any three others together contribute at most
+\[
+ 2a+3(a+b+c)=5a+3b+3c\le 13^2/20=169/20 .
+\]
+Thus the deficit is at least $11/20$ even before counting any further
+triangles. The construction attains this bound. A smaller deficit
+requires at least four points after identifying points at zero distance.
 \end{document}

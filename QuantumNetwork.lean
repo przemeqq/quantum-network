@@ -1,3 +1,4 @@
+import QuantumNetwork.ThreeClass
 import QuantumNetwork.Seven
 import QuantumNetwork.Example
 import QuantumNetwork.Gap
@@ -46,3 +47,4 @@ end QuantumNetwork
 #print axioms QuantumNetwork.Example.sevenScore
 #print axioms QuantumNetwork.Example.sevenLower
 #print axioms QuantumNetwork.Example.ceiling
+#print axioms QuantumNetwork.threeClassBarrier

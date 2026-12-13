@@ -13,6 +13,8 @@ This branch extends [v1.0](https://github.com/przemeqq/quantum-network/tree/v1.0
 
 The guaranteed uniform gap increases by **16.36%**. The seven-vertex partition contains a $K_4$ and admits a rational pseudometric of score $169/20$. Together the bounds narrow the interval for $c_*$ by **63.56%**. The Petersen interval narrows by **8.55%**. The exact optima remain undetermined here.
 
+**The three-point case is sharp.** Every map to a space of at most three points has deficit at least $11/20$ on a non-three-colourable graph with a triangle partition. [threeClassBarrier](QuantumNetwork/ThreeClass.lean) checks this for four or more triangles. With at most three triangles, at most three vertices belong to multiple triangles. Colour them distinctly and complete each triangle independently. Therefore a better example requires at least four distinct points after identifying zero distances.
+
 The new proof uses Ptolemy on two quadruples through the common vertex, then varies the mass at that vertex. A nonidentity return forces a deficit at every triangle on a cycle. This leaves less of the total deficit available to any adjacent pair, which improves the matching cost. Run `python3 scripts/verify.py` to reproduce the Lean audit and independent checks. An OpenAI model developed and formalized these extensions and wrote the draft.
 
 ## Archived preprints · v1.0
@@ -140,6 +142,7 @@ To build the research note, run `pdflatex sharpened.tex` in `paper` until refere
 | [Uniform](QuantumNetwork/Uniform.lean) | Extending a consistent colouring and handling disconnected components |
 | [Gap](QuantumNetwork/Gap.lean) | Supremum bound for graphs presented by triangle partitions |
 | [Example](QuantumNetwork/Example.lean) | The seven-vertex graph in §3 of the uniform paper, including its non-colourability and the bound 283/32 |
+| [ThreeClass](QuantumNetwork/ThreeClass.lean) | Lower bound 11/20 for any map into a three-point space, assuming at least four triangles and no three-colouring |
 | [Seven](QuantumNetwork/Seven.lean) | Seven-vertex witness of score 169/20 and the ceiling 11/20 |
 | [Witness](QuantumNetwork/Witness.lean) | Three-class metric, sum-of-squares certificate and exact witness value |
 | [QuantumNetwork](QuantumNetwork.lean) | Supremum bounds and axiom reports |
