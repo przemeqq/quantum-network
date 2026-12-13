@@ -23,6 +23,8 @@ for n in (7, 10):
 run(sys.executable, 'scripts/check.py')
 run(sys.executable, 'scripts/sharpened.py')
 run(sys.executable, 'scripts/certificates.py')
+run(sys.executable, 'scripts/margins.py')
+run(sys.executable, 'scripts/interpolate.py')
 run('node', 'scripts/grouping.cjs')
 # Serialize the two largest kernel reductions on a clean build.
 run('lake', 'build', 'QuantumNetwork.Core10')

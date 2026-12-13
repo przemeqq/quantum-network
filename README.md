@@ -1,18 +1,24 @@
 # Ptolemaic bounds for graphs with a triangle decomposition
 
-## Research branch · The uniform gap and the seven-vertex optimum
+## Research branch · A uniform gap of 3/10
 
-[New five-page draft](paper/clique.pdf) · [LaTeX source](paper/clique.tex) · [Previous draft including Petersen](paper/sharpened.pdf) · [Rational certificates](certificates)
+[New four-page draft](paper/margins.pdf) · [LaTeX source](paper/margins.tex) · [Clique and seven-vertex results](paper/clique.pdf) · [Petersen draft](paper/sharpened.pdf) · [Rational certificates](certificates)
 
 This branch extends [v1.0](https://github.com/przemeqq/quantum-network/tree/v1.0). The archived papers below retain their original statements. The results apply to the normalized geometric problem.
 
-| Quantity | v1.0 | Research branch | Lean result |
+| Quantity | v1.0 | Research branch | Evidence |
 | --- | --- | --- | --- |
-| Best universal gap $c_*$ for non-three-colourable graphs with a triangle partition | $[5/32,7/6]$ | $[3/16,11/20]$ | [uniformThreeSixteenths](QuantumNetwork/Gap.lean) and [Example.ceiling](QuantumNetwork/Seven.lean) |
+| Best universal gap $c_*$ for non-three-colourable graphs with a triangle partition | $[5/32,7/6]$ | **$[3/10,11/20]$** | [Matching argument](paper/margins.pdf) and [Example.ceiling](QuantumNetwork/Seven.lean) |
 | Seven-vertex example $\kappa_{\mathrm P}$ | upper bound $283/32$ | **exactly $169/20$** | [Example.exactSeven](QuantumNetwork/Seven.lean) |
 | Petersen line graph $\kappa_{\mathrm P}(\Lambda(P))$ | $[64/3,1241/56]$ | $[64/3,2209/100]$ | [improvedBounds](QuantumNetwork.lean) |
 
-The guaranteed uniform gap increases by **20%** over v1.0 and **3.125%** over the previous draft's $2/11$. The interval for $c_*$ narrows by **64.12%** relative to v1.0. The exact universal gap and Petersen optimum remain open here.
+The guaranteed gap rises by **60%** from $3/16$ in the preceding draft and by **92%** from $5/32$ in v1.0. The width of the interval for $c_*$ falls from $97/96$ in v1.0 to $1/4$, a **75.26%** reduction. The exact universal gap and Petersen optimum remain open here.
+
+### Matching to a common triangle
+
+Take a triangle of least deficit $s$ and match each partition triangle to it at minimum cost. A shared vertex must receive different local colours somewhere, since consistent colours would give a three-colouring. Adding two inequalities at such a vertex cancels a signed correction and gives $\delta_T+\delta_U+5s\ge 3/10$. For seven or more triangles, the remaining triangles contribute at least $5s$. The [earlier draft](paper/clique.pdf) handles smaller partitions.
+
+Two disjoint conflicting pairs force a total deficit of at least $\min(3/5,3t/70)$. In particular, if $t\ge 14$ and achieving a three-colouring requires deleting at least three partition triangles, the gap is at least $3/5$. The [new draft](paper/margins.pdf) also gives an example limiting what one can prove by increasing the constant in the same local inequality.
 
 ### Where a smaller deficit could occur
 
@@ -20,9 +26,11 @@ The seven-vertex example attains deficit $11/20$. Each of the following restrict
 
 - **A four-clique in the graph.** The partition must contain one of the two configurations in [Core7](QuantumNetwork/Core7.lean) or [Core10](QuantumNetwork/Core10.lean). Lean checks both inequalities for arbitrary placements, including repeated points.
 - **At most six partition triangles.** An exhaustive check visits 89,105 incidence patterns on six labelled triangle positions, including padded smaller cases. The 4,440 non-three-colourable patterns without a four-clique each contain one of five certified configurations.
-- **At most five metric points after identifying zero distances.** The proof first treats zero-length edges in a minimal non-three-colourable subpartition. It then checks all minimal obstructions on five labels, allowing repeated triples.
+- **At most six metric points after identifying zero distances.** After treating zero-length edges in a minimal non-three-colourable subpartition, we check all 1,048,576 subsets of the 20 possible triangle types. The 312 minimal obstructions comprise 240 of size three and 72 of size five. The proof covers arbitrary multiplicities.
 
-Any improvement on the example therefore requires a graph without a four-clique, at least seven partition triangles and at least six distinct metric points. The reductions are proved in the [draft](paper/clique.pdf). The finite enumerations and polynomial identities are checked with exact arithmetic by [certificates.py](scripts/certificates.py). The earlier [three-point theorem](QuantumNetwork/ThreeClass.lean) also has a Lean proof.
+Thus a smaller deficit requires a graph without a four-clique, at least seven partition triangles and at least seven distinct metric points. For $t\ge13$, all local conflicts would have to involve a common triangle or form the three edges of a triangle in the conflict graph.
+
+**Verification.** The proofs of the new $3/10$ bound and the six-point result combine the written arguments with exact Python checks. [margins.py](scripts/margins.py) expands the 13 new identities over the rationals and checks the six-label enumeration. [interpolate.py](scripts/interpolate.py) independently evaluates each identity at 136 interpolation nodes. [certificates.py](scripts/certificates.py) checks the earlier identities and enumerations. Lean proves the earlier [uniform bound of 3/16](QuantumNetwork/Gap.lean), the [three-point theorem](QuantumNetwork/ThreeClass.lean), both clique inequalities and the seven-vertex optimum.
 
 Run `python3 scripts/verify.py` to check the generated sources, rational calculations, Lean proofs and theorem axioms. The largest kernel reduction can take several minutes. An OpenAI model developed the extensions, produced the verification files and wrote the drafts.
 
@@ -131,11 +139,11 @@ For additional checks, install Python 3.10+ and Node.js 18+. Neither requires th
 python3 scripts/verify.py
 ```
 
-This checks the five local estimates, both cycle estimates and the seven-vertex witness with exact arithmetic, checks generated sources against the committed versions, reconstructs Petersen independently as KG(5,2), compares all 30 links, evaluates all 32,768 transports, enumerates 4,782,969 three-block assignments with the first colour fixed, checks all cuts up to complementation, builds the Lean project and audits theorem dependencies. The Lean build itself needs none of these scripts.
+This runs the exact certificate, interpolation and enumeration checks described above. It also checks the local estimates, cycle estimates and seven-vertex witness, compares generated sources with the committed versions, builds the Lean project and audits theorem dependencies. For Petersen it reconstructs KG(5,2), compares all 30 links, evaluates all 32,768 transports, enumerates 4,782,969 three-block assignments with the first colour fixed and checks all cuts up to complementation. The Lean build itself needs none of these scripts.
 
-To regenerate the two repetitive modules run `python3 scripts/generate.py`. The generator cannot grant a theorem to Lean. The core objective is independently identified with the line graph in [Graph.lean](QuantumNetwork/Graph.lean).
+To regenerate the four generated modules, run `python3 scripts/generate.py` and `python3 scripts/core_lean.py`. Lean checks the generated proofs. The core objective is independently identified with the line graph in [Graph.lean](QuantumNetwork/Graph.lean).
 
-To build the research note, run `pdflatex sharpened.tex` in `paper` until references stabilize. To typeset the preprints with TeX Live, run `cd paper` and then `pdflatex uniform.tex` and `pdflatex petersen.tex` twice each, or until references stabilize.
+To build the research drafts, run `pdflatex margins.tex`, `pdflatex clique.tex` and `pdflatex sharpened.tex` in `paper` until references stabilize. To typeset the preprints with TeX Live, run `cd paper` and then `pdflatex uniform.tex` and `pdflatex petersen.tex` twice each, or until references stabilize.
 
 ## Proof map
 
