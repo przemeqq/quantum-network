@@ -16,13 +16,15 @@ The guaranteed gap rises by **60%** from $3/16$ in the preceding draft and by **
 
 ### Line graphs of class-two cubic graphs
 
-For every finite simple cubic graph $X$ on $t$ vertices without a proper three-edge-colouring, the [two-page proof](paper/cubic.pdf) gives
+For every finite simple cubic graph $X$ on $t$ vertices without a proper three-edge-colouring, the [proof for cubic graphs](paper/cubic.pdf) gives
 
 $$
 \frac{9t}{4}-\kappa_{\mathrm P}(\Lambda(X)) \ge \min\left\{\frac{t+10}{40},\frac35\right\}\ge\frac12.
 $$
 
-Parity forces two vertex-disjoint edges where local colours disagree. The resulting gap is at least $11/20$ for $t\ge12$ and $3/5$ for $t\ge14$. For Petersen the upper endpoint falls from $2209/100$ in the [previous Lean result](QuantumNetwork.lean) to $22$. The width is now $2/3$, a reduction of $27/227$ (11.89%) from that result and $27/139$ (19.42%) from v1.0.
+Parity forces two vertex-disjoint edges where local colours disagree. The resulting gap is at least $11/20$ for $t\ge12$ and $3/5$ for $t\ge14$. **Petersen is the only remaining case for a gap of $11/20$ in this class.** At order ten the checker verifies every one of 133,105 labelled graphs with a fixed neighbourhood at vertex 0. Every class-two graph in that list is isomorphic to Petersen or to two subdivided copies of $K_4$ joined by a bridge. In the latter graph each side of the bridge gives a non-three-colourable subpartition of five triangles, for a combined gap of at least $11/10$.
+
+For Petersen the upper endpoint falls from $2209/100$ in the [previous Lean result](QuantumNetwork.lean) to $22$. The width is now $2/3$, a reduction of $27/227$ (11.89%) from that result and $27/139$ (19.42%) from v1.0.
 
 [LaTeX source for cubic graphs](paper/cubic.tex) · [LaTeX source for the uniform gap](paper/margins.tex)
 
@@ -42,7 +44,7 @@ The seven-vertex example attains deficit $11/20$. Each of the following restrict
 
 Thus a smaller deficit requires a graph without a four-clique, at least seven partition triangles and at least seven distinct metric points. For $t\ge12$, all local conflicts would have to involve a common triangle or form the three edges of a triangle in the conflict graph.
 
-**Verification.** The matching and cubic results combine written arguments with exact Python checks. [margins.py](scripts/margins.py) expands the identities over the rationals and checks the six-label enumeration. [cubic.py](scripts/cubic.py) verifies seven further certificates and constructs three-edge-colourings for all simple cubic graphs on fewer than ten vertices with a fixed neighbourhood at vertex 0. [interpolate.py](scripts/interpolate.py) independently evaluates all 20 identities at 136 interpolation nodes each. [certificates.py](scripts/certificates.py) checks the earlier identities and enumerations. Lean proves the earlier [uniform bound of 3/16](QuantumNetwork/Gap.lean), the [three-point theorem](QuantumNetwork/ThreeClass.lean), both clique inequalities and the seven-vertex optimum.
+**Verification.** The matching and cubic results combine written arguments with exact Python checks. [margins.py](scripts/margins.py) expands the identities over the rationals and checks the six-label enumeration. [cubic.py](scripts/cubic.py) verifies seven further certificates and checks all simple cubic graphs through order ten with a fixed neighbourhood at vertex 0. [interpolate.py](scripts/interpolate.py) independently evaluates all 20 identities at 136 interpolation nodes each. [certificates.py](scripts/certificates.py) checks the earlier identities and enumerations. Lean proves the earlier [uniform bound of 3/16](QuantumNetwork/Gap.lean), the [three-point theorem](QuantumNetwork/ThreeClass.lean), both clique inequalities and the seven-vertex optimum.
 
 Run `python3 scripts/verify.py` to check the generated sources, rational calculations, Lean proofs and theorem axioms. The largest kernel reduction can take several minutes. An OpenAI model developed the extensions, produced the verification files and wrote the drafts.
 

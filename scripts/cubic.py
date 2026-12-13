@@ -1,5 +1,6 @@
-"""The two-conflict estimate and all simple cubic graphs below order ten."""
+"""The two-conflict estimate and all simple cubic graphs through order ten."""
 
+from collections import Counter
 from fractions import Fraction as Q
 from itertools import combinations
 from margins import verify
@@ -109,15 +110,75 @@ def small_orders():
         )
 
 
-def petersen():
+def petersen_edges():
     edges = [(i, (i + 1) % 5) for i in range(5)]
     edges += [(5 + i, 5 + (i + 2) % 5) for i in range(5)]
     edges += [(i, 5 + i) for i in range(5)]
-    assert witness(10, edges) is None
-    print("PASS: Petersen has no proper three-edge-colouring.")
+    return edges
+
+
+def neighbours(edges):
+    return [
+        frozenset(j if v == i else i for i, j in edges if v in (i, j))
+        for v in range(10)
+    ]
+
+
+def isomorphic(src, tgt):
+    """Match the vertex having the most already assigned neighbours next."""
+    p = [None] * 10
+
+    def visit(rest, used):
+        if not rest:
+            return sorted(p) == list(range(10)) and all(
+                {p[j] for j in src[i]} == tgt[p[i]] for i in range(10)
+            )
+        i = max(rest, key=lambda i: len(src[i] - rest))
+        ns = {p[v] for v in src[i] - rest}
+        for j in range(10):
+            if j in used or ns != tgt[j] & used:
+                continue
+            p[i] = j
+            if visit(rest - {i}, used | {j}):
+                return True
+            p[i] = None
+        return False
+
+    return visit(set(range(10)), set())
+
+
+def order_ten():
+    # Subdivide edge 01 of each K4 and join the two new vertices.
+    half = [(0, 4), (1, 4), (0, 2), (0, 3), (1, 2), (1, 3), (2, 3)]
+    bridge = half + [(i + 5, j + 5) for i, j in half] + [(4, 9)]
+    assert sum(i < 5 <= j for i, j in bridge) == 1
+    assert witness(10, petersen_edges()) is None
+    assert witness(10, bridge) is None
+    models = {'Petersen': neighbours(petersen_edges()), 'bridge': neighbours(bridge)}
+    counts = Counter()
+    for edges in graphs(10):
+        assert len(set(edges)) == len(edges) == 15
+        colours = witness(10, edges)
+        if colours is not None:
+            assert len(colours) == len(edges)
+            assert all(
+                sorted(c for e, c in zip(edges, colours) if v in e) == [0, 1, 2]
+                for v in range(10)
+            )
+            counts['colourable'] += 1
+            continue
+        src = neighbours(edges)
+        for name, model in models.items():
+            if isomorphic(src, model):
+                counts[name] += 1
+                break
+        else:
+            raise AssertionError(edges)
+    assert counts == {'colourable': 131395, 'Petersen': 360, 'bridge': 1350}
+    print('PASS: order ten with fixed neighbours of 0:', dict(counts))
 
 
 if __name__ == "__main__":
     inequalities()
     small_orders()
-    petersen()
+    order_ten()

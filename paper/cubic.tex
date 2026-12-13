@@ -53,7 +53,8 @@ For every such $X$,
  \min\left\{\frac{t+10}{40},\,\frac35\right\}\ \ge\ \frac12.}
 \]
 In particular the gap is at least $11/20$ for $t\ge12$ and $3/5$ for $t\ge14$.
-For the Petersen graph $P$, the witness from \vone\ gives
+Section 3 extends $11/20$ to every $X$ except possibly the Petersen
+graph $P$. For $P$, the witness from \vone\ gives
 \[
   \frac{64}{3}\ \le\ \kp(\G)\ \le\ 22 .
 \]
@@ -141,6 +142,59 @@ labels, fill all missing incidences with higher labels of positive
 remaining degree. At orders $4,6,8$ this gives $1,7,553$ graphs,
 respectively. The script constructs and verifies a proper three-edge-colouring
 for each.
+
+\newpage
+\section{The only remaining case for 11/20}
+
+\begin{thm}
+If $X$ is a finite simple cubic graph without a proper three-edge-colouring
+and $X$ is not isomorphic to the Petersen graph, then
+\[
+  \frac{9t}{4}-\kp(\Lambda(X))\ge\frac{11}{20}.
+\]
+If $X$ has a bridge, the gap is at least $3/5$, and at least $11/10$
+when $t=10$.
+\end{thm}
+
+\paragraph{Cutting a bridge.}
+Let $A$ be one side of a cut consisting of a single edge.
+The degree sum gives $3|A|=2|E(X[A])|+1$, so $|A|$ is odd.
+Consider just the partition triangles indexed by $A$, including the
+line-graph vertex representing the cut edge. A three-colouring of these
+triangles would give each colour $|A|$ occurrences. Every internal edge
+contributes two occurrences of its colour. The unique cut edge can make
+only one colour count odd. This is impossible.
+
+The same applies to the other side. Apply the $3/10$ bound from the
+\prior\ separately to the two subpartitions. Restricting the metric
+preserves the mass inequality by extending masses by zero. The two
+subpartitions share a vertex but no edge, so their deficits add. Each
+side has at least five vertices, since a simple graph on one or three
+vertices cannot have internal degree sum $3|A|-1$. At order ten both
+sides therefore have five vertices. The
+\href{https://github.com/przemeqq/quantum-network/blob/c969d736714e3ede518ce46623ad920d5ef6b033/paper/clique.pdf}{small-partition bound, Section 3},
+gives $11/20$ on each side.
+
+\paragraph{Classification at order ten.}
+By Theorem~\ref{main}, only $t=10$ remains. The enumeration from Section 2,
+again fixing the neighbourhood of vertex 0, gives the following counts.
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Three-edge-colourable & $131\,395$\\
+Two subdivided copies of $K_4$ joined by a bridge & $1\,350$\\
+Petersen graph & $360$\\
+\midrule
+Total & $133\,105$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For every graph the checker verifies a proper colouring or finds a
+bijection preserving every neighbourhood with one of two explicit
+models. The bridge model subdivides one edge in each copy of $K_4$ and
+joins the new vertices. The Petersen model has edges $i(i+1)$,
+$i'(i+2)'$ and $ii'$ with indices modulo five. This proves the theorem.
+The argument leaves open whether the Petersen gap reaches $11/20$.
 
 \smallskip
 \noindent{\small\raggedright
