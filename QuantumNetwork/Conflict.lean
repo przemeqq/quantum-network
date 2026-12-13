@@ -2,7 +2,7 @@ import QuantumNetwork.Matching
 
 /-! A single conflict suffices from seven triangles on. Two disjoint
 conflicts suffice for the interpolated bound in the cubic paper.
-The combinatorial parity argument for general cubic graphs is on paper. -/
+Parity.lean proves the combinatorial condition for general cubic stars. -/
 namespace QuantumNetwork.Labels
 open Slot Classical
 variable {X : Type}
@@ -15,7 +15,7 @@ def TwoConflicts (s : Finset (Frame X)) : Prop :=
     ∃ a ∈ s, ∃ b ∈ s, ∃ u ∈ s, ∃ v ∈ s,
       Clash c a b ∧ Clash c u v ∧ a ≠ u ∧ a ≠ v ∧ b ≠ u ∧ b ≠ v
 
-private theorem clashExists {s : Finset (Frame X)} (hs : TrianglePartition s)
+theorem clashExists {s : Finset (Frame X)} (hs : TrianglePartition s)
     (bad : ¬ThreeColourable s) (c : Frame X → Frame Slot)
     (inj : ∀ a ∈ s, Function.Injective (c a)) :
     ∃ a ∈ s, ∃ b ∈ s, Clash c a b := by

@@ -33,6 +33,7 @@ for n in (7, 10):
     assert (root / 'QuantumNetwork' / f'Core{n}.lean').read_text() == core_lean.module(
         f'core{n}'
     )
+assert (root / 'QuantumNetwork/Bridge.lean').read_text() == core_lean.module('small0')
 for family in margin_lean.FAMILIES:
     for index, _ in enumerate(margin_lean.branches(family), 1):
         name = family.capitalize() + str(index)
@@ -55,6 +56,7 @@ run('node', 'scripts/grouping.cjs')
 # Serialize the large kernel reductions on a clean build.
 run('lake', 'build', 'QuantumNetwork.Core10')
 run('lake', 'build', 'QuantumNetwork.Core7')
+run('lake', 'build', 'QuantumNetwork.Bridge')
 run('lake', 'build')
 audit = run('lake', 'env', 'lean', 'QuantumNetwork.lean', capture=True)
 print(audit)
@@ -90,6 +92,10 @@ for name in [
     'Labels.twoPairBound',
     'Labels.petersen22',
     'boundsV2',
+    'small0',
+    'Labels.deleteStar',
+    'Labels.parity',
+    'Labels.cubicBound',
 ]:
     (line,) = [s for s in audit.splitlines() if f"'QuantumNetwork.{name}'" in s]
     if line.endswith('does not depend on any axioms'):

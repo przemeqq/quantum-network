@@ -1,3 +1,5 @@
+import QuantumNetwork.Parity
+import QuantumNetwork.Bridge
 import QuantumNetwork.Petersen22
 import QuantumNetwork.Conflict
 import QuantumNetwork.Core10
@@ -69,3 +71,7 @@ end QuantumNetwork
 #print axioms QuantumNetwork.Labels.twoPairBound
 #print axioms QuantumNetwork.Labels.petersen22
 #print axioms QuantumNetwork.boundsV2
+#print axioms QuantumNetwork.small0
+#print axioms QuantumNetwork.Labels.deleteStar
+#print axioms QuantumNetwork.Labels.parity
+#print axioms QuantumNetwork.Labels.cubicBound
