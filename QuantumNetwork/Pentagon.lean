@@ -85,33 +85,34 @@ private theorem travel (u v w x y : Frame X) {a b c d e : Bool}
   unfold f around at lower
   linarith only [lower, p, q, r, s]
 
-/-- If the sum of all deficits is small, every two disjoint edges include a
-small edge. At least three of the five edges therefore get the saving below. -/
-private theorem saving {C a b p H : ℝ} (cp : Cheap C (a+b) p)
-    (fa : 19/14*C - 9*a ≤ H) (fb : 19/14*C - 9*b ≤ H) :
-    p + (19/14*C-H)/3 ≤ 4*(a+b) ∨ (19/224*C < a+b ∧ p ≤ 4*(a+b)) := by
-  rcases le_or_gt (a+b) (19/224*C) with h | h
-  · left
-    linarith only [cp.2.1 h, fa, fb]
-  · exact Or.inr ⟨h, cp.1⟩
-
-set_option maxHeartbeats 1500000 in
-private theorem countSavings {C a b c d e p q r s t H : ℝ}
+/- A large transport forces a loss at *every* vertex by cyclic rotation.
+This leaves less budget for any adjacent pair, improving the next estimate. -/
+set_option maxHeartbeats 900000 in
+private theorem pentagonLoss {C a b c d e p q r s t H : ℝ}
     (na : 0 ≤ a) (nb : 0 ≤ b) (nc : 0 ≤ c) (nd : 0 ≤ d) (ne : 0 ≤ e)
     (hp : Cheap C (a+b) p) (hq : Cheap C (b+c) q) (hr : Cheap C (c+d) r)
     (hs : Cheap C (d+e) s) (ht : Cheap C (e+a) t)
     (total : H = p+q+r+s+t)
     (fa : 19/14*C - 9*a ≤ H) (fb : 19/14*C - 9*b ≤ H)
     (fc : 19/14*C - 9*c ≤ H) (fd : 19/14*C - 9*d ≤ H)
-    (fe : 19/14*C - 9*e ≤ H) : 19/112*C ≤ a+b+c+d+e := by
-  have p4 := hp.1
-  have q4 := hq.1
-  rcases saving hp fa fb with P | ⟨P,P'⟩ <;>
-    rcases saving hq fb fc with Q | ⟨Q,Q'⟩ <;>
-    rcases saving hr fc fd with R | ⟨R,R'⟩ <;>
-    rcases saving hs fd fe with S' | ⟨S',S''⟩ <;>
-    rcases saving ht fe fa with T | ⟨T,T'⟩ <;>
-    linarith [hr.1, hs.1, ht.1]
+    (fe : 19/14*C - 9*e ≤ H) : 41/200*C ≤ a+b+c+d+e := by
+  by_contra! small
+  have cap (u k : ℝ) (localCost : ∀ {D h}, Cheap C D h → D ≤ u*C → h ≤ k*D)
+      (ab : a+b ≤ u*C) (bc : b+c ≤ u*C) (cd : c+d ≤ u*C)
+      (de : d+e ≤ u*C) (ea : e+a ≤ u*C) : H ≤ 2*k*(a+b+c+d+e) := by
+    linarith only [total, localCost hp ab, localCost hq bc, localCost hr cd,
+      localCost hs de, localCost ht ea]
+  have h₀ := cap (41/200) (16/5) Cheap.at205
+    (by linarith) (by linarith) (by linarith) (by linarith) (by linarith)
+  have h₁ := cap (19/100) (29/10) Cheap.at190
+    (by linarith) (by linarith) (by linarith) (by linarith) (by linarith)
+  have h₂ := cap (2/11) (14/5) Cheap.atTwoElevenths
+    (by linarith) (by linarith) (by linarith) (by linarith) (by linarith)
+  have h₃ := cap (18/125) (5/2) Cheap.at144
+    (by linarith) (by linarith) (by linarith) (by linarith) (by linarith)
+  have h₄ := cap (1/8) (12/5) Cheap.at125
+    (by linarith) (by linarith) (by linarith) (by linarith) (by linarith)
+  linarith only [small, h₄, fa, fb, fc, fd, fe, na, nb, nc, nd, ne]
 
 theorem pentagon {u v w x y : Frame X} {a b c d e : Bool}
     (hp : Cheap g.C (g.loss u + g.loss v) (g.cost u v (step a)))
@@ -120,7 +121,7 @@ theorem pentagon {u v w x y : Frame X} {a b c d e : Bool}
     (hs : Cheap g.C (g.loss x + g.loss y) (g.cost x y (step d)))
     (ht : Cheap g.C (g.loss y + g.loss u) (g.cost y u (step e)))
     (hb : bad a b c d e = true) :
-    19/112*g.C ≤ g.loss u + g.loss v + g.loss w + g.loss x + g.loss y := by
+    41/200*g.C ≤ g.loss u + g.loss v + g.loss w + g.loss x + g.loss y := by
   have na (z : Frame X) : 0 ≤ g.loss z := g.nonneg _ _ _
   have f1 := g.travel u v w x y hb
   rw [rotate] at hb
@@ -131,7 +132,7 @@ theorem pentagon {u v w x y : Frame X} {a b c d e : Bool}
   have f4 := g.travel x y u v w hb
   rw [rotate] at hb
   have f5 := g.travel y u v w x hb
-  refine countSavings (na u) (na v) (na w) (na x) (na y) hp hq hr hs ht rfl f1 ?_ ?_ ?_ ?_
+  refine pentagonLoss (na u) (na v) (na w) (na x) (na y) hp hq hr hs ht rfl f1 ?_ ?_ ?_ ?_
   · linarith only [f2]
   · linarith only [f3]
   · linarith only [f4]

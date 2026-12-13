@@ -1,5 +1,22 @@
 # Ptolemaic bounds for graphs with a triangle decomposition
 
+## Research branch · Sharper bounds
+
+[Read the five-page draft](paper/sharpened.pdf) · [LaTeX source](paper/sharpened.tex) · [Check the rational estimates](scripts/sharpened.py)
+
+This branch extends [v1.0](https://github.com/przemeqq/quantum-network/tree/v1.0). The archived papers below retain their original statements. The new results apply to the normalized geometric problem.
+
+| Quantity | v1.0 | Research branch | Lean result |
+| --- | --- | --- | --- |
+| Best universal gap $c_*$ for non-three-colourable graphs with a triangle partition | $[5/32,7/6]$ | $[2/11,11/20]$ | [improvedUniformBound](QuantumNetwork/Gap.lean) and [Example.ceiling](QuantumNetwork/Seven.lean) |
+| Petersen line graph $\kappa_{\mathrm P}(\Lambda(P))$ | $[64/3,1241/56]$ | $[64/3,2209/100]$ | [improvedBounds](QuantumNetwork.lean) |
+
+The guaranteed uniform gap increases by **16.36%**. The seven-vertex partition contains a $K_4$ and admits a rational pseudometric of score $169/20$. Together the bounds narrow the interval for $c_*$ by **63.56%**. The Petersen interval narrows by **8.55%**. The exact optima remain undetermined here.
+
+The new proof uses Ptolemy on two quadruples through the common vertex, then varies the mass at that vertex. A nonidentity return forces a deficit at every triangle on a cycle. This leaves less of the total deficit available to any adjacent pair, which improves the matching cost. Run `python3 scripts/verify.py` to reproduce the Lean audit and independent checks. An OpenAI model developed and formalized these extensions and wrote the draft.
+
+## Archived preprints · v1.0
+
 [Uniform gap (PDF)](paper/uniform.pdf) · [Petersen line graph (PDF)](paper/petersen.pdf) · [Lean theorems](QuantumNetwork.lean) · [Opis po polsku](OMOWIENIE.md)
 
 **Przemysław Lepiarz · [Preprints v1.0](https://github.com/przemeqq/quantum-network/tree/v1.0) · 13 December 2026**
@@ -8,7 +25,7 @@
 
 Lepiarz, P. (2026). *Ptolemaic bounds for graphs with a triangle decomposition* (Version 1.0). [Zenodo](https://zenodo.org/records/25150237). <https://doi.org/10.5281/zenodo.25150237>
 
-## A uniform gap of 5/32
+### A uniform gap of 5/32 in v1.0
 
 [*A uniform Ptolemaic gap for graphs with a triangle decomposition*](paper/uniform.pdf) was submitted to Hexagon on 13 December 2026 as `hexagon:2612.01641`.
 
@@ -41,7 +58,7 @@ The upper bound uses one graph with $t=10$. The related problem in [Tomar v4, §
 
 [Uniform proof in LaTeX](paper/uniform.tex) · [Colouring argument in Lean](QuantumNetwork/Uniform.lean) · [Seven-vertex example](QuantumNetwork/Example.lean)
 
-## A stronger bound for the Petersen line graph
+### Petersen line graph in v1.0
 
 The line graph of Petersen has fifteen vertices and thirty links. For its normalized Ptolemaic edge-sum problem we prove
 
@@ -103,18 +120,18 @@ For additional checks, install Python 3.10+ and Node.js 18+. Neither requires th
 python3 scripts/verify.py
 ```
 
-This checks generated sources against the committed versions, reconstructs Petersen independently as KG(5,2), compares all 30 links, evaluates all 32,768 transports, enumerates 4,782,969 three-block assignments with the first colour fixed, checks all cuts up to complementation, builds the Lean project and audits theorem dependencies. The Lean build itself needs none of these scripts.
+This checks the five local estimates, both cycle estimates and the seven-vertex witness with exact arithmetic, checks generated sources against the committed versions, reconstructs Petersen independently as KG(5,2), compares all 30 links, evaluates all 32,768 transports, enumerates 4,782,969 three-block assignments with the first colour fixed, checks all cuts up to complementation, builds the Lean project and audits theorem dependencies. The Lean build itself needs none of these scripts.
 
 To regenerate the two repetitive modules run `python3 scripts/generate.py`. The generator cannot grant a theorem to Lean. The core objective is independently identified with the line graph in [Graph.lean](QuantumNetwork/Graph.lean).
 
-To typeset the preprints with TeX Live, run `cd paper` and then `pdflatex uniform.tex` and `pdflatex petersen.tex` twice each, or until references stabilize.
+To build the research note, run `pdflatex sharpened.tex` in `paper` until references stabilize. To typeset the preprints with TeX Live, run `cd paper` and then `pdflatex uniform.tex` and `pdflatex petersen.tex` twice each, or until references stabilize.
 
 ## Proof map
 
 | File | Main content |
 | --- | --- |
 | [Geometry](QuantumNetwork/Geometry.lean) | Five-point tests at arbitrary scale, side bounds and matching inequalities |
-| [Pentagon](QuantumNetwork/Pentagon.lean) | Transport on three slots, nonidentity returns and the 19/112 loss |
+| [Pentagon](QuantumNetwork/Pentagon.lean) | Transport on three slots, nonidentity returns and the 41/200 loss |
 | [Obstruction](QuantumNetwork/Obstruction.lean) | Kernel proof of the Boolean obstruction for six complementary pairs |
 | [Petersen](QuantumNetwork/Petersen.lean) | Applying the local choices to the explicit thirty-term score |
 | [Graph](QuantumNetwork/Graph.lean) | Incidence in the generalized Petersen graph G(5,2) |
@@ -123,6 +140,7 @@ To typeset the preprints with TeX Live, run `cd paper` and then `pdflatex unifor
 | [Uniform](QuantumNetwork/Uniform.lean) | Extending a consistent colouring and handling disconnected components |
 | [Gap](QuantumNetwork/Gap.lean) | Supremum bound for graphs presented by triangle partitions |
 | [Example](QuantumNetwork/Example.lean) | The seven-vertex graph in §3 of the uniform paper, including its non-colourability and the bound 283/32 |
+| [Seven](QuantumNetwork/Seven.lean) | Seven-vertex witness of score 169/20 and the ceiling 11/20 |
 | [Witness](QuantumNetwork/Witness.lean) | Three-class metric, sum-of-squares certificate and exact witness value |
 | [QuantumNetwork](QuantumNetwork.lean) | Supremum bounds and axiom reports |
 

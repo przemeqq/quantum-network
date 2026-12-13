@@ -71,8 +71,8 @@ noncomputable def Admissible.space {d : X → X → ℝ} (h : Admissible d) : Sp
 
 end
 
-theorem upper {d : Dist} (h : Admissible d) : score d id ≤ 1241/56 := by
-  have H : score d id ≤ 1241/56 * 1 := petersen h.space id
+theorem upper {d : Dist} (h : Admissible d) : score d id ≤ 2209/100 := by
+  have H : score d id ≤ 2209/100 * 1 := petersen h.space id
   simpa using H
 
 end QuantumNetwork

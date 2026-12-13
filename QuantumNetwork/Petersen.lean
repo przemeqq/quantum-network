@@ -19,7 +19,7 @@ noncomputable def score {X : Type} (d : X → X → ℝ) (f : Fin 15 → X) : �
 set_option maxHeartbeats 3000000 in
 set_option maxRecDepth 8192 in
 theorem petersen {X : Type} (g : Space X) (f : Fin 15 → X) :
-    score g.d f ≤ 1241/56 * g.C := by
+    score g.d f ≤ 2209/100 * g.C := by
   obtain ⟨b0, h0⟩ := g.chooseLink (f 0) (f 2) (f 12) (f 3) (f 5)
   obtain ⟨b1, h1⟩ := g.chooseLink (f 1) (f 2) (f 10) (f 7) (f 8)
   obtain ⟨b2, h2⟩ := g.chooseLink (f 2) (f 0) (f 12) (f 1) (f 10)

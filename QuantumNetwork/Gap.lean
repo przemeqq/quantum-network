@@ -20,8 +20,8 @@ private theorem zeroFeasible : Admissible (fun (_ _ : X) => (0 : ℝ)) where
   pt := by intros; simp
   mass := by intro w _; simpa [form] using sq_nonneg (∑ i, w i)
 
-theorem uniformBound (s : Finset (Frame X)) (hs : TrianglePartition s)
-    (bad : ¬ThreeColourable s) : partitionKappa s ≤ 9*(s.card:ℝ)/4 - 5/32 := by
+theorem improvedUniformBound (s : Finset (Frame X)) (hs : TrianglePartition s)
+    (bad : ¬ThreeColourable s) : partitionKappa s ≤ 9*(s.card:ℝ)/4 - 2/11 := by
   apply csSup_le
   · exact ⟨_, _, zeroFeasible, rfl⟩
   rintro _ ⟨d, h, rfl⟩
@@ -30,6 +30,10 @@ theorem uniformBound (s : Finset (Frame X)) (hs : TrianglePartition s)
     nsmul_eq_mul, Admissible.space] at H
   unfold partitionScore
   linarith only [H]
+
+theorem uniformBound (s : Finset (Frame X)) (hs : TrianglePartition s)
+    (bad : ¬ThreeColourable s) : partitionKappa s ≤ 9*(s.card:ℝ)/4 - 5/32 := by
+  linarith only [improvedUniformBound s hs bad]
 
 /-- The earlier constant and the exact comparison with the cited uniform baseline. -/
 theorem uniformEighth (s : Finset (Frame X)) (hs : TrianglePartition s)

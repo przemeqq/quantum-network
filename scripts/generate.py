@@ -91,7 +91,7 @@ noncomputable def score {X : Type} (d : X → X → ℝ) (f : Fin 15 → X) : �
 set_option maxHeartbeats 3000000 in
 set_option maxRecDepth 8192 in
 theorem petersen {X : Type} (g : Space X) (f : Fin 15 → X) :
-    score g.d f ≤ 1241/56 * g.C := by''')
+    score g.d f ≤ 2209/100 * g.C := by''')
     for i, (u, v) in enumerate(EDGES):
         labs = ' '.join(f'(f {j})' for j in [i] + others(u, i) + others(v, i))
         out.append(f'  obtain ⟨b{i}, h{i}⟩ := g.chooseLink {labs}')

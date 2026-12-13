@@ -18,6 +18,7 @@ if not __debug__:
 for name, text in [('Petersen', generate.petersen()), ('Obstruction', generate.obstruction())]:
     assert (root / 'QuantumNetwork' / f'{name}.lean').read_text() == text, name
 run(sys.executable, 'scripts/check.py')
+run(sys.executable, 'scripts/sharpened.py')
 run('node', 'scripts/grouping.cjs')
 run('lake', 'build')
 audit = run('lake', 'env', 'lean', 'QuantumNetwork.lean', capture=True)
@@ -25,7 +26,9 @@ print(audit)
 allowed = {'propext', 'Classical.choice', 'Quot.sound'}
 for name in ['obstruction', 'lineGraph', 'score_eq_sum', 'petersen', 'bounds', 'originalBound',
              'Space.colourOfSmall', 'Space.uniformGap', 'uniformBound', 'uniformEighth',
-             'strongGapFactor', 'gapFactor', 'Example.bound']:
+             'strongGapFactor', 'gapFactor', 'Example.bound',
+             'improvedUniformBound', 'improvedBounds', 'Example.sevenFeasible',
+             'Example.sevenScore', 'Example.sevenLower', 'Example.ceiling']:
     line, = [s for s in audit.splitlines() if f"'QuantumNetwork.{name}'" in s]
     if line.endswith('does not depend on any axioms'):
         continue

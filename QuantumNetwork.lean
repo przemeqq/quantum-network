@@ -1,3 +1,4 @@
+import QuantumNetwork.Seven
 import QuantumNetwork.Example
 import QuantumNetwork.Gap
 import QuantumNetwork.Witness
@@ -11,12 +12,15 @@ namespace QuantumNetwork
 def values : Set ℝ := {s | ∃ d : Dist, Admissible d ∧ score d id = s}
 noncomputable def kappaP : ℝ := sSup values
 
-theorem bounds : 64/3 ≤ kappaP ∧ kappaP ≤ 1241/56 := by
+theorem improvedBounds : 64/3 ≤ kappaP ∧ kappaP ≤ 2209/100 := by
   have lower : (64:ℝ)/3 ∈ values := ⟨witness, feasible, witnessScore⟩
-  have cap : ∀ s ∈ values, s ≤ 1241/56 := by
+  have cap : ∀ s ∈ values, s ≤ 2209/100 := by
     rintro _ ⟨d, h, rfl⟩
     exact upper h
   exact ⟨le_csSup ⟨_, cap⟩ lower, csSup_le ⟨_, lower⟩ cap⟩
+
+theorem bounds : 64/3 ≤ kappaP ∧ kappaP ≤ 1241/56 :=
+  ⟨improvedBounds.1, by linarith only [improvedBounds.2]⟩
 
 theorem originalBound : kappaP ≤ 355/16 := by
   linarith only [bounds.2]
@@ -36,3 +40,9 @@ end QuantumNetwork
 #print axioms QuantumNetwork.strongGapFactor
 #print axioms QuantumNetwork.gapFactor
 #print axioms QuantumNetwork.Example.bound
+#print axioms QuantumNetwork.improvedUniformBound
+#print axioms QuantumNetwork.improvedBounds
+#print axioms QuantumNetwork.Example.sevenFeasible
+#print axioms QuantumNetwork.Example.sevenScore
+#print axioms QuantumNetwork.Example.sevenLower
+#print axioms QuantumNetwork.Example.ceiling

@@ -40,22 +40,55 @@ private theorem shared {s : Finset (Frame X)} (hs : TrianglePartition s)
 namespace Space
 variable (g : Space X)
 
+/-- A common coefficient for all distinct pairs in a set. -/
+private def Fits (s : Finset (Frame X)) (k : ℝ) : Prop :=
+  ∀ a ∈ s, ∀ b ∈ s, a ≠ b → ∀ {h}, Cheap g.C (g.loss a + g.loss b) h →
+    h ≤ k*(g.loss a + g.loss b)
+
+/-- Keep the same labelling for all valid transport coefficients. -/
 private def Good (s : Finset (Frame X)) : Prop :=
   ∃ f : Frame X → Frame X,
     (∀ x ∈ s, ∃ p : Equiv.Perm Slot, f x = x ∘ p) ∧
     ∀ x ∈ s, ∀ y ∈ s, Agree (f x) (f y) ∧
-      g.dist3 (f x) (f y) ≤ 6*(∑ q ∈ s, g.loss q) - 3*g.loss x - 3*g.loss y
+      ∀ k : ℝ, 0 ≤ k → g.Fits s k →
+        g.dist3 (f x) (f y) ≤ 2*k*(∑ q ∈ s, g.loss q) - k*g.loss x - k*g.loss y
 
 private theorem monoLoss {s t : Finset (Frame X)} (h : s ⊆ t) :
     ∑ q ∈ s, g.loss q ≤ ∑ q ∈ t, g.loss q :=
   Finset.sum_le_sum_of_subset_of_nonneg h (fun _ _ _ => g.nonneg _ _ _)
 
+/-- A pair misses at least one of the three triangles at a conflict. -/
+private theorem spare {s : Finset (Frame X)} {x y z a b : Frame X}
+    (hx : x ∈ s) (hy : y ∈ s) (hz : z ∈ s) (xy : x ≠ y) (xz : x ≠ z) (yz : y ≠ z)
+    (ha : a ∈ s) (hb : b ∈ s) (ab : a ≠ b) {m : ℝ}
+    (mx : m ≤ g.loss x) (my : m ≤ g.loss y) (mz : m ≤ g.loss z) :
+    g.loss a + g.loss b + m ≤ ∑ q ∈ s, g.loss q := by
+  have third {w : Frame X} (hw : w ∈ s) (mw : m ≤ g.loss w) (h : w ∉ ({a,b} : Finset _)) :
+      g.loss a + g.loss b + m ≤ ∑ q ∈ s, g.loss q := by
+    have sub : insert w ({a,b} : Finset _) ⊆ s :=
+      Finset.insert_subset hw (Finset.insert_subset ha (Finset.singleton_subset_iff.mpr hb))
+    have L := g.monoLoss sub
+    rw [Finset.sum_insert h, Finset.sum_insert (by simpa using ab), Finset.sum_singleton] at L
+    linarith only [L, mw]
+  by_cases ax : x ∈ ({a,b} : Finset _)
+  · by_cases ay : y ∈ ({a,b} : Finset _)
+    · apply third hz mz
+      intro az
+      simp only [Finset.mem_insert, Finset.mem_singleton] at ax ay az
+      rcases ax with rfl | rfl <;> rcases ay with rfl | rfl <;>
+        rcases az with rfl | rfl <;> contradiction
+    · exact third hy my ay
+  · exact third hx mx ax
+
 /-- If two alignments of z disagree, the broken path z → x → y → z
 gives a nonidentity permutation. Rotate this path to each of its three
 starting points. The middle segment may stand for many old triangles. -/
 private theorem uniqueOrder (x y z : Frame X) (p r : Equiv.Perm Slot)
-    {D : ℝ} (hd : g.loss z + g.loss x + g.loss y ≤ D) (small : D < 5/32*g.C)
-    (low : g.dist3 (z ∘ p) x + g.dist3 x y + g.dist3 y (z ∘ r) ≤ 6*D) : p = r := by
+    {D : ℝ} (hd : g.loss z + g.loss x + g.loss y ≤ D) (small : D < 2/11*g.C)
+    {m : ℝ} (nm : 0 ≤ m) (minLoss : m = g.loss z ∨ m = g.loss x ∨ m = g.loss y)
+    (low : ∀ k : ℝ, 0 ≤ k →
+      (∀ {P h}, Cheap g.C P h → P+m ≤ D → h ≤ k*P) →
+      g.dist3 (z ∘ p) x + g.dist3 x y + g.dist3 y (z ∘ r) ≤ 2*k*D) : p = r := by
   by_contra hn
   let a := r.trans p.symm
   have ha : a ≠ Equiv.refl _ := by
@@ -82,21 +115,40 @@ private theorem uniqueOrder (x y z : Frame X) (p r : Equiv.Perm Slot)
   have ly := loop y (w ∘ a) (x ∘ a) (y ∘ a)
   rw [wx] at lx
   rw [wx, xy] at ly
-  change g.dist3 w x + g.dist3 x y + g.dist3 y (w ∘ a) ≤ 6*D at low
-  linarith only [hw, hx, hy, lw, lx, ly, hd, small, low]
+  let H := g.dist3 w x + g.dist3 x y + g.dist3 y (w ∘ a)
+  have lower : 5/4*g.C - 6*m ≤ H := by
+    unfold H
+    rcases minLoss with h | h | h
+    · linarith only [hw, lw, h]
+    · linarith only [hx, lx, h]
+    · linarith only [hy, ly, h]
+  -- Each upper bound on the loop raises the minimum loss m, which
+  -- reduces the available loss P on every pair, even on the old path.
+  have h₀ : H ≤ 2*(14/5)*D := low (14/5) (by norm_num)
+    (fun cert rem => cert.atTwoElevenths (by linarith only [rem, nm, small]))
+  have h₁ : H ≤ 2*(5/2)*D := low (5/2) (by norm_num)
+    (fun cert rem => cert.at144 (by linarith only [rem, lower, h₀, small, nm]))
+  have h₂ : H ≤ 2*(12/5)*D := low (12/5) (by norm_num)
+    (fun cert rem => cert.at125 (by linarith only [rem, lower, h₁, small, nm]))
+  unfold H at h₂
+  have nx : 0 ≤ g.loss x := g.nonneg _ _ _
+  have ny : 0 ≤ g.loss y := g.nonneg _ _ _
+  have nz : 0 ≤ g.loss z := g.nonneg _ _ _
+  linarith only [hw, hx, hy, lw, lx, ly, hd, small, h₂, nx, ny, nz]
 
 private theorem singleGood {x : Frame X} (h : Function.Injective x) : g.Good {x} := by
   refine ⟨id, fun _ _ => ⟨Equiv.refl _, rfl⟩, ?_⟩
   simp only [Finset.mem_singleton, Finset.sum_singleton, id_eq]
   rintro _ rfl _ rfl
   refine ⟨fun _ _ e => h e, ?_⟩
+  intro k _ _
   rw [g.self3]
   linarith
 
 /-- Extend across one common vertex. At any other contact, compare the
 two candidate orders on z using the cost of the old pair x,y. -/
 private theorem extend {t s : Finset (Frame X)} (ht : TrianglePartition t)
-    (small : ∑ q ∈ t, g.loss q < 5/32*g.C) (sub : s ⊆ t) (good : g.Good s)
+    (small : ∑ q ∈ t, g.loss q < 2/11*g.C) (sub : s ⊆ t) (good : g.Good s)
     {x z : Frame X} (hx : x ∈ s) (hz : z ∈ t) (out : z ∉ s)
     {i j : Slot} (edge : x i = z j) : g.Good (insert z s) := by
   obtain ⟨f, order, pairs⟩ := good
@@ -110,12 +162,12 @@ private theorem extend {t s : Finset (Frame X)} (ht : TrianglePartition t)
   have ne (y : Frame X) (hy : y ∈ s) : y ≠ z := by rintro rfl; contradiction
   let D := ∑ q ∈ insert z s, g.loss q
   have sumD : D = g.loss z + ∑ q ∈ s, g.loss q := Finset.sum_insert out
-  have dt : D < 5/32*g.C := lt_of_le_of_lt (g.monoLoss (Finset.insert_subset hz sub)) small
-  have localBudget (y : Frame X) (hy : y ∈ s) : g.loss y + g.loss z ≤ 5/32*g.C := by
-    have single := g.monoLoss (Finset.singleton_subset_iff.mpr hy)
-    rw [Finset.sum_singleton] at single
-    linarith only [dt, sumD, single]
-  specialize cp (localBudget x hx)
+  have dt : D < 2/11*g.C := lt_of_le_of_lt (g.monoLoss (Finset.insert_subset hz sub)) small
+  have restrict {k : ℝ} (cap : g.Fits (insert z s) k) : g.Fits s k :=
+    fun u hu v hv => cap u (Finset.mem_insert_of_mem hu) v (Finset.mem_insert_of_mem hv)
+  have here {k : ℝ} (cap : g.Fits (insert z s) k) (u : Frame X) (hu : u ∈ s)
+      {v : ℝ} (p : Cheap g.C (g.loss u + g.loss z) v) : v ≤ k*(g.loss u + g.loss z) :=
+    cap u (Finset.mem_insert_of_mem hu) z (Finset.mem_insert_self _ _) (ne u hu) p
   have compat (y : Frame X) (hy : y ∈ s) : Agree (f y) (z ∘ p) := by
     by_cases h : x = y
     · subst y
@@ -124,7 +176,6 @@ private theorem extend {t s : Finset (Frame X)} (ht : TrianglePartition t)
     intro k l e
     obtain ⟨r, hr, cr⟩ := g.align (f y) z k (p l) e
     rw [norm y hy] at cr
-    specialize cr (localBudget y hy)
     have budget : g.loss z + g.loss (f x) + g.loss (f y) ≤ D := by
       have sub2 : ({x,y} : Finset (Frame X)) ⊆ s := by
         exact Finset.insert_subset hx (Finset.singleton_subset_iff.mpr hy)
@@ -132,16 +183,35 @@ private theorem extend {t s : Finset (Frame X)} (ht : TrianglePartition t)
       rw [Finset.sum_insert (by simpa using h), Finset.sum_singleton] at bound
       rw [sumD, norm x hx, norm y hy, add_assoc]
       exact add_le_add_left bound _
-    have same := g.uniqueOrder (f x) (f y) z p r budget dt (by
+    let m := min (g.loss z) (min (g.loss x) (g.loss y))
+    have nm : 0 ≤ m := le_min (g.nonneg _ _ _) (le_min (g.nonneg _ _ _) (g.nonneg _ _ _))
+    have mz : m ≤ g.loss z := min_le_left _ _
+    have mx : m ≤ g.loss x := le_trans (min_le_right _ _) (min_le_left _ _)
+    have my : m ≤ g.loss y := le_trans (min_le_right _ _) (min_le_right _ _)
+    have minLoss : m = g.loss z ∨ m = g.loss (f x) ∨ m = g.loss (f y) := by
+      rw [norm x hx, norm y hy]
+      rcases min_choice (g.loss z) (min (g.loss x) (g.loss y)) with l | l
+      · exact Or.inl l
+      · right
+        change m = min (g.loss x) (g.loss y) at l
+        rw [l]
+        exact min_choice _ _
+    have same := g.uniqueOrder (f x) (f y) z p r budget dt nm minLoss (by
+      intro coeff nk cost
+      have cap : g.Fits (insert z s) coeff := by
+        intro u hu v hv uv val cert
+        exact cost cert (g.spare (Finset.mem_insert_of_mem hx) (Finset.mem_insert_of_mem hy)
+          (Finset.mem_insert_self _ _) h (ne x hx) (ne y hy) hu hv uv mx my mz)
       rw [g.sym3 (z ∘ p), sumD]
-      linarith only [cp, cr, (pairs x hx y hy).2])
+      linarith only [here cap x hx cp, here cap y hy cr, (pairs x hx y hy).2 coeff nk (restrict cap)])
     rw [← same] at hr
     exact p.injective hr
-  have cross (y : Frame X) (hy : y ∈ s) :
-      g.dist3 (f y) (z ∘ p) ≤ 6*D - 3*g.loss y - 3*g.loss z := by
-    have h := g.tri3 (f y) (f x) (z ∘ p)
-    have h0 : 0 ≤ g.loss z := g.nonneg _ _ _
-    linarith only [sumD, cp, h, h0, (pairs y hy x hx).2]
+  have cross (y : Frame X) (hy : y ∈ s) (k : ℝ) (nk : 0 ≤ k)
+      (cap : g.Fits (insert z s) k) :
+      g.dist3 (f y) (z ∘ p) ≤ 2*k*D - k*g.loss y - k*g.loss z := by
+    rw [sumD]
+    linarith only [here cap x hx cp, g.tri3 (f y) (f x) (z ∘ p),
+      (pairs y hy x hx).2 k nk (restrict cap)]
   let F := fun q => if q = z then z ∘ p else f q
   have old (y : Frame X) (hy : y ∈ s) : F y = f y := if_neg (ne y hy)
   have new : F z = z ∘ p := if_pos rfl
@@ -152,22 +222,30 @@ private theorem extend {t s : Finset (Frame X)} (ht : TrianglePartition t)
     · rw [old y hy]
       exact order y hy
   intro u hu v hv
-  change Agree (F u) (F v) ∧ g.dist3 (F u) (F v) ≤ 6*D - 3*g.loss u - 3*g.loss v
+  change Agree (F u) (F v) ∧ ∀ k : ℝ, 0 ≤ k → g.Fits (insert z s) k →
+    g.dist3 (F u) (F v) ≤ 2*k*D - k*g.loss u - k*g.loss v
   rcases Finset.mem_insert.mp hu with eqU | hu <;> rcases Finset.mem_insert.mp hv with eqV | hv
   · subst u; subst v
     rw [new, g.self3]
     refine ⟨agreesSelf (ht.inj z hz) p, ?_⟩
     have sn : 0 ≤ ∑ q ∈ s, g.loss q := Finset.sum_nonneg fun _ _ => g.nonneg _ _ _
-    linarith only [sumD, sn]
+    intro k nk _
+    rw [sumD]
+    linarith only [mul_nonneg nk sn]
   · subst u
     rw [new, old v hv, g.sym3]
-    exact ⟨fun k l e => (compat v hv l k e.symm).symm, by linarith only [cross v hv]⟩
+    exact ⟨fun k l e => (compat v hv l k e.symm).symm, by
+      intro k nk cap
+      linarith only [cross v hv k nk cap]⟩
   · subst v
     rw [new, old u hu]
     exact ⟨compat u hu, cross u hu⟩
   · rw [old u hu, old v hv]
     have h0 : 0 ≤ g.loss z := g.nonneg _ _ _
-    exact ⟨(pairs u hu v hv).1, by linarith only [(pairs u hu v hv).2, h0, sumD]⟩
+    refine ⟨(pairs u hu v hv).1, ?_⟩
+    intro k nk cap
+    rw [sumD]
+    linarith only [(pairs u hu v hv).2 k nk (restrict cap), mul_nonneg nk h0]
 
 private theorem colourGood {s : Finset (Frame X)} (h : g.Good s) : ThreeColourable s := by
   obtain ⟨f, order, pairs⟩ := h
@@ -188,7 +266,7 @@ private theorem colourGood {s : Finset (Frame X)} (h : g.Good s) : ThreeColourab
 /-- Grow a maximal consistently labelled component. Any remaining
 triangle must be vertex-disjoint from it, so colours can be combined. -/
 theorem colourOfSmall (s : Finset (Frame X)) (hs : TrianglePartition s)
-    (small : ∑ q ∈ s, g.loss q < 5/32*g.C) : ThreeColourable s := by
+    (small : ∑ q ∈ s, g.loss q < 2/11*g.C) : ThreeColourable s := by
   induction s using Finset.strongInductionOn with
   | _ s ih =>
     by_cases h : s.Nonempty
@@ -228,7 +306,7 @@ theorem colourOfSmall (s : Finset (Frame X)) (hs : TrianglePartition s)
     · exact ⟨fun _ => I, fun q hq => (h ⟨q, hq⟩).elim⟩
 
 theorem uniformGap (s : Finset (Frame X)) (hs : TrianglePartition s)
-    (bad : ¬ThreeColourable s) : 5/32*g.C ≤ ∑ q ∈ s, g.loss q :=
+    (bad : ¬ThreeColourable s) : 2/11*g.C ≤ ∑ q ∈ s, g.loss q :=
   le_of_not_gt (fun h => bad (g.colourOfSmall s hs h))
 
 end Space
