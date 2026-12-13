@@ -24,7 +24,6 @@
 \renewcommand{\headrulewidth}{0.25pt}
 \newtheorem{thm}{Theorem}
 \newtheorem{lem}[thm]{Lemma}
-\newtheorem{prop}[thm]{Proposition}
 \newtheorem{cor}[thm]{Corollary}
 \newcommand{\kp}{\kappa_{\mathrm P}}
 \newcommand{\G}{\Lambda(P)}
@@ -49,12 +48,13 @@ The code is licensed under \href{https://www.apache.org/licenses/LICENSE-2.0}{Ap
 \vspace{6pt}
 {\large\fontencoding{T1}\selectfont\paperauthor\par}
 \vspace{4pt}
-{\small Preprint \enspace$\cdot$\enspace 13 December 2026}
+{\small Preprint v1.0 \enspace$\cdot$\enspace 13 December 2026}
 \end{center}
 \begin{abstract}
 We bound the normalized Ptolemaic edge sum of the line graph of the Petersen
 graph between $64/3$ and $1241/56$. The upper bound improves Tomar's estimate
-$45/2-1/20000$ and the bound $45/2-5/32$ from the uniform gap theorem. We match the vertices of incident triangles
+$45/2-1/20000$ and the uniform bound $715/32$. Relative to the latter,
+the interval narrows by $18.1\%$. We match the vertices of incident triangles
 and charge a nonidentity permutation around a pentagon to the deficits of its
 five triangles. Every choice of matches has two vertex-disjoint such pentagons
 in the underlying Petersen graph. A Lean~4 proof verifies both geometric
@@ -126,11 +126,10 @@ For the line graph of the Petersen graph,
        = \frac{45}{2}-\frac{19}{56}.}
 \]
 \end{thm}
-\noindent Tomar's gap $1/(200t^2)$ gives $1/20000$ for $t=10$,
-also explicit on p.~43 of \cite{tomar}. The upper endpoint falls by
-$1.51\%$ to $22.160714\ldots$, and with $64/3$ fixed the interval narrows
-by $29.08\%$ to width $139/168$. The exact optimum remains open here.
-Bronder \cite{bronder} treats $P$ itself.
+\noindent With $64/3$ fixed, the interval is $18.1\%$ narrower than
+the one from the uniform theorem \cite[Theorem~1]{uniform} and $29.08\%$
+narrower than the one from \cite[p.~43]{tomar}. The exact optimum
+remains open here. Bronder \cite{bronder} treats $P$ itself.
 
 \section{Transport between two triangles}
 For a triangle $Q$ write $s_Q$ for its perimeter and $\delta_Q=9/4-s_Q$ for
@@ -261,7 +260,7 @@ sets of triangles. Their deficits sum to at least $2(19/112)=19/56$.
 Subtracting this from $10(9/4)$ proves the upper bound in Theorem~\ref{main}.
 
 \Needspace{17\baselineskip}
-\section{Lower witness and a general consequence}
+\section{Lower witness and the uniform bound}
 Read \lab{012221120200100} as the class labels of vertices $0,\ldots,14$ in order.
 The numbers of links between classes $(01,02,12)$ are $(8,12,8)$. Two further links lie within classes.
 Give the three classes mutual distances
@@ -282,21 +281,15 @@ This witness has edge sum $16(2/3)+12(8/9)=64/3$, proving the lower
 bound in Theorem~\ref{main}. The value $64/3$ already appears as the
 three-block bound in \cite[Proposition 8.22]{tomar}.
 
-\subsection*{Relation to the uniform bound}
-The following weaker estimate records the first version of the argument.
-
-\begin{prop}\label{general}
-If the edges of a finite simple graph $G$ partition into $t$ triangles and
-$G$ has no proper three-colouring, then $\kp(G)\le9t/4-1/8$.
-\end{prop}
-\begin{proof}
-The companion paper \cite[Theorem~1]{uniform} gives $5/32>1/8$.
-The \href{https://github.com/przemeqq/quantum-network/blob/2c686b272331cb1ab305bff98df5694bcd5cd6cc/paper/petersen.pdf\#page=4}{original proof}
-uses only the first matching estimate of Lemma~\ref{match}.
-\end{proof}
-\noindent For $\G$ the uniform theorem gives $45/2-5/32=715/32$.
-Theorem~\ref{main} improves this to $1241/56$ by exploiting two disjoint
-pentagons and the second estimate of Lemma~\ref{match}.
+\paragraph{Remark on the uniform gap.}
+For a graph whose edges partition into $t$ triangles and which admits
+no proper three-colouring, the original transport argument gave
+$\kp(G)\le9t/4-1/8$ using $h\le4\Delta$ from Lemma~\ref{match}.
+A second mass test in the companion paper \cite[Theorem~1]{uniform}
+improves the gap to $5/32$. Since $P$ has no three-edge-colouring
+\cite[p.~38]{tomar}, $\G$ has no proper three-colouring. The uniform
+theorem therefore gives $45/2-5/32=715/32$. The two disjoint pentagons
+and the second estimate of Lemma~\ref{match} give $1241/56$ instead.
 
 \section{Tensor consequences and their assumptions}
 For fifteen laboratories indexed by $V(\G)$, let $T$ contain one Bell pair
@@ -320,6 +313,7 @@ asymptotic cost
 This rate leaves both the probability of success and the cost of repetitions
 uncontrolled. It gives no deterministic or vanishing-error LOCC protocol.
 
+\Needspace{12\baselineskip}
 \paragraph{Unconditional comparison.}
 Each star triangle contributes at most two edges to a cut.
 The bit string \lab{000001001011101} attains two in each, so the maximum
@@ -342,14 +336,17 @@ Under (H1), (H5), (H6) and (H14) of \cite{tomar} we obtain
 $\tau(\G)\le1241/56$. Separately, (H13) implies $\tau(\G)\ge64/3$.
 \end{cor}
 \begin{proof}
-By \cite[equation (18) and Proposition 8.4]{tomar}, the exponent is
-bounded above by the supremum for configurations in CAT(0) spaces.
-The price calculus, geodesic extension and curvature inputs (H1), (H5),
-(H6) come from \cite[\S2.2, Corollary 3.4, Theorem 4.3]{geometry}.
-These configurations satisfy
-\eqref{eq:pt} by \cite[Proposition~3.1]{bfw}. Zhou's mass bound (H14) supplies \eqref{eq:mass} for the
-spectral prices \cite[Lemma 5.1]{zhou}. Thus $\tau\le\kp$ and
-Theorem~\ref{main} applies.
+Tomar's equation~(18) \cite[p.~22]{tomar} expresses $\tau$ as the
+maximum sum of edge prices over spectral points. The price calculus,
+geodesic extension and curvature inputs (H1), (H5), (H6) come from
+\cite[\S2.2, Corollary~3.4 and Theorem~4.3]{geometry}. They realize these
+prices in a CAT(0) space. Zhou's mass bound (H14)
+\cite[Lemma~5.1]{zhou} gives \eqref{eq:mass}. Under these four
+hypotheses, Tomar's Proposition~8.4 \cite[p.~24]{tomar} gives
+$\tau(\G)\le\kappa(\G)$, the bound for CAT(0) configurations.
+Such configurations satisfy \eqref{eq:pt} by \cite[Proposition~3.1]{bfw},
+so $\kappa(\G)\le\kp(\G)$ as in \cite[Theorem~8.23]{tomar}.
+Theorem~\ref{main} now applies.
 
 For the other direction, group the laboratories by the assignment in
 Section~4. Grouping cannot increase rank. The three resulting parties have
@@ -364,18 +361,30 @@ The full rectangular input goes beyond a claim about square multiplication.
 The geometric witness alone yields no such tensor lower bound.
 
 \section{Comparison and limitations}
-\paragraph{Comparison with Tomar.}
-The estimate in \cite[Theorem 8.23]{tomar} applies to any graph with an
-edge partition into $t$ triangles and no proper three-colouring. At $t=10$ its gap $1/20000$
-exceeds the uniform $10^{-6}$ of \cite[Proposition~8.25]{tomar}.
-We therefore compare with the stronger estimate $45/2-1/20000$.
-It follows directly from the theorem. For $L=64/3$,
-$U_0=45/2-1/20000$ and $U_1=1241/56$, the two relative changes are
+\paragraph{Two benchmarks.}
+Fix the lower endpoint $L=64/3$ from Section~4. For $t=10$,
+Tomar's gap $1/20000$ \cite[Theorem~8.23]{tomar} exceeds the
+$10^{-6}$ of \cite[Proposition~8.25]{tomar}. The uniform bound
+\cite[Theorem~1]{uniform} gives a closer comparison.
+\begin{center}
+\small
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Estimate & Upper endpoint $U$ & Width $U-L$\\
+\midrule
+Tomar, Theorem 8.23 & $45/2-1/20000$ & $7/6-1/20000$\\
+Uniform gap & $715/32$ & $97/96$\\
+Petersen, Theorem~\ref{main} & $1241/56$ & $139/168$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The two disjoint pentagons reduce the width relative to the uniform bound by
 \[
-  \frac{U_0-U_1}{U_0}=1.5077\ldots\%,\qquad
-  \frac{U_0-U_1}{U_0-L}=29.0785\ldots\%.
+  1-\frac{139/168}{97/96}=\frac{123}{679}\simeq 18.1\%.
 \]
-Neither percentage quantifies physical resource savings.
+Relative to Tomar's estimate the upper endpoint falls by $1.51\%$
+and the width by $29.08\%$. These percentages describe geometric bounds
+and do not quantify physical resource savings.
 
 \paragraph{Related relaxation.}
 For unit weights, the Ptolemy--Zhou objective $B_{\rm PZ}$ of
@@ -445,14 +454,14 @@ three-point construction, including the sum of squares.\\
 Its axiom list is empty. The proof of \lab{bounds} uses only
 \lab{propext}, \lab{Classical.choice} and \lab{Quot.sound}.
 In \lab{Gap}, \lab{uniformBound} proves the $5/32$ gap and
-\lab{uniformEighth} gives Proposition~\ref{general}. The external tensor
+\lab{uniformEighth} recovers the $1/8$ estimate in Section~4. The external tensor
 results and the interpretation of Corollary~\ref{quantum} remain unformalized.
 
 \paragraph{Reproduction.}
-At revision \proofsource{}, run \lab{lake exe cache get} and
-\lab{lake build} at the project root. See the \prooflog{} and
-\proofci{}.
-For the full check run \lab{python3 scripts/verify.py} with Node.js available.
+The Lean sources in v1.0 are identical to those at revision
+\proofsource{}. See the \prooflog{} and \proofci{} for that revision.
+Run \lab{lake exe cache get} and \lab{lake build} at the project root.
+With Node.js available, run \lab{python3 scripts/verify.py} for the full check.
 It compares the generated Lean files, reconstructs $P$ as the disjointness
 graph on the two-subsets of a five-element set, checks the histogram,
 enumerates all $3^{14}$ groupings with the first colour fixed, and audits
@@ -485,7 +494,7 @@ commit 3344da5, 24 November 2026.
 for the Asymptotic Rank of Weighted Graph Tensors}.
 \href{https://arxiv.org/abs/2611.37796v1}{arXiv:2611.37796v1}, 2026.
 \bibitem{uniform} P. Lepiarz. \emph{A uniform Ptolemaic gap for graphs with a
-triangle decomposition}. \href{https://github.com/przemeqq/quantum-network/blob/2c686b272331cb1ab305bff98df5694bcd5cd6cc/paper/uniform.pdf}{Preprint, revision \lab{2c686b2}}, 12 December 2026.
+triangle decomposition}. \href{https://github.com/przemeqq/quantum-network/blob/v1.0/paper/uniform.pdf}{Preprint v1.0}, 13 December 2026.
 \bibitem{bfw} S.\,M. Buckley, K. Falk and D.\,J. Wraith.
 \emph{Ptolemaic spaces and CAT(0)}. Glasgow Math. J. \textbf{51} (2009), 301--314.
 \href{https://doi.org/10.1017/S0017089509004984}{doi:10.1017/S0017089509004984}.

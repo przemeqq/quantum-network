@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - name: Install elan
@@ -26,3 +26,23 @@ jobs:
           lake exe cache get Mathlib.Data.Real.Archimedean Mathlib.Tactic.Linarith Mathlib.Tactic.Ring Mathlib.Tactic.NormNum Mathlib.Algebra.BigOperators.Ring.Finset Mathlib.Data.Fintype.BigOperators Mathlib.Data.Finset.Max Mathlib.Data.Finset.Powerset Mathlib.Algebra.Order.BigOperators.Group.Finset Mathlib.Logic.Equiv.Basic
       - name: Build, print and audit theorem axioms, and check finite computations
         run: python3 scripts/verify.py
+
+  tag-v1:
+    # Only the v1.0 release push from the reviewed revision may create this tag.
+    needs: verify
+    if: >-
+      github.event_name == 'push' && github.ref == 'refs/heads/main' &&
+      github.repository == 'przemeqq/quantum-network' &&
+      github.event.before == 'fea736102c00438156fe614ef9efa37a9d3a0dfb' &&
+      startsWith(github.event.head_commit.message, 'Release v1.0 of the uniform gap and Petersen preprints')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    permissions:
+      contents: write
+    steps:
+      - name: Create v1.0 at the verified commit without moving an existing tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api --method POST "repos/$GITHUB_REPOSITORY/git/refs" \
+            -f ref=refs/tags/v1.0 -f sha="$GITHUB_SHA"

@@ -46,7 +46,7 @@ with a triangle decomposition\par}
 \vspace{7pt}
 {\large\fontencoding{T1}\selectfont\paperauthor\par}
 \vspace{4pt}
-{\small Preprint \enspace$\cdot$\enspace 13 December 2026}
+{\small Preprint v1.0 \enspace$\cdot$\enspace 13 December 2026}
 \end{center}
 \begin{abstract}
 For a finite simple graph $G$ whose edges partition into $t$ triangles,
@@ -117,22 +117,30 @@ triangles. If $G$ has no proper three-colouring, then
 
 \noindent For all $t\ge1$ we have $5/32>1/(200t^2)$ as well as $5/32>10^{-6}$.
 The earlier transport argument
-\cite[Proposition~5]{pet} gave $1/8$. The improvement comes from testing
+\cite[\S4, remark]{pet} gave $1/8$. The improvement comes from testing
 a second weight at a vertex shared by two triangles. This reduces the
 cost of carrying three colours between them when their deficits are small.
 
 \paragraph{Why this relaxation?}
 A graph tensor places a binary maximally entangled pair on each edge
 and groups the incident factors at each vertex. Write $\tau(G)$ for the
-base-two logarithm of its asymptotic rank. In the spectral description \cite[equation~(18)]{tomar},
-$\tau(G)$ is the supremum of the edge sum over price functions $d_{uv}$
-arising from spectral points. Zhou's quadratic constraint
-\cite[Lemma~5.1]{zhou} gives \eqref{mass}. The spectral geometry of
-\cite[\S2.2, Corollary~3.4 and Theorem~4.3]{geometry} realizes the prices
-as distances in a CAT(0) space, where \eqref{pt} holds
+base-two logarithm of its asymptotic rank. Tomar's spectral formula
+\cite[\S8.1, p.~22, equation~(18)]{tomar} is
+\[
+  \tau(G)=\max_F\sum_{e\in E}d_F(e),
+\]
+where $F$ ranges over spectral points and $d_F$ gives their wire prices.
+Zhou's quadratic constraint \cite[Lemma~5.1]{zhou} gives \eqref{mass}.
+The spectral geometry of \cite[\S2.2, Corollary~3.4 and Theorem~4.3]{geometry}
+realizes the prices as distances in a CAT(0) space, where \eqref{pt} holds
 \cite[Proposition~3.1]{bfw}. Allowing all admissible pseudometrics gives
 the Ptolemy--Zhou relaxation of \cite[\S2.3]{wang} for unit edge weights.
-Under (H1), (H5), (H6) and (H14) of \cite[Proposition~8.4]{tomar}, this yields $\tau(G)\le\kp(G)$.
+
+Under Tomar's hypotheses (H1), (H5), (H6) and (H14), Proposition~8.4
+of \cite[p.~24]{tomar} gives $\tau(G)\le\kappa(G)$, where $\kappa$ uses
+only CAT(0) configurations. The chain in \cite[Theorem~8.23]{tomar}
+then gives $\tau(G)\le\kappa(G)\le\kp(G)$. With (H14) alone,
+Proposition~8.4 gives $\tau(G)\le\kappa_m(G)$ over all pseudometrics.
 Theorem~\ref{main} itself uses no tensor hypotheses.
 
 \section{Two tests at the shared vertex}
@@ -318,14 +326,14 @@ case. The tensor interpretation is outside this formalization.
 
 \paragraph{Reproduction.}
 The \href{https://github.com/przemeqq/quantum-network}{proof repository}
-pins Lean and Mathlib to v4.24.0. With elan, Python and Node.js installed,
-check out revision \proofsource{} and run the following command at the
-repository root.
+pins Lean and Mathlib to v4.24.0. The Lean sources in v1.0 are identical
+to those at revision \proofsource{}. With elan, Python and Node.js
+installed, run the following command at the root of either checkout.
 \begin{center}
   \lab{python3 scripts/verify.py}
 \end{center}
 The \prooflog{} identify the exact inputs.
-The same revision passed \proofci{}.
+Revision \proofsource{} passed \proofci{}.
 
 \paragraph{Preparation.}
 An OpenAI model assisted with the mathematical argument, formalization
@@ -338,7 +346,7 @@ and writing. Comparisons refer to the cited versions.
 \bibitem{tomar} T.\,S. Tomar. \emph{Euclidean prices for tensors and graphs}.
 \href{https://hexagonmath.org/pdf/2612.00226v4}{Hexagon 2612.00226v4}, 2026.
 \bibitem{pet} P. Lepiarz. \emph{A Ptolemaic gap for the line graph of the Petersen graph}.
-\href{https://github.com/przemeqq/quantum-network/blob/2c686b272331cb1ab305bff98df5694bcd5cd6cc/paper/petersen.pdf}{Preprint, revision \lab{2c686b2}}, 12 December 2026.
+\href{https://github.com/przemeqq/quantum-network/blob/v1.0/paper/petersen.pdf}{Preprint v1.0}, 13 December 2026.
 \bibitem{zhou} H. Zhou. \emph{Asymptotic rank of weighted graph tensors via completely
 positive bounds}. \href{https://arxiv.org/abs/2610.34273v3}{arXiv:2610.34273v3}, 2026.
 \bibitem{geometry} OpenAI. \emph{Euclidean geometry in the asymptotic spectrum of tensors}.

@@ -14,7 +14,7 @@ Tomar wykazał, że κₚ(G) osiąga 9t/4 dokładnie wtedy, gdy istnieje poprawn
 | --- | ---: |
 | [Tomar, wersja 4, twierdzenie 8.23](https://hexagonmath.org/pdf/2612.00226v4#page=40) | 1/(200t²) |
 | [Tomar, wersja 4, propozycja 8.25](https://hexagonmath.org/pdf/2612.00226v4#page=41) | 0,000001 |
-| [Pierwszy dowód, propozycja 5](https://github.com/przemeqq/quantum-network/blob/2c686b272331cb1ab305bff98df5694bcd5cd6cc/paper/petersen.pdf#page=4) | 1/8 |
+| [Pierwsze oszacowanie, uwaga w §4](paper/petersen.pdf) | 1/8 |
 | [Wzmocniony dowód, twierdzenie 1](paper/uniform.pdf) | 5/32 |
 
 Co zmieniło wynik? Dwa trójkąty ze wspólnym wierzchołkiem można dopasować na dwa sposoby, trzymając ten wierzchołek w miejscu. Dodatkowy test z wagą 5/2 w tym punkcie obniża ograniczenie kosztu tańszego dopasowania z 4Δ do 3Δ dla Δ ≤ 5/32. Tutaj Δ to łączny deficyt obu trójkątów. Jeżeli po obejściu pętli kolory się zamienią, koszt ich przemieszczenia wymusza łączny deficyt co najmniej 5/32. Jeśli wszystkie pętle zachowują kolory, można poprawnie pokolorować cały graf.
@@ -27,7 +27,7 @@ Co zmieniło wynik? Dwa trójkąty ze wspólnym wierzchołkiem można dopasować
 
 ## 2. Graf liniowy Petersena
 
-Badamy sumę odległości po 30 krawędziach grafu liniowego Petersena. Przy ograniczeniach opisanych poniżej jej supremum mieści się między 64/3 a 1241/56. **Górna granica zmalała o 1,51%** względem ogólnego oszacowania Tomara dla dziesięciu trójkątów. Szerokość przedziału spadła o 29,08% i wynosi teraz 139/168. Nie znamy dokładnego optimum.
+Badamy sumę odległości po 30 krawędziach grafu liniowego Petersena. Przy ograniczeniach opisanych poniżej jej supremum mieści się między 64/3 a 1241/56. Przy dolnej granicy 64/3 nasze twierdzenie ogólne daje przedział o szerokości 97/96. Wykorzystanie dwóch rozłącznych pięciokątów w grafie Petersena zmniejsza tę szerokość do 139/168, czyli **o 18,1%**. Względem oszacowania Tomara dla dziesięciu trójkątów górna granica spada o 1,51%, a szerokość przedziału o 29,08%. Nie znamy dokładnego optimum.
 
 ### Skąd bierze się geometria
 
@@ -53,7 +53,7 @@ Każdy trójkąt ma obwód najwyżej 9/4. Dodanie dziesięciu osobnych oszacowa�
 
 ### Co z tego wynika
 
-**Twierdzenie geometryczne jest bezwarunkowe.** Lean sprawdził obie granice oraz zgodność celu z grafem. Węższy o 29,08% przedział wciąż dopuszcza, że dokładne optimum wynosi 64/3.
+**Twierdzenie geometryczne jest bezwarunkowe.** Lean sprawdził obie granice oraz zgodność celu z grafem. Przedział nadal dopuszcza, że dokładne optimum wynosi 64/3.
 
 Obie pętle obejmują wszystkie trójkąty. Pomijamy część ograniczeń z pozostałych pętli i z rozkładów na więcej niż pięciu punktach. W 3120 numerycznych próbach przesunięcia jednego punktu w przestrzeni euklidesowej żadna wartość nie przekroczyła 64/3. To nie rozstrzyga optymalności.
 
@@ -65,10 +65,10 @@ W modelu dokładnej konwersji SLOCC wystarczy dowolnie małe dodatnie prawdopodo
 
 Bez dodatkowych założeń mamy 20 ≤ τ ≤ 10ω. Maksymalny przekrój ma 20 krawędzi, a dziesięć trójkątów można rozpatrywać oddzielnie. Każdy odpowiada mnożeniu macierzy z wykładnikiem ω. Z τ ≥ 64/3 wynikałoby ω ≥ 32/15 > 2. Samo ω > 2 nie daje w tym rozumowaniu takiego oszacowania.
 
-**Wniosek o węższym przedziale dla kosztu GHZ zależy od wyników zewnętrznych.** Do górnej granicy potrzebne są założenia H1, H5, H6 i H14 z pracy Tomara. Do dolnej potrzebne jest H13, dotyczące mnożenia macierzy prostokątnych. Sama konstrukcja geometryczna dolnego końca nie wystarcza do wykazania kosztu fizycznego.
+**Wniosek o węższym przedziale dla kosztu GHZ zależy od wyników zewnętrznych.** [Równanie (18) Tomara](https://hexagonmath.org/pdf/2612.00226v4#page=22) wyraża τ jako maksimum sumy cen krawędzi po punktach spektralnych. Gdy zachodzą H1, H5, H6 i H14, [propozycja 8.4](https://hexagonmath.org/pdf/2612.00226v4#page=24) daje τ ≤ κ, a twierdzenie 8.23 pozwala przejść do κ ≤ κₚ. Samo H14 daje słabsze ograniczenie τ ≤ κₘ, w którym dopuszcza się wszystkie znormalizowane pseudometryki. Do dolnej granicy potrzebne jest H13, dotyczące mnożenia macierzy prostokątnych. Sama konstrukcja geometryczna dolnego końca nie wystarcza do wykazania kosztu fizycznego.
 
 ## 4. Weryfikacja i licencje
 
-Obie prace odsyłają do [wersji dowodów 2c686b2](https://github.com/przemeqq/quantum-network/tree/2c686b272331cb1ab305bff98df5694bcd5cd6cc). Kompilacja i audyt aksjomatów tej wersji zakończyły się powodzeniem w [GitHub Actions](https://github.com/przemeqq/quantum-network/actions/runs/49031883833). [Log lokalnej weryfikacji](https://github.com/przemeqq/quantum-network/blob/2c686b272331cb1ab305bff98df5694bcd5cd6cc/verification/build.txt) zawiera sumy SHA-256 plików wejściowych. W obu pracach opisano udział modelu OpenAI. Porównania odnoszą się do wskazanych wersji publikacji i nie rozstrzygają pierwszeństwa.
+Pliki Lean w [wydaniu v1.0](https://github.com/przemeqq/quantum-network/tree/v1.0) są identyczne z plikami w [wersji dowodów 2c686b2](https://github.com/przemeqq/quantum-network/tree/2c686b272331cb1ab305bff98df5694bcd5cd6cc). Kompilacja i audyt aksjomatów tej wersji zakończyły się powodzeniem w [GitHub Actions](https://github.com/przemeqq/quantum-network/actions/runs/49031883833). [Log lokalnej weryfikacji](https://github.com/przemeqq/quantum-network/blob/2c686b272331cb1ab305bff98df5694bcd5cd6cc/verification/build.txt) zawiera sumy SHA-256 plików wejściowych. W obu pracach opisano udział modelu OpenAI. Porównania odnoszą się do wskazanych wersji publikacji i nie rozstrzygają pierwszeństwa.
 
 © 2026 Przemysław Lepiarz. Kod i dowody w Lean są dostępne na licencji [Apache 2.0](LICENSES/Apache-2.0.txt), a teksty, rysunki i dokumentacja na licencji [CC BY 4.0](LICENSES/CC-BY-4.0.txt). [Zakres licencji](LICENSE).

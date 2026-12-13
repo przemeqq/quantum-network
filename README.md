@@ -2,7 +2,7 @@
 
 [Uniform gap (PDF)](paper/uniform.pdf) · [Petersen line graph (PDF)](paper/petersen.pdf) · [Lean theorems](QuantumNetwork.lean) · [Opis po polsku](OMOWIENIE.md)
 
-**Przemysław Lepiarz · Preprints · 13 December 2026**
+**Przemysław Lepiarz · [Preprints v1.0](https://github.com/przemeqq/quantum-network/tree/v1.0) · 13 December 2026**
 
 ## A uniform gap of 5/32
 
@@ -20,7 +20,7 @@ We maximize the sum of edge lengths over Ptolemaic pseudometrics $d$ with $C(d)\
 | --- | ---: |
 | [Tomar v4, Theorem 8.23](https://hexagonmath.org/pdf/2612.00226v4#page=40) | $1/(200t^2)$ |
 | [Tomar v4, Proposition 8.25](https://hexagonmath.org/pdf/2612.00226v4#page=41) | $10^{-6}$ |
-| [First transport proof, Proposition 5](https://github.com/przemeqq/quantum-network/blob/2c686b272331cb1ab305bff98df5694bcd5cd6cc/paper/petersen.pdf#page=4) | $1/8$ |
+| [Earlier transport estimate, §4 remark](paper/petersen.pdf) | $1/8$ |
 | [Uniform gap, Theorem 1](paper/uniform.pdf) · [Lean proof](QuantumNetwork/Gap.lean) | $5/32$ |
 
 The bound $5/32$ improves both estimates of Tomar for every $t\ge1$. For adjacent triangles with combined perimeter deficit $\Delta\le5/32$, a second mass test with weight $5/2$ at the shared vertex lowers the matching bound from $4\Delta$ to $3\Delta$. A cycle that permutes the colours then forces the stated total deficit.
@@ -31,7 +31,7 @@ $$
 \frac{5}{32}\le c_* \le \frac{45}{2}-\frac{64}{3}=\frac{7}{6}.
 $$
 
-The upper bound uses one graph with $t=10$. The related problem in [Tomar v4, §10.2](https://hexagonmath.org/pdf/2612.00226v4#page=51) concerns the tensor exponent for line graphs of class-two cubic graphs. Transferring the geometric upper bound to that exponent requires the hypotheses below.
+The upper bound uses one graph with $t=10$. The related problem in [Tomar v4, §10.2](https://hexagonmath.org/pdf/2612.00226v4#page=51) concerns the tensor exponent for line graphs of class-two cubic graphs. [Equation (18) on p. 22](https://hexagonmath.org/pdf/2612.00226v4#page=22) expresses the exponent as the maximum sum of edge prices over spectral points. Under H1, H5, H6 and H14, [Proposition 8.4 on p. 24](https://hexagonmath.org/pdf/2612.00226v4#page=24) and Theorem 8.23 give $\tau(G)\le\kappa(G)\le\kappa_{\mathrm P}(G)$. H14 alone gives $\tau(G)\le\kappa_m(G)$ over all pseudometrics.
 
 [Uniform proof in LaTeX](paper/uniform.tex) · [Colouring argument in Lean](QuantumNetwork/Uniform.lean) · [Seven-vertex example](QuantumNetwork/Example.lean)
 
@@ -43,7 +43,15 @@ $$
 \frac{64}{3}\leq \kappa_{\mathrm P}(\Lambda(P))\leq \frac{1241}{56}=22.1607142857\ldots
 $$
 
-[Tomar v4, Theorem 8.23 and p. 43](https://hexagonmath.org/pdf/2612.00226v4#page=43) gives the general estimate $9t/4-1/(200t^2)$ for this class. At $t=10$ this guarantees a larger gap than $10^{-6}$. The Petersen-specific upper endpoint decreases from 22.49995 to 22.160714…, a **1.51% decrease**. Keeping the known lower endpoint 64/3 fixed, the **interval width decreases by 29.08%** to 139/168. The uniform theorem alone gives $715/32=22.34375$ on this graph. The exact geometric optimum remains open here.
+With the lower endpoint fixed at $64/3$, using two disjoint pentagons **narrows the interval by 18.1%** relative to the uniform gap theorem. The exact geometric optimum remains open.
+
+| Estimate for ten triangles | Upper endpoint | Interval width |
+| --- | ---: | ---: |
+| [Tomar v4, Theorem 8.23, p. 43](https://hexagonmath.org/pdf/2612.00226v4#page=43) | $45/2-1/20000$ | $7/6-1/20000$ |
+| [Uniform gap, Theorem 1](paper/uniform.pdf) | $715/32$ | $97/96$ |
+| [Petersen, Theorem 1](paper/petersen.pdf) | $1241/56$ | $139/168$ |
+
+The relative reduction is $1-(139/168)/(97/96)=123/679$. Relative to Tomar's estimate the upper endpoint falls by 1.51% and the width by 29.08%.
 
 [Petersen proof in LaTeX](paper/petersen.tex) · [Verification workflow](.github/workflows/lean.yml)
 
@@ -55,7 +63,7 @@ $$
 | Upper and lower geometric bounds for the Petersen line graph | Lean checks both for the supremum over all real pseudometrics satisfying Ptolemy and the all-weights inequality. |
 | The initial target of 355/16 | Lean derives it as a weaker corollary, `originalBound`. |
 | General gaps 5/32 and 1/8 | Lean proves [uniformBound and uniformEighth](QuantumNetwork/Gap.lean) for the supremum on any finite vertex type. The union of the triangle edges represents the graph. The triples are injective and meet pairwise in at most one vertex. |
-| GHZ cost for fifteen laboratories under exact SLOCC | Conditional Corollary 6. The upper bound uses Tomar's H1, H5, H6 and H14. The lower bound uses H13. These external results are not imported into the Lean proof. |
+| GHZ cost for fifteen laboratories under exact SLOCC | Conditional Corollary 5. The upper bound uses Tomar's H1, H5, H6 and H14. The lower bound uses H13. These external results are not imported into the Lean proof. |
 
 Unconditionally, the tensor exponent obeys $20\le\tau\le10\omega$. The maximum cut is 20 and the network decomposes into ten matrix multiplication tensors. Thus $\tau\ge64/3$ would imply $\omega\ge32/15>2$. No converse follows from this argument. H13 is the full rectangular input. The geometric witness does not give a tensor lower bound by itself.
 
@@ -71,7 +79,7 @@ The two cycles use all ten triangles, but ignore constraints from other cycles a
 
 ## Reproduce the proof
 
-The preprints cite [proof revision 2c686b2](https://github.com/przemeqq/quantum-network/tree/2c686b272331cb1ab305bff98df5694bcd5cd6cc). Its [GitHub Actions run 49031883833](https://github.com/przemeqq/quantum-network/actions/runs/49031883833) passed. The [local build transcript](https://github.com/przemeqq/quantum-network/blob/2c686b272331cb1ab305bff98df5694bcd5cd6cc/verification/build.txt) records SHA-256 checksums of the Lean sources, build configuration, dependency manifest and verification scripts. The [current workflow runs](https://github.com/przemeqq/quantum-network/actions) track later revisions.
+All Lean sources in v1.0 are byte-for-byte identical to those at [proof revision 2c686b2](https://github.com/przemeqq/quantum-network/tree/2c686b272331cb1ab305bff98df5694bcd5cd6cc). Its [GitHub Actions run 49031883833](https://github.com/przemeqq/quantum-network/actions/runs/49031883833) passed. The [local build transcript](https://github.com/przemeqq/quantum-network/blob/2c686b272331cb1ab305bff98df5694bcd5cd6cc/verification/build.txt) records SHA-256 checksums of the Lean sources, build configuration, dependency manifest and verification scripts. The [current workflow runs](https://github.com/przemeqq/quantum-network/actions) track later revisions.
 
 Install [elan](https://github.com/leanprover/elan) and Git. Run these commands from the repository root. Lean 4.24.0 and the Mathlib revision are pinned in the project.
 
