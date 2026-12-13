@@ -6,6 +6,8 @@
 
 ## A uniform gap of 5/32
 
+[*A uniform Ptolemaic gap for graphs with a triangle decomposition*](paper/uniform.pdf) was submitted to Hexagon on 13 December 2026 as `hexagon:2612.01641`.
+
 Let the edges of a finite simple graph $G$ partition into $t$ triangles. If $G$ has no proper three-colouring, the normalized Ptolemaic edge sum satisfies
 
 $$

@@ -4,6 +4,8 @@
 
 ## 1. Ogólna granica dla grafów z rozkładem na trójkąty
 
+Pracę [*A uniform Ptolemaic gap for graphs with a triangle decomposition*](paper/uniform.pdf) zgłoszono do serwisu Hexagon 13 grudnia 2026 r. pod numerem `hexagon:2612.01641`.
+
 Załóżmy, że każda krawędź skończonego grafu prostego należy do dokładnie jednego z t wybranych trójkątów. Jeżeli nie da się poprawnie pokolorować jego wierzchołków trzema kolorami, to **κₚ(G) ≤ 9t/4 − 5/32**. Gwarantowany odstęp od 9t/4 jest niezależny od liczby trójkątów.
 
 Szukamy największej możliwej sumy długości krawędzi. Każdą krawędź liczymy raz. Warunek normalizujący mówi, że dla dowolnego rozkładu prawdopodobieństwa średnia odległość dwóch niezależnie wylosowanych wierzchołków wynosi najwyżej 1/2. W tej średniej liczymy pary uporządkowane. W §1 [pracy ogólnej](paper/uniform.pdf) pokazujemy, dlaczego daje to tę samą skalę co iloraz z [§8.1 pracy Tomara](https://hexagonmath.org/pdf/2612.00226v4#page=24).
