@@ -80,11 +80,12 @@ private theorem spare {s : Finset (Frame X)} {x y z a b : Frame X}
     · exact third hy my ay
   · exact third hx mx ax
 
+set_option maxHeartbeats 600000 in
 /-- If two alignments of z disagree, the broken path z → x → y → z
 gives a nonidentity permutation. Rotate this path to each of its three
 starting points. The middle segment may stand for many old triangles. -/
 private theorem uniqueOrder (x y z : Frame X) (p r : Equiv.Perm Slot)
-    {D : ℝ} (hd : g.loss z + g.loss x + g.loss y ≤ D) (small : D < 2/11*g.C)
+    {D : ℝ} (hd : g.loss z + g.loss x + g.loss y ≤ D) (small : D < 3/16*g.C)
     {m : ℝ} (nm : 0 ≤ m) (minLoss : m = g.loss z ∨ m = g.loss x ∨ m = g.loss y)
     (low : ∀ k : ℝ, 0 ≤ k →
       (∀ {P h}, Cheap g.C P h → P+m ≤ D → h ≤ k*P) →
@@ -124,17 +125,23 @@ private theorem uniqueOrder (x y z : Frame X) (p r : Equiv.Perm Slot)
     · linarith only [hy, ly, h]
   -- Each upper bound on the loop raises the minimum loss m, which
   -- reduces the available loss P on every pair, even on the old path.
-  have h₀ : H ≤ 2*(14/5)*D := low (14/5) (by norm_num)
-    (fun cert rem => cert.atTwoElevenths (by linarith only [rem, nm, small]))
-  have h₁ : H ≤ 2*(5/2)*D := low (5/2) (by norm_num)
-    (fun cert rem => cert.at144 (by linarith only [rem, lower, h₀, small, nm]))
-  have h₂ : H ≤ 2*(12/5)*D := low (12/5) (by norm_num)
-    (fun cert rem => cert.at125 (by linarith only [rem, lower, h₁, small, nm]))
-  unfold H at h₂
+  have h₀ : H ≤ 2*(29/10)*D := low (29/10) (by norm_num)
+    (fun cert rem => cert.at190 (by linarith only [rem, nm, small, cert.choose_spec.choose_spec.1]))
+  have h₁ : H ≤ 2*(53/20)*D := low (53/20) (by norm_num)
+    (fun cert rem => cert.at161 (by linarith only [rem, lower, h₀, small, nm]))
+  have h₂ : H ≤ 2*(5/2)*D := low (5/2) (by norm_num)
+    (fun cert rem => cert.at145 (by linarith only [rem, lower, h₁, small, nm]))
+  have h₃ : H ≤ 2*(12/5)*D := low (12/5) (by norm_num)
+    (fun cert rem => cert.at136 (by linarith only [rem, lower, h₂, small, nm]))
+  have h₄ : H ≤ 2*(47/20)*D := low (47/20) (by norm_num)
+    (fun cert rem => cert.at130 (by linarith only [rem, lower, h₃, small, nm]))
+  have h₅ : H ≤ 2*(7/3)*D := low (7/3) (by norm_num)
+    (fun cert rem => cert.atFinal (by linarith only [rem, lower, h₄, small, nm]))
+  unfold H at h₅
   have nx : 0 ≤ g.loss x := g.nonneg _ _ _
   have ny : 0 ≤ g.loss y := g.nonneg _ _ _
   have nz : 0 ≤ g.loss z := g.nonneg _ _ _
-  linarith only [hw, hx, hy, lw, lx, ly, hd, small, h₂, nx, ny, nz]
+  linarith only [hw, hx, hy, lw, lx, ly, hd, small, h₅, nx, ny, nz]
 
 private theorem singleGood {x : Frame X} (h : Function.Injective x) : g.Good {x} := by
   refine ⟨id, fun _ _ => ⟨Equiv.refl _, rfl⟩, ?_⟩
@@ -148,7 +155,7 @@ private theorem singleGood {x : Frame X} (h : Function.Injective x) : g.Good {x}
 /-- Extend across one common vertex. At any other contact, compare the
 two candidate orders on z using the cost of the old pair x,y. -/
 private theorem extend {t s : Finset (Frame X)} (ht : TrianglePartition t)
-    (small : ∑ q ∈ t, g.loss q < 2/11*g.C) (sub : s ⊆ t) (good : g.Good s)
+    (small : ∑ q ∈ t, g.loss q < 3/16*g.C) (sub : s ⊆ t) (good : g.Good s)
     {x z : Frame X} (hx : x ∈ s) (hz : z ∈ t) (out : z ∉ s)
     {i j : Slot} (edge : x i = z j) : g.Good (insert z s) := by
   obtain ⟨f, order, pairs⟩ := good
@@ -162,7 +169,7 @@ private theorem extend {t s : Finset (Frame X)} (ht : TrianglePartition t)
   have ne (y : Frame X) (hy : y ∈ s) : y ≠ z := by rintro rfl; contradiction
   let D := ∑ q ∈ insert z s, g.loss q
   have sumD : D = g.loss z + ∑ q ∈ s, g.loss q := Finset.sum_insert out
-  have dt : D < 2/11*g.C := lt_of_le_of_lt (g.monoLoss (Finset.insert_subset hz sub)) small
+  have dt : D < 3/16*g.C := lt_of_le_of_lt (g.monoLoss (Finset.insert_subset hz sub)) small
   have restrict {k : ℝ} (cap : g.Fits (insert z s) k) : g.Fits s k :=
     fun u hu v hv => cap u (Finset.mem_insert_of_mem hu) v (Finset.mem_insert_of_mem hv)
   have here {k : ℝ} (cap : g.Fits (insert z s) k) (u : Frame X) (hu : u ∈ s)
@@ -266,7 +273,7 @@ private theorem colourGood {s : Finset (Frame X)} (h : g.Good s) : ThreeColourab
 /-- Grow a maximal consistently labelled component. Any remaining
 triangle must be vertex-disjoint from it, so colours can be combined. -/
 theorem colourOfSmall (s : Finset (Frame X)) (hs : TrianglePartition s)
-    (small : ∑ q ∈ s, g.loss q < 2/11*g.C) : ThreeColourable s := by
+    (small : ∑ q ∈ s, g.loss q < 3/16*g.C) : ThreeColourable s := by
   induction s using Finset.strongInductionOn with
   | _ s ih =>
     by_cases h : s.Nonempty
@@ -306,7 +313,7 @@ theorem colourOfSmall (s : Finset (Frame X)) (hs : TrianglePartition s)
     · exact ⟨fun _ => I, fun q hq => (h ⟨q, hq⟩).elim⟩
 
 theorem uniformGap (s : Finset (Frame X)) (hs : TrianglePartition s)
-    (bad : ¬ThreeColourable s) : 2/11*g.C ≤ ∑ q ∈ s, g.loss q :=
+    (bad : ¬ThreeColourable s) : 3/16*g.C ≤ ∑ q ∈ s, g.loss q :=
   le_of_not_gt (fun h => bad (g.colourOfSmall s hs h))
 
 end Space

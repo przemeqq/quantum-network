@@ -1,21 +1,30 @@
 # Ptolemaic bounds for graphs with a triangle decomposition
 
-## Research branch · Sharper bounds
+## Research branch · The uniform gap and the seven-vertex optimum
 
-[Read the five-page draft](paper/sharpened.pdf) · [LaTeX source](paper/sharpened.tex) · [Check the rational estimates](scripts/sharpened.py)
+[New five-page draft](paper/clique.pdf) · [LaTeX source](paper/clique.tex) · [Previous draft including Petersen](paper/sharpened.pdf) · [Rational certificates](certificates)
 
-This branch extends [v1.0](https://github.com/przemeqq/quantum-network/tree/v1.0). The archived papers below retain their original statements. The new results apply to the normalized geometric problem.
+This branch extends [v1.0](https://github.com/przemeqq/quantum-network/tree/v1.0). The archived papers below retain their original statements. The results apply to the normalized geometric problem.
 
 | Quantity | v1.0 | Research branch | Lean result |
 | --- | --- | --- | --- |
-| Best universal gap $c_*$ for non-three-colourable graphs with a triangle partition | $[5/32,7/6]$ | $[2/11,11/20]$ | [improvedUniformBound](QuantumNetwork/Gap.lean) and [Example.ceiling](QuantumNetwork/Seven.lean) |
+| Best universal gap $c_*$ for non-three-colourable graphs with a triangle partition | $[5/32,7/6]$ | $[3/16,11/20]$ | [uniformThreeSixteenths](QuantumNetwork/Gap.lean) and [Example.ceiling](QuantumNetwork/Seven.lean) |
+| Seven-vertex example $\kappa_{\mathrm P}$ | upper bound $283/32$ | **exactly $169/20$** | [Example.exactSeven](QuantumNetwork/Seven.lean) |
 | Petersen line graph $\kappa_{\mathrm P}(\Lambda(P))$ | $[64/3,1241/56]$ | $[64/3,2209/100]$ | [improvedBounds](QuantumNetwork.lean) |
 
-The guaranteed uniform gap increases by **16.36%**. The seven-vertex partition contains a $K_4$ and admits a rational pseudometric of score $169/20$. Together the bounds narrow the interval for $c_*$ by **63.56%**. The Petersen interval narrows by **8.55%**. The exact optima remain undetermined here.
+The guaranteed uniform gap increases by **20%** over v1.0 and **3.125%** over the previous draft's $2/11$. The interval for $c_*$ narrows by **64.12%** relative to v1.0. The exact universal gap and Petersen optimum remain open here.
 
-**The three-point case is sharp.** Every map to a space of at most three points has deficit at least $11/20$ on a non-three-colourable graph with a triangle partition. [threeClassBarrier](QuantumNetwork/ThreeClass.lean) checks this for four or more triangles. With at most three triangles, at most three vertices belong to multiple triangles. Colour them distinctly and complete each triangle independently. Therefore a better example requires at least four distinct points after identifying zero distances.
+### Where a smaller deficit could occur
 
-The new proof uses Ptolemy on two quadruples through the common vertex, then varies the mass at that vertex. A nonidentity return forces a deficit at every triangle on a cycle. This leaves less of the total deficit available to any adjacent pair, which improves the matching cost. Run `python3 scripts/verify.py` to reproduce the Lean audit and independent checks. An OpenAI model developed and formalized these extensions and wrote the draft.
+The seven-vertex example attains deficit $11/20$. Each of the following restrictions forces a deficit at least that large for every admissible pseudometric on a non-three-colourable graph with a triangle partition.
+
+- **A four-clique in the graph.** The partition must contain one of the two configurations in [Core7](QuantumNetwork/Core7.lean) or [Core10](QuantumNetwork/Core10.lean). Lean checks both inequalities for arbitrary placements, including repeated points.
+- **At most six partition triangles.** An exhaustive check visits 89,105 incidence patterns on six labelled triangle positions, including padded smaller cases. The 4,440 non-three-colourable patterns without a four-clique each contain one of five certified configurations.
+- **At most five metric points after identifying zero distances.** The proof first treats zero-length edges in a minimal non-three-colourable subpartition. It then checks all minimal obstructions on five labels, allowing repeated triples.
+
+Any improvement on the example therefore requires a graph without a four-clique, at least seven partition triangles and at least six distinct metric points. The reductions are proved in the [draft](paper/clique.pdf). The finite enumerations and polynomial identities are checked with exact arithmetic by [certificates.py](scripts/certificates.py). The earlier [three-point theorem](QuantumNetwork/ThreeClass.lean) also has a Lean proof.
+
+Run `python3 scripts/verify.py` to check the generated sources, rational calculations, Lean proofs and theorem axioms. The largest kernel reduction can take several minutes. An OpenAI model developed the extensions, produced the verification files and wrote the drafts.
 
 ## Archived preprints · v1.0
 

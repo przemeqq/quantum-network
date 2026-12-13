@@ -1,3 +1,4 @@
+import QuantumNetwork.Core10
 import QuantumNetwork.ThreeClass
 import QuantumNetwork.Seven
 import QuantumNetwork.Example
@@ -48,3 +49,7 @@ end QuantumNetwork
 #print axioms QuantumNetwork.Example.sevenLower
 #print axioms QuantumNetwork.Example.ceiling
 #print axioms QuantumNetwork.threeClassBarrier
+#print axioms QuantumNetwork.core7
+#print axioms QuantumNetwork.core10
+#print axioms QuantumNetwork.Example.exactSeven
+#print axioms QuantumNetwork.uniformThreeSixteenths

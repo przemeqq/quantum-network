@@ -11,16 +11,16 @@ bounds = [(F(1, 8), F(12, 5)), (F(18, 125), F(5, 2)), (F(2, 11), F(14, 5)),
           (F(19, 100), F(29, 10)), (F(41, 200), F(16, 5))]
 
 
-def local(d, k):
+def local(d, k, b=F(3, 2), scale=100):
     r = F(2)
-    for i in range(10):
+    for i in range(40):
         assert 0 <= r < k
-        f = F(ceil(100*(k + (r*r + F(9, 4))/(2*(k-r)))), 100)
+        f = F(ceil(scale*(k + (r*r + b*b)/(2*(k-r)))), scale)
         if f <= 2*k-r:
             return i
-        u = F(round(100*(F(3, 2)-(f+1)*d)), 100)
+        u = F(round(scale*(F(3, 2)-(f+1)*d)), scale)
         assert 0 < u < 3
-        next_r = F(ceil(100*(2 + 2*u*(f+1) + (u*u-3*u)/d)), 100)
+        next_r = F(ceil(scale*(2 + 2*u*(f+1) + (u*u-3*u)/d)), scale)
         if next_r <= 0:
             return i+1
         assert next_r < r
@@ -78,3 +78,17 @@ for labels in product(range(3), repeat=7):
     assert sum(lengths) <= score
     assert any(len({labels[i] for i in t}) < 3 for t in triangles)
 print("All 2,187 maps into the witness metric checked.")
+
+
+# Follow the six steps of the 3/16 proof. The first is a previously
+# checked column. Only the last three may use the stronger imbalance.
+total = cap = F(3, 16)
+for d0, k in [bounds[3], (F(161, 1000), F(53, 20)), (F(29, 200), F(5, 2)),
+              (F(17, 125), F(12, 5)), (F(13, 100), F(47, 20)), (F(121, 960), F(7, 3))]:
+    assert cap <= d0
+    b = F(32, 25) if d0 <= F(7, 50) else F(3, 2)
+    steps = local(d0, k, b, 100 if d0 == F(19, 100) else 1000)
+    cap = total - (F(5, 4) - 2*k*total)/6
+    print(f"Pair threshold {d0}, coefficient {k}, updates {steps}, next cap {cap}")
+assert 3*(total - cap) == total
+print("PASS: The final bounds coincide at 3/16, excluding any smaller total.")

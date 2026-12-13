@@ -1,3 +1,4 @@
+import QuantumNetwork.Core7
 import QuantumNetwork.Example
 import QuantumNetwork.Witness
 
@@ -98,6 +99,21 @@ theorem sevenLower : 169/20 ≤ partitionKappa triangles := by
     unfold partitionScore
     linarith only [H]
   · exact ⟨seven, sevenFeasible, sevenScore⟩
+
+/-- All admissible pseudometrics on the seven vertices obey the matching upper bound. -/
+theorem exactSeven : partitionKappa triangles = 169/20 := by
+  apply le_antisymm _ sevenLower
+  apply csSup_le
+  · exact ⟨_, seven, sevenFeasible, rfl⟩
+  rintro _ ⟨d, h, rfl⟩
+  have H := core7 h (fun i => (⟨i % 7, Nat.mod_lt _ (by decide)⟩ : Fin 7))
+  unfold partitionScore triangles
+  rw [Finset.sum_insert (by decide), Finset.sum_insert (by decide),
+    Finset.sum_insert (by decide), Finset.sum_singleton]
+  change (d 0 1 + d 0 2 + d 1 2) + (d 0 3 + d 0 4 + d 3 4) +
+      (d 1 3 + d 1 5 + d 3 5) + (d 2 3 + d 2 6 + d 3 6) ≤ 169/20 at H
+  simp only [frame, h.sym] at H ⊢
+  linarith only [H]
 
 /-- Apply any proposed universal additive gap to the explicit partition. -/
 theorem ceiling {c : ℝ} (universal : ∀ (s : Finset (Frame (Fin 7))),

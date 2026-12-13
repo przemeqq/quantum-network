@@ -1,9 +1,10 @@
-"""Reproduce the two independent checks and audit the Lean theorem dependencies."""
+"""Reproduce the independent checks and audit the Lean theorem dependencies."""
 from pathlib import Path
 import subprocess
 import sys
 import re
 import generate
+import core_lean
 
 root = Path(__file__).resolve().parents[1]
 
@@ -17,9 +18,14 @@ if not __debug__:
     raise RuntimeError('Run without -O so assertions are active.')
 for name, text in [('Petersen', generate.petersen()), ('Obstruction', generate.obstruction())]:
     assert (root / 'QuantumNetwork' / f'{name}.lean').read_text() == text, name
+for n in (7, 10):
+    assert (root / 'QuantumNetwork' / f'Core{n}.lean').read_text() == core_lean.module(f'core{n}')
 run(sys.executable, 'scripts/check.py')
 run(sys.executable, 'scripts/sharpened.py')
+run(sys.executable, 'scripts/certificates.py')
 run('node', 'scripts/grouping.cjs')
+# Serialize the two largest kernel reductions on a clean build.
+run('lake', 'build', 'QuantumNetwork.Core10')
 run('lake', 'build')
 audit = run('lake', 'env', 'lean', 'QuantumNetwork.lean', capture=True)
 print(audit)
@@ -28,7 +34,8 @@ for name in ['obstruction', 'lineGraph', 'score_eq_sum', 'petersen', 'bounds', '
              'Space.colourOfSmall', 'Space.uniformGap', 'uniformBound', 'uniformEighth',
              'strongGapFactor', 'gapFactor', 'Example.bound',
              'improvedUniformBound', 'improvedBounds', 'Example.sevenFeasible',
-             'Example.sevenScore', 'Example.sevenLower', 'Example.ceiling', 'threeClassBarrier']:
+             'Example.sevenScore', 'Example.sevenLower', 'Example.ceiling', 'threeClassBarrier',
+             'core7', 'core10', 'Example.exactSeven', 'uniformThreeSixteenths']:
     line, = [s for s in audit.splitlines() if f"'QuantumNetwork.{name}'" in s]
     if line.endswith('does not depend on any axioms'):
         continue

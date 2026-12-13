@@ -27,26 +27,26 @@ structure Admissible (d : X → X → ℝ) : Prop where
   pt : ∀ i j k l, d i j * d k l ≤ d i k * d j l + d i l * d j k
   mass : ∀ w : X → ℝ, (∀ i, 0 ≤ w i) → 2 * form d w w ≤ (∑ i, w i)^2
 
-private noncomputable def atom (a : X) (s : ℝ) : X → ℝ :=
+noncomputable def atom (a : X) (s : ℝ) : X → ℝ :=
   fun i => if a = i then s else 0
 
 omit [Fintype X] in
-private theorem atom_pos {s : ℝ} (h : 0 ≤ s) (a i : X) : 0 ≤ atom a s i := by
+theorem atom_pos {s : ℝ} (h : 0 ≤ s) (a i : X) : 0 ≤ atom a s i := by
   unfold atom
   split <;> simp [h]
 
-private theorem atom_sum (a : X) (s : ℝ) : (∑ i, atom a s i) = s := by
+theorem atom_sum (a : X) (s : ℝ) : (∑ i, atom a s i) = s := by
   simp [atom]
 
-private theorem addLeft (d : X → X → ℝ) (u v w : X → ℝ) :
+theorem addLeft (d : X → X → ℝ) (u v w : X → ℝ) :
     form d (u+v) w = form d u w + form d v w := by
   simp only [form, Pi.add_apply, add_mul, Finset.sum_add_distrib]
 
-private theorem addRight (d : X → X → ℝ) (u v w : X → ℝ) :
+theorem addRight (d : X → X → ℝ) (u v w : X → ℝ) :
     form d u (v+w) = form d u v + form d u w := by
   simp only [form, Pi.add_apply, mul_add, add_mul, Finset.sum_add_distrib]
 
-private theorem atom_form (d : X → X → ℝ) (i j : X) (s t : ℝ) :
+theorem atom_form (d : X → X → ℝ) (i j : X) (s t : ℝ) :
     form d (atom i s) (atom j t) = s*t*d i j := by
   simp [form, atom, ite_mul, mul_ite]
 
