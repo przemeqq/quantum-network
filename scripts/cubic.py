@@ -20,37 +20,36 @@ def branches(tree, prefix=()):
 
 
 def inequalities():
-    first = ("01:0.70", None, None)
-    last = ("13:0.45", None, None)
     tree = (
         "25:0.30",
-        ("14:0.30", None, first),
-        ("14:0.30", None, ("03:0.4", None, last)),
+        (
+            "14:0.30",
+            ("13:0.41", ("05:0.67", None, None), ("03:0.13", None, None)),
+            ("01:0.70", None, None),
+        ),
+        (
+            "14:0.30",
+            None,
+            ("03:0.40", None, ("13:0.45", ("34:0.70", None, None), ("34:0.72", None, None))),
+        ),
     )
     leaves = list(branches(tree))
-    assert len(leaves) == 7
+    assert len(leaves) == 12
     for i, splits in enumerate(leaves, 1):
         verify(
             "ten" + str(i),
-            Q(1, 8),
+            Q(11, 80),
             splits,
             ref_weight=Q(3, 2),
             distance_weight=Q(21, 100),
         )
-    # Two conflicts consume four distinct triangles. Combine with the
-    # five certificates in margins.py by taking a convex combination.
-    for t, expected in [
-        (10, Q(1, 2)),
-        (11, Q(21, 40)),
-        (12, Q(11, 20)),
-        (13, Q(23, 40)),
-        (14, Q(3, 5)),
-    ]:
+    for t in range(10, 15):
         alpha = Q(t - 10, 4)
         weight = (1 - alpha) * Q(3, 2) + alpha * Q(5, 2)
         assert 4 + 4 * weight == t
-        assert 4 * ((1 - alpha) * Q(1, 8) + alpha * Q(3, 20)) == expected
-    print("PASS: seven two-conflict certificates and the interpolated bounds.")
+        assert 4 * ((1 - alpha) * Q(11, 80) + alpha * Q(3, 20)) == Q(t + 34, 80)
+    assert Q(45, 2) - Q(11, 20) == Q(439, 20)
+    print("PASS: twelve two-conflict certificates and the interpolated bounds.")
 
 
 def graphs(n):

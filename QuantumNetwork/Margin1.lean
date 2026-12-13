@@ -1,4 +1,4 @@
-import QuantumNetwork.Ten7
+import QuantumNetwork.MarginCheck
 
 -- Generated from certificates/margin1.cert by scripts/margin_lean.py.
 namespace QuantumNetwork.Polynomial.Margin

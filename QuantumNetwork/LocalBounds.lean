@@ -5,6 +5,11 @@ import QuantumNetwork.Ten4
 import QuantumNetwork.Ten5
 import QuantumNetwork.Ten6
 import QuantumNetwork.Ten7
+import QuantumNetwork.Ten8
+import QuantumNetwork.Ten9
+import QuantumNetwork.Ten10
+import QuantumNetwork.Ten11
+import QuantumNetwork.Ten12
 import QuantumNetwork.Margin1
 import QuantumNetwork.Margin2
 import QuantumNetwork.Margin3
@@ -18,7 +23,7 @@ open Polynomial Polynomial.Margin
 noncomputable def loss {X : Type} (d : X → X → ℝ) (x y z : X) :=
   9/4 - (d x y + d x z + d y z)
 
-set_option maxHeartbeats 1200000 in
+set_option maxHeartbeats 3000000 in
 theorem localTen {X : Type} [Fintype X] {d : X → X → ℝ} (h : Admissible d)
     (r s t x y z : X)
     (small : loss d r s t ≤ loss d x y z)
@@ -27,7 +32,7 @@ theorem localTen {X : Type} [Fintype X] {d : X → X → ℝ} (h : Admissible d)
     (c3 : d r x + d s y + d t z ≤ d r y + d s z + d t x)
     (c4 : d r x + d s y + d t z ≤ d r z + d s x + d t y)
     (c5 : d r x + d s y + d t z ≤ d r z + d s y + d t x) :
-    1/8 ≤ loss d x y z + 3/2 * loss d r s t +
+    11/80 ≤ loss d x y z + 3/2 * loss d r s t +
       21/100 * (d s x - d r x) + (d r t - d s t)/16 := by
   let f : ℕ → X
     | 0 => r
@@ -38,7 +43,7 @@ theorem localTen {X : Type} [Fintype X] {d : X → X → ℝ} (h : Admissible d)
     | _ => z
   unfold loss at *
   by_contra! neg
-  have h0 : 0 < eval (val d f) [(unit,-2200),(edge 0 1,600),(edge 0 2,600),(edge 1 2,600),(edge 3 4,400),(edge 3 5,400),(edge 4 5,400),(edge 1 3,-84),(edge 0 3,84),(edge 0 2,-25),(edge 1 2,25)] := by
+  have h0 : 0 < eval (val d f) [(unit,-2195),(edge 0 1,600),(edge 0 2,600),(edge 1 2,600),(edge 3 4,400),(edge 3 5,400),(edge 4 5,400),(edge 1 3,-84),(edge 0 3,84),(edge 0 2,-25),(edge 1 2,25)] := by
     simp only [eval_cons, eval_nil, val_edge h, val_unit, f]
     push_cast
     linarith only [neg]
@@ -73,49 +78,94 @@ theorem localTen {X : Type} [Fintype X] {d : X → X → ℝ} (h : Admissible d)
     by_cases g : 100 * d (r) (s) ≤ 70
     · left; linarith only [g]
     · right; linarith only [g]
-  have split1 : 0 ≤ eval (val d f) [(edge 0 3,-100),(unit,40)] ∨
+  have split1 : 0 ≤ eval (val d f) [(edge 0 3,-100),(unit,13)] ∨
+      0 ≤ eval (val d f) [(edge 0 3,100),(unit,-13)] := by
+    simp only [eval_cons, eval_nil, val_edge h, val_unit, f]
+    push_cast
+    by_cases g : 100 * d (r) (x) ≤ 13
+    · left; linarith only [g]
+    · right; linarith only [g]
+  have split2 : 0 ≤ eval (val d f) [(edge 0 3,-100),(unit,40)] ∨
       0 ≤ eval (val d f) [(edge 0 3,100),(unit,-40)] := by
     simp only [eval_cons, eval_nil, val_edge h, val_unit, f]
     push_cast
     by_cases g : 100 * d (r) (x) ≤ 40
     · left; linarith only [g]
     · right; linarith only [g]
-  have split2 : 0 ≤ eval (val d f) [(edge 1 3,-100),(unit,45)] ∨
+  have split3 : 0 ≤ eval (val d f) [(edge 0 5,-100),(unit,67)] ∨
+      0 ≤ eval (val d f) [(edge 0 5,100),(unit,-67)] := by
+    simp only [eval_cons, eval_nil, val_edge h, val_unit, f]
+    push_cast
+    by_cases g : 100 * d (r) (z) ≤ 67
+    · left; linarith only [g]
+    · right; linarith only [g]
+  have split4 : 0 ≤ eval (val d f) [(edge 1 3,-100),(unit,41)] ∨
+      0 ≤ eval (val d f) [(edge 1 3,100),(unit,-41)] := by
+    simp only [eval_cons, eval_nil, val_edge h, val_unit, f]
+    push_cast
+    by_cases g : 100 * d (s) (x) ≤ 41
+    · left; linarith only [g]
+    · right; linarith only [g]
+  have split5 : 0 ≤ eval (val d f) [(edge 1 3,-100),(unit,45)] ∨
       0 ≤ eval (val d f) [(edge 1 3,100),(unit,-45)] := by
     simp only [eval_cons, eval_nil, val_edge h, val_unit, f]
     push_cast
     by_cases g : 100 * d (s) (x) ≤ 45
     · left; linarith only [g]
     · right; linarith only [g]
-  have split3 : 0 ≤ eval (val d f) [(edge 1 4,-100),(unit,30)] ∨
+  have split6 : 0 ≤ eval (val d f) [(edge 1 4,-100),(unit,30)] ∨
       0 ≤ eval (val d f) [(edge 1 4,100),(unit,-30)] := by
     simp only [eval_cons, eval_nil, val_edge h, val_unit, f]
     push_cast
     by_cases g : 100 * d (s) (y) ≤ 30
     · left; linarith only [g]
     · right; linarith only [g]
-  have split4 : 0 ≤ eval (val d f) [(edge 2 5,-100),(unit,30)] ∨
+  have split7 : 0 ≤ eval (val d f) [(edge 2 5,-100),(unit,30)] ∨
       0 ≤ eval (val d f) [(edge 2 5,100),(unit,-30)] := by
     simp only [eval_cons, eval_nil, val_edge h, val_unit, f]
     push_cast
     by_cases g : 100 * d (t) (z) ≤ 30
     · left; linarith only [g]
     · right; linarith only [g]
-  rcases split4 with a0|a0
-  · rcases split3 with a1|a1
-    · exact leafTen1 h f ⟨h0.le, h1, h2, h3, h4, h5, h6, a0, a1, True.intro⟩ h0
+  have split8 : 0 ≤ eval (val d f) [(edge 3 4,-100),(unit,70)] ∨
+      0 ≤ eval (val d f) [(edge 3 4,100),(unit,-70)] := by
+    simp only [eval_cons, eval_nil, val_edge h, val_unit, f]
+    push_cast
+    by_cases g : 100 * d (x) (y) ≤ 70
+    · left; linarith only [g]
+    · right; linarith only [g]
+  have split9 : 0 ≤ eval (val d f) [(edge 3 4,-100),(unit,72)] ∨
+      0 ≤ eval (val d f) [(edge 3 4,100),(unit,-72)] := by
+    simp only [eval_cons, eval_nil, val_edge h, val_unit, f]
+    push_cast
+    by_cases g : 100 * d (x) (y) ≤ 72
+    · left; linarith only [g]
+    · right; linarith only [g]
+  rcases split7 with a0|a0
+  · rcases split6 with a1|a1
+    · rcases split4 with a2|a2
+      · rcases split3 with a3|a3
+        · exact leafTen1 h f ⟨h0.le, h1, h2, h3, h4, h5, h6, a0, a1, a2, a3, True.intro⟩ h0
+        · exact leafTen2 h f ⟨h0.le, h1, h2, h3, h4, h5, h6, a0, a1, a2, a3, True.intro⟩ h0
+      · rcases split1 with a3|a3
+        · exact leafTen3 h f ⟨h0.le, h1, h2, h3, h4, h5, h6, a0, a1, a2, a3, True.intro⟩ h0
+        · exact leafTen4 h f ⟨h0.le, h1, h2, h3, h4, h5, h6, a0, a1, a2, a3, True.intro⟩ h0
     · rcases split0 with a2|a2
-      · exact leafTen2 h f ⟨h0.le, h1, h2, h3, h4, h5, h6, a0, a1, a2, True.intro⟩ h0
-      · exact leafTen3 h f ⟨h0.le, h1, h2, h3, h4, h5, h6, a0, a1, a2, True.intro⟩ h0
-  · rcases split3 with a1|a1
-    · exact leafTen4 h f ⟨h0.le, h1, h2, h3, h4, h5, h6, a0, a1, True.intro⟩ h0
-    · rcases split1 with a2|a2
       · exact leafTen5 h f ⟨h0.le, h1, h2, h3, h4, h5, h6, a0, a1, a2, True.intro⟩ h0
-      · rcases split2 with a3|a3
-        · exact leafTen6 h f ⟨h0.le, h1, h2, h3, h4, h5, h6, a0, a1, a2, a3, True.intro⟩ h0
-        · exact leafTen7 h f ⟨h0.le, h1, h2, h3, h4, h5, h6, a0, a1, a2, a3, True.intro⟩ h0
+      · exact leafTen6 h f ⟨h0.le, h1, h2, h3, h4, h5, h6, a0, a1, a2, True.intro⟩ h0
+  · rcases split6 with a1|a1
+    · exact leafTen7 h f ⟨h0.le, h1, h2, h3, h4, h5, h6, a0, a1, True.intro⟩ h0
+    · rcases split2 with a2|a2
+      · exact leafTen8 h f ⟨h0.le, h1, h2, h3, h4, h5, h6, a0, a1, a2, True.intro⟩ h0
+      · rcases split5 with a3|a3
+        · rcases split8 with a4|a4
+          · exact leafTen9 h f ⟨h0.le, h1, h2, h3, h4, h5, h6, a0, a1, a2, a3, a4, True.intro⟩ h0
+          · exact leafTen10 h f ⟨h0.le, h1, h2, h3, h4, h5, h6, a0, a1, a2, a3, a4, True.intro⟩ h0
+        · rcases split9 with a4|a4
+          · exact leafTen11 h f ⟨h0.le, h1, h2, h3, h4, h5, h6, a0, a1, a2, a3, a4, True.intro⟩ h0
+          · exact leafTen12 h f ⟨h0.le, h1, h2, h3, h4, h5, h6, a0, a1, a2, a3, a4, True.intro⟩ h0
 
-set_option maxHeartbeats 1200000 in
+set_option maxHeartbeats 3000000 in
 theorem localMargin {X : Type} [Fintype X] {d : X → X → ℝ} (h : Admissible d)
     (r s t x y z : X)
     (small : loss d r s t ≤ loss d x y z)

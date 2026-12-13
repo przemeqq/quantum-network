@@ -124,14 +124,14 @@ set_option maxRecDepth 8192
     parts.append(f'private theorem fourStars {{s {ds} : ℝ}}')
     for v in V:
         parts.append(f'    (m{v} : s ≤ d{v})')
-    parts.append(f'    (small : {D} < 1/2)\n    {{{vars} : Slot}}')
+    parts.append(f'    (small : {D} < 11/20)\n    {{{vars} : Slot}}')
     for v in V:
         parts.append(
             f'    (p{v} : rainbow ' + ' '.join(var(v, e) for e in star[v]) + ')'
         )
     for e in E:
         a, b = ends(e)
-        parts.append(f'    (l{e} : {eq(e,"≠")} → 1/4 ≤ d{a} + d{b} + 3*s)')
+        parts.append(f'    (l{e} : {eq(e,"≠")} → 11/40 ≤ d{a} + d{b} + 3*s)')
     parts[-1] += ' : False := by'
     for e, f in combinations(E, 2):
         if not disjoint(e, f):
@@ -183,7 +183,7 @@ set_option maxRecDepth 8192
     parts.append('''
 /-- The ten least-cost local colourings force two disjoint conflicts.
 The proof of this bound does not use a pentagon estimate. -/
-theorem petersen22 {d : Dist} (h : Admissible d) : score d id ≤ 22 := by
+theorem petersenUpper {d : Dist} (h : Admissible d) : score d id ≤ 439/20 := by
   classical''')
     for v in V:
         parts.append(f'  let t{v} : Frame Lab := frame ' + ' '.join(map(str, star[v])))
@@ -214,7 +214,7 @@ theorem petersen22 {d : Dist} (h : Admissible d) : score d id ≤ 22 := by
     parts.append(
         '  have small : '
         + ' + '.join('loss d ' + ' '.join(map(str, star[v])) for v in V)
-        + ' < 1/2 := by'
+        + ' < 11/20 := by'
     )
     parts.append(
         '    simp only [score, id_eq] at big\n    unfold loss\n    linarith only [big]'
@@ -236,4 +236,4 @@ theorem petersen22 {d : Dist} (h : Admissible d) : score d id ≤ 22 := by
 
 if __name__ == '__main__':
     (ROOT / 'QuantumNetwork/StarColour.lean').write_text(all_deletions())
-    (ROOT / 'QuantumNetwork/Petersen22.lean').write_text(produce())
+    (ROOT / 'QuantumNetwork/PetersenUpper.lean').write_text(produce())

@@ -7,7 +7,7 @@ from core_lean import factor
 
 ROOT = Path(__file__).resolve().parents[1]
 FAMILIES = {
-    'ten': (Q(3, 2), Q(21, 100), Q(1, 8)),
+    'ten': (Q(3, 2), Q(21, 100), Q(11, 80)),
     'margin': (Q(5, 2), Q(1, 4), Q(3, 20)),
 }
 
@@ -15,16 +15,25 @@ FAMILIES = {
 def branches(name):
     for i, j in [('-', '-'), ('-', ''), ('', '-'), ('', '')]:
         p = [i + '25:0.30', j + '14:0.30']
-        if not i and not j:
-            yield p + ['-03:0.4']
-            p += ['03:0.4']
-            if name == 'ten':
-                yield p + ['-13:0.45']
-                p += ['13:0.45']
-        if i and not j and name == 'ten':
+        if name == 'margin':
+            if not i and not j:
+                yield p + ['-03:0.4']
+                p += ['03:0.4']
+            yield p
+        elif i and j:
+            for a, code in [('-13:0.41', '05:0.67'), ('13:0.41', '03:0.13')]:
+                for sign in ['-', '']:
+                    yield p + [a, sign + code]
+        elif i:
             yield p + ['-01:0.70']
-            p += ['01:0.70']
-        yield p
+            yield p + ['01:0.70']
+        elif j:
+            yield p
+        else:
+            yield p + ['-03:0.40']
+            for a, code in [('-13:0.45', '34:0.70'), ('13:0.45', '34:0.72')]:
+                for sign in ['-', '']:
+                    yield p + ['03:0.40', a, sign + code]
 
 
 def lin(terms):
@@ -104,7 +113,7 @@ def module(name, index):
     previous = (
         name.capitalize() + str(index - 1)
         if index > 1
-        else ('Ten7' if name == 'margin' else 'MarginCheck')
+        else 'MarginCheck'
     )
     return f"""import QuantumNetwork.{previous}
 
@@ -144,7 +153,7 @@ def local_lemma(name):
     head = name.capitalize()
     base = assumptions(name, [])
     result = f"""
-set_option maxHeartbeats 1200000 in
+set_option maxHeartbeats 3000000 in
 theorem local{head} {{X : Type}} [Fintype X] {{d : X → X → ℝ}} (h : Admissible d)
     (r s t x y z : X)
     (small : loss d r s t ≤ loss d x y z)

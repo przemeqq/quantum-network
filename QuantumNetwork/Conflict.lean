@@ -43,7 +43,7 @@ private theorem labelled (s : Finset (Frame X)) (r : Frame X)
     (mn : ∀ a ∈ s, refLoss d r ≤ refLoss d a) :
     ∃ c : Frame X → Frame Slot, (∀ a ∈ s, Function.Injective (c a)) ∧
       ∀ a ∈ s, ∀ b ∈ s, Clash c a b →
-        1/4 ≤ refLoss d a + refLoss d b + 3*refLoss d r ∧
+        11/40 ≤ refLoss d a + refLoss d b + 3*refLoss d r ∧
         3/10 ≤ refLoss d a + refLoss d b + 5*refLoss d r := by
   have ready (a : Frame X) : ∃ f : Frame Slot, a ∈ s →
       Function.Injective f ∧ ∀ i, Paid d r (refLoss d a) (a i) (f i) := by
@@ -112,7 +112,7 @@ theorem uniformLarge (s : Finset (Frame X)) (hs : TrianglePartition s)
   linarith only [u, (prices a ha b hb ab).2, mul_le_mul_of_nonneg_right ge hp]
 
 theorem twoPairBound (s : Finset (Frame X)) (pairs : TwoConflicts s) (n : 10 ≤ s.card) :
-    partitionKappa s ≤ 9*(s.card:ℝ)/4 - min (((s.card:ℝ)+10)/40) (3/5) := by
+    partitionKappa s ≤ 9*(s.card:ℝ)/4 - min (((s.card:ℝ)+34)/80) (3/5) := by
   apply convert_bound
   intro d hd
   obtain ⟨r,_,mn⟩ := reference s (by omega) d
@@ -134,7 +134,7 @@ theorem twoPairBound (s : Finset (Frame X)) (pairs : TwoConflicts s) (n : 10 ≤
   · apply le_trans (min_le_right _ _)
     linarith only [w,l2,r2,mul_le_mul_of_nonneg_right big hp]
   · apply le_trans (min_le_left _ _)
-    rcases le_total (refLoss d r) (1/40) with low|high
+    rcases le_total (refLoss d r) (1/80) with low|high
     · linarith only [w,l2,r2,mul_nonneg (sub_nonneg.mpr small) (sub_nonneg.mpr low)]
     · linarith only [w,l1,r1,mul_nonneg (sub_nonneg.mpr ge) (sub_nonneg.mpr high)]
 

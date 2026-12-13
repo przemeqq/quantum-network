@@ -43,7 +43,7 @@ for family in margin_lean.FAMILIES:
 for name, source in [
     ('LocalBounds', margin_lean.local_module),
     ('StarColour', label_lean.all_deletions),
-    ('Petersen22', label_lean.produce),
+    ('PetersenUpper', label_lean.produce),
 ]:
     assert (root / 'QuantumNetwork' / f'{name}.lean').read_text() == source(), name
 run(sys.executable, 'scripts/check.py')
@@ -57,6 +57,7 @@ run('node', 'scripts/grouping.cjs')
 run('lake', 'build', 'QuantumNetwork.Core10')
 run('lake', 'build', 'QuantumNetwork.Core7')
 run('lake', 'build', 'QuantumNetwork.Bridge')
+run('lake', 'build', 'QuantumNetwork.Ten12')
 run('lake', 'build')
 audit = run('lake', 'env', 'lean', 'QuantumNetwork.lean', capture=True)
 print(audit)
@@ -90,7 +91,7 @@ for name in [
     'Labels.localMargin',
     'Labels.uniformLarge',
     'Labels.twoPairBound',
-    'Labels.petersen22',
+    'Labels.petersenUpper',
     'boundsV2',
     'small0',
     'Labels.deleteStar',

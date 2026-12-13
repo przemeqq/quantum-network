@@ -26,7 +26,7 @@ def check(path):
     family = path.stem.rstrip('0123456789')
     # Twice the reference coefficient, then the distance coefficient
     # and target constant in units of 1/400.
-    parameters = {'margin': (5, 100, 60), 'ten': (3, 84, 50)}
+    parameters = {'margin': (5, 100, 60), 'ten': (3, 84, 55)}
     for x, y in combinations_with_replacement(range(16), 2):
         matrix = [[0] * 6 for _ in range(6)]
         for idx in (x, y):
@@ -116,7 +116,7 @@ def check(path):
 
 
 if __name__ == '__main__':
-    for name, count in [('six', 8), ('margin', 5), ('ten', 7)]:
+    for name, count in [('six', 8), ('margin', 5), ('ten', 12)]:
         for i in range(count):
             check(folder / (name + str(i + (name != 'six')) + '.cert'))
-    print('PASS: 20 quadratic identities at 136 interpolation nodes each.')
+    print('PASS: 25 quadratic identities at 136 interpolation nodes each.')

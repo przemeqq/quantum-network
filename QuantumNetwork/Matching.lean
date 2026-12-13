@@ -51,13 +51,13 @@ private theorem chooseBest (d : X → X → ℝ) (r : Frame X) (x y z : X) :
 
 def Paid (d : X → X → ℝ) (r : Frame X) (D : ℝ) (x : X) (i : Slot) : Prop :=
   ∀ j k, rainbow i j k →
-    1/8 ≤ D + 3/2 * refLoss d r +
+    11/80 ≤ D + 3/2 * refLoss d r +
       21/100 * (d (r j) x - d (r i) x) + (d (r i) (r k) - d (r j) (r k))/16 ∧
     3/20 ≤ D + 5/2 * refLoss d r +
       1/4 * (d (r j) x - d (r i) x) + (d (r i) (r k) - d (r j) (r k))/16
 
 theorem conflict {D E : ℝ} (a : Paid d r D x i) (b : Paid d r E x j) (ne : i ≠ j) :
-    1/4 ≤ D + E + 3 * refLoss d r ∧ 3/10 ≤ D + E + 5 * refLoss d r := by
+    11/40 ≤ D + E + 3 * refLoss d r ∧ 3/10 ≤ D + E + 5 * refLoss d r := by
   obtain ⟨k,p⟩ := third ne
   obtain ⟨a1,a2⟩ := a _ _ p
   obtain ⟨b1,b2⟩ := b _ _ p.turn.swap
@@ -93,7 +93,7 @@ private theorem price (p : rainbow i j k) (s : refLoss d r ≤ loss d x y z)
       | exact Or.inl ⟨b,rfl,rfl⟩
       | exact Or.inr ⟨b.swap,rfl,rfl⟩
   have aux {a c : X} (best : Best d r x a c i u v) (eq : loss d x a c = loss d x y z) :
-      1/8 ≤ loss d x y z + 3/2 * refLoss d r +
+      11/80 ≤ loss d x y z + 3/2 * refLoss d r +
         21/100 * (d (r u) x - d (r i) x) + (d (r i) (r v) - d (r u) (r v))/16 ∧
       3/20 ≤ loss d x y z + 5/2 * refLoss d r +
         1/4 * (d (r u) x - d (r i) x) + (d (r i) (r v) - d (r u) (r v))/16 := by

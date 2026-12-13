@@ -20,7 +20,7 @@ private theorem fourStars {s d0 d1 d2 d3 d4 d5 d6 d7 d8 d9 : ℝ}
     (m7 : s ≤ d7)
     (m8 : s ≤ d8)
     (m9 : s ≤ d9)
-    (small : d0 + d1 + d2 + d3 + d4 + d5 + d6 + d7 + d8 + d9 < 1/2)
+    (small : d0 + d1 + d2 + d3 + d4 + d5 + d6 + d7 + d8 + d9 < 11/20)
     {v0e0 v0e2 v0e12 v1e0 v1e3 v1e5 v2e3 v2e6 v2e8 v3e6 v3e9 v3e11 v4e9 v4e12 v4e14 v5e1 v5e2 v5e10 v6e4 v6e5 v6e13 v7e1 v7e7 v7e8 v8e4 v8e10 v8e11 v9e7 v9e13 v9e14 : Slot}
     (p0 : rainbow v0e0 v0e2 v0e12)
     (p1 : rainbow v1e0 v1e3 v1e5)
@@ -32,21 +32,21 @@ private theorem fourStars {s d0 d1 d2 d3 d4 d5 d6 d7 d8 d9 : ℝ}
     (p7 : rainbow v7e1 v7e7 v7e8)
     (p8 : rainbow v8e4 v8e10 v8e11)
     (p9 : rainbow v9e7 v9e13 v9e14)
-    (l0 : v0e0 ≠ v1e0 → 1/4 ≤ d0 + d1 + 3*s)
-    (l1 : v5e1 ≠ v7e1 → 1/4 ≤ d5 + d7 + 3*s)
-    (l2 : v0e2 ≠ v5e2 → 1/4 ≤ d0 + d5 + 3*s)
-    (l3 : v1e3 ≠ v2e3 → 1/4 ≤ d1 + d2 + 3*s)
-    (l4 : v6e4 ≠ v8e4 → 1/4 ≤ d6 + d8 + 3*s)
-    (l5 : v1e5 ≠ v6e5 → 1/4 ≤ d1 + d6 + 3*s)
-    (l6 : v2e6 ≠ v3e6 → 1/4 ≤ d2 + d3 + 3*s)
-    (l7 : v7e7 ≠ v9e7 → 1/4 ≤ d7 + d9 + 3*s)
-    (l8 : v2e8 ≠ v7e8 → 1/4 ≤ d2 + d7 + 3*s)
-    (l9 : v3e9 ≠ v4e9 → 1/4 ≤ d3 + d4 + 3*s)
-    (l10 : v8e10 ≠ v5e10 → 1/4 ≤ d8 + d5 + 3*s)
-    (l11 : v3e11 ≠ v8e11 → 1/4 ≤ d3 + d8 + 3*s)
-    (l12 : v4e12 ≠ v0e12 → 1/4 ≤ d4 + d0 + 3*s)
-    (l13 : v9e13 ≠ v6e13 → 1/4 ≤ d9 + d6 + 3*s)
-    (l14 : v4e14 ≠ v9e14 → 1/4 ≤ d4 + d9 + 3*s) : False := by
+    (l0 : v0e0 ≠ v1e0 → 11/40 ≤ d0 + d1 + 3*s)
+    (l1 : v5e1 ≠ v7e1 → 11/40 ≤ d5 + d7 + 3*s)
+    (l2 : v0e2 ≠ v5e2 → 11/40 ≤ d0 + d5 + 3*s)
+    (l3 : v1e3 ≠ v2e3 → 11/40 ≤ d1 + d2 + 3*s)
+    (l4 : v6e4 ≠ v8e4 → 11/40 ≤ d6 + d8 + 3*s)
+    (l5 : v1e5 ≠ v6e5 → 11/40 ≤ d1 + d6 + 3*s)
+    (l6 : v2e6 ≠ v3e6 → 11/40 ≤ d2 + d3 + 3*s)
+    (l7 : v7e7 ≠ v9e7 → 11/40 ≤ d7 + d9 + 3*s)
+    (l8 : v2e8 ≠ v7e8 → 11/40 ≤ d2 + d7 + 3*s)
+    (l9 : v3e9 ≠ v4e9 → 11/40 ≤ d3 + d4 + 3*s)
+    (l10 : v8e10 ≠ v5e10 → 11/40 ≤ d8 + d5 + 3*s)
+    (l11 : v3e11 ≠ v8e11 → 11/40 ≤ d3 + d8 + 3*s)
+    (l12 : v4e12 ≠ v0e12 → 11/40 ≤ d4 + d0 + 3*s)
+    (l13 : v9e13 ≠ v6e13 → 11/40 ≤ d9 + d6 + 3*s)
+    (l14 : v4e14 ≠ v9e14 → 11/40 ≤ d4 + d9 + 3*s) : False := by
   have pair0_1 (a : v0e0 ≠ v1e0) (b : v5e1 ≠ v7e1) : False := by
     linarith only [l0 a, l1 b, small, m2, m3, m4, m6, m8, m9]
   have pair0_4 (a : v0e0 ≠ v1e0) (b : v6e4 ≠ v8e4) : False := by
@@ -309,7 +309,7 @@ private theorem fourStars {s d0 d1 d2 d3 d4 d5 d6 d7 d8 d9 : ℝ}
 
 /-- The ten least-cost local colourings force two disjoint conflicts.
 The proof of this bound does not use a pentagon estimate. -/
-theorem petersen22 {d : Dist} (h : Admissible d) : score d id ≤ 22 := by
+theorem petersenUpper {d : Dist} (h : Admissible d) : score d id ≤ 439/20 := by
   classical
   let t0 : Frame Lab := frame 0 2 12
   let t1 : Frame Lab := frame 0 3 5
@@ -344,7 +344,7 @@ theorem petersen22 {d : Dist} (h : Admissible d) : score d id ≤ 22 := by
   have m9 : refLoss d r ≤ loss d 7 13 14 := mn t9 (Finset.mem_insert_of_mem (Finset.mem_insert_of_mem (Finset.mem_insert_of_mem (Finset.mem_insert_of_mem (Finset.mem_insert_of_mem (Finset.mem_insert_of_mem (Finset.mem_insert_of_mem (Finset.mem_insert_of_mem (Finset.mem_insert_of_mem (Finset.mem_singleton_self _))))))))))
   obtain ⟨v9e7,v9e13,v9e14,p9,uv9e7,uv9e13,uv9e14⟩ := assign h r 7 13 14 m9
   by_contra! big
-  have small : loss d 0 2 12 + loss d 0 3 5 + loss d 3 6 8 + loss d 6 9 11 + loss d 9 12 14 + loss d 1 2 10 + loss d 4 5 13 + loss d 1 7 8 + loss d 4 10 11 + loss d 7 13 14 < 1/2 := by
+  have small : loss d 0 2 12 + loss d 0 3 5 + loss d 3 6 8 + loss d 6 9 11 + loss d 9 12 14 + loss d 1 2 10 + loss d 4 5 13 + loss d 1 7 8 + loss d 4 10 11 + loss d 7 13 14 < 11/20 := by
     simp only [score, id_eq] at big
     unfold loss
     linarith only [big]

@@ -1,6 +1,6 @@
 import QuantumNetwork.Parity
 import QuantumNetwork.Bridge
-import QuantumNetwork.Petersen22
+import QuantumNetwork.PetersenUpper
 import QuantumNetwork.Conflict
 import QuantumNetwork.Core10
 import QuantumNetwork.ThreeClass
@@ -19,11 +19,11 @@ def values : Set ℝ := {s | ∃ d : Dist, Admissible d ∧ score d id = s}
 noncomputable def kappaP : ℝ := sSup values
 
 /-- Normalized Ptolemaic optimum on the line graph of Petersen. -/
-theorem boundsV2 : 64/3 ≤ kappaP ∧ kappaP ≤ 22 := by
+theorem boundsV2 : 64/3 ≤ kappaP ∧ kappaP ≤ 439/20 := by
   have lower : (64:ℝ)/3 ∈ values := ⟨witness, feasible, witnessScore⟩
-  have cap : ∀ s ∈ values, s ≤ 22 := by
+  have cap : ∀ s ∈ values, s ≤ 439/20 := by
     rintro _ ⟨d, h, rfl⟩
-    exact Labels.petersen22 h
+    exact Labels.petersenUpper h
   exact ⟨le_csSup ⟨_, cap⟩ lower, csSup_le ⟨_, lower⟩ cap⟩
 
 theorem improvedBounds : 64/3 ≤ kappaP ∧ kappaP ≤ 2209/100 := by
@@ -69,7 +69,7 @@ end QuantumNetwork
 #print axioms QuantumNetwork.Labels.localMargin
 #print axioms QuantumNetwork.Labels.uniformLarge
 #print axioms QuantumNetwork.Labels.twoPairBound
-#print axioms QuantumNetwork.Labels.petersen22
+#print axioms QuantumNetwork.Labels.petersenUpper
 #print axioms QuantumNetwork.boundsV2
 #print axioms QuantumNetwork.small0
 #print axioms QuantumNetwork.Labels.deleteStar

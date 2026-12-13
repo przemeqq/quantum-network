@@ -243,7 +243,7 @@ theorem parity (hs : TrianglePartition s) (hc : CubicStars s)
 /-- Geometric bound in star coordinates. The order hypothesis is explicit. -/
 theorem cubicBound (hs : TrianglePartition s) (hc : CubicStars s)
     (bad : ¬ ThreeColourable s) (n : 10 ≤ s.card) :
-    partitionKappa s ≤ 9*(s.card:ℝ)/4 - min (((s.card:ℝ)+10)/40) (3/5) :=
+    partitionKappa s ≤ 9*(s.card:ℝ)/4 - min (((s.card:ℝ)+34)/80) (3/5) :=
   twoPairBound s (parity hs hc bad) n
 
 end QuantumNetwork.Labels
