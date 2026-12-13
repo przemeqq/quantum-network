@@ -2,7 +2,7 @@
 
 **Przemysław Lepiarz · Version 2.0 candidate · 13 December 2026**
 
-[Omówienie po polsku](OMOWIENIE.md) · [Lean theorems](QuantumNetwork.lean) · [Verification record](verification/build.txt) · [Proof revision](https://github.com/przemeqq/quantum-network/tree/a8b100e62ee506387718ce120465b3dffb4cfb7c)
+[Omówienie po polsku](OMOWIENIE.md) · [Lean theorems](QuantumNetwork.lean) · [Verification record](verification/build.txt) · [Proof revision](https://github.com/przemeqq/quantum-network/tree/aca2ca4e71c97e500e9a80ca9b4014bca3c677c6)
 
 ## Two preprints
 
@@ -11,17 +11,17 @@
    We bound the optimal universal gap by $3/10 \le c_* \le 11/20$. The upper endpoint is attained by a seven-vertex example. The guarantee $11/20$ is sharp for three restricted cases.
 2. **[Ptolemaic gaps for line graphs of class-two cubic graphs](paper/cubic.pdf)** · [LaTeX](paper/cubic.tex)
 
-   Two disjoint conflicts give a gap of at least $1/2$ on the whole class and $11/20$ except possibly for Petersen. The Petersen interval is $[64/3,22]$.
+   Two disjoint conflicts give a gap of at least $11/20$ on the whole class and $23/40$ except possibly for Petersen. The Petersen interval is $[64/3,439/20]$.
 
 ## What changed since v1.0
 
 | Geometric quantity | v1.0 | Version 2.0 candidate |
 | --- | --- | --- |
 | Best universal gap $c_*$ | $[5/32,7/6]$ | $[3/10,11/20]$ |
-| Gap for all class-two cubic line graphs | $5/32$ | At least $1/2$ |
-| Petersen line-graph optimum | $[64/3,1241/56]$ | $[64/3,22]$ |
+| Gap for all class-two cubic line graphs | $5/32$ | At least $11/20$ |
+| Petersen line-graph optimum | $[64/3,1241/56]$ | $[64/3,439/20]$ |
 
-The guaranteed universal gap increases by 92%. The width of the universal interval decreases from $97/96$ to $1/4$. The Petersen interval shrinks from $139/168$ to $2/3$, a reduction of 19.4%.
+The guaranteed universal gap increases by 92%. The width of the universal interval decreases from $97/96$ to $1/4$. The Petersen interval shrinks from $139/168$ to $37/60$, a reduction of 25.5%.
 
 ## The two estimates
 
@@ -39,26 +39,26 @@ Write $\kappa_{\mathrm P}(G)$ for the supremum of the edge sum, counting each ed
 **Cubic graphs.** Let $X$ be a finite simple cubic graph of order $t$ with no proper three-edge-colouring. The incident triples at its vertices partition the edges of its line graph $\Lambda(X)$. We obtain
 
 $$
-\Delta(\Lambda(X)) \ge \min\left\{\frac{t+10}{40},\frac35\right\} \ge \frac12.
+\Delta(\Lambda(X)) \ge \min\left\{\frac{t+34}{80},\frac35\right\} \ge \frac{11}{20}.
 $$
 
-The gap is at least $11/20$ for $t\ge12$ and $3/5$ for $t\ge14$. A bridge gives $3/5$ at every order, strengthened to $11/10$ at order ten and $17/20$ at order twelve. Only the Petersen graph remains for a uniform $11/20$ bound on this class. Equivalently, one would need to prove a Petersen upper bound of $439/20$. A witness above it would disprove that target.
+The gap is at least $23/40$ for $t\ge12$ and $3/5$ for $t\ge14$. A bridge gives $3/5$ at every order, strengthened to $11/10$ at order ten and $17/20$ at order twelve. For Petersen the new uniform bound gives $45/2-11/20=439/20$. The exact optimum is open. A gap of $3/5$ for the entire class would require further work at orders ten and twelve.
 
 **Tensor implications.** The geometric results are unconditional. Under (H1), (H5), (H6) and (H14) of [Tomar v4, §10.2](https://hexagonmath.org/pdf/2612.00226v4#page=51), the upper bounds carry over to the graph tensor exponent. The Petersen tensor lower bound uses the separate rectangular input (H13). The exact tensor values and best uniform constant remain open.
 
 ## Verification scope
 
-Both manuscripts point to the immutable [proof revision a8b100e](https://github.com/przemeqq/quantum-network/commit/a8b100e62ee506387718ce120465b3dffb4cfb7c) and its [Actions run](https://github.com/przemeqq/quantum-network/actions/runs/49157572336). The proof inputs on this revision and in the candidate are identical. The [local record](verification/build.txt) includes the SHA-256 manifest and the 34 theorem dependencies checked by the audit.
+Both manuscripts point to the immutable [proof revision aca2ca4](https://github.com/przemeqq/quantum-network/commit/aca2ca4e71c97e500e9a80ca9b4014bca3c677c6) and its [Actions run](https://github.com/przemeqq/quantum-network/actions/runs/49158960397). The proof inputs on this revision and in the candidate are identical. The [local record](verification/build.txt) includes the SHA-256 manifest and the 34 theorem dependencies checked by the audit.
 
 | Result | Verification |
 | --- | --- |
-| Both local inequalities | Lean checks the twelve rational identities, all case splits and the choice of a least-cost matching. See [LocalBounds](QuantumNetwork/LocalBounds.lean) and [Matching](QuantumNetwork/Matching.lean). |
+| Both local inequalities | Lean checks the seventeen rational identities, all case splits and the choice of a least-cost matching. See [LocalBounds](QuantumNetwork/LocalBounds.lean) and [Matching](QuantumNetwork/Matching.lean). |
 | Universal $3/10$ for $t\ge7$ | Lean theorem [Labels.uniformLarge](QuantumNetwork/Conflict.lean). |
 | Smaller partitions and metrics on at most six points | Written reductions, rational certificates and exact enumeration in [certificates.py](scripts/certificates.py) and [margins.py](scripts/margins.py). The checks cover 89,105 incidence patterns and 1,048,576 supports. |
 | Four-clique templates and sharp example | [core7](QuantumNetwork/Core7.lean), [core10](QuantumNetwork/Core10.lean) and [Example.exactSeven](QuantumNetwork/Seven.lean) in Lean. The reduction from an arbitrary clique is in the first paper. |
 | Class-two cubic bound | Lean [Labels.parity and Labels.cubicBound](QuantumNetwork/Parity.lean) for at least ten stars, with each point in exactly two triples. The graph-to-star translation and small-order classification are in the second paper. [cubic.py](scripts/cubic.py) independently checks the classification through order ten. |
 | Bridges | Lean [small0](QuantumNetwork/Bridge.lean) checks the five-star inequality. The cut argument is in the second paper. |
-| Petersen interval | Lean [boundsV2](QuantumNetwork.lean), with [line-graph identification](QuantumNetwork/Graph.lean), [lower witness](QuantumNetwork/Witness.lean) and [upper bound](QuantumNetwork/Petersen22.lean). |
+| Petersen interval | Lean [boundsV2](QuantumNetwork.lean), with [line-graph identification](QuantumNetwork/Graph.lean), [lower witness](QuantumNetwork/Witness.lean) and [upper bound](QuantumNetwork/PetersenUpper.lean). |
 
 The local matching identities are also expanded with exact rational arithmetic and [checked independently by interpolation](scripts/interpolate.py). The Lean audit allows only `propext`, `Classical.choice` and `Quot.sound`. The finite obstruction is axiom-free. The tensor implications rely on the cited literature and are outside the Lean development.
 

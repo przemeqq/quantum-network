@@ -21,7 +21,7 @@
 \newcommand{\G}{\Lambda(P)}
 \newcommand{\per}{\operatorname{per}}
 \newcommand{\dd}{\delta}
-\newcommand{\code}{\href{https://github.com/przemeqq/quantum-network/tree/a8b100e62ee506387718ce120465b3dffb4cfb7c}{\texttt{a8b100e}}}
+\newcommand{\code}{\href{https://github.com/przemeqq/quantum-network/tree/aca2ca4e71c97e500e9a80ca9b4014bca3c677c6}{\texttt{aca2ca4}}}
 \setlength{\emergencystretch}{2em}
 \setlength{\parskip}{3pt}
 \setlength{\parindent}{1.1em}
@@ -41,9 +41,9 @@
 \begin{abstract}
 Let $X$ be a finite simple cubic graph on $t$ vertices with no proper
 three-edge-colouring. The normalized Ptolemaic edge sum of its line graph
-falls short of $9t/4$ by at least $\min\{(t+10)/40,3/5\}$. This gives
-$1/2$ uniformly and $11/20$ except possibly for the Petersen graph.
-For Petersen we prove an interval of $[64/3,22]$ in Lean~4. The proof
+falls short of $9t/4$ by at least $\min\{(t+34)/80,3/5\}$. This gives
+$11/20$ uniformly and $23/40$ except possibly for the Petersen graph.
+For Petersen we prove an interval of $[64/3,439/20]$ in Lean~4. The proof
 uses the parity lemma for cubic graphs and two inequalities for the
 same minimum-cost matching. Under Tomar's four upper-bound hypotheses
 the gap also holds for the graph tensor exponent.
@@ -85,10 +85,10 @@ and put $t=|V(X)|$. Then
 \[
  \boxed{\displaystyle
  \Delta(\Lambda(X))\ \ge\
- \min\left\{\frac{t+10}{40},\,\frac35\right\}\ \ge\ \frac12.}
+ \min\left\{\frac{t+34}{80},\,\frac35\right\}\ \ge\ \frac{11}{20}.}
 \]
-Unless $X$ is the Petersen graph $P$, the gap is at least $11/20$.
-For $P$ we have $64/3\le\kp(\G)\le22$. If $X$ has a bridge,
+Unless $X$ is the Petersen graph $P$, the gap is at least $23/40$.
+For $P$ we have $64/3\le\kp(\G)\le439/20$. If $X$ has a bridge,
 the gap is at least $3/5$, with stronger bounds $11/10$ at $t=10$
 and $17/20$ at $t=12$.
 \end{thm}
@@ -136,7 +136,7 @@ $\dd_T+a s+F^b_{ij}(x_i)\ge q$.
 \toprule
 $a$ & $b$ & $q$ & Certificates\\
 \midrule
-$3/2$ & $21/100$ & $1/8$ & \texttt{ten1.cert} to \texttt{ten7.cert}\\
+$3/2$ & $21/100$ & $11/80$ & \texttt{ten1.cert} to \texttt{ten12.cert}\\
 $5/2$ & $1/4$ & $3/20$ & \texttt{margin1.cert} to \texttt{margin5.cert}\\
 \bottomrule
 \end{tabular}
@@ -147,11 +147,11 @@ Use two disjoint conflicts from Section~2. The four distinct triangles
 contribute at least $4q-4as$ and the remaining $t-4$ contribute at least
 $(t-4)s$. Thus
 \[
- B\ge\tfrac12+(t-10)s,\qquad
+ B\ge\tfrac{11}{20}+(t-10)s,\qquad
  B\ge\tfrac35+(t-14)s.
 \]
 For $10\le t\le14$ give the second bound weight $(t-10)/4$ and the first
-the remaining weight. The $s$ terms cancel, giving $(t+10)/40$. For
+the remaining weight. The $s$ terms cancel, giving $(t+34)/80$. For
 $t\ge14$ use the second bound and $s\ge0$. Taking the infimum proves
 the displayed estimate in Theorem~\ref{main} once we exclude $t<10$.
 Section~\ref{checks} proves both local inequalities, including ties and
@@ -226,7 +226,7 @@ $P=\sum_T\dd_T-11/20$. This gives at least $3/5$ in all bridge cases.
 The splits $5+5$ and $5+7$ give $11/10$ and $17/20$ respectively.
 
 Consequently $t\ge10$. For $t\ge12$ the displayed bound of
-Theorem~\ref{main} already gives $11/20$. At order ten the only
+Theorem~\ref{main} already gives $23/40$. At order ten the only
 remaining case is $P$. The proof of the displayed bound uses no
 enumeration of cubic graphs.
 
@@ -302,7 +302,7 @@ Five leaves two odd cycles in the complement. With one spoke, rotate
 to make it spoke 0. The remaining matching on each path of four
 vertices is forced, leaving the cycle $(0,1,6,9,4)$ in the complement.
 Thus no perfect matching leaves only even cycles, as would be necessary
-for a three-edge-colouring. The upper bound follows from $45/2-1/2=22$.
+for a three-edge-colouring. The upper bound follows from $45/2-11/20=439/20$.
 
 For the lower bound use the three-point witness from \cite{v1}. Assign
 the fifteen line-graph vertices as follows.
@@ -318,9 +318,10 @@ $xx^\top+8yy^\top$. Applying this to the three class masses proves
 so the sum is $16(2/3)+12(8/9)=64/3$.
 
 The interval width decreases from $1241/56-64/3=139/168$ in
-\cite{v1} to $2/3$, a reduction of $27/139$ (about $19.4\%$).
-The intermediate bound $2209/100$ gave width $227/300$. Whether
-$\kp(\G)\le439/20$, equivalent to a gap of $11/20$, remains open.
+\cite{v1} to $439/20-64/3=37/60$, a reduction of $177/695$ (about
+$25.5\%$). The earlier endpoint $22$ gave width $2/3$. The exact
+optimum remains open. A gap of $3/5$ for the whole class would require
+further work at orders ten and twelve.
 
 \section{Exact verification of both local estimates}\label{checks}
 Each file in \texttt{certificates/} at revision \code\ lists the number of slots, a positive
@@ -388,17 +389,56 @@ File & $d_{25}$ vs.\ $3/10$ & $d_{14}$ vs.\ $3/10$ & $d_{03}$ vs.\ $2/5$\\
 \end{tabular}
 \end{center}
 
-For the first row, use \texttt{ten1.cert} through \texttt{ten7.cert}.
-The first two comparisons are $d_{25}$ and $d_{14}$
-against $3/10$, in that order. Write $-$ for $\le$ and $+$ for $\ge$.
-Case $--$ gives file 1. In $-+$ split $d_{01}$ at $7/10$ for files 2 and 3.
-Case $+-$ gives file 4. In $++$ use file 5 for $d_{03}\le2/5$.
-For $d_{03}\ge2/5$ split $d_{13}$ at $9/20$ for files 6 and 7.
-The smaller side always comes first. The same nonnegative tests certify
-all seven inequalities.
-
+For the first row the files are \texttt{ten1.cert} through
+\texttt{ten12.cert}. The following table specifies the complete
+decision tree. Each row gives the prefix of comparisons common to all
+files in its range. The last column splits the range into its lower and
+upper parts. In the first two columns $-$ means $\le$ and $+$ means
+$\ge$, with threshold $3/10$. Ties may follow either branch.
+\begin{center}
+\begin{tabular}{@{}cccll@{}}
+\toprule
+$d_{25}$ & $d_{14}$ & Files & Further conditions & Last split\\
+\midrule
+$-$ & $-$ & 1, 2 & $d_{13}\le41/100$ & $d_{05}$ at $67/100$\\
+$-$ & $-$ & 3, 4 & $d_{13}\ge41/100$ & $d_{03}$ at $13/100$\\
+$-$ & $+$ & 5, 6 & none & $d_{01}$ at $7/10$\\
+$+$ & $-$ & 7 & none & none\\
+$+$ & $+$ & 8 & $d_{03}\le2/5$ & none\\
+$+$ & $+$ & 9, 10 & $d_{03}\ge2/5$, $d_{13}\le9/20$ & $d_{34}$ at $7/10$\\
+$+$ & $+$ & 11, 12 & $d_{03}\ge2/5$, $d_{13}\ge9/20$ & $d_{34}$ at $18/25$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For each pair the smaller file number corresponds to $\le$ in the last
+split and the larger to $\ge$.
 Equation~\eqref{cert} gives $P\ge0$ on each branch. If slots coincide,
 the same identities hold by substitution. This finishes the local estimates.
+
+\section{More than two conflicts}
+For a fixed admissible $d$, let $m$ be the maximum size of a matching
+among the conflicting edges of $X$ for the labelling in Section~3.
+The same cancellation on $m$ pairs gives
+\[
+ B\ge \frac{11m}{40}+(t-5m)s,\qquad
+ B\ge \frac{3m}{10}+(t-7m)s.
+\]
+Together with $0\le s\le B/t$, these imply
+\[
+ B\ \ge\ \min\left\{\frac{11t}{200},\,\frac{t+17m}{80},\,\frac{3m}{10}\right\}.
+\]
+Indeed, if $t\le5m$ substitute $B/t$ for $s$ in the first lower bound.
+For $5m\le t\le7m$ give the second bound weight $(t-5m)/(2m)$
+and the first the remaining weight. For $t\ge7m$ drop the nonnegative
+term involving $s$ from the second bound.
+
+Let $r$ be the minimum number of vertices whose deletion makes $X$
+three-edge-colourable. The endpoints of a maximum matching of conflicts
+meet every conflict, so deleting them leaves a proper edge-colouring.
+Hence $m\ge\max\{2,\lceil r/2\rceil\}$ by Section~2. Substitution of
+this lower bound for $m$ and taking the infimum gives a graph bound.
+In particular at order twelve any labelling from Section~3 with $B<3/5$
+must have $m=2$, since $m\ge3$ would imply $B\ge33/50$.
 
 \section{Conditional tensor bounds}\label{tensor}
 For the graph tensor with one binary link per edge, let $\tau$ denote
@@ -415,8 +455,8 @@ For unit edge weights $\kp$ is the Ptolemy--Zhou relaxation of
 Wang, Cao, Li and Gao \cite[\S2.3]{wang}.
 
 Under these four hypotheses Theorem~\ref{main} replaces the uniform
-loss $10^{-6}$ of \cite[Proposition~8.25 and \S10.2]{tomar} by $1/2$ for
-class-two cubic graphs, and gives $\tau(\G)\le22$.
+loss $10^{-6}$ of \cite[Proposition~8.25 and \S10.2]{tomar} by $11/20$ for
+class-two cubic graphs, and gives $\tau(\G)\le439/20$.
 
 Separately, assume the rectangular matrix multiplication hypothesis
 (H13) of \cite{tomar}, as in \cite{rectangle}. Group the tensor parties
@@ -448,8 +488,8 @@ make the common edge consistent. Parity then restores the erased star.
 The theorem \texttt{boundsV2} verifies the complete Petersen interval
 independently of the small-order classification. The theorem
 \texttt{small0} verifies the five-star bridge inequality. The translation
-from graphs to stars, classification and cut reduction are written
-arguments. The tensor implications use external results.
+from graphs to stars, the classification, the cut argument and
+Section~7 are proved in the text. The tensor implications use external results.
 
 \par\endgroup
 
