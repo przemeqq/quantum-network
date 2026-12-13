@@ -2,6 +2,8 @@
 
 [Twierdzenie ogólne (PDF)](paper/uniform.pdf) · [Graf liniowy Petersena (PDF)](paper/petersen.pdf) · [Główne twierdzenie w Lean](QuantumNetwork.lean) · [Instrukcja odtworzenia](README.md)
 
+Obie prace wraz z dowodami w Lean są dostępne w [wydaniu 1.0 na Zenodo](https://zenodo.org/records/25150237) pod DOI [10.5281/zenodo.25150237](https://doi.org/10.5281/zenodo.25150237).
+
 ## 1. Ogólna granica dla grafów z rozkładem na trójkąty
 
 Pracę [*A uniform Ptolemaic gap for graphs with a triangle decomposition*](paper/uniform.pdf) zgłoszono do serwisu Hexagon 13 grudnia 2026 r. pod numerem `hexagon:2612.01641`.

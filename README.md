@@ -4,6 +4,10 @@
 
 **Przemysław Lepiarz · [Preprints v1.0](https://github.com/przemeqq/quantum-network/tree/v1.0) · 13 December 2026**
 
+**Citation for both preprints and the Lean proofs**
+
+Lepiarz, P. (2026). *Ptolemaic bounds for graphs with a triangle decomposition* (Version 1.0). [Zenodo](https://zenodo.org/records/25150237). <https://doi.org/10.5281/zenodo.25150237>
+
 ## A uniform gap of 5/32
 
 [*A uniform Ptolemaic gap for graphs with a triangle decomposition*](paper/uniform.pdf) was submitted to Hexagon on 13 December 2026 as `hexagon:2612.01641`.
