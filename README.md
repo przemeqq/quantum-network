@@ -29,10 +29,10 @@ The guaranteed universal gap increases by 92%. The width of the universal interv
 
 Let $G$ be a finite simple graph whose edges partition into $t$ triangles. For a Ptolemaic pseudometric $d$ impose the mass inequality
 
-$$
-4 \sum_{i<j} w_i w_j d_{ij} \le \left(\sum_i w_i\right)^2
+```math
+4 \sum_{i \lt j} w_i w_j d_{ij} \le \Bigl(\sum_i w_i\Bigr)^2
 \qquad (w_i \ge 0).
-$$
+```
 
 Write $\kappa_{\mathrm P}(G)$ for the supremum of the edge sum, counting each edge once. Each triangle has perimeter at most $9/4$. The loss is $\Delta(G)=9t/4-\kappa_{\mathrm P}(G)$.
 
@@ -40,9 +40,9 @@ Write $\kappa_{\mathrm P}(G)$ for the supremum of the edge sum, counting each ed
 
 **Cubic graphs.** Let $X$ be a finite simple cubic graph of order $t$ with no proper three-edge-colouring. The incident triples at its vertices partition the edges of its line graph $\Lambda(X)$. We obtain
 
-$$
-\Delta(\Lambda(X)) \ge \min\left\{\frac{t+34}{80},\frac35\right\} \ge \frac{11}{20}.
-$$
+```math
+\Delta(\Lambda(X)) \ge \min\Bigl\lbrace \frac{t+34}{80},\frac{3}{5} \Bigr\rbrace \ge \frac{11}{20}.
+```
 
 The gap is at least $23/40$ for $t\ge12$ and $3/5$ for $t\ge14$. A bridge gives $3/5$ at every order, strengthened to $11/10$ at order ten and $17/20$ at order twelve. For Petersen the new uniform bound gives $45/2-11/20=439/20$. The exact optimum is open. A gap of $3/5$ for the entire class would require further work at orders ten and twelve.
 
