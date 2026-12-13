@@ -1,393 +1,356 @@
-\documentclass[12pt,a4paper]{article}
-\usepackage[margin=26mm,top=24mm,bottom=25mm,headheight=16pt]{geometry}
-\usepackage{amsmath,amssymb,amsthm,xcolor,lmodern,booktabs}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=24mm,bottom=25mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor,lmodern}
 \usepackage[expansion=false]{microtype}
 \usepackage[T1,OT1]{fontenc}
-\usepackage{fancyhdr,needspace,hyperref}
+\usepackage{fancyhdr}
+\usepackage{needspace}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\usepackage{hyperref}
 \definecolor{navy}{HTML}{15334B}
 \definecolor{teal}{HTML}{006C70}
 \newcommand{\paperauthor}{Przemysław Lepiarz}
 \author{\paperauthor}
 \hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
-  pdfauthor={\paperauthor},pdftitle={A uniform Ptolemaic gap of 3/10 for graphs with a triangle decomposition},pdfsubject={Sharp subcases and a matching argument for the normalized edge sum}}
+  pdfsubject={A uniform additive gap of 5/32 for the normalized Ptolemaic edge sum},
+  pdfkeywords={Ptolemaic pseudometrics, triangle decompositions, three-colourability, graph tensors, Lean 4},
+  pdftitle={A uniform Ptolemaic gap for graphs with a triangle decomposition},pdfauthor={\paperauthor}}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\color{navy}A uniform Ptolemaic gap for triangle decompositions}
-\fancyhead[R]{\small\color{teal}Version 2.0}
+\fancyhead[R]{\small\color{teal}Preprint}
 \fancyfoot[C]{\thepage}
 \renewcommand{\headrulewidth}{0.25pt}
 \newtheorem{thm}{Theorem}
 \newtheorem{lem}[thm]{Lemma}
 \newcommand{\kp}{\kappa_{\mathrm P}}
-\newcommand{\G}{\Lambda(P)}
-\newcommand{\per}{\operatorname{per}}
-\newcommand{\dd}{\delta}
-\newcommand{\code}{\href{https://github.com/przemeqq/quantum-network/tree/aca2ca4e71c97e500e9a80ca9b4014bca3c677c6}{\texttt{aca2ca4}}}
-\setlength{\emergencystretch}{2em}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ed}{\mathcal E}
+\newcommand{\lab}[1]{\texttt{#1}}
 \setlength{\parskip}{3pt}
 \setlength{\parindent}{1.1em}
-\clubpenalty=10000 \widowpenalty=10000
 \raggedbottom
+\newcommand{\proofsource}{\href{https://github.com/przemeqq/quantum-network/tree/2c686b272331cb1ab305bff98df5694bcd5cd6cc}{\lab{2c686b2}}}
+\newcommand{\prooflog}{\href{https://github.com/przemeqq/quantum-network/blob/2c686b272331cb1ab305bff98df5694bcd5cd6cc/verification/build.txt}{build log and SHA-256 checksums}}
+\newcommand{\proofci}{\href{https://github.com/przemeqq/quantum-network/actions/runs/49031883833}{GitHub Actions run 49031883833}}
+\newcommand{\licence}{\par\smallskip\noindent{\footnotesize
+\copyright\ 2026 {\fontencoding{T1}\selectfont\paperauthor}.
+This preprint is licensed under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+The code is licensed under \href{https://www.apache.org/licenses/LICENSE-2.0}{Apache 2.0}.\par}}
 \begin{document}
 \thispagestyle{plain}
 \begin{center}
-{\LARGE\bfseries\color{navy}A uniform Ptolemaic gap of $3/10$ for graphs\\[3pt]with a triangle decomposition\par}
-\vspace{8pt}
+{\LARGE\bfseries\color{navy} A uniform Ptolemaic gap for graphs\\[3pt]
+with a triangle decomposition\par}
+\vspace{7pt}
 {\large\fontencoding{T1}\selectfont\paperauthor\par}
 \vspace{4pt}
-{\small\color{teal}Version 2.0 \enspace$\cdot$\enspace Release candidate
-\enspace$\cdot$\enspace 13 December 2026}
+{\small Preprint v1.0 \enspace$\cdot$\enspace 13 December 2026}
 \end{center}
-
 \begin{abstract}
-A graph whose edges partition into $t$ triangles has normalized
-Ptolemaic edge sum at most $9t/4$. We prove a loss of at least $3/10$
-when the graph has no proper three-colouring. The loss is at least
-$11/20$ if the graph contains a four-clique, if $t\le6$, or if the
-pseudometric has at most six distinct points. One seven-vertex graph
-attains all three restricted bounds. The proof matches each triangle to
-a single reference triangle. A correction term cancels at any vertex
-where two local colourings disagree.
+For a finite simple graph $G$ whose edges partition into $t$ triangles,
+Tomar proved that the normalized Ptolemaic edge sum $\kp(G)$ reaches
+$9t/4$ exactly when $G$ is three-colourable. In the other case we prove
+$\kp(G)\le 9t/4-5/32$, improving the uniform gap of $10^{-6}$.
+For two intersecting triangles of the partition with combined perimeter
+deficit $\Delta\le5/32$, two mass tests give a matching that fixes the
+common vertex and costs at most $3\Delta$. Transporting colours around a cycle then
+forces a fixed loss whenever the colours fail to agree. The geometric
+bound is formalized in Lean~4.
 \end{abstract}
 
 \section{The geometric problem}
-For a finite simple graph $G$ with an edge partition $\mathcal T$ into
-$t$ triangles, let $d$ be a pseudometric on $V(G)$. Call $d$ admissible if
-\begin{align}
-d_{ab}d_{ce}&\le d_{ac}d_{be}+d_{ae}d_{bc}
-      &&(a,b,c,e\in V(G)),\label{pt}\\
-4\sum_{i<j} w_i w_j d_{ij}&\le\Big(\sum_i w_i\Big)^2
-                  &&(w_i\ge0).\label{mass}
-\end{align}
-The first condition is Ptolemy's inequality. Three equal masses in
-\eqref{mass} give $\dd_{ijk}=9/4-d_{ij}-d_{ik}-d_{jk}\ge0$. Define
-\[
-  \kp(G)=\sup_d \sum_{ij\in E(G)}d_{ij},\qquad
-  \Delta(G)=9t/4-\kp(G)=\inf_d\sum_{T\in\mathcal T}\dd_T,
-\]
-counting each edge once and ranging over admissible $d$. In the notation
-of \cite[\S8.1]{tomar}, \eqref{mass} means
-$C(d)=4\max_{\lambda\ge0,\,\sum\lambda_i=1}
-\sum_{i<j}\lambda_i\lambda_jd_{ij}\le1$.
-Equal masses on $i,j$ give $C(d)\ge d_{ij}$. Thus for nonzero $d$
-we can divide by $C(d)$, preserving \eqref{pt}. By homogeneity this
-gives exactly the supremum of the edge sum divided by $C(d)$ over
-nonzero Ptolemaic pseudometrics.
+A triangle can attain perimeter $9/4$ under the normalization below.
+How much of the sum of these maxima must be lost if the triangles cannot
+all be coloured consistently? This question arises in the geometric
+relaxation of the asymptotic rank problem for graph tensors.
 
-\begin{thm}\label{main}
-Let $\chi(G)>3$. Then $\Delta(G)\ge3/10$. If $G$ contains $K_4$ or
-$t\le6$, then $\Delta(G)\ge11/20$. For any $t$, each admissible $d$
-with at most six points after identifying zero distances satisfies
-$\sum_T\dd_T\ge11/20$. For the optimal universal constant this gives
+\paragraph{Normalization.}
+Let $G=(V,E)$ be finite and simple, with an edge partition $\mathcal T$
+into $t\ge1$ triangles. Write $d_{uv}=d(u,v)$ for a pseudometric on $V$,
+so $d$ is symmetric, nonnegative, vanishes on the diagonal and satisfies
+the triangle inequality. Distinct vertices may have distance zero.
+Call $d$ admissible if
+\begin{align}
+ d_{ab}d_{ce}&\le d_{ac}d_{be}+d_{ae}d_{bc}
+      &&(a,b,c,e\in V),\label{pt}\\
+ 2\sum_{u,v\in V} w_u w_v d_{uv}&\le \Big(\sum_{u\in V}w_u\Big)^2
+      &&(w\in\RR_{\ge0}^V).\label{mass}
+\end{align}
+The first condition is Ptolemy's inequality. The second counts ordered
+pairs. Equivalently, $J-2(d_{uv})$ is copositive, where every entry of
+$J$ is one. Put
 \[
-  \boxed{\quad\frac3{10}\le c_*:=\inf_{G:\,\chi(G)>3}\Delta(G)\le\frac{11}{20}\quad}
+ \ed_G(d)=\sum_{\{u,v\}\in E}d_{uv},\qquad
+ C(d)=2\max_{\lambda\ge0,\ \sum_u\lambda_u=1}
+                \sum_{u,v\in V}\lambda_u\lambda_v d_{uv}.
 \]
-where the infimum is over graphs with a triangle decomposition.
+Dividing nonzero weights by their sum shows that \eqref{mass} means
+$C(d)\le1$. Equal masses on $u,v$ give $C(d)\ge d_{uv}$, so for
+$d\ne0$ we can scale to $d/C(d)$ without affecting \eqref{pt}.
+Since $\ed_G$ is homogeneous and nonnegative, we obtain exactly the ratio
+used by Tomar \cite[\S8.1]{tomar},
+\[
+ \kp(G)=\sup_{d\ \mathrm{admissible}}\ed_G(d)
+       =\sup_{\substack{d\ne0\\ d\ \mathrm{Ptolemaic}}}
+           \frac{\ed_G(d)}{C(d)}.
+\]
+
+\paragraph{The colouring dichotomy.}
+Three unit weights in \eqref{mass} bound the perimeter $s_Q$ of each
+triangle by $9/4$. Thus $\delta_Q=9/4-s_Q\ge0$ and
+$9t/4-\ed_G(d)=\sum_{Q\in\mathcal T}\delta_Q$.
+Tomar \cite[Theorem~8.23]{tomar} proved that $\kp(G)=9t/4$ precisely
+when $G$ admits a proper three-colouring. Otherwise the gap is at least
+$1/(200t^2)$. Proposition~8.25 of the same work gives a second guarantee,
+$10^{-6}$, independent of $t$.
+
+\Needspace{6\baselineskip}
+\begin{thm}\label{main}
+Let the edges of a finite simple graph $G$ be partitioned into $t$
+triangles. If $G$ has no proper three-colouring, then
+\[
+  \boxed{\displaystyle \kp(G)\ \le\ \frac{9t}{4}-\frac5{32}.}
+\]
 \end{thm}
 
-Tomar \cite[Theorem~8.23 and Proposition~8.25]{tomar} characterized
-$\Delta(G)=0$ by three-colourability and proved a uniform positive gap
-of $10^{-6}$ otherwise. The present bound improves the $5/32$ in
-\cite{v1}. The exact value of $c_*$ remains open.
-\section{One matching per triangle}
-Take a triangle $R=(r_0,r_1,r_2)$ of minimum deficit $s$. For each
-$T\in\mathcal T$ select an ordering $(x_0,x_1,x_2)$ minimizing
-$\sum_i d(x_i,r_i)$, breaking ties arbitrarily. Give $x_i$ the local
-colour $i$. For distinct colours $i,j$ and the remaining colour $k$, put
-\[
- F_{ij}(v)=
- \frac{d(v,r_j)-d(v,r_i)}{4}
- +\frac{d(r_i,r_k)-d(r_j,r_k)}{16}.
-\]
-By construction, $F_{ji}(v)=-F_{ij}(v)$.
+\noindent For all $t\ge1$ we have $5/32>1/(200t^2)$ as well as $5/32>10^{-6}$.
+The earlier transport argument
+\cite[\S4, remark]{pet} gave $1/8$. The improvement comes from testing
+a second weight at a vertex shared by two triangles. This reduces the
+cost of carrying three colours between them when their deficits are small.
 
-\begin{lem}[Local inequality]\label{local}
-For every such minimizing ordering and each $j\ne i$,
-\begin{equation}\label{margin}
- \dd_T+\tfrac52s+F_{ij}(x_i)\ge\tfrac3{20}.
-\end{equation}
-This holds even if some of the six slots coincide.
+\paragraph{Why this relaxation?}
+A graph tensor places a binary maximally entangled pair on each edge
+and groups the incident factors at each vertex. Write $\tau(G)$ for the
+base-two logarithm of its asymptotic rank. Tomar's spectral formula
+\cite[\S8.1, p.~22, equation~(18)]{tomar} is
+\[
+  \tau(G)=\max_F\sum_{e\in E}d_F(e),
+\]
+where $F$ ranges over spectral points and $d_F$ gives their wire prices.
+Zhou's quadratic constraint \cite[Lemma~5.1]{zhou} gives \eqref{mass}.
+The spectral geometry of \cite[\S2.2, Corollary~3.4 and Theorem~4.3]{geometry}
+realizes the prices as distances in a CAT(0) space, where \eqref{pt} holds
+\cite[Proposition~3.1]{bfw}. Allowing all admissible pseudometrics gives
+the Ptolemy--Zhou relaxation of \cite[\S2.3]{wang} for unit edge weights.
+
+Under Tomar's hypotheses (H1), (H5), (H6) and (H14), Proposition~8.4
+of \cite[p.~24]{tomar} gives $\tau(G)\le\kappa(G)$, where $\kappa$ uses
+only CAT(0) configurations. The chain in \cite[Theorem~8.23]{tomar}
+then gives $\tau(G)\le\kappa(G)\le\kp(G)$. With (H14) alone,
+Proposition~8.4 gives $\tau(G)\le\kappa_m(G)$ over all pseudometrics.
+Theorem~\ref{main} itself uses no tensor hypotheses.
+
+\section{Two tests at the shared vertex}
+Let $Q=\{x,a,b\}$ and $R=\{x,c,e\}$ be distinct intersecting triangles
+of the partition. They share only $x$, since a second common vertex
+would repeat an edge. Set
+\[
+ A=d_{ab},\quad B=d_{ce},\quad S=A+B,\quad \Delta=\delta_Q+\delta_R .
+\]
+The two matches fixing $x$ cost $d_{ac}+d_{be}$ and $d_{ae}+d_{bc}$.
+Write $h\le u$ for these costs in increasing order and $\sigma=h+u$.
+
+\begin{lem}\label{match}
+Every side of $Q$ has length at least $5/8-3\delta_Q$.
+If $\Delta\le5/32$, then $h\le3\Delta$.
 \end{lem}
 \begin{proof}
-Relabel $i,j,k$ as $0,1,2$ and use the six slots
-$(r_0,r_1,r_2,x_0,x_1,x_2)$. The five certificates in Section~\ref{checks} cover
-all cases, using $s\le\dd_T$ and the five cost comparisons. The polynomials
-are in the 15 formal pair distances. Identifying slots is a substitution
-into the same identities.
+Place weights $2,2$ at the endpoints of a side $A$ and $3$ opposite.
+Then $4(4A+6(s_Q-A))\le49$, which gives the side bound. Consequently
+\begin{equation}
+ S\ge 5/4-3\Delta\ge5\Delta\qquad(\Delta\le5/32).\label{side}
+\end{equation}
+In \eqref{mass} put weight $m$ at $x$, weight one at $a,b,c,e$, and zero
+elsewhere.
+The four distances to $x$ sum to $9/2-\Delta-S$, hence
+\[
+ m(9/2-\Delta-S)+S+\sigma\le (m+4)^2/4.
+\]
+Using $m=2$ and $m=5/2$ in turn gives
+\begin{equation}
+ \sigma\le S+2\Delta,\qquad
+ \sigma\le \tfrac32 S+\tfrac52\Delta-\tfrac{11}{16}.\label{two}
+\end{equation}
+The triangle inequality gives $2\max(A,B)\le\sigma$. Ptolemy's
+inequality \eqref{pt} and $4vw\le(v+w)^2$ give $4AB\le h^2+u^2$.
+
+Suppose $h>3\Delta$. For any bound $\sigma\le S+\rho\Delta$ we have
+$|A-B|\le \rho\Delta$. The function $z^2+(\sigma-z)^2$ is strictly
+decreasing on $[0,\sigma/2]$. As $3\Delta<h\le\sigma/2$,
+\begin{align}
+ 0&<9\Delta^2+(S+(\rho-3)\Delta)^2-4AB \notag\\
+  &\le [9+(\rho-3)^2+\rho^2]\Delta^2-2(3-\rho)S\Delta.\label{compare}
+\end{align}
+Here the replacement of $\sigma-3\Delta$ by its upper bound preserves
+the inequality because both quantities are nonnegative.
+
+If $S\ge7\Delta$, take $\rho=2$ in \eqref{compare}. The right side
+is $14\Delta^2-2S\Delta\le0$. If $S<7\Delta$, the second test in
+\eqref{two} gives
+\[
+ \sigma-S\le \tfrac12 S+\tfrac52\Delta-\tfrac{11}{16}
+ \le 6\Delta-\tfrac{11}{16}\le\tfrac85\Delta,
+\]
+where the last step uses $\Delta\le5/32$. Now $\rho=8/5$ gives at most
+$\frac{338}{25}\Delta^2-\frac{14}{5}S\Delta
+\le-\frac{12}{25}\Delta^2$ by \eqref{side}. Both cases contradict
+\eqref{compare}, including when $\Delta=0$.
 \end{proof}
 
-\paragraph{The global bound.}
-If the local colours agree at each vertex, they give a three-colouring
-after assigning arbitrary colours to isolated vertices. Otherwise two
-distinct triangles $T,U$ give a shared vertex $v$ colours $i,j$ with
-$i\ne j$. Apply \eqref{margin} twice, once in each direction. The two
-terms involving $F$ cancel, leaving
+\paragraph{Role of the second test.}
+With only $\sigma\le S+2\Delta$ the same comparison at $4\Delta$
+yields the unconditional $h\le4\Delta$ of \cite[Lemma 2]{pet}. Indeed,
+$h>4\Delta$ would imply $S>6\Delta$ and
+$0<24\Delta^2-4S\Delta\le0$. The extra test gives the coefficient
+three throughout the range needed below.
+\section{Transport around a cycle}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Fix an admissible $d$. Suppose $\sum_{Q\in\mathcal T}\delta_Q<5/32$.
+The auxiliary graph has one vertex per triangle of the partition.
+Join two distinct triangles if they meet. On every auxiliary edge choose
+a cheaper match fixing the common vertex, breaking ties arbitrarily,
+and use its inverse in the reverse direction. Lemma~\ref{match} applies
+on every edge since all deficits are nonnegative.
+
+Give one triangle in each component the colours $1,2,3$ in any order.
+Take a spanning tree of the component. Copy the three colours along
+each tree edge by the chosen match, starting at the root. This gives
+each triangle a bijection from its three vertices to the colour set.
+
+If the product of matches around every simple cycle is the identity,
+every edge outside the tree also preserves the assigned colours.
+Indeed, its endpoints are joined by a unique tree path, and that path
+followed by the reverse edge is a simple cycle. Thus the match on the
+edge must be the same bijection as the product along the path.
+All copies of a vertex now have the same colour, since any two triangles
+containing it are adjacent and their match fixes it. Assign isolated
+vertices an arbitrary colour. This gives a proper three-colouring of $G$.
+
+Consequently, a graph with no such colouring has a simple cycle with
+nonidentity product. Let $D$ be the sum of its triangle deficits and
+$r$ their minimum. The cycle has length at least three, so $r\le D/3$.
+Start at a triangle of deficit $r$. Changing the starting triangle
+conjugates the product, preserving nonidentity. Let $H$ be the sum of
+the costs of all the matches on this cycle. Each deficit occurs twice
+in the sum of adjacent deficits, so $H\le6D$.
+
+At least two labels return to different slots. Each of their paths has
+length at least the distance between its endpoints by the triangle
+inequality, even if several consecutive matches fix the same vertex.
+The side estimate therefore gives
 \[
- \dd_T+\dd_U+5s\ge 3/10.
+  \frac54-2D \ \le\ \frac54-6r\ \le\ H\ \le\ 6D .
 \]
-If $t\ge7$, the other $t-2$ triangles contribute at least $5s$.
-This also covers $R=T$ or $R=U$. For $t\le6$ we use the stronger
-$11/20$ bound in Section~\ref{small}.
+This forces $D\ge5/32$, contradicting the assumed total deficit.
+The bound holds for every admissible $d$, hence for their supremum.
+\end{proof}
 
-\paragraph{Several conflicts.}
-Join pairs of triangles that disagree at a vertex. For a matching of
-size $m$ in this graph, write $B=\sum_T\dd_T$. The $t-2m$ unmatched
-triangles give $B\ge m(3/10-5s)+(t-2m)s$. Using $0\le s\le B/t$ gives
+\paragraph{A seven-vertex example.}
+Take a complete graph on $a,b,c,v$. Add $x,y,z$ with respective
+neighbour sets $\{a,v\},\{b,v\},\{c,v\}$. The four triangles
+$abc,avx,bvy,cvz$ partition the twelve edges, and $v$ belongs to three
+of them. The $K_4$ rules out a proper three-colouring. Hence
+$\kp(G)\le 9-5/32=283/32$.
+
+\paragraph{Cubic graphs and the best constant.}
+In the line graph $\Lambda(X)$ of a simple cubic graph $X$, each vertex
+of $X$ supplies a triangle on its three incident edges. These triangles
+partition the edges of $\Lambda(X)$. A three-colouring of $\Lambda(X)$
+is precisely a three-edge-colouring of $X$. Thus for a cubic graph of
+class two the theorem applies with $t=|V(X)|$.
+
+Let $c_*$ be the infimum of $9t/4-\kp(G)$ over all graphs and partitions
+in Theorem~\ref{main}. The Petersen graph $P$ is cubic of class two on
+ten vertices. The explicit witness in \cite[\S4]{pet} gives
+$\kp(\Lambda(P))\ge64/3$, so
 \[
- B\ge \min\{3m/10,\,3t/70\}.
+   \frac5{32}\ \le\ c_*\ \le\ \frac{45}{2}-\frac{64}{3}=\frac76.
 \]
-For $t\ge13$ and $B<11/20$ every two conflicts meet.
-Thus all conflicts share one triangle or form the three edges of a triangle.
-Indeed, a third edge avoiding the common endpoint of two intersecting
-edges must join their other endpoints, and no further edge can meet all three.
+The sharper gap $19/56$ proved in \cite[Theorem~1]{pet} is specific to
+$\Lambda(P)$. Tomar \cite[\S10.2, p.~51]{tomar} asks for the best gap
+for $\tau(\Lambda(X))$ on cubic graphs of class two. The lower bound
+$5/32$ transfers to that setting under the four hypotheses above.
+The upper bound on $c_*$ uses a geometric witness alone and does not
+supply a lower bound on $\tau$.
 
-If at least $r$ partition triangles must be deleted to allow a three-colouring,
-any maximal matching has $m\ge\lceil r/2\rceil$, since deleting its endpoints
-leaves consistent colours. In particular $r\ge3$ and $t\ge14$ give
-$\Delta(G)\ge3/5$.
+\section{The proof checked in Lean}
+The formal proof replaces the choice of a spanning tree by induction
+on finite sets. A frame lists the vertices of a triangle in three slots.
+For two ordered frames put $M(U,V)=\sum_{i=1}^{3}d(U_i,V_i)$.
+Simultaneous permutation of the slots preserves $M$. A nonidentity
+permutation $p$ satisfies $M(U,U\circ p)\ge5/4-6\delta_U$.
 
-\section{Exact certificates}\label{checks}
-Each file in \texttt{certificates/} at revision \code\ lists the number of slots, a positive
-denominator $N$, the target triples and a list $H$ of permutations.
-For the target polynomial $P$ we check the identity
-\begin{equation}\label{cert}
- N|H|P(d)=\sum_{\pi\in H}\sum_\ell a_\ell Q_\ell(d^\pi),
- \qquad d^\pi_{ij}=d_{\pi(i)\pi(j)}.
+Let $B(F)=\sum_{Q\in F}\delta_Q$. Within a component, maintain consistent
+orders on a set $F$ of triangles. A shared vertex must have the same slot
+wherever it occurs. For any two of the ordered triangles also require
+\begin{equation}
+ M(U,V)\le6B(F)-3\delta_U-3\delta_V.\label{invariant}
 \end{equation}
-Each row has a positive integer weight $a_\ell$. A test $Q_\ell$ can
-be a Ptolemy slack \texttt{pabce} (right minus left in \eqref{pt}) or
-a product of two nonnegative affine forms, including
-\[
-\begin{array}{ll}
- \texttt{1},\ \texttt{dij},\ \texttt{uij} & 1,\ d_{ij},\ 1-d_{ij},\\
- \texttt{tijk} & d_{ij}+d_{jk}-d_{ik},\\
- \texttt{m}\text{ followed by digits }w_i &
- (\sum w_i)^2/4-\sum_{i<j}w_iw_jd_{ij}.
-\end{array}
-\]
-To prove $P\ge0$, suppose $P<0$. A factor \texttt{bad} then means
-$-P$. Where this factor is used, every permutation in $H$ preserves
-$P$. Hence \eqref{cert} contradicts the assumed sign.
-In matching certificates $H$ contains only the identity. Number the
-slots $(r_0,r_1,r_2,x_0,x_1,x_2)$ from 0 to 5, relabelling $i,j,k$
-as $0,1,2$. Code \texttt{e0} is $\dd_{345}-\dd_{012}$.
-Codes \texttt{e1} through \texttt{e5} subtract the chosen matching cost
-from each alternative in lexicographic order of the permutations of
-$345$. A branch test \texttt{ij:$h$} means $d_{ij}-h$, and a leading
-minus sign negates it. All these forms are nonnegative on the branch.
+This holds on a singleton. To add $Z$ touching $U$, align $Z$ with $U$
+using Lemma~\ref{match}. The triangle inequality via $U$ gives
+\eqref{invariant} for every new pair with $B(F)$ replaced by
+$D=B(F)+\delta_Z$. The old bounds only weaken.
 
-Additional tests are squares of affine forms and two expressions
-on a triple $ijk$. Put $x=d_{ij}$, $y=d_{ik}$ and $z=d_{jk}$. Then
+Suppose $Z$ also meets $V\ne U$ in $F$. Align it independently with
+$V$, obtaining a second order $Z'=Z\circ p$. The two alignments and
+\eqref{invariant} give
 \[
- \underbrace{4z\dd_{ijk}-(x-y)^2}_{\texttt{aijk}}\ge0,\qquad
- \underbrace{1-z-(x+y-1)^2}_{\texttt{bijk}}\ge0 .
+ L=M(Z,U)+M(U,V)+M(V,Z')\le6D .
 \]
-For the first, $z=0$ forces $x=y$. Otherwise apply \eqref{mass} with
-$(1,1+u,1-u)$ at $u=(x-y)/(2z)$, valid since $|x-y|\le z$.
-For the second, when $x+y\ge1$ use $(2(x+y-1),1,1)$. Otherwise
-$z\le x+y$ and $(1-x-y)^2\le1-x-y$ suffice.
-After the prefix \texttt{s}, square coefficients start with the constant, followed by the distances
-in lexicographic order. The search used linear programming and rational
-reconstruction. The checkers need no optimizer.
-
-For Lemma~\ref{local}, let $P$ denote the left side minus the right side of
-\eqref{margin}. Write the slots as $0,\ldots,5$, so that
+If $p$ is nonidentity, the triangle inequality gives
+$5/4-6\delta_Z\le L$. The same bound with $\delta_U$ follows from the
+path $U,V,Z',U\circ p$, whose length is also $L$. For $V$ use the path
+$V,Z',U\circ p,V\circ p$. Adding yields
 \[
- P=\dd_{345}+\tfrac52\dd_{012}
-   +\tfrac14(d_{13}-d_{03})+\tfrac1{16}(d_{02}-d_{12})-\tfrac3{20}.
+ 15/4-6D\le15/4-6(\delta_Z+\delta_U+\delta_V)\le3L\le18D .
 \]
-The following rows specify \texttt{margin1.cert} to \texttt{margin5.cert}.
-Each sign compares the distance to the number in the header.
-\begin{center}
-\begin{tabular}{@{}cccc@{}}
-\toprule
-File & $d_{25}$ vs.\ $3/10$ & $d_{14}$ vs.\ $3/10$ & $d_{03}$ vs.\ $2/5$\\
-\midrule
-1 & $\le$ & $\le$ & any\\
-2 & $\le$ & $\ge$ & any\\
-3 & $\ge$ & $\le$ & any\\
-4 & $\ge$ & $\ge$ & $\le$\\
-5 & $\ge$ & $\ge$ & $\ge$\\
-\bottomrule
-\end{tabular}
-\end{center}
-
-This proves Lemma~\ref{local}. For the remaining certificates the target
-is $P=\sum_Q\dd_Q-11/20$, summing over the listed multiset of triples.
-All identities use unordered pair variables and zero diagonal entries.
+Thus $D\ge5/32$, impossible under the small-deficit assumption.
+The two orders agree. This checks every contact, even when the shared
+vertices at the two contacts coincide. A maximal such $F$ has no
+contact with the remaining triangles. Induction colours the remainder.
 
 \Needspace{10\baselineskip}
-\section{The four-clique and the exact example}
-Use digits for slots in a list of triangles. A map from slots to points
-may identify any of them. The following two lists have respective total
-perimeters at most $169/20$ and $259/20$, so each loses at least $11/20$.
-\begin{align*}
- \mathcal A&=(012,034,135,236),\\
- \mathcal B&=(014,025,036,127,138,239).
-\end{align*}
-The certificates are \texttt{core7.cert} and
-\texttt{core10.cert}. Both use \eqref{cert}.
-
-Label the four clique vertices $0,1,2,3$. At most one partition triangle
-can lie in the clique, since two would share an edge. If there is one,
-call it $012$. Each remaining clique edge has its own completing triangle,
-giving $\mathcal A$. Otherwise the six edges have six distinct completing
-triangles, giving $\mathcal B$. All other deficits are nonnegative.
-
-The four-clique already precludes a three-colouring. For equality take $\mathcal A$ on seven distinct vertices. Map
-$\{0,1,6\},\{3\},\{2,4,5\}$ to $A,B,C$ with
-$d_{AB}=d_{BC}=13/20$ and $d_{AC}=91/100$. This is a metric on three
-points, so Ptolemy follows by repetition. The matrix with entries
-$1-2d_{ij}$ equals $(xx^\top+91yy^\top)/100$ for
-$x=(-3,10,-3)$ and $y=(1,0,-1)$, proving \eqref{mass}. The score is
-$2(91/100)+3(221/100)=169/20$. Thus $\kp(\mathcal A)=169/20$.
-
-\section{Small partitions and collapsed edges}\label{small}
-\paragraph{At most six triangles.}
-Label six triangle positions, padding a shorter list by disjoint triangles.
-Encode each shared vertex by the block of positions containing it.
-Blocks have size at least two, intersect pairwise in at most one position,
-and each position occurs in at most three blocks. These conditions suffice.
-Fill vacant slots with private vertices. Padding is used only for enumeration.
-
-The script \texttt{scripts/certificates.py} visits families in increasing
-block order. It branches on every compatible next block, including the
-option to stop. A colouring assigns intersecting blocks different colours,
-after which all private vertices can be coloured independently. A clique
-of size four uses only shared vertices. This gives the following counts.
-\begin{center}
-\begin{tabular}{@{}lr@{}}
-\toprule
-Three-colourable & 63\,425\\
-Contains a four-clique & 21\,240\\
-All other families & 4\,440\\
-\midrule
-Total & 89\,105\\
-\bottomrule
-\end{tabular}
-\end{center}
-In every remaining family a restriction to five or six positions agrees,
-up to relabelling, with one of \texttt{small0.cert} through
-\texttt{small4.cert}. The check intersects blocks with the chosen positions
-and drops intersections of size below two. Each template position meets
-another, so none can be padding. Identity~\eqref{cert} proves the bound.
-
-\paragraph{A zero edge.}
-Pass to an inclusion-minimal non-three-colourable sublist. Every triangle
-meets others at two or more distinct vertices, since a colouring extends
-over a triangle with two private vertices. We may assume at least seven
-triangles remain. Suppose $d_{ij}=0$ in $ijk$. Its perimeter is $2d_{ik}$.
-Choose two other triangles at distinct shared vertices of $ijk$ and let $P$ be
-the larger of their perimeters. That triangle contains a point at zero
-distance from $i$ or $k$. Assign that endpoint to slot 0 and the other
-to slot 1. The two perimeters sum to at most $2P$.
-Let $Q$ be the greatest perimeter among four further triangles, whose
-perimeters sum to at most $4Q$.
-The identity \texttt{fold.cert} on $(001,023,023,456,456,456,456)$ gives
-\[
-  2d_{ik}+2P+4Q\le 7\cdot9/4-11/20.
-\]
-Thus a zero edge in the minimal sublist suffices for the bound.
-
-\section{The sharp bound on six metric points}
-Assume the metric quotient has at most six points. Use the same minimal
-sublist as in Section~\ref{small}. By that section we can assume it has
-at least seven triangles and that each triangle has three distinct
-image labels. Allow unused labels up to six. The support of the image
-triples has no three-colouring, since a colouring would pull back to
-the original sublist.
-
-There are $\binom63=20$ possible types. Mark each subset of the rainbow
-triples of each of the $3^6$ colourings. Among the $2^{20}$ subsets, the
-minimal unmarked ones consist of 240 supports of size three and 72 of
-size five. Choose one occurrence of each type in a minimal unmarked
-support $S$. Of the remaining occurrences choose one of minimum deficit
-and repeat it $7-|S|$ times. The resulting list has no greater deficit
-than the original, since at least $7-|S|$ occurrences remained.
-
-For every such $S$ and every possible repeated type, the checker finds
-a sublist of four or seven entries, up to relabelling, from the eight
-\texttt{five} files (\texttt{five0} to \texttt{five7}) or the eight \texttt{six} files.
-For the \texttt{six} files the checker verifies that each permutation preserves the edge
-multiplicities, so the argument with $-P$ still applies. The unselected deficits are nonnegative, so these identities
-prove the lower bound. Equality follows from the seven-vertex example
-in Section~4, which uses only three metric points.
-
-\paragraph{Limit of the two-triangle argument.}
-Take two disjoint equilateral triples $R,T$ with side lengths
-$a=0.7432$, $b=0.7046$ and all cross distances $h=0.5117$.
-These decimals are exact. Triangle inequalities hold and the only
-nontrivial Ptolemy check is $ab\le2h^2$. For total masses $u,v$ on
-the two triples the left side of \eqref{mass} is at most
-$4au^2/3+4bv^2/3+4huv$. This is at most $(u+v)^2$ since
-$(2h-1)^2\le(1-4a/3)(1-4b/3)$. Every matching ties, $F_{ij}=0$ and
-\[
- 2\dd_T+5\dd_R=234/625=0.3744.
-\]
-Thus simply increasing the constant in \eqref{margin} cannot yield
-$11/20$ by adding two copies. These two triangles are colourable.
-
-\section{Implications and verification}
-For the graph tensor with one binary link per edge, let $\tau$ denote
-the base-two logarithm of its asymptotic rank. Under (H1), (H5), (H6)
-and (H14) of \cite{tomar}, the argument of Proposition~8.4 and
-Theorem~8.23 there gives $\tau(G)\le\kappa(G)\le\kp(G)$.
-Here (H14) supplies the mass constraint on spectral prices
-\cite[Lemma~5.1]{zhou}. The other three hypotheses allow their
-realization in a CAT(0) space \cite[\S\S2--4]{geometry}, giving
-\eqref{pt} by \cite[Proposition~3.1]{bfw}. The intermediate optimum
-$\kappa$ restricts the geometry to CAT(0) spaces. With (H14) alone,
-the intermediate bound from Proposition~8.4 is for general pseudometrics.
-For unit edge weights $\kp$ is the Ptolemy--Zhou relaxation of
-Wang, Cao, Li and Gao \cite[\S2.3]{wang}.
-
-Thus the same upper bound $9t/4-3/10$ holds for $\tau$ under those four
-hypotheses when $\chi(G)>3$. A companion paper \cite{cubic} uses two
-disjoint conflicts to obtain a gap of at least $11/20$ on the line graphs
-of class-two cubic graphs. The seven-vertex example above only bounds
-the geometric constant for the unrestricted family.
-
-\paragraph{Lean verification.}
-\begingroup\raggedright
-The Lean~4 development at \code\ uses the namespace
-\texttt{QuantumNetwork}. The local inequality is
-\texttt{Labels.localMargin}. The $3/10$ theorem for $t\ge7$ is
-\texttt{Labels.uniformLarge}.
-The two clique templates and the exact seven-vertex optimum are
-formalized as \texttt{core7}, \texttt{core10} and \texttt{Example.exactSeven}.
-The five-star certificate \texttt{small0} is also formalized.
-The incidence reduction, remaining small cases, folded edge and six-point
-support argument use the written proof and exact computations.
-
-\par\endgroup
+\paragraph{Formal statement.}
+In the \lab{QuantumNetwork} namespace, \lab{TrianglePartition} requires
+injective triples meeting pairwise in at most one vertex. Thus every
+edge occurs once. The predicate \lab{ThreeColourable} requires a vertex
+colouring injective on each triple. The theorem \lab{uniformBound} gives an upper
+bound on \lab{partitionKappa}, the supremum of the sum of frame perimeters under
+\eqref{pt}--\eqref{mass}. The zero pseudometric witnesses nonemptiness.
+The proof uses only \lab{propext}, \lab{Classical.choice} and
+\lab{Quot.sound}. The theorem \lab{Example.bound} covers the seven-vertex
+case. The tensor interpretation is outside this formalization.
 
 \paragraph{Reproduction.}
-Run \texttt{python3 scripts/verify.py} at \code\ with Lean~4.24.0,
-the pinned Mathlib, Python~3 and Node.js. The files
-\texttt{certificates.py} and \texttt{margins.py} check the coefficients
-and enumerations. As a second check, \texttt{interpolate.py} evaluates
-the five matching and eight six-point identities at the origin, the 15
-unit vectors and their 120 pairwise sums with repetition. The 136 values
-determine each quadratic polynomial.
-\paragraph{Authorship and access.}
-An OpenAI model developed the arguments, produced the
-certificates and Lean proofs, and drafted the text. The text is licensed under
-\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}
-and the code under Apache-2.0.
+The \href{https://github.com/przemeqq/quantum-network}{proof repository}
+pins Lean and Mathlib to v4.24.0. The Lean sources in v1.0 are identical
+to those at revision \proofsource{}. With elan, Python and Node.js
+installed, run the following command at the root of either checkout.
+\begin{center}
+  \lab{python3 scripts/verify.py}
+\end{center}
+The \prooflog{} identify the exact inputs.
+Revision \proofsource{} passed \proofci{}.
+
+\paragraph{Preparation.}
+An OpenAI model assisted with the mathematical argument, formalization
+and writing. Comparisons refer to the cited versions.
+\licence
+
 \begingroup\small\raggedright
-\begin{thebibliography}{10}
-\bibitem{v1} P. Lepiarz. \emph{Ptolemaic bounds for graphs with a triangle
-decomposition}. Version 1.0, Zenodo, 2026.
-\href{https://doi.org/10.5281/zenodo.25150237}{doi:10.5281/zenodo.25150237}.
-The first paper is also available as
-\href{https://hexagonmath.org/pdf/2612.01641v1}{Hexagon 2612.01641v1}.
-\bibitem{cubic} P. Lepiarz. \emph{Ptolemaic gaps for line graphs of
-class-two cubic graphs}. Companion preprint, version 2.0, 2026.
+\begin{thebibliography}{9}
+\setlength{\itemsep}{3pt}
 \bibitem{tomar} T.\,S. Tomar. \emph{Euclidean prices for tensors and graphs}.
 \href{https://hexagonmath.org/pdf/2612.00226v4}{Hexagon 2612.00226v4}, 2026.
+\bibitem{pet} P. Lepiarz. \emph{A Ptolemaic gap for the line graph of the Petersen graph}.
+\href{https://github.com/przemeqq/quantum-network/blob/v1.0/paper/petersen.pdf}{Preprint v1.0}, 13 December 2026.
 \bibitem{zhou} H. Zhou. \emph{Asymptotic rank of weighted graph tensors via completely
 positive bounds}. \href{https://arxiv.org/abs/2610.34273v3}{arXiv:2610.34273v3}, 2026.
 \bibitem{geometry} OpenAI. \emph{Euclidean geometry in the asymptotic spectrum of tensors}.
-\href{https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf}{OpenAI Math Release, revision \texttt{3344da5}}, 24 November 2026.
+\href{https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf}{OpenAI Math Release, revision \lab{3344da5}}, 24 November 2026.
 \bibitem{bfw} S.\,M. Buckley, K. Falk and D.\,J. Wraith.
 \emph{Ptolemaic spaces and CAT(0)}. Glasgow Math. J. \textbf{51} (2009), 301--314.
 \href{https://doi.org/10.1017/S0017089509004984}{doi:10.1017/S0017089509004984}.

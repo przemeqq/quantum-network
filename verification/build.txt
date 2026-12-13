@@ -1,5 +1,5 @@
 Ptolemaic bounds for graphs with a triangle decomposition
-Version 2.0 candidate, local verification on Linux x86_64, 13 December 2026
+Version 2.0, local verification on Linux x86_64, 13 December 2026
 Proof revision aca2ca4e71c97e500e9a80ca9b4014bca3c677c6
 https://github.com/przemeqq/quantum-network/actions/runs/49158960397
 

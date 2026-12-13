@@ -1,21 +1,21 @@
 # Ptolemaic bounds for graphs with a triangle decomposition
 
-**Przemysław Lepiarz · Version 2.0 candidate · 13 December 2026**
+**Przemysław Lepiarz · 13 December 2026** · [Omówienie po polsku](OMOWIENIE.md) · [Lean proofs](QuantumNetwork.lean) · [Verification record](verification/build.txt)
 
-[Omówienie po polsku](OMOWIENIE.md) · [Lean theorems](QuantumNetwork.lean) · [Verification record](verification/build.txt) · [Proof revision](https://github.com/przemeqq/quantum-network/tree/aca2ca4e71c97e500e9a80ca9b4014bca3c677c6)
+## Preprints by version
 
-## Two preprints
+| Topic | Version 2.0 | Version 1.0 · original preprints |
+| --- | --- | --- |
+| Triangle decompositions | **[Uniform · 3/10](paper/v2.0/uniform.pdf)** · [TeX](paper/v2.0/uniform.tex) | [Uniform · 5/32](paper/uniform.pdf) · [TeX](paper/uniform.tex) |
+| Line graphs | **[Cubic · all class-two cubic graphs](paper/v2.0/cubic.pdf)** · [TeX](paper/v2.0/cubic.tex) | [Petersen · original case study](paper/petersen.pdf) · [TeX](paper/petersen.tex) |
 
-1. **[A uniform Ptolemaic gap of 3/10 for graphs with a triangle decomposition](paper/uniform.pdf)** · [LaTeX](paper/uniform.tex)
+**Version 1.0** remains available at the same [PDF and source paths](paper/). The [v1.0 tag](https://github.com/przemeqq/quantum-network/tree/v1.0) preserves the matching Lean proofs. Cite [Zenodo 10.5281/zenodo.25150237](https://doi.org/10.5281/zenodo.25150237) for that edition or [Hexagon 2612.01641v1](https://hexagonmath.org/pdf/2612.01641v1) for the first Uniform preprint.
 
-   We bound the optimal universal gap by $3/10 \le c_* \le 11/20$. The upper endpoint is attained by a seven-vertex example. The guarantee $11/20$ is sharp for three restricted cases.
-2. **[Ptolemaic gaps for line graphs of class-two cubic graphs](paper/cubic.pdf)** · [LaTeX](paper/cubic.tex)
-
-   Two disjoint conflicts give a gap of at least $11/20$ on the whole class and $23/40$ except possibly for Petersen. The Petersen interval is $[64/3,439/20]$.
+**Version 2.0** is in [paper/v2.0/](paper/v2.0/). *Uniform* improves the general bound and gives three sharp special cases. *Cubic* extends the Petersen study to all class-two cubic graphs and narrows the Petersen interval.
 
 ## What changed since v1.0
 
-| Geometric quantity | v1.0 | Version 2.0 candidate |
+| Geometric quantity | Version 1.0 | Version 2.0 |
 | --- | --- | --- |
 | Best universal gap $c_*$ | $[5/32,7/6]$ | $[3/10,11/20]$ |
 | Gap for all class-two cubic line graphs | $5/32$ | At least $11/20$ |
@@ -44,11 +44,11 @@ $$
 
 The gap is at least $23/40$ for $t\ge12$ and $3/5$ for $t\ge14$. A bridge gives $3/5$ at every order, strengthened to $11/10$ at order ten and $17/20$ at order twelve. For Petersen the new uniform bound gives $45/2-11/20=439/20$. The exact optimum is open. A gap of $3/5$ for the entire class would require further work at orders ten and twelve.
 
-**Tensor implications.** The geometric results are unconditional. Under (H1), (H5), (H6) and (H14) of [Tomar v4, §10.2](https://hexagonmath.org/pdf/2612.00226v4#page=51), the upper bounds carry over to the graph tensor exponent. The Petersen tensor lower bound uses the separate rectangular input (H13). The exact tensor values and best uniform constant remain open.
+**Tensor implications.** The geometric results are unconditional. Under (H1), (H5), (H6) and (H14) of [Tomar v4, §10.2](https://hexagonmath.org/pdf/2612.00226v4#page=51), the upper bounds carry over to the graph tensor exponent. The Petersen tensor lower bound $64/3$ requires (H13) separately. Its square case already implies $\omega\ge9/4>2$. The exact tensor values and best uniform constant remain open.
 
 ## Verification scope
 
-Both manuscripts point to the immutable [proof revision aca2ca4](https://github.com/przemeqq/quantum-network/commit/aca2ca4e71c97e500e9a80ca9b4014bca3c677c6) and its [Actions run](https://github.com/przemeqq/quantum-network/actions/runs/49158960397). The proof inputs on this revision and in the candidate are identical. The [local record](verification/build.txt) includes the SHA-256 manifest and the 34 theorem dependencies checked by the audit.
+Both manuscripts point to the immutable [proof revision aca2ca4](https://github.com/przemeqq/quantum-network/commit/aca2ca4e71c97e500e9a80ca9b4014bca3c677c6) and its [Actions run](https://github.com/przemeqq/quantum-network/actions/runs/49158960397). The Lean sources, certificates and verification scripts in version 2.0 are identical to those at this revision. The [local record](verification/build.txt) includes the SHA-256 manifest and the 34 theorem dependencies checked by the audit.
 
 | Result | Verification |
 | --- | --- |
@@ -61,6 +61,16 @@ Both manuscripts point to the immutable [proof revision aca2ca4](https://github.
 | Petersen interval | Lean [boundsV2](QuantumNetwork.lean), with [line-graph identification](QuantumNetwork/Graph.lean), [lower witness](QuantumNetwork/Witness.lean) and [upper bound](QuantumNetwork/PetersenUpper.lean). |
 
 The local matching identities are also expanded with exact rational arithmetic and [checked independently by interpolation](scripts/interpolate.py). The Lean audit allows only `propext`, `Classical.choice` and `Quot.sound`. The finite obstruction is axiom-free. The tensor implications rely on the cited literature and are outside the Lean development.
+
+### Earlier Lean results
+
+The audit still checks the earlier theorems. Some modules also supply definitions used in the current proofs.
+
+| Earlier work | Current result |
+| --- | --- |
+| [Pentagon](QuantumNetwork/Pentagon.lean) and [Transport](QuantumNetwork/Transport.lean) use paths and cycles of triangle matchings. | [Matching](QuantumNetwork/Matching.lean) and [Conflict](QuantumNetwork/Conflict.lean) compare each triangle to one reference triangle. |
+| [Uniform at v1.0](https://github.com/przemeqq/quantum-network/blob/v1.0/QuantumNetwork/Uniform.lean) proved $5/32$. The current [Uniform](QuantumNetwork/Uniform.lean) and [Gap](QuantumNetwork/Gap.lean) also prove the intermediate $3/16$. | [Labels.uniformLarge](QuantumNetwork/Conflict.lean) proves $3/10$ for $t\ge7$. For $t\le6$ the first preprint proves $11/20$ with exact finite checks. |
+| [bounds and improvedBounds](QuantumNetwork.lean) give Petersen upper endpoints $1241/56$ and $2209/100$. | [boundsV2](QuantumNetwork.lean) gives $439/20$. |
 
 ## Reproduction
 
@@ -79,10 +89,10 @@ To verify the input hashes on Linux, run
 grep -E '^[0-9a-f]{64}  ' verification/build.txt | sha256sum --check -
 ```
 
-To build the two PDFs with TeX Live, run
+To build the two version 2.0 PDFs with TeX Live, run
 
 ```sh
-cd paper
+cd paper/v2.0
 for name in uniform cubic; do
   for pass in 1 2 3; do
     pdflatex -halt-on-error -interaction=nonstopmode "$name.tex" || exit 1
@@ -92,8 +102,7 @@ done
 
 ## History and attribution
 
-- [Version 1.0](https://github.com/przemeqq/quantum-network/tree/v1.0) · [Zenodo 10.5281/zenodo.25150237](https://doi.org/10.5281/zenodo.25150237) · [Uniform v1 on Hexagon](https://hexagonmath.org/pdf/2612.01641v1). These identifiers refer to the first release.
-- The [intermediate drafts at 65f39e7](https://github.com/przemeqq/quantum-network/tree/65f39e7ecb317e89fc4d61630448254420739795/paper) document the earlier estimates. The two manuscripts above supersede those drafts.
+The [intermediate drafts at 65f39e7](https://github.com/przemeqq/quantum-network/tree/65f39e7ecb317e89fc4d61630448254420739795/paper) document the earlier estimates. The two version 2.0 preprints supersede those drafts.
 
 An OpenAI model developed the arguments, generated the certificates and Lean proofs, and drafted the preprints. Comparisons refer to the cited versions.
 

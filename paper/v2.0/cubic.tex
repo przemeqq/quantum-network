@@ -34,8 +34,7 @@
 \vspace{8pt}
 {\large\fontencoding{T1}\selectfont\paperauthor\par}
 \vspace{4pt}
-{\small\color{teal}Version 2.0 \enspace$\cdot$\enspace Release candidate
-\enspace$\cdot$\enspace 13 December 2026}
+{\small\color{teal}Version 2.0 \enspace$\cdot$\enspace 13 December 2026}
 \end{center}
 
 \begin{abstract}
@@ -129,7 +128,8 @@ For distinct $i,j,k$ in $\{0,1,2\}$ write
  F^b_{ij}(v)=b\big(d(v,r_j)-d(v,r_i)\big)
              +\frac{d(r_i,r_k)-d(r_j,r_k)}{16}.
 \]
-In each row, for every minimizing ordering we have
+Both rows apply to every triangle partition and every minimizing
+ordering, since they use only the six slots of $R,T$. In each row
 $\dd_T+a s+F^b_{ij}(x_i)\ge q$.
 \begin{center}
 \begin{tabular}{@{}cccc@{}}
@@ -160,9 +160,9 @@ coincidences of slots.
 \section{Small orders and bridges}\label{small}
 
 \paragraph{Bridgeless graphs.}
-For the classical smallest-snark result see \cite[Theorem~7.7.2]{snarks}.
-Since conventions on girth and connectivity vary, we give the reduction
-for the exact class needed here. Among bridgeless loopless cubic
+The smallest-snark theorem \cite[Theorem~7.7.2, p.~168]{snarks} uses
+girth at least five and cyclic four-edge-connectivity. We give the
+reduction for the broader class needed here. Among bridgeless loopless cubic
 multigraphs without a proper three-edge-colouring, consider any example
 of minimum order, supposing this order is at most ten. It is connected,
 since otherwise some component is a smaller example.
@@ -372,8 +372,8 @@ For each row of Section~3 use the target
  P=\dd_{345}+a\dd_{012}
    +b(d_{13}-d_{03})+\tfrac1{16}(d_{02}-d_{12})-q .
 \]
-For the second row, the following cases are exhaustive.
-The following rows specify \texttt{margin1.cert} to \texttt{margin5.cert}.
+For the second estimate, the following exhaustive cases specify
+\texttt{margin1.cert} to \texttt{margin5.cert}.
 Each sign compares the distance to the number in the header.
 \begin{center}
 \begin{tabular}{@{}cccc@{}}
@@ -459,14 +459,17 @@ loss $10^{-6}$ of \cite[Proposition~8.25 and \S10.2]{tomar} by $11/20$ for
 class-two cubic graphs, and gives $\tau(\G)\le439/20$.
 
 Separately, assume the rectangular matrix multiplication hypothesis
-(H13) of \cite{tomar}, as in \cite{rectangle}. Group the tensor parties
+(H13) of \cite{tomar}, as in \cite{rectangle}. Its square case already
+implies $\omega\ge9/4>2$. As of 13 December 2026, we know of no
+published independent verification of the full lower-bound argument. Group the tensor parties
 by $A,B,C$ in Section~\ref{pet}. Grouping cannot increase rank. Internal
 links become local factors, leaving the rectangular instance with
 multiplicities $8,12,8$. By \cite[Definition~8.1 and Proposition~8.2]{tomar},
 \[
  \tau(\G)\ge\frac{(8\cdot12+12\cdot8+8\cdot8)^2}{4\cdot8\cdot12\cdot8}=64/3.
 \]
-The three-point metric alone gives no tensor lower bound. Neither the
+This tensor lower bound depends on (H13). The geometric lower bound
+in Section~\ref{pet} is unconditional. Neither the
 optimal uniform tensor gap nor the exact Petersen exponent is determined.
 
 \paragraph{Lean verification.}
@@ -514,15 +517,16 @@ The first paper is also available as
 \href{https://hexagonmath.org/pdf/2612.01641v1}{Hexagon 2612.01641v1}.
 \bibitem{uniform} P. Lepiarz. \emph{A uniform Ptolemaic gap of 3/10 for graphs
 with a triangle decomposition}. Companion preprint, version 2.0, 2026.
+\href{https://github.com/przemeqq/quantum-network/blob/research/stronger-triangle-gaps/paper/v2.0/uniform.pdf}{Companion PDF}. Planned tag \texttt{v2.0}.
 \bibitem{parity} M.\,A. Fiol and J. Vilaltella. \emph{Some results on the
 structure of multipoles in the study of snarks}.
 \href{https://arxiv.org/abs/1308.0480}{arXiv:1308.0480}, 2013.
 \bibitem{snarks} R. Balakrishnan and K. Ranganathan.
 \emph{A Textbook of Graph Theory}. 2nd ed., Springer, 2012.
-\href{https://doi.org/10.1007/978-1-4614-4529-6}{Chapter 7}, Theorem 7.7.2.
-\bibitem{pm} P. Gawrychowski and M. Wasylkiewicz.
-\emph{Finding perfect matchings in bridgeless cubic multigraphs without
-dynamic (2-)connectivity}. \href{https://arxiv.org/abs/2405.03856}{arXiv:2405.03856}, 2024.
+\href{https://doi.org/10.1007/978-1-4614-4529-6_7}{Chapter 7}, Theorem 7.7.2, p.~168.
+\bibitem{pm} J. Petersen. \emph{Die Theorie der regul\"aren Graphs}.
+Acta Math. \textbf{15} (1891), 193--220.
+\href{https://doi.org/10.1007/BF02392606}{doi:10.1007/BF02392606}.
 \bibitem{oeis} OEIS Foundation. \href{https://oeis.org/A002829}{A002829},
 labelled cubic graphs, accessed 13 December 2026.
 \bibitem{rectangle} OpenAI. \emph{The matrix multiplication exponent is
