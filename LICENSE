@@ -1,0 +1,19 @@
+Copyright 2026 Przemysław Lepiarz
+
+The original work in this repository is licensed by file type.
+
+* The Lean formalization, scripts, build configuration and CI workflow
+  are licensed under the Apache License, Version 2.0 (Apache-2.0).
+  The full text is in LICENSES/Apache-2.0.txt.
+  https://www.apache.org/licenses/LICENSE-2.0
+
+* The papers (LaTeX sources, figures and PDFs), README.md, OMOWIENIE.md
+  and verification notes are licensed under the Creative Commons
+  Attribution 4.0 International License (CC BY 4.0).
+  The full text is in LICENSES/CC-BY-4.0.txt.
+  https://creativecommons.org/licenses/by/4.0/
+
+For attribution, please cite Przemysław Lepiarz, the title of the work,
+and its version at https://github.com/przemeqq/quantum-network.
+
+Third-party works and dependencies retain their respective licenses.

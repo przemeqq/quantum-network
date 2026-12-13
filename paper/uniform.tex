@@ -1,34 +1,43 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage[margin=26mm,top=24mm,bottom=25mm,headheight=14pt]{geometry}
-\usepackage{amsmath,amssymb,amsthm,booktabs,tikz,lmodern}
+\usepackage{amsmath,amssymb,amsthm,xcolor,lmodern}
 \usepackage[expansion=false]{microtype}
 \usepackage[T1,OT1]{fontenc}
 \usepackage{fancyhdr}
+\usepackage{needspace}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
 \usepackage{hyperref}
 \definecolor{navy}{HTML}{15334B}
 \definecolor{teal}{HTML}{006C70}
 \newcommand{\paperauthor}{Przemysław Lepiarz}
 \author{\paperauthor}
 \hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+  pdfsubject={A uniform additive gap of 5/32 for the normalized Ptolemaic edge sum},
+  pdfkeywords={Ptolemaic pseudometrics, triangle decompositions, three-colourability, graph tensors, Lean 4},
   pdftitle={A uniform Ptolemaic gap for graphs with a triangle decomposition},pdfauthor={\paperauthor}}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\color{navy}A uniform Ptolemaic gap for triangle decompositions}
-\fancyhead[R]{\small\color{teal}Research draft}
+\fancyhead[R]{\small\color{teal}Preprint}
 \fancyfoot[C]{\thepage}
 \renewcommand{\headrulewidth}{0.25pt}
 \newtheorem{thm}{Theorem}
 \newtheorem{lem}[thm]{Lemma}
-\newtheorem{prop}[thm]{Proposition}
-\newtheorem{cor}[thm]{Corollary}
 \newcommand{\kp}{\kappa_{\mathrm P}}
-\newcommand{\G}{\Lambda(P)}
-\newcommand{\GHZ}{\mathrm{GHZ}}
 \newcommand{\RR}{\mathbb R}
 \newcommand{\ed}{\mathcal E}
 \newcommand{\lab}[1]{\texttt{#1}}
 \setlength{\parskip}{3pt}
 \setlength{\parindent}{1.1em}
 \raggedbottom
+\newcommand{\proofsource}{\href{https://github.com/przemeqq/quantum-network/tree/2c686b272331cb1ab305bff98df5694bcd5cd6cc}{\lab{2c686b2}}}
+\newcommand{\prooflog}{\href{https://github.com/przemeqq/quantum-network/blob/2c686b272331cb1ab305bff98df5694bcd5cd6cc/verification/build.txt}{build log and SHA-256 checksums}}
+\newcommand{\proofci}{\href{https://github.com/przemeqq/quantum-network/actions/runs/49031883833}{GitHub Actions run 49031883833}}
+\newcommand{\licence}{\par\smallskip\noindent{\footnotesize
+\copyright\ 2026 {\fontencoding{T1}\selectfont\paperauthor}.
+This preprint is licensed under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+The code is licensed under \href{https://www.apache.org/licenses/LICENSE-2.0}{Apache 2.0}.\par}}
 \begin{document}
 \thispagestyle{plain}
 \begin{center}
@@ -37,60 +46,95 @@ with a triangle decomposition\par}
 \vspace{7pt}
 {\large\fontencoding{T1}\selectfont\paperauthor\par}
 \vspace{4pt}
-{\small Research draft \enspace$\cdot$\enspace 12 December 2026}
+{\small Preprint \enspace$\cdot$\enspace 13 December 2026}
 \end{center}
 \begin{abstract}
-Let the edges of a finite simple graph be partitioned into $t$ triangles.
-If the graph admits no proper three-colouring, we prove
-$\kp(G)\le 9t/4-5/32$ for the normalized Ptolemaic edge sum.
-Two choices of weight at a shared vertex give a local matching cost at
-most three times the combined perimeter deficit. A failure to transport
-three colours consistently forces a fixed total deficit, independently
-of the number of triangles. Lean~4 verifies the bound for all finite
-triangle partitions under the full quadratic constraint.
+For a finite simple graph $G$ whose edges partition into $t$ triangles,
+Tomar proved that the normalized Ptolemaic edge sum $\kp(G)$ reaches
+$9t/4$ exactly when $G$ is three-colourable. In the other case we prove
+$\kp(G)\le 9t/4-5/32$, improving the uniform gap of $10^{-6}$.
+For two intersecting triangles of the partition with combined perimeter
+deficit $\Delta\le5/32$, two mass tests give a matching that fixes the
+common vertex and costs at most $3\Delta$. Transporting colours around a cycle then
+forces a fixed loss whenever the colours fail to agree. The geometric
+bound is formalized in Lean~4.
 \end{abstract}
 
 \section{The geometric problem}
-Let $G=(V,E)$ be finite and simple. A pseudometric $d$ on $V$ is nonnegative,
-symmetric, zero on the diagonal and satisfies the triangle inequality.
-Write $d_{ab}=d(a,b)$. Require Ptolemy's inequality and a normalization
-on ordered pairs,
+A triangle can attain perimeter $9/4$ under the normalization below.
+How much of the sum of these maxima must be lost if the triangles cannot
+all be coloured consistently? This question arises in the geometric
+relaxation of the asymptotic rank problem for graph tensors.
+
+\paragraph{Normalization.}
+Let $G=(V,E)$ be finite and simple, with an edge partition $\mathcal T$
+into $t\ge1$ triangles. Write $d_{uv}=d(u,v)$ for a pseudometric on $V$,
+so $d$ is symmetric, nonnegative, vanishes on the diagonal and satisfies
+the triangle inequality. Distinct vertices may have distance zero.
+Call $d$ admissible if
 \begin{align}
  d_{ab}d_{ce}&\le d_{ac}d_{be}+d_{ae}d_{bc}
       &&(a,b,c,e\in V),\label{pt}\\
  2\sum_{u,v\in V} w_u w_v d_{uv}&\le \Big(\sum_{u\in V}w_u\Big)^2
       &&(w\in\RR_{\ge0}^V).\label{mass}
 \end{align}
-The supremum of $\sum_{\{u,v\}\in E}d_{uv}$ over these $d$ is $\kp(G)$.
-A triangle $Q$ has perimeter $s_Q\le9/4$ by \eqref{mass} with three unit
-weights. Define its deficit $\delta_Q=9/4-s_Q$. For an edge partition
-$\mathcal T$ into $t$ triangles, the gap from $9t/4$ for a fixed $d$ is
-exactly $\sum_{Q\in\mathcal T}\delta_Q$.
+The first condition is Ptolemy's inequality. The second counts ordered
+pairs. Equivalently, $J-2(d_{uv})$ is copositive, where every entry of
+$J$ is one. Put
+\[
+ \ed_G(d)=\sum_{\{u,v\}\in E}d_{uv},\qquad
+ C(d)=2\max_{\lambda\ge0,\ \sum_u\lambda_u=1}
+                \sum_{u,v\in V}\lambda_u\lambda_v d_{uv}.
+\]
+Dividing nonzero weights by their sum shows that \eqref{mass} means
+$C(d)\le1$. Equal masses on $u,v$ give $C(d)\ge d_{uv}$, so for
+$d\ne0$ we can scale to $d/C(d)$ without affecting \eqref{pt}.
+Since $\ed_G$ is homogeneous and nonnegative, we obtain exactly the ratio
+used by Tomar \cite[\S8.1]{tomar},
+\[
+ \kp(G)=\sup_{d\ \mathrm{admissible}}\ed_G(d)
+       =\sup_{\substack{d\ne0\\ d\ \mathrm{Ptolemaic}}}
+           \frac{\ed_G(d)}{C(d)}.
+\]
 
+\paragraph{The colouring dichotomy.}
+Three unit weights in \eqref{mass} bound the perimeter $s_Q$ of each
+triangle by $9/4$. Thus $\delta_Q=9/4-s_Q\ge0$ and
+$9t/4-\ed_G(d)=\sum_{Q\in\mathcal T}\delta_Q$.
+Tomar \cite[Theorem~8.23]{tomar} proved that $\kp(G)=9t/4$ precisely
+when $G$ admits a proper three-colouring. Otherwise the gap is at least
+$1/(200t^2)$. Proposition~8.25 of the same work gives a second guarantee,
+$10^{-6}$, independent of $t$.
+
+\Needspace{6\baselineskip}
 \begin{thm}\label{main}
-If $G$ has such a partition and has no proper three-colouring, then
+Let the edges of a finite simple graph $G$ be partitioned into $t$
+triangles. If $G$ has no proper three-colouring, then
 \[
   \boxed{\displaystyle \kp(G)\ \le\ \frac{9t}{4}-\frac5{32}.}
 \]
 \end{thm}
 
-Tomar \cite[Theorem 8.23 and Proposition 8.25]{tomar} proves gaps
-$1/(200t^2)$ and $10^{-6}$ under these hypotheses. Our comparison is to
-the second, uniform constant. The earlier argument in \cite[Proposition 5]{pet}
-gives $1/8$. The improvement to $5/32$ comes from a second test on five
-points. It increases the guaranteed additive gap by $25\%$ over $1/8$.
-The ratio $(5/32)/10^{-6}=156\,250$ compares two guarantees on the gap.
-The relative change of the upper endpoint tends to zero as $t$ grows.
-The best uniform constant remains open here.
+\noindent For all $t\ge1$ we have $5/32>1/(200t^2)$ as well as $5/32>10^{-6}$.
+The earlier transport argument
+\cite[Proposition~5]{pet} gave $1/8$. The improvement comes from testing
+a second weight at a vertex shared by two triangles. This reduces the
+cost of carrying three colours between them when their deficits are small.
 
-\paragraph{Why a fixed loss?}
-A nearly maximal triangle has three well separated vertices. If two
-such triangles meet, one can match their remaining vertices at small
-cost. Transporting three distinct colours along a cycle must then return
-each colour to its original vertex unless the cycle has accumulated
-enough deficit to pay for a permutation.
+\paragraph{Why this relaxation?}
+A graph tensor places a binary maximally entangled pair on each edge
+and groups the incident factors at each vertex. Write $\tau(G)$ for the
+base-two logarithm of its asymptotic rank. In the spectral description \cite[equation~(18)]{tomar},
+$\tau(G)$ is the supremum of the edge sum over price functions $d_{uv}$
+arising from spectral points. Zhou's quadratic constraint
+\cite[Lemma~5.1]{zhou} gives \eqref{mass}. The spectral geometry of
+\cite[\S2.2, Corollary~3.4 and Theorem~4.3]{geometry} realizes the prices
+as distances in a CAT(0) space, where \eqref{pt} holds
+\cite[Proposition~3.1]{bfw}. Allowing all admissible pseudometrics gives
+the Ptolemy--Zhou relaxation of \cite[\S2.3]{wang} for unit edge weights.
+Under (H1), (H5), (H6) and (H14) of \cite[Proposition~8.4]{tomar}, this yields $\tau(G)\le\kp(G)$.
+Theorem~\ref{main} itself uses no tensor hypotheses.
 
-\newpage
 \section{Two tests at the shared vertex}
 Let $Q=\{x,a,b\}$ and $R=\{x,c,e\}$ be distinct intersecting triangles
 of the partition. They share only $x$, since a second common vertex
@@ -111,7 +155,8 @@ Then $4(4A+6(s_Q-A))\le49$, which gives the side bound. Consequently
 \begin{equation}
  S\ge 5/4-3\Delta\ge5\Delta\qquad(\Delta\le5/32).\label{side}
 \end{equation}
-In \eqref{mass} put weight $m$ at $x$ and weight one at each other vertex.
+In \eqref{mass} put weight $m$ at $x$, weight one at $a,b,c,e$, and zero
+elsewhere.
 The four distances to $x$ sum to $9/2-\Delta-S$, hence
 \[
  m(9/2-\Delta-S)+S+\sigma\le (m+4)^2/4.
@@ -153,7 +198,6 @@ yields the unconditional $h\le4\Delta$ of \cite[Lemma 2]{pet}. Indeed,
 $h>4\Delta$ would imply $S>6\Delta$ and
 $0<24\Delta^2-4S\Delta\le0$. The extra test gives the coefficient
 three throughout the range needed below.
-\newpage
 \section{Transport around a cycle}
 \begin{proof}[Proof of Theorem~\ref{main}]
 Fix an admissible $d$. Suppose $\sum_{Q\in\mathcal T}\delta_Q<5/32$.
@@ -196,23 +240,34 @@ This forces $D\ge5/32$, contradicting the assumed total deficit.
 The bound holds for every admissible $d$, hence for their supremum.
 \end{proof}
 
-\paragraph{Example.}
-Start with the complete graph on $a,b,c,d$. Add vertices $x,y,z$ with
-neighbour sets $\{a,d\},\{b,d\},\{c,d\}$ respectively. The four triangles
-$abc,adx,bdy,cdz$ partition the twelve edges.
-The vertex $d$ occurs three times. The complete subgraph on $a,b,c,d$
-precludes a proper three-colouring, so the bound is $9-5/32=283/32$.
-This illustrates the hypotheses, without asserting sharpness.
+\paragraph{A seven-vertex example.}
+Take a complete graph on $a,b,c,v$. Add $x,y,z$ with respective
+neighbour sets $\{a,v\},\{b,v\},\{c,v\}$. The four triangles
+$abc,avx,bvy,cvz$ partition the twelve edges, and $v$ belongs to three
+of them. The $K_4$ rules out a proper three-colouring. Hence
+$\kp(G)\le 9-5/32=283/32$.
 
-\paragraph{Cubic graphs.}
-In the line graph of a simple cubic graph $X$, the triples of edges
-incident to the vertices of $X$ partition the line graph's edges into
-triangles. A proper three-colouring would give a three-edge-colouring
-of $X$. If that is impossible, Theorem~\ref{main} applies with
-$t=|V(X)|$. For Petersen the additional cycle information in
-\cite{pet} gives the stronger gap $19/56$.
+\paragraph{Cubic graphs and the best constant.}
+In the line graph $\Lambda(X)$ of a simple cubic graph $X$, each vertex
+of $X$ supplies a triangle on its three incident edges. These triangles
+partition the edges of $\Lambda(X)$. A three-colouring of $\Lambda(X)$
+is precisely a three-edge-colouring of $X$. Thus for a cubic graph of
+class two the theorem applies with $t=|V(X)|$.
 
-\newpage
+Let $c_*$ be the infimum of $9t/4-\kp(G)$ over all graphs and partitions
+in Theorem~\ref{main}. The Petersen graph $P$ is cubic of class two on
+ten vertices. The explicit witness in \cite[\S4]{pet} gives
+$\kp(\Lambda(P))\ge64/3$, so
+\[
+   \frac5{32}\ \le\ c_*\ \le\ \frac{45}{2}-\frac{64}{3}=\frac76.
+\]
+The sharper gap $19/56$ proved in \cite[Theorem~1]{pet} is specific to
+$\Lambda(P)$. Tomar \cite[\S10.2, p.~51]{tomar} asks for the best gap
+for $\tau(\Lambda(X))$ on cubic graphs of class two. The lower bound
+$5/32$ transfers to that setting under the four hypotheses above.
+The upper bound on $c_*$ uses a geometric witness alone and does not
+supply a lower bound on $\tau$.
+
 \section{The proof checked in Lean}
 The formal proof replaces the choice of a spanning tree by induction
 on finite sets. A frame lists the vertices of a triangle in three slots.
@@ -249,29 +304,51 @@ The two orders agree. This checks every contact, even when the shared
 vertices at the two contacts coincide. A maximal such $F$ has no
 contact with the remaining triangles. Induction colours the remainder.
 
-\begingroup\raggedright
-\paragraph{Formal statement and reproduction.}
-\lab{TrianglePartition} requires injective triples meeting pairwise
-in at most one vertex. The graph is represented by their union of edges.
-\lab{ThreeColourable} asks for a vertex map injective on each triple.
-\lab{uniformBound} bounds the supremum \lab{partitionKappa} under
+\Needspace{10\baselineskip}
+\paragraph{Formal statement.}
+In the \lab{QuantumNetwork} namespace, \lab{TrianglePartition} requires
+injective triples meeting pairwise in at most one vertex. Thus every
+edge occurs once. The predicate \lab{ThreeColourable} requires a vertex
+colouring injective on each triple. The theorem \lab{uniformBound} gives an upper
+bound on \lab{partitionKappa}, the supremum of the sum of frame perimeters under
 \eqref{pt}--\eqref{mass}. The zero pseudometric witnesses nonemptiness.
-Run \lab{python3 scripts/verify.py} in the
-\href{https://github.com/przemeqq/quantum-network}{repository} with
-elan, Python and Node.js. The theorem uses only \lab{propext},
-\lab{Classical.choice} and \lab{Quot.sound}.\par\endgroup
+The proof uses only \lab{propext}, \lab{Classical.choice} and
+\lab{Quot.sound}. The theorem \lab{Example.bound} covers the seven-vertex
+case. The tensor interpretation is outside this formalization.
+
+\paragraph{Reproduction.}
+The \href{https://github.com/przemeqq/quantum-network}{proof repository}
+pins Lean and Mathlib to v4.24.0. With elan, Python and Node.js installed,
+check out revision \proofsource{} and run the following command at the
+repository root.
+\begin{center}
+  \lab{python3 scripts/verify.py}
+\end{center}
+The \prooflog{} identify the exact inputs.
+The same revision passed \proofci{}.
 
 \paragraph{Preparation.}
-An OpenAI model assisted with the argument, formalization and writing.
-The comparison refers to the cited versions. Priority has not been established.
+An OpenAI model assisted with the mathematical argument, formalization
+and writing. Comparisons refer to the cited versions.
+\licence
 
-\begingroup\footnotesize\raggedright
+\begingroup\small\raggedright
 \begin{thebibliography}{9}
-\setlength{\itemsep}{2pt}
+\setlength{\itemsep}{3pt}
 \bibitem{tomar} T.\,S. Tomar. \emph{Euclidean prices for tensors and graphs}.
-\href{https://hexagonmath.org/2612.00226v4}{Hexagon 2612.00226v4}, 2026.
+\href{https://hexagonmath.org/pdf/2612.00226v4}{Hexagon 2612.00226v4}, 2026.
 \bibitem{pet} P. Lepiarz. \emph{A Ptolemaic gap for the line graph of the Petersen graph}.
-\href{https://github.com/przemeqq/quantum-network/blob/main/paper/petersen.pdf}{Research draft}, 2026.
+\href{https://github.com/przemeqq/quantum-network/blob/2c686b272331cb1ab305bff98df5694bcd5cd6cc/paper/petersen.pdf}{Preprint, revision \lab{2c686b2}}, 12 December 2026.
+\bibitem{zhou} H. Zhou. \emph{Asymptotic rank of weighted graph tensors via completely
+positive bounds}. \href{https://arxiv.org/abs/2610.34273v3}{arXiv:2610.34273v3}, 2026.
+\bibitem{geometry} OpenAI. \emph{Euclidean geometry in the asymptotic spectrum of tensors}.
+\href{https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf}{OpenAI Math Release, revision \lab{3344da5}}, 24 November 2026.
+\bibitem{bfw} S.\,M. Buckley, K. Falk and D.\,J. Wraith.
+\emph{Ptolemaic spaces and CAT(0)}. Glasgow Math. J. \textbf{51} (2009), 301--314.
+\href{https://doi.org/10.1017/S0017089509004984}{doi:10.1017/S0017089509004984}.
+\bibitem{wang} Z. Wang, Y. Cao, H. Li and X.-S. Gao.
+\emph{Three-block bounds for the asymptotic rank of weighted graph tensors}.
+\href{https://arxiv.org/abs/2611.37796v1}{arXiv:2611.37796v1}, 2026.
 \end{thebibliography}
 \endgroup
 \end{document}

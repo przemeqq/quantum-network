@@ -4,16 +4,22 @@
 \usepackage[expansion=false]{microtype}
 \usepackage[T1,OT1]{fontenc}
 \usepackage{fancyhdr}
+\usepackage{needspace}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
 \usepackage{hyperref}
 \definecolor{navy}{HTML}{15334B}
 \definecolor{teal}{HTML}{006C70}
 \newcommand{\paperauthor}{Przemysław Lepiarz}
 \author{\paperauthor}
 \hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+  pdfsubject={Bounds on the normalized Ptolemaic edge sum of the Petersen line graph},
+  pdfkeywords={Petersen graph, line graphs, Ptolemaic pseudometrics, graph tensors, Lean 4},
   pdftitle={A Ptolemaic gap for the line graph of the Petersen graph},pdfauthor={\paperauthor}}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\color{navy}Ptolemaic bounds for the Petersen line graph}
-\fancyhead[R]{\small\color{teal}Research draft}
+\fancyhead[R]{\small\color{teal}Preprint}
 \fancyfoot[C]{\thepage}
 \renewcommand{\headrulewidth}{0.25pt}
 \newtheorem{thm}{Theorem}
@@ -29,6 +35,13 @@
 \setlength{\parskip}{3pt}
 \setlength{\parindent}{1.1em}
 \raggedbottom
+\newcommand{\proofsource}{\href{https://github.com/przemeqq/quantum-network/tree/2c686b272331cb1ab305bff98df5694bcd5cd6cc}{\lab{2c686b2}}}
+\newcommand{\prooflog}{\href{https://github.com/przemeqq/quantum-network/blob/2c686b272331cb1ab305bff98df5694bcd5cd6cc/verification/build.txt}{build log and SHA-256 checksums}}
+\newcommand{\proofci}{\href{https://github.com/przemeqq/quantum-network/actions/runs/49031883833}{GitHub Actions run 49031883833}}
+\newcommand{\licence}{\par\smallskip\noindent{\footnotesize
+\copyright\ 2026 {\fontencoding{T1}\selectfont\paperauthor}.
+This preprint is licensed under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+The code is licensed under \href{https://www.apache.org/licenses/LICENSE-2.0}{Apache 2.0}.\par}}
 \begin{document}
 \thispagestyle{plain}
 \begin{center}
@@ -36,12 +49,12 @@
 \vspace{6pt}
 {\large\fontencoding{T1}\selectfont\paperauthor\par}
 \vspace{4pt}
-{\small Research draft \enspace$\cdot$\enspace 12 December 2026}
+{\small Preprint \enspace$\cdot$\enspace 13 December 2026}
 \end{center}
 \begin{abstract}
 We bound the normalized Ptolemaic edge sum of the line graph of the Petersen
-graph between $64/3$ and $1241/56$. The upper bound improves the estimate
-$45/2-1/20000$ in Tomar, version 4. We match the vertices of incident triangles
+graph between $64/3$ and $1241/56$. The upper bound improves Tomar's estimate
+$45/2-1/20000$ and the bound $45/2-5/32$ from the uniform gap theorem. We match the vertices of incident triangles
 and charge a nonidentity permutation around a pentagon to the deficits of its
 five triangles. Every choice of matches has two vertex-disjoint such pentagons
 in the underlying Petersen graph. A Lean~4 proof verifies both geometric
@@ -60,11 +73,14 @@ for all ordered quadruples and a quadratic bound for all $w\in\RR_{\ge0}^V$,
 \end{align}
 Define $\ed_G(d)=\sum_{\{u,v\}\in E}d(u,v)$ and let $\kp(G)$ be its supremum
 under these conditions. Equation~\eqref{eq:mass} counts ordered pairs. For
-probability weights it says $4\sum_{u<v}w_u w_v d(u,v)\le1$. This gives the
-normalization of \cite[\S8.1]{tomar} by homogeneity. Every nonzero
-pseudometric has positive mass maximum, as a two-point test shows.
+probability weights it says $4\sum_{u<v}w_u w_v d(u,v)\le1$. In the notation of
+\cite[\S8.1]{tomar}, $C(d)=2\max_w\sum_{u,v}w_uw_vd(u,v)$ over
+probability weights. Equal masses at $u,v$ give $C(d)\ge d(u,v)$.
+Thus each nonzero $d$ can be scaled by $1/C(d)$, and the supremum
+equals that of $\ed_G(d)/C(d)$ over nonzero Ptolemaic pseudometrics.
 
 \begin{minipage}[c]{0.35\linewidth}
+\phantomsection\label{fig:cycles}
 \centering
 \begin{tikzpicture}[scale=1.02, every node/.style={font=\small}]
 \foreach \i in {0,...,4}{
@@ -102,6 +118,7 @@ when they meet in $P$. The ten stars of $P$ give ten
 triangles partitioning the 30 edges of $\G$.
 \end{minipage}
 
+\Needspace{7\baselineskip}
 \begin{thm}\label{main}
 For the line graph of the Petersen graph,
 \[
@@ -111,11 +128,10 @@ For the line graph of the Petersen graph,
 \end{thm}
 \noindent Tomar's gap $1/(200t^2)$ gives $1/20000$ for $t=10$,
 also explicit on p.~43 of \cite{tomar}. The upper endpoint falls by
-$1.51\%$, from $22.49995$ to $22.160714\ldots$. With $64/3$ fixed, the
-interval narrows by $29.08\%$ to width $139/168$. The optimum remains open
-here. The graph $P$ itself is a different instance \cite{bronder}.
+$1.51\%$ to $22.160714\ldots$, and with $64/3$ fixed the interval narrows
+by $29.08\%$ to width $139/168$. The exact optimum remains open here.
+Bronder \cite{bronder} treats $P$ itself.
 
-\newpage
 \section{Transport between two triangles}
 For a triangle $Q$ write $s_Q$ for its perimeter and $\delta_Q=9/4-s_Q$ for
 its deficit. Equal weights on the three vertices in \eqref{eq:mass} give
@@ -132,6 +148,7 @@ $d(a,c)+d(b,e)$ and $d(a,e)+d(b,c)$. Denote these by $h,t$ in increasing
 order. Set $A=d(a,b)$, $B=d(c,e)$, $S=A+B$, $\sigma=h+t$ and
 $\Delta=\delta_Q+\delta_{Q'}$.
 
+\Needspace{7\baselineskip}
 \begin{lem}[Matching estimate]\label{match}
 One has
 \[
@@ -140,7 +157,7 @@ One has
 \]
 \end{lem}
 \begin{proof}
-Following the two-triangle test of \cite[Theorem 8.23(b)]{tomar}, take
+Following \cite[proof of Theorem~8.23, step~(b)]{tomar}, take
 weights $2,1,1,1,1$ on $x,a,b,c,e$. This gives
 $2(s_Q+s_{Q'})-S+\sigma\le9$. Two triangle inequalities through $c,e$
 give $\sigma\ge2A$, and the other pairing gives $\sigma\ge2B$. Thus
@@ -174,13 +191,14 @@ Use its inverse for the reverse direction. Each match is a bijection of
 three slots, even if some distances vanish. The estimates concern the sum
 of the three travel distances, of which one is zero.
 
-\newpage
+\Needspace{12\baselineskip}
 \section{The cost of a nonidentity return}
 Follow three labels along a cycle of incident triangles. Call the cycle
 \emph{bad} if the composed bijection is not the identity. Moving the starting
 triangle conjugates the product, and reversal inverts it. Badness is therefore
 independent of these choices.
 
+\Needspace{6\baselineskip}
 \begin{lem}\label{pent}
 A bad pentagon has total deficit $D\ge19/112$.
 \end{lem}
@@ -205,6 +223,7 @@ a contradiction. The choice of weights in \eqref{eq:side} makes the two
 coefficients of $r$ cancel.
 \end{proof}
 
+\Needspace{6\baselineskip}
 \begin{lem}[Finite obstruction]\label{finite}
 Every choice of the fifteen bijections fixing their common slots has two
 vertex-disjoint bad pentagons in $P$.
@@ -212,7 +231,7 @@ vertex-disjoint bad pentagons in $P$.
 \begin{proof}
 The following finite verification is included in the Lean proof. For each
 edge of $P$ order the two other incident edges at either endpoint by their
-numbers on page~1. One bit chooses the order-preserving or order-reversing
+numbers on page~\pageref{fig:cycles}. One bit chooses the order-preserving or order-reversing
 bijection of these two lists. Enumerate simple pentagons, starting at their
 smallest vertex and requiring the second vertex to be smaller than the last.
 There are twelve, forming six complementary pairs. For each of $2^{15}$
@@ -236,12 +255,12 @@ for $(I,S)$, with the bit toggled for each reversal of a local ordering.
 \end{proof}
 
 For clarity, the first complementary pair is $(0,1,2,3,4)$ and
-$(5,7,9,6,8)$, the two coloured circuits on page~1. Each pair partitions
+$(5,7,9,6,8)$, the two coloured circuits on page~\pageref{fig:cycles}. Each pair partitions
 the ten vertices of $P$. The two bad pentagons therefore count disjoint
 sets of triangles. Their deficits sum to at least $2(19/112)=19/56$.
 Subtracting this from $10(9/4)$ proves the upper bound in Theorem~\ref{main}.
 
-\newpage
+\Needspace{17\baselineskip}
 \section{Lower witness and a general consequence}
 Read \lab{012221120200100} as the class labels of vertices $0,\ldots,14$ in order.
 The numbers of links between classes $(01,02,12)$ are $(8,12,8)$. Two further links lie within classes.
@@ -263,42 +282,22 @@ This witness has edge sum $16(2/3)+12(8/9)=64/3$, proving the lower
 bound in Theorem~\ref{main}. The value $64/3$ already appears as the
 three-block bound in \cite[Proposition 8.22]{tomar}.
 
-\subsection*{A uniform gap for triangle decompositions}
-This consequence needs no enumeration. The companion
-\href{https://github.com/przemeqq/quantum-network/blob/main/paper/uniform.pdf}{note on triangle decompositions}
-strengthens $1/8$ to $5/32$ and gives the argument checked in Lean.
+\subsection*{Relation to the uniform bound}
+The following weaker estimate records the first version of the argument.
 
 \begin{prop}\label{general}
 If the edges of a finite simple graph $G$ partition into $t$ triangles and
 $G$ has no proper three-colouring, then $\kp(G)\le9t/4-1/8$.
 \end{prop}
 \begin{proof}
-Form an auxiliary simple graph on the triangles, joining those that meet.
-Adjacent triangles have exactly one common vertex, by the edge partition.
-Choose matches as in Lemma~\ref{match}. If every simple cycle has identity
-return, give a root triangle in each component three distinct colours.
-Transport those colours along a spanning tree. Every non-tree edge closes
-a simple cycle. Its match equals the product along the unique tree path,
-so it too preserves colours. Any two triangles containing the same vertex
-are adjacent and their match fixes it, even when many triangles share it.
-Colour isolated vertices arbitrarily. This contradicts the hypothesis.
-
-Take a bad simple cycle, with total deficit $D$ and minimum deficit $r$.
-Its length is at least three, so $r\le D/3$. A second three-point test,
-with weights $2,2$ at the endpoints of a side $A$ and $3$ opposite,
-gives $4(4A+6(s_Q-A))\le49$, or $A\ge5/8-3\delta_Q$.
-As in Lemma~\ref{pent}, start at a triangle of deficit $r$.
-The two moved labels and Lemma~\ref{match} give
-\[
-  5/4-2D\le 5/4-6r\le H\le 8D .
-\]
-Thus $D\ge1/8$. The total deficit of the partition is at least $D$.
+The companion paper \cite[Theorem~1]{uniform} gives $5/32>1/8$.
+The \href{https://github.com/przemeqq/quantum-network/blob/2c686b272331cb1ab305bff98df5694bcd5cd6cc/paper/petersen.pdf\#page=4}{original proof}
+uses only the first matching estimate of Lemma~\ref{match}.
 \end{proof}
-Compared with $10^{-6}$ in \cite[Proposition 8.25]{tomar}, the guaranteed
-additive gap is $125\,000$ times as large. The stronger $5/32$ uses a
-second weight at the common vertex.
+\noindent For $\G$ the uniform theorem gives $45/2-5/32=715/32$.
+Theorem~\ref{main} improves this to $1241/56$ by exploiting two disjoint
+pentagons and the second estimate of Lemma~\ref{match}.
 
-\newpage
 \section{Tensor consequences and their assumptions}
 For fifteen laboratories indexed by $V(\G)$, let $T$ contain one Bell pair
 per edge, with the four qubits at each vertex grouped together. A resource
@@ -337,6 +336,7 @@ Thus $\omega=2$ would force $\tau=20$. The claim $\tau\ge64/3$
 would imply $\omega\ge32/15>2$. Merely assuming $\omega>2$ supplies no
 such quantitative lower bound.
 
+\Needspace{6\baselineskip}
 \begin{cor}[Conditional]\label{quantum}
 Under (H1), (H5), (H6) and (H14) of \cite{tomar} we obtain
 $\tau(\G)\le1241/56$. Separately, (H13) implies $\tau(\G)\ge64/3$.
@@ -347,7 +347,7 @@ bounded above by the supremum for configurations in CAT(0) spaces.
 The price calculus, geodesic extension and curvature inputs (H1), (H5),
 (H6) come from \cite[\S2.2, Corollary 3.4, Theorem 4.3]{geometry}.
 These configurations satisfy
-\eqref{eq:pt}. Zhou's mass bound (H14) supplies \eqref{eq:mass} for the
+\eqref{eq:pt} by \cite[Proposition~3.1]{bfw}. Zhou's mass bound (H14) supplies \eqref{eq:mass} for the
 spectral prices \cite[Lemma 5.1]{zhou}. Thus $\tau\le\kp$ and
 Theorem~\ref{main} applies.
 
@@ -363,13 +363,13 @@ and \cite[Definition 8.1 and Proposition 8.2]{tomar} give
 The full rectangular input goes beyond a claim about square multiplication.
 The geometric witness alone yields no such tensor lower bound.
 
-\newpage
 \section{Comparison and limitations}
-\paragraph{Which comparison is relevant?}
+\paragraph{Comparison with Tomar.}
 The estimate in \cite[Theorem 8.23]{tomar} applies to any graph with an
-edge partition into $t$ triangles and no proper three-colouring. The baseline
-in Theorem~\ref{main} is its direct specialization. No separate numerical
-optimization enters that estimate. For $L=64/3$,
+edge partition into $t$ triangles and no proper three-colouring. At $t=10$ its gap $1/20000$
+exceeds the uniform $10^{-6}$ of \cite[Proposition~8.25]{tomar}.
+We therefore compare with the stronger estimate $45/2-1/20000$.
+It follows directly from the theorem. For $L=64/3$,
 $U_0=45/2-1/20000$ and $U_1=1241/56$, the two relative changes are
 \[
   \frac{U_0-U_1}{U_0}=1.5077\ldots\%,\qquad
@@ -413,7 +413,6 @@ $21.332839$ (rounded), below $64/3$. These floating-point tests sample
 only one-point perturbations in Euclidean space. They establish neither
 local nor global optimality over Ptolemaic pseudometrics.
 
-\newpage
 \section{Formal verification and reproduction}
 The accompanying Lean project uses Lean and Mathlib v4.24.0. All theorem
 names below are in the namespace \lab{QuantumNetwork}. The main result
@@ -450,7 +449,9 @@ In \lab{Gap}, \lab{uniformBound} proves the $5/32$ gap and
 results and the interpretation of Corollary~\ref{quantum} remain unformalized.
 
 \paragraph{Reproduction.}
-Run \lab{lake exe cache get} and \lab{lake build} at the project root.
+At revision \proofsource{}, run \lab{lake exe cache get} and
+\lab{lake build} at the project root. See the \prooflog{} and
+\proofci{}.
 For the full check run \lab{python3 scripts/verify.py} with Node.js available.
 It compares the generated Lean files, reconstructs $P$ as the disjointness
 graph on the two-subsets of a five-element set, checks the histogram,
@@ -459,19 +460,20 @@ the Lean dependencies. These programs are dispensable for the kernel proof.
 
 \paragraph{Preparation.}
 An OpenAI model assisted with the mathematical argument, formalization,
-computation and drafting. This draft is for independent review. It makes
-no claim of priority beyond comparison with the cited versions.
+computation and drafting. Comparisons refer to the cited versions.
+\licence
 
-\begingroup\footnotesize\raggedright
+\Needspace{11\baselineskip}
+\begingroup\small\raggedright
 \begin{thebibliography}{9}
 \setlength{\itemsep}{2pt}
 \bibitem{tomar} T.\,S. Tomar. \emph{Euclidean prices for tensors and
-graphs}. \href{https://hexagonmath.org/2612.00226v4}{Hexagon 2612.00226v4}, 2026.
+graphs}. \href{https://hexagonmath.org/pdf/2612.00226v4}{Hexagon 2612.00226v4}, 2026.
 \bibitem{bronder} J. Bronder. \emph{A sharp four-point CAT(0)-copositive
 bound on the Petersen graph and its conditional consequence for graph tensor
 rank}. \href{https://arxiv.org/abs/2612.10117}{arXiv:2612.10117}, 2026.
 \bibitem{geometry} OpenAI. \emph{Euclidean geometry in the asymptotic
-spectrum of tensors}. \href{https://github.com/openai/math/tree/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026}{OpenAI Math Release}, 24 November 2026, \S\S2--4.
+spectrum of tensors}. \href{https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf}{OpenAI Math Release}, 24 November 2026, \S\S2--4.
 \bibitem{zhou} H. Zhou. \emph{Asymptotic rank of weighted graph tensors
 via completely positive bounds}. \href{https://arxiv.org/abs/2610.34273v3}{arXiv:2610.34273v3}, 2026.
 \bibitem{rectangle} OpenAI. \emph{The matrix multiplication exponent is
@@ -482,6 +484,11 @@ commit 3344da5, 24 November 2026.
 \bibitem{wang} Z. Wang, Y. Cao, H. Li and X.-S. Gao. \emph{Three-Block Bounds
 for the Asymptotic Rank of Weighted Graph Tensors}.
 \href{https://arxiv.org/abs/2611.37796v1}{arXiv:2611.37796v1}, 2026.
+\bibitem{uniform} P. Lepiarz. \emph{A uniform Ptolemaic gap for graphs with a
+triangle decomposition}. \href{https://github.com/przemeqq/quantum-network/blob/2c686b272331cb1ab305bff98df5694bcd5cd6cc/paper/uniform.pdf}{Preprint, revision \lab{2c686b2}}, 12 December 2026.
+\bibitem{bfw} S.\,M. Buckley, K. Falk and D.\,J. Wraith.
+\emph{Ptolemaic spaces and CAT(0)}. Glasgow Math. J. \textbf{51} (2009), 301--314.
+\href{https://doi.org/10.1017/S0017089509004984}{doi:10.1017/S0017089509004984}.
 \end{thebibliography}
 \endgroup
 \end{document}

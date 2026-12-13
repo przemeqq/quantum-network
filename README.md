@@ -2,7 +2,7 @@
 
 [Uniform gap (PDF)](paper/uniform.pdf) · [Petersen line graph (PDF)](paper/petersen.pdf) · [Lean theorems](QuantumNetwork.lean) · [Opis po polsku](OMOWIENIE.md)
 
-**Przemysław Lepiarz · Research drafts · 12 December 2026**
+**Przemysław Lepiarz · Preprints · 13 December 2026**
 
 ## A uniform gap of 5/32
 
@@ -12,17 +12,28 @@ $$
 \kappa_{\mathrm P}(G) \leq \frac{9t}{4}-\frac{5}{32}.
 $$
 
-Each triangle has perimeter at most $9/4$. The theorem gives a **fixed additive loss** from the sum of these individual bounds, independent of $t$. It applies in particular to line graphs of simple cubic graphs with no three-edge-colouring.
+We maximize the sum of edge lengths over Ptolemaic pseudometrics $d$ with $C(d)\le1$, where $C(d)=2\max_p\sum_{u,v}p_u p_v\,d(u,v)$ and $p$ ranges over probability vectors. The sum in $C(d)$ counts **ordered pairs**. The objective counts each edge once, and $\kappa_{\mathrm P}(G)$ is its supremum. Scaling any nonzero $d$ by $1/C(d)$ gives exactly [Tomar's normalization, §8.1](https://hexagonmath.org/pdf/2612.00226v4#page=24).
 
-| Guarantee on the additive gap | Value | Ratio to the first row |
-| --- | ---: | ---: |
-| [Tomar v4, Proposition 8.25](https://hexagonmath.org/pdf/2612.00226v4#page=41) | 0.000001 | 1 |
-| [First proof, Proposition 5](paper/petersen.pdf) · [Lean revision](https://github.com/przemeqq/quantum-network/commit/67ae91be91dd51ba7d7675a82d31f8bd1e7713d8) | 1/8 | 125,000 |
-| [Stronger proof, Theorem 1](paper/uniform.pdf) · [Lean theorem](QuantumNetwork/Gap.lean) | 5/32 | 156,250 |
+[Tomar v4, Theorem 8.23](https://hexagonmath.org/pdf/2612.00226v4#page=40) characterizes equality at $9t/4$ by three-colourability. In the other case the following estimates give a lower bound on the additive gap $9t/4-\kappa_{\mathrm P}(G)$.
 
-The second mass test uses weight $5/2$ at a shared vertex. When the total deficit is small, this reduces the local matching bound from $4\Delta$ to $3\Delta$, where $\Delta$ is the sum of the two deficits. The guaranteed gap grows by **25%** over the first proof. The relative change of the upper endpoint tends to zero as $t$ grows. These ratios say nothing about physical resource savings.
+| Source | Guaranteed gap |
+| --- | ---: |
+| [Tomar v4, Theorem 8.23](https://hexagonmath.org/pdf/2612.00226v4#page=40) | $1/(200t^2)$ |
+| [Tomar v4, Proposition 8.25](https://hexagonmath.org/pdf/2612.00226v4#page=41) | $10^{-6}$ |
+| [First transport proof, Proposition 5](https://github.com/przemeqq/quantum-network/blob/2c686b272331cb1ab305bff98df5694bcd5cd6cc/paper/petersen.pdf#page=4) | $1/8$ |
+| [Uniform gap, Theorem 1](paper/uniform.pdf) · [Lean proof](QuantumNetwork/Gap.lean) | $5/32$ |
 
-[Uniform proof in LaTeX](paper/uniform.tex) · [Colouring argument in Lean](QuantumNetwork/Uniform.lean) · [Local build and input hashes](verification/build.txt) · [GitHub Actions](https://github.com/przemeqq/quantum-network/actions)
+The bound $5/32$ improves both estimates of Tomar for every $t\ge1$. For adjacent triangles with combined perimeter deficit $\Delta\le5/32$, a second mass test with weight $5/2$ at the shared vertex lowers the matching bound from $4\Delta$ to $3\Delta$. A cycle that permutes the colours then forces the stated total deficit.
+
+Let $c_*$ be the infimum of $9t/4-\kappa_{\mathrm P}(G)$ over all graphs satisfying the theorem’s hypotheses. The theorem and the [Petersen witness](QuantumNetwork/Witness.lean) give
+
+$$
+\frac{5}{32}\le c_* \le \frac{45}{2}-\frac{64}{3}=\frac{7}{6}.
+$$
+
+The upper bound uses one graph with $t=10$. The related problem in [Tomar v4, §10.2](https://hexagonmath.org/pdf/2612.00226v4#page=51) concerns the tensor exponent for line graphs of class-two cubic graphs. Transferring the geometric upper bound to that exponent requires the hypotheses below.
+
+[Uniform proof in LaTeX](paper/uniform.tex) · [Colouring argument in Lean](QuantumNetwork/Uniform.lean) · [Seven-vertex example](QuantumNetwork/Example.lean)
 
 ## A stronger bound for the Petersen line graph
 
@@ -32,7 +43,7 @@ $$
 \frac{64}{3}\leq \kappa_{\mathrm P}(\Lambda(P))\leq \frac{1241}{56}=22.1607142857\ldots
 $$
 
-[Tomar v4, Theorem 8.23 and p. 43](https://hexagonmath.org/pdf/2612.00226v4#page=43) gives the general estimate $9t/4-1/(200t^2)$ for this class. At $t=10$ the upper endpoint decreases from 22.49995 to 22.160714…, a **1.51% decrease**. Keeping the known lower endpoint 64/3 fixed, the **interval width decreases by 29.08%** to 139/168. The exact geometric optimum remains open here.
+[Tomar v4, Theorem 8.23 and p. 43](https://hexagonmath.org/pdf/2612.00226v4#page=43) gives the general estimate $9t/4-1/(200t^2)$ for this class. At $t=10$ this guarantees a larger gap than $10^{-6}$. The Petersen-specific upper endpoint decreases from 22.49995 to 22.160714…, a **1.51% decrease**. Keeping the known lower endpoint 64/3 fixed, the **interval width decreases by 29.08%** to 139/168. The uniform theorem alone gives $715/32=22.34375$ on this graph. The exact geometric optimum remains open here.
 
 [Petersen proof in LaTeX](paper/petersen.tex) · [Verification workflow](.github/workflows/lean.yml)
 
@@ -60,6 +71,8 @@ The two cycles use all ten triangles, but ignore constraints from other cycles a
 
 ## Reproduce the proof
 
+The preprints cite [proof revision 2c686b2](https://github.com/przemeqq/quantum-network/tree/2c686b272331cb1ab305bff98df5694bcd5cd6cc). Its [GitHub Actions run 49031883833](https://github.com/przemeqq/quantum-network/actions/runs/49031883833) passed. The [local build transcript](https://github.com/przemeqq/quantum-network/blob/2c686b272331cb1ab305bff98df5694bcd5cd6cc/verification/build.txt) records SHA-256 checksums of the Lean sources, build configuration, dependency manifest and verification scripts. The [current workflow runs](https://github.com/przemeqq/quantum-network/actions) track later revisions.
+
 Install [elan](https://github.com/leanprover/elan) and Git. Run these commands from the repository root. Lean 4.24.0 and the Mathlib revision are pinned in the project.
 
 ```sh
@@ -80,7 +93,7 @@ This checks generated sources against the committed versions, reconstructs Peter
 
 To regenerate the two repetitive modules run `python3 scripts/generate.py`. The generator cannot grant a theorem to Lean. The core objective is independently identified with the line graph in [Graph.lean](QuantumNetwork/Graph.lean).
 
-To typeset the drafts with TeX Live, run `cd paper` and then `pdflatex uniform.tex` and `pdflatex petersen.tex` twice each, or until references stabilize.
+To typeset the preprints with TeX Live, run `cd paper` and then `pdflatex uniform.tex` and `pdflatex petersen.tex` twice each, or until references stabilize.
 
 ## Proof map
 
@@ -99,4 +112,8 @@ To typeset the drafts with TeX Live, run `cd paper` and then `pdflatex uniform.t
 | [Witness](QuantumNetwork/Witness.lean) | Three-class metric, sum-of-squares certificate and exact witness value |
 | [QuantumNetwork](QuantumNetwork.lean) | Supremum bounds and axiom reports |
 
-Both drafts give references and disclose AI assistance. The Petersen paper specifies the exact conversion model. The date and comparison refer to the cited versions and do not establish priority.
+## Attribution and licenses
+
+Both preprints disclose the use of an OpenAI model. Comparisons refer to the cited versions. No priority claim is made.
+
+© 2026 Przemysław Lepiarz. The Lean proofs, scripts and build configuration use [Apache 2.0](LICENSES/Apache-2.0.txt). The papers, figures and documentation use [CC BY 4.0](LICENSES/CC-BY-4.0.txt). See [LICENSE](LICENSE) for scope and attribution.
