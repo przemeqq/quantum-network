@@ -11,7 +11,9 @@
 
 **Version 1.0** remains available at the same [PDF and source paths](paper/). The [v1.0 tag](https://github.com/przemeqq/quantum-network/tree/v1.0) preserves the matching Lean proofs. Cite [Zenodo 10.5281/zenodo.25150237](https://doi.org/10.5281/zenodo.25150237) for that edition or [Hexagon 2612.01641v1](https://hexagonmath.org/pdf/2612.01641v1) for the first Uniform preprint.
 
-**Version 2.0** is in [paper/v2.0/](paper/v2.0/). *Uniform* improves the general bound and gives three sharp special cases. *Cubic* extends the Petersen study to all class-two cubic graphs and narrows the Petersen interval.
+**Version 2.0** · [Zenodo 10.5281/zenodo.25166748](https://doi.org/10.5281/zenodo.25166748) · [GitHub tag v2.0](https://github.com/przemeqq/quantum-network/tree/v2.0) · [Papers and sources](paper/v2.0/)
+
+*Uniform* improves the general bound and gives three sharp special cases. *Cubic* extends the Petersen study to all class-two cubic graphs and narrows the Petersen interval.
 
 ## What changed since v1.0
 
@@ -100,7 +102,11 @@ for name in uniform cubic; do
 done
 ```
 
-## History and attribution
+## Citation and history
+
+Lepiarz, P. (2026). *Ptolemaic bounds for graphs with a triangle decomposition* (Version 2.0). Zenodo. [10.5281/zenodo.25166748](https://doi.org/10.5281/zenodo.25166748).
+
+For a version-specific citation, use the DOI for the edition you consulted. The [DOI for all versions](https://doi.org/10.5281/zenodo.25150236) resolves to the latest edition.
 
 The [intermediate drafts at 65f39e7](https://github.com/przemeqq/quantum-network/tree/65f39e7ecb317e89fc4d61630448254420739795/paper) document the earlier estimates. The two version 2.0 preprints supersede those drafts.
 

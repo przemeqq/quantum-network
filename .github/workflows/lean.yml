@@ -27,22 +27,22 @@ jobs:
       - name: Build, print and audit theorem axioms, and check finite computations
         run: python3 scripts/verify.py
 
-  tag-v1:
-    # Only the v1.0 release push from the reviewed revision may create this tag.
+  tag-v2:
+    # Only the v2.0 release push from the reviewed revision may create this tag.
     needs: verify
     if: >-
       github.event_name == 'push' && github.ref == 'refs/heads/main' &&
       github.repository == 'przemeqq/quantum-network' &&
-      github.event.before == 'fea736102c00438156fe614ef9efa37a9d3a0dfb' &&
-      startsWith(github.event.head_commit.message, 'Release v1.0 of the uniform gap and Petersen preprints')
+      github.event.before == '0aadfa08a7b758e9c079e019a911ba5d89ab0cd0' &&
+      github.event.head_commit.message == 'Release v2.0 of the uniform gap and cubic line graph preprints'
     runs-on: ubuntu-24.04
     timeout-minutes: 3
     permissions:
       contents: write
     steps:
-      - name: Create v1.0 at the verified commit without moving an existing tag
+      - name: Create v2.0 at the verified commit without moving an existing tag
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh api --method POST "repos/$GITHUB_REPOSITORY/git/refs" \
-            -f ref=refs/tags/v1.0 -f sha="$GITHUB_SHA"
+            -f ref=refs/tags/v2.0 -f sha="$GITHUB_SHA"

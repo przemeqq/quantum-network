@@ -1,5 +1,8 @@
 Ptolemaic bounds for graphs with a triangle decomposition
 Version 2.0, local verification on Linux x86_64, 13 December 2026
+The SHA-256 manifest below describes the v2.0 release. Relative to the
+proof revision only the one-time tag job in the workflow has changed
+among these files. The verification job, code and certificates agree.
 Proof revision aca2ca4e71c97e500e9a80ca9b4014bca3c677c6
 https://github.com/przemeqq/quantum-network/actions/runs/49158960397
 
@@ -100,7 +103,7 @@ Lean theorem dependencies
 PASS: all 34 entries satisfied the allowlist. The obstruction is axiom-free.
 
 SHA-256 of 102 inputs including the workflow
-590a4e3de334a1c86f0b73c1cd53f661f1d7b793ea272c1addd4074f73de3bca  .github/workflows/lean.yml
+75f3c79253a5c8b6258eb7871297668250c01d06a6d54727311f337b3730ca75  .github/workflows/lean.yml
 a74c9e0396033b8767d9411d67019db06f277c05726d7bb228f0695062cdf2d9  QuantumNetwork.lean
 9036ca7a3e8d077d1eab0792a060cb2ca44ba06f0f437f9fbfc6b4fcc969d646  QuantumNetwork/Bins.lean
 37a4321a9d75a5bed9408ab9c457b657a4a3af6d3708e7e54eb408fd406acddd  QuantumNetwork/Bridge.lean
