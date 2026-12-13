@@ -1,63 +1,68 @@
-Local reproduction on Linux x86_64. Project build outputs removed before verification. Pinned dependencies retained.
+Ptolemaic bounds for graphs with a triangle decomposition
+Version 2.0 candidate, local verification on Linux x86_64, 13 December 2026
+Proof revision a8b100e62ee506387718ce120465b3dffb4cfb7c
+https://github.com/przemeqq/quantum-network/actions/runs/49157572336
+
 Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Mathlib f897ebcf72cd16f89ab4577d0c826cd14afaafc7
 Python 3.12.16
-v24.24.0
-Mathlib revision
-f897ebcf72cd16f89ab4577d0c826cd14afaafc7
-SHA-256 of proof inputs and verification scripts
-42779d67b81608af8a12aa4328d2ab47ca201925b3b2bd68369587b5340bb434  lean-toolchain
-225cb68604b5871483374f0bdc595397225a575d6cf24f80e2d975481adf5dd7  lakefile.toml
-9f9aaf38b7569e348d45940ee6b26ff923077d1e86248eb101202a2006fc3095  lake-manifest.json
-c5f140253337f3c83c97d2179abf3e7917d843b8129af4805e687b454c418394  QuantumNetwork.lean
-ba77c37b8ba71a0599d3c3439e8ceb88fa7f5601c925c363633bb63ca8603741  QuantumNetwork/Example.lean
-653d6cf7073501d4f0cf0ce3fdd854da39325e8040905c2db45501a08cc23c51  QuantumNetwork/Gap.lean
-dd96a7294401ee12015bd274d55187bc1775170439eb672a157850f7e8997fc8  QuantumNetwork/Geometry.lean
-e28ac0183c4b009f83d233deede1fdb51602b932e235fe6c077694357ca10935  QuantumNetwork/Graph.lean
-497608909e402bfdd807aa3f3790396eec963910788354acb5f4ca6688403b11  QuantumNetwork/Mass.lean
-49fe723977c1dea13d49d1588b9253a9b7f72fb3a46be82bbfdbec1e79b27b4e  QuantumNetwork/Obstruction.lean
-316bc0c17e3516846ae1d2fb03f1a56a759e3b8598d9a7f7e6b61041a0fc1c04  QuantumNetwork/Pentagon.lean
-87b1b0517d347981c7bdd2313c5ee89e545aad92853f5463600b851dd3c072c7  QuantumNetwork/Petersen.lean
-cf33bd998871a31912574010ff037ba2b2b65e54fd27e8992e428f01fddb7883  QuantumNetwork/Transport.lean
-48d934452f9288e465932dec96c8984bbff596adc7e43412b646ec167f8bc14b  QuantumNetwork/Uniform.lean
-53ff3dd0a917c60fd38f04135220c09a3a6663e6f041ab1d174bc4423cde7451  QuantumNetwork/Witness.lean
-781220d26b23e4343724bc353301ed08e3fe40293c909f5c23427f687f80ef24  scripts/check.py
-9614fd2bcbf44bf4ac42b6937deba0281634ad175b0f39fcab14efccb036d161  scripts/generate.py
-ef31201b757d8d14bfaa7757871fda02c44da4f0966859666639336c2499438d  scripts/probe.py
-297833e8c263acfeeaf076d3fe68669759eccbb6f2b43e83568d9c7ecf0c7ef4  scripts/verify.py
-96fa58178305c2a3c777af65befda6ac2233f4d307205ba35671366a9d9e03d9  scripts/grouping.cjs
-$ python3 scripts/verify.py
+Node.js v24.24.0
+
+Reproduce from a checkout with the pinned dependencies
+  python3 scripts/verify.py
+
+Local procedure
+  The 38 project modules were compiled with the Lean executable and
+  pinned dependency archives, using the Mathlib cache and LEAN_PATH.
+  The project compiler stack setting is -s262144 in lakefile.toml.
+  Module command (M is a module name)
+    lean -s262144 -o .lake/build/lib/lean/QuantumNetwork/M.olean QuantumNetwork/M.lean
+  Root command
+    lean QuantumNetwork.lean
+  The Python and Node checks and the axiom audit from scripts/verify.py
+  were run separately around the direct Lean compilation. The linked
+  GitHub run uses Lake for the build. This is a local verification record.
+
+Scope
+  Labels.uniformLarge proves the 3/10 gap at seven or more triangles.
+  Labels.cubicBound proves the piecewise estimate for ten or more stars
+  in the incidence model. boundsV2 gives the full Petersen interval.
+  The small-order classification, graph-to-star translation, bridge
+  reduction and part of the uniform theorem use the written proofs.
+  See the two papers for the exact division of work. The older checks
+  below also report intermediate bounds, including the 2209/100 interval.
+
+Local output from the independent checks
 KG(5,2): 15 labs, 30 links, 12 pentagons, 6 complementary pairs.
 Disjoint bad pairs -> number of assignments: {1: 12, 2: 1920, 3: 5800, 4: 11640, 5: 8220, 6: 5176}
 Maximum cut 20 with witness 000001001011101
-Upper endpoint decreases by 1.5077%.
-Grouping profile (8,12,8), width 139/168, width decreases by 29.0786%.
+Upper endpoint decreases by 1.8220%.
+Grouping profile (8,12,8), width 227/300, width decreases by 35.1401%.
+Exact checks passed for all five local bounds, both loops and the seven-vertex witness.
+All 2,187 maps into the witness metric checked.
+Pair threshold 19/100, coefficient 29/10, updates 5, next cap 77/480
+Pair threshold 161/1000, coefficient 53/20, updates 3, next cap 139/960
+Pair threshold 29/200, coefficient 5/2, updates 3, next cap 13/96
+Pair threshold 17/125, coefficient 12/5, updates 3, next cap 31/240
+Pair threshold 13/100, coefficient 47/20, updates 7, next cap 121/960
+Pair threshold 121/960, coefficient 7/3, updates 9, next cap 1/8
+PASS: The final bounds coincide at 3/16, excluding any smaller total.
+Five positions, minimal non-colourable supports by size: {3: 50}
+Six labelled triangles, including padded smaller cases: {'colourable': 63425, 'other': 4440, 'clique': 21240}
+PASS: clique, folded edge, five-point supports and up to six triangles.
+PASS: five margin certificates, giving the uniform bound 3/10 for t >= 7.
+PASS: 1048576 supports on six labels. Minimal obstructions by size: {3: 240, 5: 72}
+PASS: the local method alone cannot exceed 234/625.
+PASS: seven two-conflict certificates and the interpolated bounds.
+PASS: all 1 cubic graphs of order 4 with fixed neighbours of 0 are three-edge-colourable.
+PASS: all 7 cubic graphs of order 6 with fixed neighbours of 0 are three-edge-colourable.
+PASS: all 553 cubic graphs of order 8 with fixed neighbours of 0 are three-edge-colourable.
+PASS: order ten with fixed neighbours of 0: {'colourable': 131395, 'bridge': 1350, 'Petersen': 360}
+PASS: 20 quadratic identities at 136 interpolation nodes each.
 4782969 assignments fixing lab 0. Maximum 64/3 at 012221120200100 [ 8, 12, 8 ]
-✔ [977/989] Built QuantumNetwork.Geometry (4.6s)
-✔ [978/989] Built QuantumNetwork.Pentagon (18s)
-✔ [979/989] Built QuantumNetwork.Transport (1.8s)
-✔ [980/989] Built QuantumNetwork.Uniform (1.0s)
-✔ [981/989] Built QuantumNetwork.Obstruction (5.2s)
-✔ [982/989] Built QuantumNetwork.Petersen (5.4s)
-✔ [983/989] Built QuantumNetwork.Mass (1.5s)
-✔ [984/989] Built QuantumNetwork.Graph (2.3s)
-✔ [985/989] Built QuantumNetwork.Gap (1.7s)
-✔ [986/989] Built QuantumNetwork.Witness (4.7s)
-✔ [987/989] Built QuantumNetwork.Example (4.3s)
-ℹ [988/989] Built QuantumNetwork (3.1s)
-info: QuantumNetwork.lean:26:0: 'QuantumNetwork.obstruction' does not depend on any axioms
-info: QuantumNetwork.lean:27:0: 'QuantumNetwork.petersen' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: QuantumNetwork.lean:28:0: 'QuantumNetwork.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: QuantumNetwork.lean:29:0: 'QuantumNetwork.originalBound' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: QuantumNetwork.lean:30:0: 'QuantumNetwork.lineGraph' depends on axioms: [propext]
-info: QuantumNetwork.lean:31:0: 'QuantumNetwork.score_eq_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: QuantumNetwork.lean:32:0: 'QuantumNetwork.Space.colourOfSmall' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: QuantumNetwork.lean:33:0: 'QuantumNetwork.Space.uniformGap' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: QuantumNetwork.lean:34:0: 'QuantumNetwork.uniformBound' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: QuantumNetwork.lean:35:0: 'QuantumNetwork.uniformEighth' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: QuantumNetwork.lean:36:0: 'QuantumNetwork.strongGapFactor' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: QuantumNetwork.lean:37:0: 'QuantumNetwork.gapFactor' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: QuantumNetwork.lean:38:0: 'QuantumNetwork.Example.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-Build completed successfully (989 jobs).
+PASS: generated sources match.
+
+Lean theorem dependencies
 'QuantumNetwork.obstruction' does not depend on any axioms
 'QuantumNetwork.petersen' depends on axioms: [propext, Classical.choice, Quot.sound]
 'QuantumNetwork.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -71,5 +76,119 @@ Build completed successfully (989 jobs).
 'QuantumNetwork.strongGapFactor' depends on axioms: [propext, Classical.choice, Quot.sound]
 'QuantumNetwork.gapFactor' depends on axioms: [propext, Classical.choice, Quot.sound]
 'QuantumNetwork.Example.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumNetwork.improvedUniformBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumNetwork.improvedBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumNetwork.Example.sevenFeasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumNetwork.Example.sevenScore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumNetwork.Example.sevenLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumNetwork.Example.ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumNetwork.threeClassBarrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumNetwork.core7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumNetwork.core10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumNetwork.Example.exactSeven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumNetwork.uniformThreeSixteenths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumNetwork.Labels.localTen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumNetwork.Labels.localMargin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumNetwork.Labels.uniformLarge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumNetwork.Labels.twoPairBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumNetwork.Labels.petersen22' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumNetwork.boundsV2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumNetwork.small0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumNetwork.Labels.deleteStar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumNetwork.Labels.parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumNetwork.Labels.cubicBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS: all 34 entries satisfied the allowlist. The obstruction is axiom-free.
 
-PASS: generated sources, independent graph check, grouping and Lean axiom audit.
+SHA-256 of 92 inputs including the workflow
+590a4e3de334a1c86f0b73c1cd53f661f1d7b793ea272c1addd4074f73de3bca  .github/workflows/lean.yml
+42bad93bb9c8210df14abacb0b16cc0501e375df0ae926bc6d7feb52f4ccc16d  QuantumNetwork.lean
+9036ca7a3e8d077d1eab0792a060cb2ca44ba06f0f437f9fbfc6b4fcc969d646  QuantumNetwork/Bins.lean
+37a4321a9d75a5bed9408ab9c457b657a4a3af6d3708e7e54eb408fd406acddd  QuantumNetwork/Bridge.lean
+a500cdd185f002acb6445a0b16f1d173a370deac002e4cc612aa37d2a817e796  QuantumNetwork/Certificate.lean
+fb8a7d096d02479ab5f61ff92f511cb623f57925fcfda48230506434d95cf2d0  QuantumNetwork/Conflict.lean
+b81dd33e1b191dad5a9616fceee78772c7d8ac334fbe3783aa94d13e8672473f  QuantumNetwork/Core10.lean
+ad6f282be7b23cd0e14dc5c126488dce77ef973ba3c050f2dba9156444407365  QuantumNetwork/Core7.lean
+ba77c37b8ba71a0599d3c3439e8ceb88fa7f5601c925c363633bb63ca8603741  QuantumNetwork/Example.lean
+f35680565bdc3251ef8a1cb70a56863687b80cf238fce94b552f093bcf37f889  QuantumNetwork/Gap.lean
+5152b3d2619f0d0dab6f271510bbac99c75cd9f4f1b2b63aa189b30b84fa2f37  QuantumNetwork/Geometry.lean
+e28ac0183c4b009f83d233deede1fdb51602b932e235fe6c077694357ca10935  QuantumNetwork/Graph.lean
+0f649a2b6df65b62ca9ff28d44d2e9e46dd2518a07cbf3c242dab712a8eef1da  QuantumNetwork/LocalBounds.lean
+469abdf958a8ca40e84e935850108a20f3c875c43617240ccc0710dd3ce49e47  QuantumNetwork/Margin1.lean
+49626d3722b0318e2a8cc1a601badc7fa9cbfcb36bbb6872df4f9aa15aecfad0  QuantumNetwork/Margin2.lean
+58e78c462d54905b4c9b2cea1d8927b33517f22f6e11eeff5fcaff31be84ec29  QuantumNetwork/Margin3.lean
+d2ddcf8ab3a59dfe0693535c0a6f9c064d0b32cdde5311da509915ea68fd7555  QuantumNetwork/Margin4.lean
+0ea2d3769a4db1a1a19f520caa5a77955d72349096d07222520592d0aa926caa  QuantumNetwork/Margin5.lean
+9fe5d8a93a4094b2169dabac23ff8e05d1deee8dd48f9db91de6c65ee0f5d632  QuantumNetwork/MarginCheck.lean
+9870c53d2951ec9744ba4ed7f4ae3bed90b0381921630e343324abd9fce824f2  QuantumNetwork/Mass.lean
+32362009d4b8cfc4547ab8c17a7aea25bef44538475439feaca878136b06949e  QuantumNetwork/Matching.lean
+49fe723977c1dea13d49d1588b9253a9b7f72fb3a46be82bbfdbec1e79b27b4e  QuantumNetwork/Obstruction.lean
+1a0573bd26247b4b5dfde260c36f16950ea349b794487c04e4e562e675087fc7  QuantumNetwork/Parity.lean
+125b214a4cb84fb6a0247d90968206ca91c0c5382b9997567cdd59ac8f4c8bae  QuantumNetwork/Pentagon.lean
+5a1404c5dc1ccef57eb5274c539862e517a64e91a48829f1342c5f634331224b  QuantumNetwork/Petersen.lean
+ba06914ef74e1600030dd41d84756b8b59896d2ddf21efe3becff0ce4ac51068  QuantumNetwork/Petersen22.lean
+e849ce69f4ba268c145069d6d40590b0262616ac9ffd2eab7d840dcf81737a72  QuantumNetwork/Polynomial.lean
+93100c93169abd5dc89c8b771ea80e5433b29e1f641beea954505c6d23006842  QuantumNetwork/Seven.lean
+7828b2971af1cd617a87c07b9a2d86b31f6a29b4a5f6602e5c3bf7cf5fbf0185  QuantumNetwork/StarColour.lean
+a28a655b63d6a8167c9452b92d43c8f29879fed2019a4ec285187a821fedb314  QuantumNetwork/Ten1.lean
+76dba7f671b5ed4f75d7a21e4b43f9ab319fed5f4d6130965bf0b0d768b77585  QuantumNetwork/Ten2.lean
+97bfdb0ef6de64c04dcc85e5ea47cb2b35b345c2bad4fb5b445b743bf2328287  QuantumNetwork/Ten3.lean
+346261f40f6fb4d03c28c694c78f6800405f9105f50919263e610198c3017634  QuantumNetwork/Ten4.lean
+184328155ff8cde1f85e197b402520b68cb239cc24a103bc825c39017c4b378c  QuantumNetwork/Ten5.lean
+c3079a645068e0bc3b2f6945a93a10f7dd7ae3f44158c50d3611d64f0ce9b9bc  QuantumNetwork/Ten6.lean
+38ab29c32ea53c2030e0fa23098fcc8bf80d2de5ec8d9e515eef924786fc4d9e  QuantumNetwork/Ten7.lean
+6815aaa2acdf615f0fb09754aac06553970a133e326dc21d430165cebf2db6a7  QuantumNetwork/ThreeClass.lean
+49ed2cdd01fe258e244ad950ff790afc80335343b6b72ceb6b57e63c05fdbc8d  QuantumNetwork/Transport.lean
+251b4917d310dbcfdc78dacca55a76d64587fef74b8ead0ac9295ec0015d4bbd  QuantumNetwork/Uniform.lean
+53ff3dd0a917c60fd38f04135220c09a3a6663e6f041ab1d174bc4423cde7451  QuantumNetwork/Witness.lean
+cf03b1d21891b1163cdc5227c765bcdeae99141ffde1bb1112a74f307d13f92d  certificates/core10.cert
+d4053138008ecca3e9f5805e934c8bd9cd0cf555d3941fc50c09fe5a215bc623  certificates/core7.cert
+d806a77ee57ed4c65cba893097109c6336fd7f747f114facc375d747161cee56  certificates/five0.cert
+809020e11dc603d1aa698bdb88c8780d5d409de08ec37e531fd9244cea62ed8a  certificates/five1.cert
+6527617bf99cbfe2032aa5f25a48616d891ef0b210bf3356284b4c6880669a38  certificates/five2.cert
+9542f8a199610bab689d09c58d232b769e3842330edefea43939ed959e344812  certificates/five3.cert
+a656840480021fb35b9ba9f5c3db69affcddaf14170e458c14a24e971dee01e2  certificates/five4.cert
+0a98419a6f144e2cb992d01318cd9597ce6d35487dfe809aa627da5f768c7b86  certificates/five5.cert
+7a96f3354c3bff658bba58868893ee8ac7d9bb6dbd74f7d48ef974a016091f30  certificates/five6.cert
+ff28b679522cba5f682da808b93aa3475429057f5a155d02e535b2828a056a00  certificates/five7.cert
+9f702e96d4aa1a3bd63e41d13b08720ec869e152c0dfdf7e2d1221789fed61d3  certificates/fold.cert
+1881fddca1824628df05f79753cc21e8245f61fc19f2837beb92bbf56a31d659  certificates/margin1.cert
+8292c12c9ec38e65cc579ce8a1c44d4eb009d7f93ad5903677a65b6b7f2e378a  certificates/margin2.cert
+fab277f5c195c64fd2cbba2ebd3f000e6f3f3ff4042d9f235c807dd40420fcd6  certificates/margin3.cert
+cc3734ee2847056ad73de4c655092975e8394a7ccbd1d06e8b67ea144631e0ee  certificates/margin4.cert
+6b54e6285d7524e574ff7e43eeb215d94fc447f0e2b4ec87392e63018838552e  certificates/margin5.cert
+7cab7a8175808dcf151c755acd8902f0558d46bef315a5f8fc6bf427c1cc7f3c  certificates/six0.cert
+3701229debb319703e5604601c522c3f63538290fc1777208a9701a670a1ddc0  certificates/six1.cert
+d8317b3bfc9e53a97a1478986159a83f38ab390a823352230c7c1b6b03b038fd  certificates/six2.cert
+abdb11050c6a36c4830de1cdfe4ac9042726db8efce3dcba70f3000d0f99304b  certificates/six3.cert
+a59529bc4ec93ec2c511b24d1307f6d50313c15a9865a50d3496ea3db0f1a23e  certificates/six4.cert
+6e170e71518f6be60034ea0a77431e9a2238b69160c71f6b6ace06647915d84b  certificates/six5.cert
+4cd37e7726fd2d5693f469b1bcdab338f97d75fbd754e30fe6304204d1e5f309  certificates/six6.cert
+4434e071fc5558d280fca7b76a4540a182b00ce5760ffff33315594ba82c6d6e  certificates/six7.cert
+41d87e43a7eca2392f18f6827086c17fa0e2889ddfbe8e4f80f854770d1ee79f  certificates/small0.cert
+dd25fa3560a85f2e769964f60178d259feabf888468be3f385868f0d3261ddc6  certificates/small1.cert
+2dd03afe3523584495582130e2499905f971a89de98cb72386c23fc7bfb11d73  certificates/small2.cert
+9ff1f4d6892953faa7940169e393034ec590dbee408359c61399752010524779  certificates/small3.cert
+f62a6f7ad053b12be5039deba91f74767340739f6937c00ea5e0c9e0240a7523  certificates/small4.cert
+2157b242853e24841f8fe4d530a745d751101df9d1784af6eab3bc886e141b00  certificates/ten1.cert
+b7880413ce120cd679e3751c9a5692b05bb7a7d24290fffd11ba83affca607c8  certificates/ten2.cert
+c2b931f123099e21d09039f27df8524153bda108186a2dc2bc0025d51240702c  certificates/ten3.cert
+eaede53b737d962e2b5fad72225c28f14f193f86be981ec5af36c0ade7a31c9e  certificates/ten4.cert
+391477f5d29c2d17e4032072b68a7ed97cf1734258870ef5361fed4391dcc775  certificates/ten5.cert
+ae2cc74a820406e85cabe86339fcbd0f390f5ef4f3171f2fd568c989b3c78bc8  certificates/ten6.cert
+a6799c9368c7487c9796bff31ac9e5797db746d791f386d5b3f69d6cc523ef85  certificates/ten7.cert
+9f9aaf38b7569e348d45940ee6b26ff923077d1e86248eb101202a2006fc3095  lake-manifest.json
+e456a840d8842d22c55d797ee7173256d5b872a19b6dde2922ecdabeb4545fb2  lakefile.toml
+42779d67b81608af8a12aa4328d2ab47ca201925b3b2bd68369587b5340bb434  lean-toolchain
+4d49c640a0d556cdac5a7177f93e793107ea51fc6dae6546b7b46a32a10f0768  scripts/certificates.py
+c66e647809ffa1914fe93c2af5de974cd8dfc89f298cdca302984e9436df14ba  scripts/check.py
+0fec8f0e5587d49c378e78cdb0a968577c959587a5bd69eac7131714e91fa203  scripts/core_lean.py
+48db6e097ece61afb75d0241f8fce062e29ac7c09f78043e354164fc084c5810  scripts/cubic.py
+e1141043174d127e497757f3bdb1eebc31fc7ae6c5aaefff2cebcb4cc410effc  scripts/generate.py
+96fa58178305c2a3c777af65befda6ac2233f4d307205ba35671366a9d9e03d9  scripts/grouping.cjs
+3d7ee3da0521b36c302ad0331e32b1685030cf1aa6f1b715ae15606a44547f50  scripts/interpolate.py
+59bc87eb256323678a02e578699c4b9b1b9096179621f85caea6a01ddcf9efd8  scripts/label_lean.py
+a2514a9ee573fc134d72f77850ca0b5eab50be05dfcb0ee293152d6efae4eb5e  scripts/margin_lean.py
+02afaac3621b2e2a6f45cf6d949b0982e31f642a2a75111b6dfdc0af08d325db  scripts/margins.py
+ef31201b757d8d14bfaa7757871fda02c44da4f0966859666639336c2499438d  scripts/probe.py
+044a3b4e8d0fc7c9e8e30d731501b656d9745e2d2be9b07d77f922e1d3b8ce03  scripts/sharpened.py
+aa2afab0a7b17c2df380be8394ec70cee4410c2f26134231a791ae10d02c290e  scripts/verify.py

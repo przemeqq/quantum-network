@@ -1,75 +1,105 @@
 \documentclass[12pt,a4paper]{article}
 \usepackage[margin=26mm,top=24mm,bottom=25mm,headheight=16pt]{geometry}
-\usepackage{amsmath,amssymb,amsthm,xcolor,lmodern,booktabs}
+\usepackage{amsmath,amssymb,amsthm,xcolor,lmodern,booktabs,tikz}
 \usepackage[expansion=false]{microtype}
 \usepackage[T1,OT1]{fontenc}
 \usepackage{fancyhdr,needspace,hyperref}
 \definecolor{navy}{HTML}{15334B}
 \definecolor{teal}{HTML}{006C70}
+\newcommand{\paperauthor}{Przemysław Lepiarz}
+\author{\paperauthor}
 \hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
-  pdftitle={A Ptolemaic gap of one half for line graphs of class-two cubic graphs},
-  pdfsubject={Parity and two disjoint conflicts}}
+  pdfauthor={\paperauthor},pdftitle={Ptolemaic gaps for line graphs of class-two cubic graphs},pdfsubject={Two disjoint conflicts and a Lean proof of the Petersen interval}}
 \pagestyle{fancy}\fancyhf{}
-\fancyhead[L]{\small\color{navy}Two conflicts in cubic graphs}
-\fancyhead[R]{\small\color{teal}Research draft}
+\fancyhead[L]{\small\color{navy}Line graphs of class-two cubic graphs}
+\fancyhead[R]{\small\color{teal}Version 2.0}
 \fancyfoot[C]{\thepage}
 \renewcommand{\headrulewidth}{0.25pt}
 \newtheorem{thm}{Theorem}
 \newtheorem{lem}[thm]{Lemma}
 \newcommand{\kp}{\kappa_{\mathrm P}}
 \newcommand{\G}{\Lambda(P)}
-\newcommand{\branch}{\href{https://github.com/przemeqq/quantum-network/tree/research/stronger-triangle-gaps}{research branch}}
-\newcommand{\vone}{\href{https://doi.org/10.5281/zenodo.25150237}{version 1.0}}
+\newcommand{\per}{\operatorname{per}}
+\newcommand{\dd}{\delta}
+\newcommand{\code}{\href{https://github.com/przemeqq/quantum-network/tree/a8b100e62ee506387718ce120465b3dffb4cfb7c}{\texttt{a8b100e}}}
+\setlength{\emergencystretch}{2em}
 \setlength{\parskip}{3pt}
 \setlength{\parindent}{1.1em}
 \clubpenalty=10000 \widowpenalty=10000
 \raggedbottom
-\newcommand{\prior}{\href{https://github.com/przemeqq/quantum-network/blob/ee8769caa62c6d3a0000bb35ddb9f249b87181f4/paper/margins.pdf}{matching note}}
-\newcommand{\per}{\operatorname{per}}
-
-\newcommand{\dd}{\delta}
-\newcommand{\petersen}{\href{https://github.com/przemeqq/quantum-network/blob/ee8769caa62c6d3a0000bb35ddb9f249b87181f4/paper/sharpened.pdf}{previous Petersen draft}}
 \begin{document}
 \thispagestyle{plain}
 \begin{center}
-{\LARGE\bfseries\color{navy} A Ptolemaic gap of one half for line\\[4pt]
-graphs of class-two cubic graphs\par}
-\vspace{7pt}
-{\small\color{teal} Research draft \enspace$\cdot$\enspace 13 December 2026
-\enspace$\cdot$\enspace Supplement to the \prior}
+{\LARGE\bfseries\color{navy}Ptolemaic gaps for line graphs\\[3pt]of class-two cubic graphs\par}
+\vspace{8pt}
+{\large\fontencoding{T1}\selectfont\paperauthor\par}
+\vspace{4pt}
+{\small\color{teal}Version 2.0 \enspace$\cdot$\enspace Release candidate
+\enspace$\cdot$\enspace 13 December 2026}
 \end{center}
 
-\noindent
+\begin{abstract}
 Let $X$ be a finite simple cubic graph on $t$ vertices with no proper
-three-edge-colouring. The edges of its line graph $\Lambda(X)$ partition
-into $t$ triangles, one for each vertex of $X$. We use the normalized
-Ptolemaic optimum $\kp$ defined on page 1 of the \prior.
+three-edge-colouring. The normalized Ptolemaic edge sum of its line graph
+falls short of $9t/4$ by at least $\min\{(t+10)/40,3/5\}$. This gives
+$1/2$ uniformly and $11/20$ except possibly for the Petersen graph.
+For Petersen we prove an interval of $[64/3,22]$ in Lean~4. The proof
+uses the parity lemma for cubic graphs and two inequalities for the
+same minimum-cost matching. Under Tomar's four upper-bound hypotheses
+the gap also holds for the graph tensor exponent.
+\end{abstract}
+
+\section{The geometric problem}
+For a finite simple graph $G$ with an edge partition $\mathcal T$ into
+$t$ triangles, let $d$ be a pseudometric on $V(G)$. Call $d$ admissible if
+\begin{align}
+d_{ab}d_{ce}&\le d_{ac}d_{be}+d_{ae}d_{bc}
+      &&(a,b,c,e\in V(G)),\label{pt}\\
+4\sum_{i<j} w_i w_j d_{ij}&\le\Big(\sum_i w_i\Big)^2
+                  &&(w_i\ge0).\label{mass}
+\end{align}
+The first condition is Ptolemy's inequality. Three equal masses in
+\eqref{mass} give $\dd_{ijk}=9/4-d_{ij}-d_{ik}-d_{jk}\ge0$. Define
+\[
+  \kp(G)=\sup_d \sum_{ij\in E(G)}d_{ij},\qquad
+  \Delta(G)=9t/4-\kp(G)=\inf_d\sum_{T\in\mathcal T}\dd_T,
+\]
+counting each edge once and ranging over admissible $d$. In the notation
+of \cite[\S8.1]{tomar}, \eqref{mass} means
+$C(d)=4\max_{\lambda\ge0,\,\sum\lambda_i=1}
+\sum_{i<j}\lambda_i\lambda_jd_{ij}\le1$.
+Equal masses on $i,j$ give $C(d)\ge d_{ij}$. Thus for nonzero $d$
+we can divide by $C(d)$, preserving \eqref{pt}. By homogeneity this
+gives exactly the supremum of the edge sum divided by $C(d)$ over
+nonzero Ptolemaic pseudometrics.
+
+The vertices of $\Lambda(X)$ are the edges of $X$. Two are adjacent
+when they share an endpoint. The three edges at each vertex of $X$
+form a triangle in $\Lambda(X)$. Simplicity makes these $t$ triangles
+an edge partition. A proper three-colouring of $\Lambda(X)$ would be a
+proper three-edge-colouring of $X$.
 
 \begin{thm}\label{main}
-For every such $X$,
+Let $X$ be a finite simple class-two cubic graph, possibly disconnected,
+and put $t=|V(X)|$. Then
 \[
  \boxed{\displaystyle
- \frac{9t}{4}-\kp(\Lambda(X))\ \ge\
+ \Delta(\Lambda(X))\ \ge\
  \min\left\{\frac{t+10}{40},\,\frac35\right\}\ \ge\ \frac12.}
 \]
-In particular the gap is at least $11/20$ for $t\ge12$ and $3/5$ for $t\ge14$.
-Section 3 extends $11/20$ to every $X$ except possibly the Petersen
-graph $P$. For $P$, the witness from \vone\ gives
-\[
-  \frac{64}{3}\ \le\ \kp(\G)\ \le\ 22 .
-\]
+Unless $X$ is the Petersen graph $P$, the gap is at least $11/20$.
+For $P$ we have $64/3\le\kp(\G)\le22$. If $X$ has a bridge,
+the gap is at least $3/5$, with stronger bounds $11/10$ at $t=10$
+and $17/20$ at $t=12$.
 \end{thm}
 
-\noindent The upper endpoint for Petersen was $2209/100$ in the
-\petersen. Its interval now has width $2/3$, a reduction of $27/227$
-relative to that draft. These are geometric bounds. We do not determine
-the tensor exponent or the exact geometric optimum.
-
-For completeness, the checker excludes a three-edge-colouring of Petersen
-by backtracking on its two five-cycles and five spokes. It tries each
-colour absent at both ends of the next edge.
+Tomar \cite[\S10.2]{tomar} asks how large a uniform loss one can
+guarantee for the tensor exponent. The geometric result is unconditional.
+Section~\ref{tensor} explains the transfer and its hypotheses.
 
 \section{Parity forces two disjoint conflicts}
+The following argument applies the classical parity lemma for
+three-edge-colourings \cite[\S2, equation~(1)]{parity}.
 Independently at each vertex of $X$, assign the three colours bijectively
 to its incident edges. Call an edge a conflict if its ends disagree.
 At least one conflict exists. We claim two conflicts have disjoint endpoints.
@@ -82,14 +112,13 @@ $v$, hence once. This gives a proper three-edge-colouring, a contradiction.
 
 If conflicts meet pairwise without a common endpoint, they form a triangle.
 Indeed an edge avoiding the common endpoint of two intersecting edges
-must join their other endpoints. Erase the assignments at the three
+must join their other endpoints. No fourth edge can meet all three. Erase the assignments at the three
 vertices of this triangle. Now $t-3$ is odd, so again the three entering
 edges have distinct colours. Colour each triangle edge by the entering
 colour at its opposite vertex. This too gives a proper colouring.
 
-\newpage
 \section{Two estimates for the same matching}
-For an admissible pseudometric write $\dd_T=9/4-\per(T)$ and
+For an admissible pseudometric write
 $B=\sum_T\dd_T$. Choose a triangle $R=(r_0,r_1,r_2)$ minimizing
 $s=\dd_R$. Order each triangle $T=(x_0,x_1,x_2)$ to minimize
 $\sum_i d(x_i,r_i)$, assigning its edge of $X$ represented by $x_i$
@@ -108,13 +137,13 @@ $\dd_T+a s+F^b_{ij}(x_i)\ge q$.
 $a$ & $b$ & $q$ & Certificates\\
 \midrule
 $3/2$ & $21/100$ & $1/8$ & \texttt{ten1.cert} to \texttt{ten7.cert}\\
-$5/2$ & $1/4$ & $3/20$ & Lemma 2 of the \prior\\
+$5/2$ & $1/4$ & $3/20$ & \texttt{margin1.cert} to \texttt{margin5.cert}\\
 \bottomrule
 \end{tabular}
 \end{center}
 
 At a conflict the corrections cancel because $F^b_{ji}=-F^b_{ij}$.
-Use two disjoint conflicts from Section 1. The four distinct triangles
+Use two disjoint conflicts from Section~2. The four distinct triangles
 contribute at least $4q-4as$ and the remaining $t-4$ contribute at least
 $(t-4)s$. Thus
 \[
@@ -124,37 +153,45 @@ $(t-4)s$. Thus
 For $10\le t\le14$ give the second bound weight $(t-10)/4$ and the first
 the remaining weight. The $s$ terms cancel, giving $(t+10)/40$. For
 $t\ge14$ use the second bound and $s\ge0$. Taking the infimum proves
-Theorem~\ref{main} once the small orders are excluded.
+the displayed estimate in Theorem~\ref{main} once we exclude $t<10$.
+Section~\ref{checks} proves both local inequalities, including ties and
+coincidences of slots.
 
-\paragraph{Exact checks.}
-For the first row use the six slots and tests on page 3 of the \prior,
-with the new $a,b,q$. The first two comparisons are $d_{25}$ and $d_{14}$
-against $3/10$, in that order. Write $-$ for $\le$ and $+$ for $\ge$.
-Case $--$ gives file 1. In $-+$ split $d_{01}$ at $7/10$ for files 2 and 3.
-Case $+-$ gives file 4. In $++$ use file 5 for $d_{03}\le2/5$.
-For $d_{03}\ge2/5$ split $d_{13}$ at $9/20$ for files 6 and 7.
-The smaller side always comes first. The same nonnegative tests certify
-all seven inequalities.
+\section{Small orders and bridges}\label{small}
 
-Every nonempty simple cubic graph has even order at least four. Fix the
-neighbours of vertex 0 to be $1,2,3$ by relabelling. In order of vertex
-labels, fill all missing incidences with higher labels of positive
-remaining degree. At orders $4,6,8$ this gives $1,7,553$ graphs,
-respectively. The script constructs and verifies a proper three-edge-colouring
-for each.
+\paragraph{Bridgeless graphs.}
+For the classical smallest-snark result see \cite[Theorem~7.7.2]{snarks}.
+Since conventions on girth and connectivity vary, we give the reduction
+for the exact class needed here. Among bridgeless loopless cubic
+multigraphs without a proper three-edge-colouring, consider any example
+of minimum order, supposing this order is at most ten. It is connected,
+since otherwise some component is a smaller example.
 
-\newpage
-\section{The only remaining case for 11/20}
+A triple edge gives a colourable component. A double edge $uv$ has external
+neighbours $a,b$ with $a\ne b$, since otherwise the third edge at their
+common neighbour would be a bridge. Replace $a,u,v,b$ along this segment
+by an edge $ab$, deleting $u,v$ and both parallel edges. Every surviving
+edge lies on a cycle after this operation, and so does $ab$, by following
+a cycle through $au$. A colouring of the smaller graph extends by giving
+$au,vb$ the colour of $ab$ and using the other two colours on $uv$.
+Likewise, contracting a triangle in the resulting simple case gives a
+smaller bridgeless loopless cubic multigraph. Each external edge remains
+on a cycle, and a colouring extends by the opposite-colour rule of
+Section~2. Minimality therefore gives a simple triangle-free graph.
 
-\begin{thm}
-If $X$ is a finite simple cubic graph without a proper three-edge-colouring
-and $X$ is not isomorphic to the Petersen graph, then
-\[
-  \frac{9t}{4}-\kp(\Lambda(X))\ge\frac{11}{20}.
-\]
-If $X$ has a bridge, the gap is at least $3/5$, and at least $11/10$
-when $t=10$.
-\end{thm}
+By Petersen's perfect matching theorem \cite{pm}, the graph has a
+perfect matching. Its complement consists of cycles. If all were even,
+alternating two colours and reserving the third for the matching would
+suffice. There must be at least two odd cycles since the order is even.
+Each has length at least five, so the order is ten and there are two
+five-cycles. A matching chord within either cycle would make a triangle.
+The matching thus gives a bijection between the cycles. If adjacent
+vertices had adjacent images, deleting those two cycle edges and adding
+the corresponding two matching edges would give a Hamiltonian ten-cycle,
+again yielding a colouring. Hence the bijection takes all five edges to
+the five nonedges. This determines $P$ up to isomorphism. The argument
+forces the minimum order to be ten and applies to every example of that
+order.
 
 \paragraph{Cutting a bridge.}
 Let $A$ be one side of a cut consisting of a single edge.
@@ -165,42 +202,304 @@ triangles would give each colour $|A|$ occurrences. Every internal edge
 contributes two occurrences of its colour. The unique cut edge can make
 only one colour count odd. This is impossible.
 
-The same applies to the other side. Apply the $3/10$ bound from the
-\prior\ separately to the two subpartitions. Restricting the metric
-preserves the mass inequality by extending masses by zero. The two
-subpartitions share a vertex but no edge, so their deficits add. Each
-side has at least five vertices, since a simple graph on one or three
-vertices cannot have internal degree sum $3|A|-1$. At order ten both
-sides therefore have five vertices. The
-\href{https://github.com/przemeqq/quantum-network/blob/c969d736714e3ede518ce46623ad920d5ef6b033/paper/clique.pdf}{small-partition bound, Section 3},
-gives $11/20$ on each side.
+The same applies on the other side. Each side has at least five vertices,
+since one or three vertices cannot supply internal degree sum $3|A|-1$.
+The two sides share a line-graph vertex but no line-graph edge.
+Their deficits add, and restriction preserves \eqref{mass} by extension
+of the weights by zero.
 
-\paragraph{Classification at order ten.}
-By Theorem~\ref{main}, only $t=10$ remains. The enumeration from Section 2,
-again fixing the neighbourhood of vertex 0, gives the following counts.
+On a side with $n\ge7$ vertices, choose a reference triangle of minimum
+deficit $s$ on that side. At least one conflict is necessary, so the
+second row of Section~3 gives a loss of at least $3/10+(n-7)s\ge3/10$,
+as in \cite[Theorem~1]{uniform}. If $n=5$, the induced degrees are
+$3,3,3,3,2$. The complement is a path on three vertices and an isolated
+edge. Thus the side is $K_4$ with one edge subdivided. Label its seven
+edges $0,\ldots,6$ and the cut edge 7 so that the incident triples are
+\[
+ 345,\quad 246,\quad 125,\quad 036,\quad 017.
+\]
+Indeed the last triple is at the subdivision vertex, and among the first four,
+only $125$ and $036$ are disjoint. For these triples
+\texttt{small0.cert} proves that the total perimeter is at most
+$107/10$, a loss of $11/20$, by \eqref{cert} below with
+$P=\sum_T\dd_T-11/20$. This gives at least $3/5$ in all bridge cases.
+The splits $5+5$ and $5+7$ give $11/10$ and $17/20$ respectively.
+
+Consequently $t\ge10$. For $t\ge12$ the displayed bound of
+Theorem~\ref{main} already gives $11/20$. At order ten the only
+remaining case is $P$. The proof of the displayed bound uses no
+enumeration of cubic graphs.
+
+\paragraph{Independent enumeration.}
+Fix the neighbours of vertex 0 to be $1,2,3$. In increasing order,
+choose the missing neighbours of each vertex among higher labels of
+positive remaining degree. Each labelled graph with the prescribed
+neighbourhood appears once. The second column below is the sequence of
+labelled counts \cite{oeis}. Symmetry divides it by $\binom{t-1}3$,
+agreeing with the generated counts in the third column.
 \begin{center}
-\begin{tabular}{@{}lr@{}}
+\begin{tabular}{@{}rrrrrr@{}}
 \toprule
-Three-edge-colourable & $131\,395$\\
-Two subdivided copies of $K_4$ joined by a bridge & $1\,350$\\
-Petersen graph & $360$\\
+$t$ & All labelled & Fixed & Colourable & Bridge model & Petersen\\
 \midrule
-Total & $133\,105$\\
+4 & 1 & 1 & 1 & 0 & 0\\
+6 & 70 & 7 & 7 & 0 & 0\\
+8 & $19\,355$ & 553 & 553 & 0 & 0\\
+10 & $11\,180\,820$ & $133\,105$ & $131\,395$ & $1\,350$ & 360\\
 \bottomrule
 \end{tabular}
 \end{center}
-For every graph the checker verifies a proper colouring or finds a
-bijection preserving every neighbourhood with one of two explicit
-models. The bridge model subdivides one edge in each copy of $K_4$ and
-joins the new vertices. The Petersen model has edges $i(i+1)$,
-$i'(i+2)'$ and $ii'$ with indices modulo five. This proves the theorem.
-The argument leaves open whether the Petersen gap reaches $11/20$.
+For every generated graph the checker verifies a colouring or an explicit
+isomorphism to a model in the last two columns. Here the bridge model
+joins the subdivision vertices of two subdivided copies of $K_4$.
+
+\section{The Petersen interval}\label{pet}
+\noindent
+\begin{minipage}[c]{0.35\linewidth}
+\phantomsection\label{fig:cycles}
+\centering
+\begin{tikzpicture}[scale=1.02, every node/.style={font=\small}]
+\foreach \i in {0,...,4}{
+  \coordinate (a\i) at ({90-72*\i}:2.02);
+  \coordinate (b\i) at ({90-72*\i}:1.07);
+}
+\foreach \i in {0,...,4}{
+  \pgfmathtruncatemacro{\j}{mod(\i+1,5)}
+  \pgfmathtruncatemacro{\k}{mod(\i+2,5)}
+  \draw[navy,line width=1.15pt] (a\i)--(a\j);
+  \draw[teal,line width=1.15pt] (b\i)--(b\k);
+  \draw[gray] (a\i)--(b\i);
+}
+\foreach \i in {0,...,4}{
+  \pgfmathtruncatemacro{\j}{\i+5}
+  \node[fill=navy,circle,inner sep=1.8pt,text=white] at (a\i) {\i};
+  \node[fill=teal,circle,inner sep=1.8pt,text=white] at (b\i) {\j};
+}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.62\linewidth}
+In the Petersen graph $P$, number the outer and inner
+vertices $i$ and $5+i$ respectively for $i\in\mathbb Z/5$.
+Number its edges by
+\[
+\begin{array}{ll}
+3i     & \{i,i+1\},\\
+3i+1   & \{5+i,5+(i+2)\},\\
+3i+2   & \{i,5+i\}.
+\end{array}
+\]
+Reduce ring indices modulo five before adding the offset.
+Each edge is one vertex of $\G$. Two are adjacent
+when they meet in $P$. The ten stars of $P$ give ten
+triangles partitioning the 30 edges of $\G$.
+\end{minipage}
 
 \smallskip
-\noindent{\small\raggedright
-On the \branch, run \texttt{python3 scripts/verify.py}. The files
-\texttt{cubic.py}, \texttt{margins.py} and \texttt{interpolate.py}
-check the finite computations using exact arithmetic. An OpenAI model
-developed this extension to P.~Lepiarz's \vone, wrote this draft and
-produced its certificates.\par}
+To see that $P$ is class two, consider a perfect matching. It uses
+one, three or five spokes by parity. Three is impossible since the two
+unmatched indices would have to be adjacent in both cyclic orders.
+Five leaves two odd cycles in the complement. With one spoke, rotate
+to make it spoke 0. The remaining matching on each path of four
+vertices is forced, leaving the cycle $(0,1,6,9,4)$ in the complement.
+Thus no perfect matching leaves only even cycles, as would be necessary
+for a three-edge-colouring. The upper bound follows from $45/2-1/2=22$.
+
+For the lower bound use the three-point witness from \cite{v1}. Assign
+the fifteen line-graph vertices as follows.
+\[
+ A=\{0,8,10,11,13,14\},\quad B=\{1,5,6,12\},\quad C=\{2,3,4,7,9\}.
+\]
+Take $d_{AB}=d_{BC}=2/3$, $d_{AC}=8/9$, with zero distance within
+each class. The three lengths form a metric, and Ptolemy holds because
+any four points include a repetition. For $x=(-1,3,-1)$ and $y=(1,0,-1)$
+the matrix with entries $9(1-2d_{ij})$ on the classes equals
+$xx^\top+8yy^\top$. Applying this to the three class masses proves
+\eqref{mass}. The edge counts for $AB,AC,BC,AA$ are $8,12,8,2$,
+so the sum is $16(2/3)+12(8/9)=64/3$.
+
+The interval width decreases from $1241/56-64/3=139/168$ in
+\cite{v1} to $2/3$, a reduction of $27/139$ (about $19.4\%$).
+The intermediate bound $2209/100$ gave width $227/300$. Whether
+$\kp(\G)\le439/20$, equivalent to a gap of $11/20$, remains open.
+
+\section{Exact verification of both local estimates}\label{checks}
+Each file in \texttt{certificates/} at revision \code\ lists the number of slots, a positive
+denominator $N$, the target triples and a list $H$ of permutations.
+For the target polynomial $P$ we check the identity
+\begin{equation}\label{cert}
+ N|H|P(d)=\sum_{\pi\in H}\sum_\ell a_\ell Q_\ell(d^\pi),
+ \qquad d^\pi_{ij}=d_{\pi(i)\pi(j)}.
+\end{equation}
+Each row has a positive integer weight $a_\ell$. A test $Q_\ell$ can
+be a Ptolemy slack \texttt{pabce} (right minus left in \eqref{pt}) or
+a product of two nonnegative affine forms, including
+\[
+\begin{array}{ll}
+ \texttt{1},\ \texttt{dij},\ \texttt{uij} & 1,\ d_{ij},\ 1-d_{ij},\\
+ \texttt{tijk} & d_{ij}+d_{jk}-d_{ik},\\
+ \texttt{m}\text{ followed by digits }w_i &
+ (\sum w_i)^2/4-\sum_{i<j}w_iw_jd_{ij}.
+\end{array}
+\]
+To prove $P\ge0$, suppose $P<0$. A factor \texttt{bad} then means
+$-P$. Where this factor is used, every permutation in $H$ preserves
+$P$. Hence \eqref{cert} contradicts the assumed sign.
+In matching certificates $H$ contains only the identity. Number the
+slots $(r_0,r_1,r_2,x_0,x_1,x_2)$ from 0 to 5, relabelling $i,j,k$
+as $0,1,2$. Code \texttt{e0} is $\dd_{345}-\dd_{012}$.
+Codes \texttt{e1} through \texttt{e5} subtract the chosen matching cost
+from each alternative in lexicographic order of the permutations of
+$345$. A branch test \texttt{ij:$h$} means $d_{ij}-h$, and a leading
+minus sign negates it. All these forms are nonnegative on the branch.
+
+Additional tests are squares of affine forms and two expressions
+on a triple $ijk$. Put $x=d_{ij}$, $y=d_{ik}$ and $z=d_{jk}$. Then
+\[
+ \underbrace{4z\dd_{ijk}-(x-y)^2}_{\texttt{aijk}}\ge0,\qquad
+ \underbrace{1-z-(x+y-1)^2}_{\texttt{bijk}}\ge0 .
+\]
+For the first, $z=0$ forces $x=y$. Otherwise apply \eqref{mass} with
+$(1,1+u,1-u)$ at $u=(x-y)/(2z)$, valid since $|x-y|\le z$.
+For the second, when $x+y\ge1$ use $(2(x+y-1),1,1)$. Otherwise
+$z\le x+y$ and $(1-x-y)^2\le1-x-y$ suffice.
+After the prefix \texttt{s}, square coefficients start with the constant, followed by the distances
+in lexicographic order. The search used linear programming and rational
+reconstruction. The checkers need no optimizer.
+
+For each row of Section~3 use the target
+\[
+ P=\dd_{345}+a\dd_{012}
+   +b(d_{13}-d_{03})+\tfrac1{16}(d_{02}-d_{12})-q .
+\]
+For the second row, the following cases are exhaustive.
+The following rows specify \texttt{margin1.cert} to \texttt{margin5.cert}.
+Each sign compares the distance to the number in the header.
+\begin{center}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+File & $d_{25}$ vs.\ $3/10$ & $d_{14}$ vs.\ $3/10$ & $d_{03}$ vs.\ $2/5$\\
+\midrule
+1 & $\le$ & $\le$ & any\\
+2 & $\le$ & $\ge$ & any\\
+3 & $\ge$ & $\le$ & any\\
+4 & $\ge$ & $\ge$ & $\le$\\
+5 & $\ge$ & $\ge$ & $\ge$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For the first row, use \texttt{ten1.cert} through \texttt{ten7.cert}.
+The first two comparisons are $d_{25}$ and $d_{14}$
+against $3/10$, in that order. Write $-$ for $\le$ and $+$ for $\ge$.
+Case $--$ gives file 1. In $-+$ split $d_{01}$ at $7/10$ for files 2 and 3.
+Case $+-$ gives file 4. In $++$ use file 5 for $d_{03}\le2/5$.
+For $d_{03}\ge2/5$ split $d_{13}$ at $9/20$ for files 6 and 7.
+The smaller side always comes first. The same nonnegative tests certify
+all seven inequalities.
+
+Equation~\eqref{cert} gives $P\ge0$ on each branch. If slots coincide,
+the same identities hold by substitution. This finishes the local estimates.
+
+\section{Conditional tensor bounds}\label{tensor}
+For the graph tensor with one binary link per edge, let $\tau$ denote
+the base-two logarithm of its asymptotic rank. Under (H1), (H5), (H6)
+and (H14) of \cite{tomar}, the argument of Proposition~8.4 and
+Theorem~8.23 there gives $\tau(G)\le\kappa(G)\le\kp(G)$.
+Here (H14) supplies the mass constraint on spectral prices
+\cite[Lemma~5.1]{zhou}. The other three hypotheses allow their
+realization in a CAT(0) space \cite[\S\S2--4]{geometry}, giving
+\eqref{pt} by \cite[Proposition~3.1]{bfw}. The intermediate optimum
+$\kappa$ restricts the geometry to CAT(0) spaces. With (H14) alone,
+the intermediate bound from Proposition~8.4 is for general pseudometrics.
+For unit edge weights $\kp$ is the Ptolemy--Zhou relaxation of
+Wang, Cao, Li and Gao \cite[\S2.3]{wang}.
+
+Under these four hypotheses Theorem~\ref{main} replaces the uniform
+loss $10^{-6}$ of \cite[Proposition~8.25 and \S10.2]{tomar} by $1/2$ for
+class-two cubic graphs, and gives $\tau(\G)\le22$.
+
+Separately, assume the rectangular matrix multiplication hypothesis
+(H13) of \cite{tomar}, as in \cite{rectangle}. Group the tensor parties
+by $A,B,C$ in Section~\ref{pet}. Grouping cannot increase rank. Internal
+links become local factors, leaving the rectangular instance with
+multiplicities $8,12,8$. By \cite[Definition~8.1 and Proposition~8.2]{tomar},
+\[
+ \tau(\G)\ge\frac{(8\cdot12+12\cdot8+8\cdot8)^2}{4\cdot8\cdot12\cdot8}=64/3.
+\]
+The three-point metric alone gives no tensor lower bound. Neither the
+optimal uniform tensor gap nor the exact Petersen exponent is determined.
+
+\paragraph{Lean verification.}
+\begingroup\raggedright
+In the \texttt{QuantumNetwork} namespace at \code,
+the Lean~4 theorem \texttt{Labels.cubicBound} proves the displayed estimate of
+Theorem~\ref{main} for $t\ge10$. The input is a triangle partition
+with no proper three-colouring in which each point belongs to exactly
+two triples. The triples are the stars of $X$ and the points its edges.
+This formulation includes both matching estimates and the parity argument.
+
+In Lean, \texttt{Labels.deleteStar} counts incidences of each colour
+after deleting one star. In the triangle case of Section~2, erase one
+star. At each of the two remaining stars of the triangle, the common
+edge can take either its old colour or the colour on the free end,
+by swapping the two. These two pairs of colours intersect, so one can
+make the common edge consistent. Parity then restores the erased star.
+
+The theorem \texttt{boundsV2} verifies the complete Petersen interval
+independently of the small-order classification. The theorem
+\texttt{small0} verifies the five-star bridge inequality. The translation
+from graphs to stars, classification and cut reduction are written
+arguments. The tensor implications use external results.
+
+\par\endgroup
+
+\paragraph{Reproduction.}
+Run \texttt{python3 scripts/verify.py} at \code\ with Lean~4.24.0,
+the pinned Mathlib, Python~3 and Node.js. The files \texttt{margins.py},
+\texttt{cubic.py} and \texttt{certificates.py} check the coefficients
+and finite enumerations.
+The independent check in \texttt{interpolate.py} evaluates each matching
+identity at 136 points determining all quadratic coefficients.
+\paragraph{Authorship and access.}
+An OpenAI model developed the arguments, produced the
+certificates and Lean proofs, and drafted the text. The text is licensed under
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}
+and the code under Apache-2.0.
+\begingroup\small\raggedright
+\begin{thebibliography}{10}
+\bibitem{v1} P. Lepiarz. \emph{Ptolemaic bounds for graphs with a triangle
+decomposition}. Version 1.0, Zenodo, 2026.
+\href{https://doi.org/10.5281/zenodo.25150237}{doi:10.5281/zenodo.25150237}.
+The first paper is also available as
+\href{https://hexagonmath.org/pdf/2612.01641v1}{Hexagon 2612.01641v1}.
+\bibitem{uniform} P. Lepiarz. \emph{A uniform Ptolemaic gap of 3/10 for graphs
+with a triangle decomposition}. Companion preprint, version 2.0, 2026.
+\bibitem{parity} M.\,A. Fiol and J. Vilaltella. \emph{Some results on the
+structure of multipoles in the study of snarks}.
+\href{https://arxiv.org/abs/1308.0480}{arXiv:1308.0480}, 2013.
+\bibitem{snarks} R. Balakrishnan and K. Ranganathan.
+\emph{A Textbook of Graph Theory}. 2nd ed., Springer, 2012.
+\href{https://doi.org/10.1007/978-1-4614-4529-6}{Chapter 7}, Theorem 7.7.2.
+\bibitem{pm} P. Gawrychowski and M. Wasylkiewicz.
+\emph{Finding perfect matchings in bridgeless cubic multigraphs without
+dynamic (2-)connectivity}. \href{https://arxiv.org/abs/2405.03856}{arXiv:2405.03856}, 2024.
+\bibitem{oeis} OEIS Foundation. \href{https://oeis.org/A002829}{A002829},
+labelled cubic graphs, accessed 13 December 2026.
+\bibitem{rectangle} OpenAI. \emph{The matrix multiplication exponent is
+nine fourths}. \href{https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/LinearAlgebra/MatrixExponent/Rectangle/Consequences.lean}{Companion Lean proof, Rectangle.Consequences.minimum},
+commit 3344da5, 24 November 2026.
+\bibitem{tomar} T.\,S. Tomar. \emph{Euclidean prices for tensors and graphs}.
+\href{https://hexagonmath.org/pdf/2612.00226v4}{Hexagon 2612.00226v4}, 2026.
+\bibitem{zhou} H. Zhou. \emph{Asymptotic rank of weighted graph tensors via completely
+positive bounds}. \href{https://arxiv.org/abs/2610.34273v3}{arXiv:2610.34273v3}, 2026.
+\bibitem{geometry} OpenAI. \emph{Euclidean geometry in the asymptotic spectrum of tensors}.
+\href{https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf}{OpenAI Math Release, revision \texttt{3344da5}}, 24 November 2026.
+\bibitem{bfw} S.\,M. Buckley, K. Falk and D.\,J. Wraith.
+\emph{Ptolemaic spaces and CAT(0)}. Glasgow Math. J. \textbf{51} (2009), 301--314.
+\href{https://doi.org/10.1017/S0017089509004984}{doi:10.1017/S0017089509004984}.
+\bibitem{wang} Z. Wang, Y. Cao, H. Li and X.-S. Gao.
+\emph{Three-block bounds for the asymptotic rank of weighted graph tensors}.
+\href{https://arxiv.org/abs/2611.37796v1}{arXiv:2611.37796v1}, 2026.
+\end{thebibliography}
+\endgroup
 \end{document}
