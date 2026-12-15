@@ -8,7 +8,7 @@
 
 | Repository release | Preprint | Files | Hexagon |
 | --- | --- | --- | --- |
-| **2.0** | **Uniform** · gap of 3/10 | [PDF](paper/v2.0/uniform.pdf) · [TeX](paper/v2.0/uniform.tex) | `2612.01641v2` · submitted for moderation on 15 Dec 2026 |
+| **2.0** | **Uniform** · gap of 3/10 | [PDF](paper/v2.0/uniform.pdf) · [TeX](paper/v2.0/uniform.tex) | [2612.01641v2](https://hexagonmath.org/2612.01641v2) |
 | **2.0** | **Cubic** · all class-two cubic graphs, including Petersen | [PDF](paper/v2.0/cubic.pdf) · [TeX](paper/v2.0/cubic.tex) | [2612.02049v1](https://hexagonmath.org/2612.02049v1) |
 | **1.0** | **Uniform** · gap of 5/32 | [PDF](paper/uniform.pdf) · [TeX](paper/uniform.tex) | [2612.01641v1](https://hexagonmath.org/2612.01641v1) |
 | **1.0** | **Petersen** · original case study | [PDF](paper/petersen.pdf) · [TeX](paper/petersen.tex) | — |

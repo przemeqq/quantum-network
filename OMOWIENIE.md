@@ -8,7 +8,7 @@
 
 | Wydanie repozytorium | Praca | Pliki | Hexagon |
 | --- | --- | --- | --- |
-| **2.0** | **Uniform** · odstęp 3/10 | [PDF](paper/v2.0/uniform.pdf) · [TeX](paper/v2.0/uniform.tex) | `2612.01641v2` · zgłoszono do moderacji 15 grudnia 2026 |
+| **2.0** | **Uniform** · odstęp 3/10 | [PDF](paper/v2.0/uniform.pdf) · [TeX](paper/v2.0/uniform.tex) | [2612.01641v2](https://hexagonmath.org/2612.01641v2) |
 | **2.0** | **Cubic** · grafy sześcienne klasy drugiej, w tym Petersen | [PDF](paper/v2.0/cubic.pdf) · [TeX](paper/v2.0/cubic.tex) | [2612.02049v1](https://hexagonmath.org/2612.02049v1) |
 | **1.0** | **Uniform** · odstęp 5/32 | [PDF](paper/uniform.pdf) · [TeX](paper/uniform.tex) | [2612.01641v1](https://hexagonmath.org/2612.01641v1) |
 | **1.0** | **Petersen** · przypadek szczególny | [PDF](paper/petersen.pdf) · [TeX](paper/petersen.tex) | — |
