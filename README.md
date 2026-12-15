@@ -6,12 +6,16 @@
 
 ## Preprints by version
 
-| Topic | Version 2.0 | Version 1.0 · original preprints |
-| --- | --- | --- |
-| Triangle decompositions | **[Uniform · 3/10](paper/v2.0/uniform.pdf)** · [TeX](paper/v2.0/uniform.tex) | [Uniform · 5/32](paper/uniform.pdf) · [TeX](paper/uniform.tex) |
-| Line graphs | **[Cubic · all class-two cubic graphs](paper/v2.0/cubic.pdf)** · [TeX](paper/v2.0/cubic.tex) | [Petersen · original case study](paper/petersen.pdf) · [TeX](paper/petersen.tex) |
+| Repository release | Preprint | Files | Hexagon |
+| --- | --- | --- | --- |
+| **2.0** | **Uniform** · gap of 3/10 | [PDF](paper/v2.0/uniform.pdf) · [TeX](paper/v2.0/uniform.tex) | `2612.01641v2` · submitted for moderation on 15 Dec 2026 |
+| **2.0** | **Cubic** · all class-two cubic graphs, including Petersen | [PDF](paper/v2.0/cubic.pdf) · [TeX](paper/v2.0/cubic.tex) | [2612.02049v1](https://hexagonmath.org/2612.02049v1) |
+| **1.0** | **Uniform** · gap of 5/32 | [PDF](paper/uniform.pdf) · [TeX](paper/uniform.tex) | [2612.01641v1](https://hexagonmath.org/2612.01641v1) |
+| **1.0** | **Petersen** · original case study | [PDF](paper/petersen.pdf) · [TeX](paper/petersen.tex) | — |
 
-**Version 1.0** remains available at the same [PDF and source paths](paper/). The [v1.0 tag](https://github.com/przemeqq/quantum-network/tree/v1.0) preserves the matching Lean proofs. Cite [Zenodo 10.5281/zenodo.25150237](https://doi.org/10.5281/zenodo.25150237) for that edition or [Hexagon 2612.01641v1](https://hexagonmath.org/pdf/2612.01641v1) for the first Uniform preprint.
+Hexagon numbers each paper independently. Repository release 2.0 contains the second version of *Uniform* and the first version of *Cubic*.
+
+**Version 1.0** remains available at the same [PDF and source paths](paper/). The [v1.0 tag](https://github.com/przemeqq/quantum-network/tree/v1.0) preserves the matching Lean proofs. Cite [Zenodo 10.5281/zenodo.25150237](https://doi.org/10.5281/zenodo.25150237) for that edition.
 
 **Version 2.0** · [Zenodo 10.5281/zenodo.25166748](https://doi.org/10.5281/zenodo.25166748) · [GitHub tag v2.0](https://github.com/przemeqq/quantum-network/tree/v2.0) · [Papers and sources](paper/v2.0/)
 
@@ -136,7 +140,7 @@ done
 
 Lepiarz, P. (2026). *Ptolemaic bounds for graphs with a triangle decomposition* (Version 2.0). Zenodo. [10.5281/zenodo.25166748](https://doi.org/10.5281/zenodo.25166748).
 
-For a version-specific citation, use the DOI for the edition you consulted. The [DOI for all versions](https://doi.org/10.5281/zenodo.25150236) resolves to the latest edition.
+For a single paper, see the [Hexagon identifiers by version](#preprints-by-version). For the full release, use the DOI for the edition you consulted. The [DOI for all versions](https://doi.org/10.5281/zenodo.25150236) resolves to the latest edition.
 
 The [intermediate drafts at 65f39e7](https://github.com/przemeqq/quantum-network/tree/65f39e7ecb317e89fc4d61630448254420739795/paper) document the earlier estimates. The two version 2.0 preprints supersede those drafts.
 

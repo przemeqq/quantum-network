@@ -4,10 +4,16 @@
 
 **Czy AI potrafi zastosować nową matematykę do znanego problemu otwartego?** Chcieliśmy też sprawdzić, ile czasu zajmie znalezienie zastosowania, weryfikacja wyniku i jego poprawienie. W [tym eksperymencie](#jak-przebiegał-eksperyment) dwie iteracje zajęły **około doby**. Autor szacuje swój łączny czas pracy na **mniej niż osiem godzin**.
 
-| Wersja | Wynik ogólny | Grafy krawędziowe |
-| --- | --- | --- |
-| **2.0** | [Odstęp 3/10 (PDF)](paper/v2.0/uniform.pdf) | [Grafy sześcienne klasy drugiej, w tym Petersen (PDF)](paper/v2.0/cubic.pdf) |
-| **1.0** | [Odstęp 5/32 (PDF)](paper/uniform.pdf) | [Przypadek Petersena (PDF)](paper/petersen.pdf) |
+## Prace według wydania
+
+| Wydanie repozytorium | Praca | Pliki | Hexagon |
+| --- | --- | --- | --- |
+| **2.0** | **Uniform** · odstęp 3/10 | [PDF](paper/v2.0/uniform.pdf) · [TeX](paper/v2.0/uniform.tex) | `2612.01641v2` · zgłoszono do moderacji 15 grudnia 2026 |
+| **2.0** | **Cubic** · grafy sześcienne klasy drugiej, w tym Petersen | [PDF](paper/v2.0/cubic.pdf) · [TeX](paper/v2.0/cubic.tex) | [2612.02049v1](https://hexagonmath.org/2612.02049v1) |
+| **1.0** | **Uniform** · odstęp 5/32 | [PDF](paper/uniform.pdf) · [TeX](paper/uniform.tex) | [2612.01641v1](https://hexagonmath.org/2612.01641v1) |
+| **1.0** | **Petersen** · przypadek szczególny | [PDF](paper/petersen.pdf) · [TeX](paper/petersen.tex) | — |
+
+Hexagon numeruje wersje każdej pracy osobno. Wydanie 2.0 repozytorium zawiera drugą wersję pracy *Uniform* i pierwszą wersję pracy *Cubic*.
 
 Obie prace z pierwszego wydania pozostały pod dotychczasowymi adresami. Dostępne są też [dowody w Lean dla v1.0](https://github.com/przemeqq/quantum-network/tree/v1.0) i [aktualne dowody](QuantumNetwork.lean).
 
@@ -87,4 +93,4 @@ Przejście od grafu do trójek, klasyfikacja małych grafów sześciennych i roz
 
 [Tomar w §10.2](https://hexagonmath.org/pdf/2612.00226v4#page=51) pyta o najlepszą stałą dla wykładnika tensorowego τ. Przy założeniach (H1), (H5), (H6) i (H14) nasze ograniczenia górne dla κₚ przenoszą się na τ. Wtedy gwarantowany odstęp dla grafów sześciennych klasy drugiej rośnie z 10⁻⁶ do 11/20. Dolna granica 64/3 dla τ w przypadku Petersena korzysta osobno z (H13). Już dla macierzy kwadratowych z tej hipotezy wynika ω ≥ 9/4 > 2. Dolna granica 64/3 dla κₚ jest bezwarunkowa. Dokładna wartość τ i najlepsza stała pozostają otwarte.
 
-[Wydanie 2.0 na Zenodo](https://doi.org/10.5281/zenodo.25166748) · [Wydanie 1.0 na Zenodo](https://doi.org/10.5281/zenodo.25150237) · [Pierwsza wersja pracy ogólnej na Hexagonie](https://hexagonmath.org/pdf/2612.01641v1) · [Historia szkiców](https://github.com/przemeqq/quantum-network/tree/65f39e7ecb317e89fc4d61630448254420739795/paper)
+[Wydanie 2.0 na Zenodo](https://doi.org/10.5281/zenodo.25166748) · [Wydanie 1.0 na Zenodo](https://doi.org/10.5281/zenodo.25150237) · [Historia szkiców](https://github.com/przemeqq/quantum-network/tree/65f39e7ecb317e89fc4d61630448254420739795/paper)
