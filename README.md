@@ -2,6 +2,8 @@
 
 **Przemysław Lepiarz · 13 December 2026** · [Omówienie po polsku](OMOWIENIE.md) · [Lean proofs](QuantumNetwork.lean) · [Verification record](verification/build.txt)
 
+**Can AI apply new mathematics to a known open problem?** We also wanted to know how long it would take to find an application, check a result and improve it. In [this experiment](#the-research-experiment), two iterations took **about a day**, with **less than eight hours of human work** by the author’s estimate.
+
 ## Preprints by version
 
 | Topic | Version 2.0 | Version 1.0 · original preprints |
@@ -14,6 +16,34 @@
 **Version 2.0** · [Zenodo 10.5281/zenodo.25166748](https://doi.org/10.5281/zenodo.25166748) · [GitHub tag v2.0](https://github.com/przemeqq/quantum-network/tree/v2.0) · [Papers and sources](paper/v2.0/)
 
 *Uniform* improves the general bound and gives three sharp special cases. *Cubic* extends the Petersen study to all class-two cubic graphs and narrows the Petersen interval.
+
+## The research experiment
+
+We started from [OpenAI’s work on the geometry of the asymptotic spectrum of tensors](https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf) and asked the model to explore five open problems in physics, including at least two in quantum physics. A failed proof would also have been informative. The test was whether the argument would survive verification.
+
+### Why `quantum-network`?
+
+The name comes from a network of **15 laboratories**. Each has a share of the same Greenberger–Horne–Zeilinger (GHZ) states. They want one independent Bell pair on each of **30 links**. As they prepare many copies of the network, how many GHZ states do they need per copy? The [original Petersen paper, §5](paper/petersen.pdf) considers exact conversion by stochastic local operations and classical communication (SLOCC), allowing any positive probability of success.
+
+The Petersen graph has ten vertices and fifteen edges. Each edge represents one lab. Two labs need a Bell pair if their edges meet. This gives the **line graph of Petersen**. The three edges meeting at each vertex give a triangle of links, ten triangles in all. The new geometry lets us represent the price of a link as a distance. How much do we lose when we try to maximise the perimeters of all ten triangles at once?
+
+This led to [Tomar’s open question about graph tensors, §10.2](https://hexagonmath.org/pdf/2612.00226v4#page=51). Our geometric bounds are unconditional. Applying them to the quantum cost requires [additional hypotheses](#the-two-estimates). The exact cost remains open.
+
+### Two iterations in about a day
+
+The author set the goal, requested formal verification, reviewed parts of the work and asked for a stronger result. An OpenAI model developed the arguments, wrote the Lean proofs and verification scripts, and drafted the papers. The [verification summary](#verification-scope) distinguishes formal proofs, exact computations and written arguments.
+
+| Date and time (UTC, 2026) | Milestone in Git |
+| --- | --- |
+| 12 Dec, 21:03:40 | [First commit](https://github.com/przemeqq/quantum-network/commit/9960c0b542ce72a45b830a5c9749763d65530420) about half an hour after the initial question. |
+| 12 Dec, 22:02:20 | [v1 proofs](https://github.com/przemeqq/quantum-network/commit/2c686b272331cb1ab305bff98df5694bcd5cd6cc) for the Petersen case and the general gap of $5/32$. |
+| 13 Dec, 08:46:49 | [v1.0 release](https://github.com/przemeqq/quantum-network/commit/70e8455fd1295a32c363d7a3528595ddbd90508e) after review of both preprints. |
+| 13 Dec, 20:20:35 | [v2 proofs](https://github.com/przemeqq/quantum-network/commit/aca2ca4e71c97e500e9a80ca9b4014bca3c677c6) for the general gap of $3/10$ and the stronger $11/20$ for line graphs of class-two cubic graphs. |
+| 13 Dec, 21:18:10 | [v2.0 release](https://github.com/przemeqq/quantum-network/commit/1e1d10b3d96d9ca880930785f76e32a44624fdf7) with both revised preprints, **24 h 14 min** after the first commit. |
+
+The first iteration took a few hours of active work across the evening and the following morning. The author estimates **about four hours of human work for v1** and **under eight hours for both versions combined**. Elapsed time includes the overnight break and ends at the v2.0 release, before subsequent moderation.
+
+The v1 proof traced colours around cycles. The v2 proof compared every triangle to a single reference triangle. The **12 hours and 31 minutes between releases** were enough to develop and check a new argument that improved the guaranteed gap by **92%**.
 
 ## What changed since v1.0
 

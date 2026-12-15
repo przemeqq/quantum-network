@@ -2,12 +2,42 @@
 
 **Przemysław Lepiarz · Wersja 2.0 · 13 grudnia 2026**
 
+**Czy AI potrafi zastosować nową matematykę do znanego problemu otwartego?** Chcieliśmy też sprawdzić, ile czasu zajmie znalezienie zastosowania, weryfikacja wyniku i jego poprawienie. W [tym eksperymencie](#jak-przebiegał-eksperyment) dwie iteracje zajęły **około doby**. Autor szacuje swój łączny czas pracy na **mniej niż osiem godzin**.
+
 | Wersja | Wynik ogólny | Grafy krawędziowe |
 | --- | --- | --- |
 | **2.0** | [Odstęp 3/10 (PDF)](paper/v2.0/uniform.pdf) | [Grafy sześcienne klasy drugiej, w tym Petersen (PDF)](paper/v2.0/cubic.pdf) |
 | **1.0** | [Odstęp 5/32 (PDF)](paper/uniform.pdf) | [Przypadek Petersena (PDF)](paper/petersen.pdf) |
 
 Obie prace z pierwszego wydania pozostały pod dotychczasowymi adresami. Dostępne są też [dowody w Lean dla v1.0](https://github.com/przemeqq/quantum-network/tree/v1.0) i [aktualne dowody](QuantumNetwork.lean).
+
+## Jak przebiegał eksperyment
+
+Zaczęliśmy od [pracy OpenAI o geometrii asymptotycznego spektrum tensorów](https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf). Poprosiliśmy model, żeby zbadał pięć otwartych problemów fizyki, w tym co najmniej dwa kwantowe. Liczyło się to, czy argument wytrzyma weryfikację. Wykrycie błędu też byłoby wartościowym wynikiem eksperymentu.
+
+### Jak sieć kwantowa stała się problemem geometrycznym
+
+Nazwa `quantum-network` pochodzi od sieci **15 laboratoriów**. Wyobraźmy sobie, że mają one zapas wspólnych stanów kwantowych GHZ. Każdy taki stan obejmuje wszystkie laboratoria. Na każdym z **30 połączeń** laboratoria chcą uzyskać niezależną parę splątanych kubitów, czyli parę Bella. Gdy przygotowują wiele kopii sieci, ile stanów GHZ potrzeba w przeliczeniu na jedną kopię? W [pierwszej pracy o grafie Petersena, §5](paper/petersen.pdf) dopuszczamy stochastyczne operacje lokalne i komunikację klasyczną (SLOCC). W razie sukcesu wynik ma być dokładny, ale prawdopodobieństwo sukcesu może być dowolnie małe, byle dodatnie.
+
+Graf Petersena ma 10 wierzchołków i 15 krawędzi. Każda krawędź odpowiada jednemu laboratorium. Dwa laboratoria mają współdzielić parę Bella, jeśli ich krawędzie mają wspólny koniec. Tak powstaje **graf krawędziowy Petersena**. W każdym z dziesięciu wierzchołków oryginalnego grafu spotykają się trzy krawędzie, więc odpowiadające im laboratoria tworzą trójkąt.
+
+Nowa geometria pozwala przedstawić cenę połączenia jako odległość. Ile tracimy w sumie, gdy próbujemy jednocześnie zmaksymalizować obwody wszystkich dziesięciu trójkątów? Tak doszliśmy do [otwartego pytania Tomara o tensory grafowe, §10.2](https://hexagonmath.org/pdf/2612.00226v4#page=51). Oszacowania geometryczne są bezwarunkowe. Przeniesienie ich na koszt kwantowy wymaga [dodatkowych założeń](#związek-z-pytaniem-tomara). Dokładny koszt pozostaje nieznany.
+
+### Ile czasu zajęły dwie iteracje
+
+Autor wyznaczył cel, poprosił o formalną weryfikację, sprawdził część pracy i zlecił próbę poprawienia wyniku. Model OpenAI opracował argumenty matematyczne, napisał dowody w Lean i skrypty weryfikacyjne oraz przygotował teksty prac. [Opis weryfikacji](#co-zweryfikowaliśmy) pokazuje, które kroki sprawdził Lean, a które opierają się na dokładnych obliczeniach lub dowodach pisemnych.
+
+| Data i godzina (UTC, 2026) | Etap udokumentowany w repozytorium |
+| --- | --- |
+| 12 grudnia, 21:03:40 | [Pierwszy commit](https://github.com/przemeqq/quantum-network/commit/9960c0b542ce72a45b830a5c9749763d65530420) około pół godziny po pierwszym pytaniu. |
+| 12 grudnia, 22:02:20 | [Dowody v1](https://github.com/przemeqq/quantum-network/commit/2c686b272331cb1ab305bff98df5694bcd5cd6cc) dla przypadku Petersena i ogólnego odstępu $5/32$. |
+| 13 grudnia, 08:46:49 | [Wydanie v1.0](https://github.com/przemeqq/quantum-network/commit/70e8455fd1295a32c363d7a3528595ddbd90508e) po przeglądzie obu prac. |
+| 13 grudnia, 20:20:35 | [Dowody v2](https://github.com/przemeqq/quantum-network/commit/aca2ca4e71c97e500e9a80ca9b4014bca3c677c6) dla ogólnego odstępu $3/10$ oraz mocniejszego wyniku $11/20$ dla grafów krawędziowych grafów sześciennych klasy drugiej. |
+| 13 grudnia, 21:18:10 | [Wydanie v2.0](https://github.com/przemeqq/quantum-network/commit/1e1d10b3d96d9ca880930785f76e32a44624fdf7) z obiema poprawionymi pracami, **24 godz. 14 min** od pierwszego commitu. |
+
+Pierwsza iteracja zajęła kilka godzin aktywnej pracy wieczorem i następnego ranka. Autor szacuje, że poświęcił **około 4 godzin na v1** i **łącznie mniej niż 8 godzin na v1 i v2**. Czas od pierwszego commitu do wydania v2.0 obejmuje nocną przerwę. Do tego czasu nie wliczamy późniejszej moderacji na Hexagonie.
+
+W v1 śledziliśmy kolory wzdłuż cykli. W v2 porównaliśmy każdy trójkąt z jednym trójkątem odniesienia. Między wydaniami minęło **12 godzin i 31 minut**. W tym czasie udało się opracować i sprawdzić nowy argument, który zwiększył gwarantowany odstęp o **92%**.
 
 ## Co się zmieniło
 
