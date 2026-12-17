@@ -1,0 +1,128 @@
+\subsection{The five-point bound for seven to ten triangles}
+
+\begin{thm}\label{five-sites}
+Let $\mathcal T$ be a non-three-colourable family of $7\le t\le10$
+triangles in an edge partition. Assume its intersection graph is
+connected, with triangles adjacent when they share a vertex.
+Every admissible pseudometric $d$ whose quotient by distance zero
+has at most five points satisfies
+\[
+ B(d)\ge \frac34-\frac1{t+1}.
+\]
+If $\mathcal T$ is also minimal under incidence splitting, this is
+the minimum over such pseudometrics.
+\end{thm}
+
+A non-three-colourable family minimal under deletion of triangles
+automatically satisfies the connectedness assumption. Otherwise
+its components could be coloured independently, so some proper
+subfamily would already be non-three-colourable.
+
+\begin{proof}
+Theorem~\ref{four-sites} covers quotients with at most four points.
+Use labels $0,\ldots,4$ for a quotient with five points, and write
+$P(T)$ for the perimeter of the image of a triangle $T$. A type
+such as $012$ or $334$ records the multiset of labels in an image.
+Let $Q$ be a type of greatest perimeter among the images present.
+If $P(Q)\le2$, then $B(d)\ge t/4$, which suffices. Otherwise $Q$
+has three distinct labels, since every distance is at most one.
+A triangle with three equal labels would by itself contribute
+$9/4$, so we may assume that every image has at least two labels.
+
+First suppose every image has three distinct labels. The
+\emph{support} is the set of all distinct types that occur.
+It is non-three-colourable, since any proper colouring of the
+support would pull back to a proper colouring of $\mathcal T$.
+The finite check below finds three distinct types $T_1,T_2,T_3$
+from this support such that $(T_1,T_2,T_3,Q)$, up to relabelling
+and reordering the first three entries, is one of the first nine
+rows of Table~\ref{five-sites-cases}. The retained types are a
+subset of the support. One of them may have type $Q$.
+Keep one occurrence of each retained type and bound every
+remaining perimeter by $P(Q)$.
+
+Now suppose some image uses exactly two labels. If it shares a
+label with $Q$, write that label as $A$, its other label as $D$,
+and write $Q=ABC$. It is possible that $D$ is $B$ or $C$.
+The total perimeter is at most $(t-1)P(Q)+2d_{AD}$,
+which by \eqref{four-sites-mass} is at most $(3t+1)^2/[4(t+1)]$.
+This proves the required bound in this case.
+
+In the remaining case set $Q=012$. Every image with two labels
+uses the pair $3,4$. There is an image meeting both label groups
+$\{0,1,2\}$ and $\{3,4\}$. Otherwise the triangles with images in
+one group could share no original vertex with the triangles whose
+images lie in the other, contradicting connectedness. Such an
+image uses three labels, since all images with two labels are
+disjoint from $Q$. Permuting the labels inside each group sends
+its type to $013$ or $034$. A two-label image has perimeter
+$2d_{34}$, so either $334$ or $344$ can be represented by $334$
+in the perimeter sum. Keep these two occurrences and one occurrence of
+$Q$, and bound the remaining perimeters by $P(Q)$. These are
+the last two rows of Table~\ref{five-sites-cases}.
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{ccc}
+\toprule
+Case & Retained types & $Q$\\
+\midrule
+$0$ & $012,013,023$ & $012$\\
+$1$ & $012,013,023$ & $014$\\
+$2$ & $012,013,023$ & $123$\\
+$3$ & $012,013,023$ & $124$\\
+$4$ & $012,013,234$ & $012$\\
+$5$ & $012,013,234$ & $014$\\
+$6$ & $012,013,234$ & $023$\\
+$7$ & $012,013,234$ & $024$\\
+$8$ & $012,013,234$ & $234$\\
+$9$ & $012,013,334$ & $012$\\
+$10$ & $012,034,334$ & $012$\\
+\bottomrule
+\end{tabular}
+\caption{Perimeter bounds use the three retained types and $t-3$
+copies of $Q$. The two rows with type $334$ come from images with
+a repeated label.}
+\label{five-sites-cases}
+\end{table}
+
+\paragraph{Finite verification.}
+The script \texttt{verify\_five.py} checks all $2^{10}$ subsets of
+the ten three-element types. For each support, it tests
+three-colourability by enumerating the $3^5$ colour assignments.
+For each non-three-colourable support and each possible $Q$, it
+finds a relabelling of one of the nine rows without repeated labels
+whose three retained types belong to the support. This check also
+allows $Q$ outside the support.
+
+For each of the eleven rows and each $t\in\{7,8,9,10\}$, put
+$S=P(T_1)+P(T_2)+P(T_3)+(t-3)P(Q)$. Let $H$ be the group
+of permutations preserving $Q$ and the multiset of retained
+types, and let $d^\pi_{ij}=d_{\pi(i)\pi(j)}$. The associated
+entry of \texttt{five.json} supplies a positive integer $N$
+and positive integer coefficients $a_j$ for an identity
+\[
+ N|H|\big((3t+1)^2-4(t+1)S\big)
+ =\sum_{\pi\in H}\sum_j a_j F_j(d^\pi).
+\]
+Each $F_j$ is either the right side of a Ptolemy inequality minus
+its left side, or a product of two non-negative affine forms.
+The affine forms are $1$, distances, their complements to one,
+and the right side minus the left side of a triangle or mass
+inequality. The certificate specifies the weights for each mass
+inequality. Thus all terms on the right are non-negative.
+The script verifies the 44 identities by evaluating both sides
+at the origin, at $e_i$ and $2e_i$ for each of the ten coordinate
+vectors, and at $e_i+e_j$ for $i<j$. These evaluations determine
+the constant, linear, square and mixed coefficients of any
+polynomial of degree at most two, and all arithmetic is integral.
+
+Consequently $S\le(3t+1)^2/[4(t+1)]$. Subtracting this perimeter
+bound from $9t/4$ gives the asserted lower bound.
+Under incidence-splitting minimality the construction in
+Theorem~\ref{four-sites} attains it on three points.
+\end{proof}
+
+From the supplement directory, run \texttt{python verify\_five.py}
+to check the support reduction and the identities. The verifier
+uses only the Python standard library.

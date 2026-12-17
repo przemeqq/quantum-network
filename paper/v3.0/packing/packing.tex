@@ -46,7 +46,8 @@ the correction is sharp even for connected graphs with growing $\nu$.
 The lower bound also includes a positive constant times the difference
 between the minimum number of edge deletions needed for three-colourability
 and $\nu$. This gives a stability criterion and constrains sequences that
-attain the first-order correction.
+attain the first-order correction. For every $t$ we also obtain the sharp
+finite bound $11\nu/20$, with strict inequality if $t>6\nu$.
 \end{abstract}
 
 \section{Definitions and main result}
@@ -540,34 +541,56 @@ edge deletions needed for a proper three-edge-colouring
 \cite[Section 1]{b}, is $m$. For $m=o(n)$ the two bounds give
 $\gap(L(X))=3m/4-(1+o(1))m^2/t$.
 
-\section{Finite bounds}
-For every $\nu$, we have $\gap(G)>2\nu/5$. To see this, apply
-\cite[Theorem 1]{v} to the union of the triangles of each
-obstruction. The admissible pseudometric restricts to
-that subgraph. Summing with the packing weights and using
-$\dd_T\ge0$ gives $B>2\nu/5$ at a minimiser.
+\section{A sharp finite bound}
+\begin{thm}\label{finite}
+For every fractional packing number $\nu$,
+\[
+ \gap(G)\ge 11\nu/20 .
+\]
+The coefficient is sharp for every positive integer $\nu$, including
+among connected graphs. The inequality is strict if $t>6\nu$.
+\end{thm}
+\begin{proof}
+Take an optimal packing. The admissible pseudometric restricts to
+each obstruction. By \cite[Theorem 1]{v}, every obstruction has total
+deficit at least $11/20$, strictly more for an obstruction of size
+at least seven. Summing with the packing weights gives $B\ge11\nu/20$.
+Indeed, each triangle has capacity one and non-negative deficit.
 
-For $t\ge11\nu$, we have the stronger bound $\gap(G)>11\nu/20$.
-Choose a triple $T,U,V$ within each obstruction using the colouring
-of \cite[Section 2]{v}, with the same global reference triangle $R$
-for all obstructions. The repeated shared colour in $T$ supplies
-one vertex in each of $U,V$. The potential bounds of
-\cite[Section 6]{v} require only $s\le\dd_Q$ for each triangle
-$Q$ under test, which the global choice ensures. They give
+There are two further useful estimates. Let $s$ be the smallest
+deficit in the full decomposition and put $e_T=\dd_T-s$.
+For an obstruction $\mathcal A$ of size $n$, the pointwise part of
+\cite[Theorem 1]{v} for $n\ge7$ and the basic bound for $n\le6$ give
 \[
- \dd_T+\dd_U+\dd_V+8s>11/20,\qquad
- e_T+e_U+e_V>11/20-11s.
+ \sum_{T\in\mathcal A}e_T\ge
+ 11/20-(\lfloor n/2\rfloor+4)s.
 \]
-Summing with the packing weights and adding $ts$ gives
-$B>11\nu/20+(t-11\nu)s$. In the same way, the potential of
-\cite[Section 4]{v} gives $B>2\nu/5+(t-7\nu)s$.
-For $7\nu\le t\le11\nu$, weight the $2\nu/5$ bound by
-$(11\nu-t)/(4\nu)$ and the $11\nu/20$ bound by $(t-7\nu)/(4\nu)$.
-Their sum cancels $s$ and gives
+Here the minimum deficit in $\mathcal A$ is at least $s$ and
+$n\le\lfloor n/2\rfloor+4$ for $n\le6$.
+Alternatively, use one global minimum-deficit triangle as the reference
+for every obstruction. The three-triangle argument of
+\cite[Appendix A]{v} gives $\sum_{T\in\mathcal A}e_T>11/20-11s$,
+even when the reference is outside $\mathcal A$. Thus
 \[
- \gap(G)>2\nu/5+\frac{3(t-7\nu)}{80}.
+ B\ge 11\nu/20+(t/2-4\nu)s,\qquad
+ B>11\nu/20+(t-11\nu)s .
 \]
-The strict bounds on the gap follow by evaluating at a minimiser.
+For the first estimate we used
+$\sum_{\mathcal A}\lambda_{\mathcal A}|\mathcal A|\le t$.
+
+For strictness when $t>6\nu$, the second estimate settles $s=0$.
+If $s>0$ and some obstruction of positive packing weight has size
+at least seven, the initial summation is strict. Otherwise the total
+unused triangle capacity is at least $t-6\nu>0$, contributing at
+least $(t-6\nu)s$. Evaluate at a minimiser.
+
+Finally, take $m$ copies of the four-triangle equality example of
+\cite[Section 4]{u} and identify a single vertex of the same colour
+across all copies. The three-point construction works simultaneously
+on all copies and has total deficit $11m/20$. Each copy contains an
+obstruction, giving $\nu\ge m$. The proved lower bound forces
+$\nu=m$ and equality.
+\end{proof}
 
 \paragraph{Scope and disclosure.}
 The proof gives existence of the constant $c$. The asymptotic
@@ -588,7 +611,7 @@ for graphs with a triangle decomposition}.
 Companion preprint, \texttt{cubic/CubicThreshold.tex}, 2026.
 \bibitem{c} P. Lepiarz. \emph{The sharp limiting Ptolemaic gap for cubic line graphs, Part II}.
 Companion preprint, \texttt{cubic/first-order.tex}, 2026.
-\bibitem{v} P. Lepiarz. \emph{A uniform Ptolemaic gap for graphs with a triangle decomposition}.
+\bibitem{v} P. Lepiarz. \emph{The sharp Ptolemaic gap for graphs with a triangle decomposition}.
 Companion preprint, \texttt{uniform/uniform.tex}, 2026.
 \end{thebibliography}
 \endgroup

@@ -25,10 +25,16 @@ dopuszczalną pseudometrykę na osłabionym układzie.
 Obwody zachowanych trójek pozostają takie same. Deficyt każdej trójki
 względem `9/4` jest nieujemny, co wynika z nierówności masy dla trzech
 jednakowych wag. Deficyt układu wyjściowego jest więc co najmniej tak
-duży jak deficyt uzyskanego reprezentanta. W [pracy ogólnej](../uniform/uniform.pdf) przypadki do sześciu
-trójek i od jedenastu trójek mają już dowód granicy 11/20.
-Pozostaje oszacować odległości dla 1302 reprezentantów o 7–10 trójkach.
-Lista dla 11 trójek służy wyłącznie do dalszych badań.
+duży jak deficyt uzyskanego reprezentanta. W [pracy ogólnej](../uniform/uniform.pdf) dowód dolnej granicy
+$11/20$ od siedmiu trójek korzysta z krótkiej ścieżki do konfliktu
+kolorów. Nie wymaga kompletności katalogu.
+
+Dla 1302 reprezentantów o 7–10 trójkach skrypt [verify_upper.py](verify_upper.py)
+znajduje kolorowanie z jednym jednobarwnym bokiem. Daje to dopuszczalną
+pseudometrykę na trzech punktach z deficytem $3/4-1/(t+1)$. Jest to
+minimum przy najwyżej pięciu punktach po utożsamieniu wierzchołków
+odległych o zero. Dla dowolnej liczby punktów znamy w ten sposób
+oszacowanie z góry. Listę dla 11 trójek zostawiamy do dalszych badań.
 
 [Drugi program](../independent/README.md) odtwarza klasy dla 4–10 trójek
 z katalogu grafów spójnych. Porównuje pełne zbiory klas.
@@ -143,4 +149,5 @@ wynikami do jednego katalogu. Wystarczy standardowy Python.
 
 ```powershell
 python verify_small.py 4 5 6 7 8 9 10 11
+python verify_upper.py
 ```

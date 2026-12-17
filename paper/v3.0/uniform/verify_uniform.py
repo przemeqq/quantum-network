@@ -99,7 +99,7 @@ def potential_slacks(kind, threshold, s, t):
     return [linear((c, UNIT), (-125, total))]
 
 
-def inequalities(kind, threshold):
+def base_inequalities():
     distances = list(DISTANCES.values())
     forms = [UNIT, *distances, *(linear((1, UNIT), (-1, x)) for x in distances)]
     quadratics = []
@@ -126,6 +126,11 @@ def inequalities(kind, threshold):
             forms.append(linear((n * n, UNIT),
                                 *((-4, d(i, j)) for i, j in combinations(subset, 2))))
 
+    return forms, quadratics
+
+
+def inequalities(kind, threshold):
+    forms, quadratics = base_inequalities()
     s, t = loss(0, 1, 2), loss(3, 4, 5)
     forms.append(linear((1, t), (-1, s)))
     for i in ((3,) if kind == "U" else (3, 4)):
@@ -168,11 +173,19 @@ def replay(node, forms, quadratics):
     if not isinstance(node, list):
         raise ValueError("Invalid certificate node")
     if len(node) == 3:
-        (i, j, a, b), plus, minus = node
-        if any(type(x) is not int for x in (i, j, a, b)) or (i, j) not in EDGES or not b:
+        split, plus, minus = node
+        if not isinstance(split, list) or any(type(x) is not int for x in split):
             raise ValueError("Invalid branch comparison")
-        plus_form = linear((b, d(i, j)), (-a, UNIT))
-        minus_form = linear((-b, d(i, j)), (a, UNIT))
+        if len(split) == SIZE:
+            plus_form = {i: x for i, x in enumerate(split) if x}
+        elif len(split) == 4:
+            i, j, a, b = split
+            if (i, j) not in EDGES or not b:
+                raise ValueError("Invalid distance comparison")
+            plus_form = linear((b, d(i, j)), (-a, UNIT))
+        else:
+            raise ValueError("Invalid branch length")
+        minus_form = linear((-1, plus_form))
         return (replay(plus, forms + [plus_form], quadratics)
                 + replay(minus, forms + [minus_form], quadratics))
     if len(node) != 2:

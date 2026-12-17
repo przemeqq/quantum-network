@@ -1,0 +1,144 @@
+\subsection{How far the obstruction extends}\label{sec:potential-ranges}
+
+Write $s=\dd_R$, $y=\dd_Q$ and $g=t-3$. Consider admissible
+distance arrays on the six positions of $R$ and $Q$ with
+$s\le y$ and $gs+3y<11/20$. The range of the cross-distances is
+the largest of the nine distances from $R$ to $Q$ minus the
+smallest. Each column gives the three distances from a vertex
+of $Q$ to the vertices of $R$.
+
+If two columns agree, the corresponding vertices receive the
+same colour and potential under any rule of the preceding form.
+Adding two copies of the first local bound on $Q$ and one copy
+of the second gives
+\[
+ \frac{11}{20}\le 3y+(2\alpha+\beta)s\le3y+gs.
+\]
+Thus the six arrays below obstruct the method at the indicated
+ranges.
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+ & \multicolumn{2}{c}{Three identical columns} & Two identical columns\\
+\cmidrule(lr){2-3}
+$t$ & Example range & Upper bound on range & Example range\\
+\midrule
+$7$ & $0.09261$ & $<0.105$ & $0.15602$\\
+$8$ & $0.06806$ & $<0.078$ & $0.09028$\\
+$9$ & $0.04343$ & $<0.051$ & $0.05299$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The integer numerators of the six distance arrays, all with
+denominator $100000$, are in \texttt{verify\_ranges.py}. The script
+checks the triangle and Ptolemy inequalities on distinct
+positions. Repetitions give immediate inequalities. It checks the
+positivity of all leading principal minors of the matrix
+$100000(1-2d_{ij})$. By Sylvester's criterion, this matrix is
+positive definite, which implies the weight inequality. All
+checks use exact arithmetic. The arrays themselves consist of
+two disjoint, three-colourable triangles.
+
+In the examples with three identical columns, every range
+between zero and the tabulated range also occurs at the same
+budget $gs+3y$. To see this, mix the array with a copy obtained
+by exchanging two positions of $R$. The triangle and weight
+inequalities are linear in the distances, and both perimeters
+stay fixed. For two positions of $R$ and two of $Q$, let $b$
+be the common side length of $Q$, let $a_{ij}$ be a side of $R$,
+and write $x_i$ for the common cross-distance from position $i$
+of $R$. The only nontrivial Ptolemy comparison is
+$ba_{ij}\le 2x_ix_j$. If the exchange swaps $i,j$, the product
+$x_ix_j$ is concave during the mixing, since $x_i+x_j$ is
+constant. For the other pairs both sides are linear.
+For three positions of $R$ every product lies between
+$0.66\cdot0.47$ and $0.80\cdot0.57$, and the larger bound is
+less than twice the smaller. For three positions of $Q$
+the products are equal. First mix the two extreme rows until
+one has the mean cross-distance. Then average the other two
+rows to make all three equal. The range varies continuously
+along these two mixtures.
+
+\paragraph{Upper bounds with three identical columns.}
+Let $S=9/4-s$ be the perimeter of $R$ and let $b=3/4-y/3$
+be the mean side length of $Q$. Denote the common column by
+$x_+,x_-,x_0$, the largest, smallest and middle entries,
+respectively. Let $h$ be their mean and $r=x_+-x_-$ their range.
+Averaging Ptolemy's inequality over the three sides of $Q$
+gives $ba_{ij}\le2x_ix_j$ for each side $a_{ij}$ of $R$.
+Set $L=\sum_{i<j}(2x_ix_j/b-a_{ij})\ge0$. Then
+\begin{equation}\label{eq:range-slack}
+ 6h^2=Sb+bL+\sum_i(x_i-h)^2\ge Sb+bL+r^2/2.
+\end{equation}
+Since $s+y<11/60$, we have $b>0.6888$ and
+$Sb\ge27/16-3(s+y)/4\ge1.55$, so $h>0.508$.
+Give equal weights to the three vertices of each triangle
+and vary the ratio of the two total weights. The weight
+inequality yields
+\[
+ h\le\frac12+\frac{2\sqrt{sy}}9
+ <\frac12+\frac{11/20}{9\sqrt{3g}} .
+\]
+Indeed, for total weights $u,v$ it gives
+$4su^2/9+4yv^2/9\ge4(h-1/2)uv$, and
+$2\sqrt{3gsy}\le gs+3y$. In each row of the next table
+$6(h+1/2)\le D<6.108$, so $h<0.518$.
+\begin{center}
+\begin{tabular}{ccccc}
+\toprule
+$t$ & $D$ & $q$ & $k$ & Proposed bound $r_*$\\
+\midrule
+$7$ & $6.106$ & $0.7388$  & $0.22$ & $0.105$\\
+$8$ & $6.095$ & $0.58415$ & $0.14$ & $0.078$\\
+$9$ & $6.087$ & $0.48228$ & $0.09$ & $0.051$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Now put weights $1+k,1-k,1$ on $R$ in the order $+,-,0$ and
+weight $q$ on each vertex of $Q$. Expanding the weight inequality
+gives
+\[
+ s+q^2y\ge
+ 9q(h-1/2)+3qkr+k(a_{+0}-a_{-0})-k^2a_{+-}.
+\]
+The definition of $L$ gives $a_{+0}-a_{-0}\ge 2x_0r/b-L$.
+Since $x_0\ge h-r/3$ and $b\le3/4$, we have
+$2x_0/b\ge1.35-0.89r$. Also $(x_++x_-)/2\le h+r/6$,
+so the bound on $ba_{+-}$ yields
+\[
+ a_{+-}\le\frac{2(0.518+r/6)^2-r^2/2}{0.6888}
+ \le 0.78+0.51r-0.64r^2.
+\]
+For the first inequality the numerator is non-negative since
+it bounds $2x_+x_-$ from above. Define
+\[
+ A=\frac{9q}{D},\qquad
+ M=\max\left\{\frac{1+3A/4}{g},\frac{q^2+3A/4}{3}\right\}.
+\]
+By \eqref{eq:range-slack} and $h>1/2$,
+$9q(h-1/2)\ge A(Sb-1.5+bL+r^2/2)$. Use
+$Sb-1.5\ge3/16-3(s+y)/4$, $Ab>k$, and the budget
+$gs+3y<11/20$. Substituting into the weight inequality gives
+\begin{align*}
+ &(A/2-0.89k+0.64k^2)r^2\\
+ &\quad +\big((3q+1.35)k-0.51k^2\big)r
+ +3A/16-0.78k^2-\tfrac{11}{20}M\le0 .
+\end{align*}
+The script \texttt{verify\_ranges.py} checks the numerical
+estimates and shows that the quadratic and linear coefficients
+are positive and the polynomial is positive at $r=r_*$.
+Since $r\ge0$, this proves $r<r_*$.
+
+\paragraph{Exclusion for at least ten triangles.}
+With three identical columns, \eqref{eq:range-slack} gives
+$(S/3)b\le2h^2$. The bound $h\le1/2+2\sqrt{sy}/9$ now implies
+\[
+ \frac1{16}+\frac{sy}{81}
+ \le \frac{s+y}{4}+\frac49\sqrt{sy}
+ <\frac5{44}(7s+3y).
+\]
+The second difference is a positive definite quadratic form
+in $\sqrt{s},\sqrt{y}$ with diagonal entries $6/11,1/11$ and
+determinant $2/9801$. The first inequality rules out $s=y=0$.
+Consequently $7s+3y>11/20$, which rules out the obstruction
+with three identical columns when $t\ge10$.

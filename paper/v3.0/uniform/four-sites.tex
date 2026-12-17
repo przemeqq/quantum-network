@@ -1,0 +1,111 @@
+\subsection{The sharp bound on at most four metric points}
+
+An \emph{incidence split} replaces a shared vertex by a new private
+vertex in one triangle, leaving all its other occurrences in place.
+A non-three-colourable triangle family is \emph{minimal under
+incidence splitting} if every such single split makes its union
+three-colourable.
+
+\begin{thm}\label{four-sites}
+Let $\mathcal T$ be a non-three-colourable family of $t\ge4$ triangles
+in an edge partition. If an admissible pseudometric $d$ on its vertices
+has at most four points after identifying vertices at distance zero, then
+\[
+ B(d)\ge \frac34-\frac1{t+1}.
+\]
+Every family minimal under incidence splitting attains equality with
+an admissible pseudometric on three points.
+\end{thm}
+
+\begin{proof}
+Write $P(ABC)=d_{AB}+d_{AC}+d_{BC}$, with the same convention for
+other triples. Set $v=(t-1)/(t+1)$. Applying the mass inequality
+in \eqref{war} to the positions $A,B,C,D$ with weights $1,v,v,1-v$
+and multiplying the resulting bound on the weighted sum of distances
+by $t+1$ gives
+\begin{equation}\label{four-sites-mass}
+ (t-1)P(ABC)+2d_{AD}+2v(d_{BD}+d_{CD}-d_{BC})
+ \le \frac{(t+1)(2+v)^2}{4}
+ =\frac{9t}{4}-\frac34+\frac1{t+1}.
+\end{equation}
+If two positions coincide, add their weights. The triangle inequality
+gives $d_{BD}+d_{CD}-d_{BC}\ge0$.
+
+A triangle with all three positions equal already contributes a
+deficit of $9/4$. Also, if every perimeter is at most two, then
+$B(d)\ge t/4$. This covers pseudometrics on at most two points.
+In the remaining cases, a triangle of greatest perimeter has three
+distinct points because $d_{ij}\le1$.
+
+Suppose some triangle uses exactly two points. At least one of these
+belongs to the triangle of greatest perimeter, since the quotient
+has at most four points. Label the common point $A$, the other point
+of the two-point triangle $D$, and the greatest-perimeter triangle
+$ABC$. The label $D$ can then coincide with $B$ or $C$.
+The total perimeter is at most $(t-1)P(ABC)+2d_{AD}$, which
+is bounded by \eqref{four-sites-mass}.
+
+Now suppose every triangle uses three distinct points. There must be
+at least three distinct triples of points among their images. Indeed,
+if only one triple occurs, its three points give a proper colouring.
+If exactly two occur, they share two points. Give the two points
+outside their intersection a common colour and colour the shared
+points differently from each other and from that colour. This would
+also give a proper colouring. We therefore have four points. Keep
+one triangle of greatest perimeter and two triangles whose triples
+are distinct from it and from each other. The three triples have a
+common point. Label it $A$, the greatest-perimeter triple $ABC$,
+and the other two $ABD$ and $ACD$. Bounding all remaining perimeters
+by $P(ABC)$ gives the upper bound
+\[
+ (t-2)P(ABC)+P(ABD)+P(ACD)
+ = (t-1)P(ABC)+2d_{AD}+d_{BD}+d_{CD}-d_{BC}.
+\]
+This is bounded by \eqref{four-sites-mass} because $2v\ge1$.
+Subtracting the perimeter bound from $9t/4$ proves the lower bound
+in both cases.
+
+For equality, take a family minimal under incidence splitting and
+split any occurrence of a shared vertex. A proper three-colouring of
+the split family assigns different colours to the private copy and
+the original vertex, since equal colours would give a proper
+colouring after identifying them. Give the merged vertex its original
+colour. Only the triangle containing the private copy can acquire a
+monochromatic edge. The two unchanged vertices in that triangle have
+distinct colours, so exactly one of its edges is monochromatic.
+Rename the colours so that this triangle maps to $AAC$ and the other
+$t-1$ triangles map to $ABC$.
+
+With $w=v/2$, set
+\[
+ d_{AC}=1-w^2,\qquad d_{AB}=d_{BC}=(1+w)/2 .
+\]
+The triangle inequalities follow from $1-w^2\le1+w$ and
+$d_{AB}=d_{BC}$. The Ptolemy inequality holds because any four
+positions contain a repeated point. For the mass inequality, the
+matrix $(1-2d_{ij})$ in the order $A,B,C$ is
+$qq^\top+(1-w^2)pp^\top$, where $q=(-w,1,-w)^\top$ and
+$p=(1,0,-1)^\top$. Its quadratic form is non-negative.
+Aggregating weights by colour proves admissibility on the vertices.
+The total perimeter is
+\[
+ (t-1)(2+w-w^2)+2(1-w^2)
+ =\frac{9t}{4}-\frac34+\frac1{t+1},
+\]
+as claimed.
+\end{proof}
+
+For families minimal under incidence splitting, the equality
+construction gives upper bounds on the gap $\Delta(G)$ taken
+over all admissible pseudometrics. The same upper bounds apply to
+the minimum over all non-three-colourable graphs with a decomposition
+into $t$ triangles. For existence at every $t\ge4$, start with
+$012,034,135,236$, whose union contains a four-clique. Colour
+$\{0,1,6\}$ with $A$, $\{3\}$ with $B$, and $\{2,4,5\}$ with $C$.
+Attach $t-4$ triangles at vertex $0$, each with two new vertices
+coloured $B$ and $C$. The triangle $012$ remains of type $AAC$
+and all the others have type $ABC$. The resulting upper bounds
+for $t=7,8,9,10$ are respectively
+\[
+ \frac58,\qquad \frac{23}{36},\qquad \frac{13}{20},\qquad \frac{29}{44}.
+\]

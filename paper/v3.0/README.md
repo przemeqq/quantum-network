@@ -2,28 +2,31 @@
 
 Przemysław Lepiarz · 17 grudnia 2026
 
-**Wyniki.** Dla grafów krawędziowych grafów sześciennych o oporze dwa otrzymujemy $\Delta=3/2-4/t+o(1/t)$. Dla każdego grafu bez poprawnego kolorowania trzema kolorami, którego krawędzie dzielą się na trójkąty, pokazujemy $\Delta>2/5$. Przy co najmniej 11 trójkątach mamy $\Delta>11/20$.
+**Minimum wynosi $11/20$.** Rozpatrujemy grafy, których krawędzie można podzielić na trójkąty i których nie da się poprawnie pokolorować trzema kolorami. Każdy taki graf ma $\Delta\ge11/20$. Przykład z czterema trójkątami osiąga równość. Dla $t\ge7$ mamy $\Delta>11/20$.
 
 Liczba $t$ oznacza liczbę trójkątów w podziale. Dla grafu krawędziowego grafu sześciennego $X$ jest to liczba wierzchołków $X$. Deficyt $\Delta$ to różnica między $9t/4$ a największą sumą długości krawędzi w dopuszczalnej pseudometryce ptolemejskiej. Opór $r$ określa, ile co najmniej krawędzi trzeba usunąć z $X$, żeby resztę można było poprawnie pokolorować trzema kolorami.
 
 ## Trzy prace do recenzji
 
-1. **[Granica ogólna](uniform/uniform.pdf)** · [TeX](uniform/uniform.tex) · [Weryfikator](uniform/verify_uniform.py). Nowy potencjał w sekcji 6 daje $B>11/20+(t-11)s$, gdzie $s$ jest najmniejszym deficytem trójkąta. Dla $t\le6$ korzystamy z [Uniform v2, sekcja 5](../v2.0/uniform.pdf). Dołączony test ponownie sprawdza jego część skończoną.
+1. **[Ostra granica ogólna](uniform/uniform.pdf)** · [TeX](uniform/uniform.tex) · [Ścieżka](uniform/verify_transport.py) · [Konflikt](uniform/verify_conflict.py). Jeśli $t\ge7$, to dla każdej dopuszczalnej pseudometryki suma deficytów spełnia $B>11/20+\max\{\lceil t/2\rceil-4,t-11\}s$, gdzie $s$ jest najmniejszym deficytem trójkąta. Dla $t\le6$ korzystamy z [Uniform v2, sekcje 4 i 5](../v2.0/uniform.pdf). Dołączony test ponownie sprawdza jego część skończoną.
 2. **[Granica 3/2 i poprawka −4/t](cubic/CubicThreshold.pdf)** · [Część I](cubic/CubicThreshold.tex) · [Część II](cubic/first-order.tex) · [Weryfikacja](cubic/README.md). Część I wyznacza granicę dla grafów krawędziowych grafów sześciennych klasy II. Przy $r\ge3$ deficyt wynosi co najmniej $13/8-O(1/t)$. Część II wyznacza pierwszą poprawkę dla $r=2$. Wtedy w prawie optymalnych tablicach najmniejszy deficyt gwiazdy jest asymptotycznie równy $4/t^2$. Poza ośmioma największymi deficytami suma odchyleń od $4/t^2$ jest rzędu $o(1/t)$. Dla rosnącego oporu $r=o(t)$ dostajemy $\Delta\ge5r/12-O(r^2/t)$.
-3. **[Ułamkowe pakowanie przeszkód](packing/packing.pdf)** · [TeX](packing/packing.tex) · [Test przykładów](packing/check_examples.py). Ważymy minimalne niekolorowalne podrodziny tak, by przez każdy trójkąt przechodziła łączna waga co najwyżej jeden. Dla całkowitego $1\le m=o(t)$ minimum deficytu wśród grafów spójnych z pakowaniem wagi co najmniej $m$ wynosi $3m/4-(1+o(1))m^2/t$. Dla $m=1$ odzyskujemy wynik Grenfella. Dowód obejmuje także rosnące $m$ i daje warunki stabilności.
+3. **[Ułamkowe pakowanie przeszkód](packing/packing.pdf)** · [TeX](packing/packing.tex) · [Test przykładów](packing/check_examples.py). Ważymy minimalne niekolorowalne podrodziny tak, by przez każdy trójkąt przechodziła łączna waga co najwyżej jeden. Dla optymalnej wagi $\nu$ otrzymujemy $\Delta\ge11\nu/20$. Nierówność jest ostra dla $t>6\nu$. Dla całkowitego $1\le m=o(t)$ minimum deficytu wśród grafów spójnych z pakowaniem wagi co najmniej $m$ wynosi $3m/4-(1+o(1))m^2/t$. Dla $m=1$ odzyskujemy wynik Grenfella. Dowód obejmuje także rosnące $m$ i daje warunki stabilności.
 
-## Co pozostaje otwarte
+## Jak zamknęliśmy przypadki 7–10
 
-Przykład z czterema trójkątami osiąga $11/20$. Aby udowodnić, że to minimum dla całej klasy, pozostały cztery rozmiary. Obecne ścisłe dolne oszacowania wynikają z interpolacji w sekcji 6 pracy ogólnej.
+Samo badanie trzech trójkątów konfliktu nie wystarczało. Dla 7, 8 i 9 trójek znaleźliśmy [dokładne przykłady](uniform/verify_ranges.py), które blokują tę metodę przy rozstępie odległości do trójkąta odniesienia równym odpowiednio 0,15602, 0,09028 i 0,05299. Poprzedni argument obejmował tylko rozstęp do 0,004.
+
+W minimalnym układzie idziemy najkrótszą ścieżką od trójkąta odniesienia $R$ do konfliktu. Koszt dojścia do wierzchołka $z$ kontroluje funkcja $G_R(z)=\max\{s,d(z,R)/2-s-1/10000\}$, gdzie $d(z,R)$ to odległość do najbliższego wierzchołka $R$. Rachunek zależy od tego, czy ścieżka kończy się w trójkącie z konfliktem, czy w jednym z dwóch trójkątów bocznych. Nie nakładamy ograniczeń na rozstęp.
+
+## Co wiemy o minimum dla konkretnego rozmiaru
 
 | Trójkąty | 7 | 8 | 9 | 10 |
 | --- | ---: | ---: | ---: | ---: |
-| Deficyt większy niż | 0,40 | 0,4375 | 0,475 | 0,5125 |
 | Klasy minimalne | 10 | 44 | 175 | 1073 |
+| Dolna granica, nierówność ostra | 11/20 | 11/20 | 11/20 | 11/20 |
+| Górna granica, osiągnięta na trzech punktach | 5/8 | 23/36 | 13/20 | 29/44 |
 
-[Redukcja do układów minimalnych](small/README.md) daje łącznie 1302 klasy. [Druga enumeracja](independent/README.md) potwierdziła pełne zbiory klas na podstawie katalogu grafów spójnych McKaya. Samo sprawdzenie kolorowań nie daje oszacowania odległości. Nie wyznaczyliśmy też dokładnego optimum dla grafu Petersena.
-
-Sekcja 8 pracy ogólnej wyklucza część możliwych kontrprzykładów dla 7–10 trójkątów. W minimalnej rodzinie wybieramy trójkąt odniesienia o najmniejszym deficycie. Trzy inne trójkąty mają być z nim rozłączne, a jeden z nich ma się przecinać z oboma pozostałymi. Jeśli dla każdego z tych trzech trójkątów rozstęp dziewięciu odległości do trójkąta odniesienia nie przekracza 0,004, to suma deficytów przekracza 11/20.
+[Weryfikator](small/verify_upper.py) znajduje konstrukcję dla każdej z [1302 klas](small/README.md). [Druga enumeracja](independent/README.md) potwierdziła katalog. Dla każdej z tych klas ostatni wiersz podaje dokładne minimum przy najwyżej pięciu punktach po utożsamieniu odległości zerowej. [Dowód dla pięciu punktów](uniform/five-sites.tex) wymaga spójnego grafu przecięć i używa [44 tożsamości](uniform/verify_five.py). Dokładne minima dla każdego z tych rozmiarów przy dowolnej liczbie punktów pozostają otwarte. Nie wyznaczyliśmy też dokładnego optimum dla grafu Petersena.
 
 ## Zależności i sprawdzenie
 
@@ -37,12 +40,16 @@ Uruchom w katalogu głównym repozytorium z Pythonem 3.10 lub nowszym. Wystarcza
 python -B paper/v3.0/check.py
 ~~~
 
+[Drugi weryfikator](uniform/crosscheck_sharp.py) osobno odtwarza wielomiany z tabeli współczynników i sprawdza minory w odwrotnej kolejności. Obejmuje wszystkie dziewięć nierówności konfliktu, lemat o ścieżce i oszacowanie z czynnikiem $t-11$. Nie importuje kodu pierwszego weryfikatora. Oba programy sprawdzają te same certyfikaty. Pełny test uruchamia je kolejno.
+
 | Zakres | Kontrola |
 | --- | --- |
 | Granica 3/2 | 1944 testy narożników, 2017 tożsamości i 383 473 ewaluacje przez interpolację |
 | Poprawka −4/t | 1404 liście i 1701 tożsamości całkowitoliczbowych |
 | Opór | 324 dodatkowe testy narożników |
-| Potencjały | 272 liście, każdy z 16 dodatnimi minorami głównymi macierzy przeciwnej |
+| Ścieżka do konfliktu | 23 liście dla przejścia i 2780 dla dziewięciu nierówności lokalnych, po 16 dodatnich minorów |
+| Dodatki | 272 liście dla potencjałów z dodatku A, sześć przykładów blokujących poprzednią metodę i trzy granice rozstępu |
+| Małe obrazy | 1024 zbiory typów trójek, 44 tożsamości i 1302 przykłady na trzech punktach |
 | Ścieżka między trójkątami | [Weryfikator](uniform/verify_path.py) sprawdza 168 składników i 22 minory |
 | Dopasowania | 11 liści dla dwóch oszacowań |
 | Podziały na najwyżej sześć trójkątów | 89 105 rodzin oznaczonych |
@@ -53,7 +60,7 @@ Pliki TeX w tej iteracji kompilowano poleceniem `tectonic -X compile` z nazwą p
 
 ### Zakres formalizacji
 
-[Potential.lean](../../QuantumNetwork/Potential.lean) zapisuje część kombinatoryczną i sumowanie w pracy ogólnej. Moduł wyprowadza istnienie trzech różnych trójkątów konfliktu, definiuje oba potencjały i dowodzi oszacowania punktowego oraz interpolacji **przy założeniu nierówności lokalnych**. Nierówności lokalne sprawdza Python na liczbach całkowitych. Ich weryfikacja w Lean i dowód osiągania minimum pozostają do wykonania. Moduł można sprawdzić poleceniem `lake build QuantumNetwork.Potential` w katalogu głównym repozytorium.
+[Potential.lean](../../QuantumNetwork/Potential.lean) zapisuje część kombinatoryczną i sumowanie dla wcześniejszych potencjałów z dodatku A. Moduł wyprowadza istnienie trzech różnych trójkątów konfliktu, definiuje oba potencjały i dowodzi oszacowania punktowego oraz interpolacji **przy założeniu nierówności lokalnych**. Nierówności lokalne sprawdza Python na liczbach całkowitych. Nowy dowód ścieżkowy oraz weryfikacja lokalnych nierówności i dowód osiągania minimum nie są jeszcze sformalizowane w Lean. Moduł można sprawdzić poleceniem `lake build QuantumNetwork.Potential` w katalogu głównym repozytorium.
 
 ## Historia
 
