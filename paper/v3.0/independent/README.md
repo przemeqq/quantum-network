@@ -1,0 +1,51 @@
+# Niezależna kontrola klas minimalnych
+
+Program używa katalogu spójnych grafów prostych Brendana McKaya. Każdy
+wierzchołek grafu oznacza trójkę, a krawędź oznacza, że dwie trójki
+mają punkt wspólny. Każdy punkt wspólny daje klikę. Liniowość oznacza,
+że kliki tworzą rozkład zbioru krawędzi. Każdy wierzchołek należy do
+dwóch lub trzech klik. Jeśli należy do dwóch, do trójki dochodzi
+jeden punkt prywatny.
+
+Każdy układ minimalny daje graf spójny i taki rozkład. W drugą stronę
+każdy taki rozkład daje liniowy układ trójek. Program w każdej gałęzi
+wybiera jedną niepokrytą krawędź i sprawdza każdą klikę niepokrytych
+krawędzi, która ją zawiera. Jeśli wierzchołek ma miejsce tylko na jedną
+klikę, klika musi zawierać wszystkich jego pozostałych sąsiadów.
+Ten program nie odcina układów zawierających klikę czterech punktów.
+Sprawdza je tak samo jak pozostałe.
+
+Program sprawdza kolorowalność dokładnie w grafie punktów wspólnych.
+Dla niekolorowalnego układu sprawdza każde rozszczepienie punktu
+wspólnego w jednej trójce. Usunięcie tej trójki usuwa co najmniej te
+same ograniczenia. Program porównuje z JSON-ami pełne zbiory postaci
+kanonicznych i sprawdza, czy pliki JSON zawierają po jednym
+reprezentancie każdej klasy.
+
+## Uruchomienie
+
+Użyj .NET 8. Pobierz pliki graph4c.g6 do graph9c.g6 i graph10c.g6.gz
+z katalogu McKaya do katalogu z kodem. Możesz też wygenerować te dane
+za pomocą programu geng z opcją -c i skompresować plik dla 10 wierzchołków metodą gzip.
+
+[Brendan McKay, Combinatorial Data, Various simple graphs](https://users.cecs.anu.edu.au/~bdm/data/graphs.html)
+
+W katalogu z kodem uruchom polecenie i podaj katalog z plikami
+small4.json do small10.json.
+
+    dotnet run -c Release -- "../small" 4 5 6 7 8 9 10
+
+## Wyniki
+
+| Trójki | Grafy z katalogu | Pełne rozkłady przed oceną kolorowalności | Klasy minimalne |
+| ---: | ---: | ---: | ---: |
+| 4 | 6 | 7 | 1 |
+| 5 | 21 | 37 | 1 |
+| 6 | 112 | 188 | 5 |
+| 7 | 853 | 954 | 10 |
+| 8 | 11 117 | 7 662 | 44 |
+| 9 | 261 080 | 89 320 | 175 |
+| 10 | 11 716 571 | 1 403 305 | 1 073 |
+
+Dla każdego rozmiaru zbiory klas są identyczne. W plikach JSON nie ma
+duplikatów klas.

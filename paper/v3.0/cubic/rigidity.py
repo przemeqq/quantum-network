@@ -5,13 +5,12 @@ Each entry (a,b) means a >= 0 and a = 0 implies b = 0. For b = 1
 the form is strictly positive. Variables are represented by integer indices.
 """
 
-import collections, gzip, itertools, json, sys
+import collections, gzip, itertools, json
 from pathlib import Path
 
 if not __debug__:
     raise RuntimeError("Run without -O.")
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parents[1] / "iteration-3" / "cubic-threshold"))
 import verify as v
 
 

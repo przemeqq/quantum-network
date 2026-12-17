@@ -25,11 +25,15 @@ dopuszczalną pseudometrykę na osłabionym układzie.
 Obwody zachowanych trójek pozostają takie same. Deficyt każdej trójki
 względem `9/4` jest nieujemny, co wynika z nierówności masy dla trzech
 jednakowych wag. Deficyt układu wyjściowego jest więc co najmniej tak
-duży jak deficyt uzyskanego reprezentanta. Dla układu o co najwyżej
-jedenastu trójkach wystarczy zatem wykazać żądane dolne ograniczenie
-dla reprezentantów w tabeli. Tutaj obliczamy klasy kombinatoryczne.
-Oszacowanie liczbowe pozostaje do wykazania dla reprezentantów, dla
-których brak odrębnego świadectwa.
+duży jak deficyt uzyskanego reprezentanta. W [pracy ogólnej](../uniform/uniform.pdf) przypadki do sześciu
+trójek i od jedenastu trójek mają już dowód granicy 11/20.
+Pozostaje oszacować odległości dla 1302 reprezentantów o 7–10 trójkach.
+Lista dla 11 trójek służy wyłącznie do dalszych badań.
+
+[Drugi program](../independent/README.md) odtwarza klasy dla 4–10 trójek
+z katalogu grafów spójnych. Porównuje pełne zbiory klas.
+Poniższy skrypt w Pythonie sprawdza poprawność poszczególnych
+reprezentantów. Sam nie sprawdza kompletności listy.
 
 ## Klasy izomorfizmu
 

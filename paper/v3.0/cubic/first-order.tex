@@ -1,0 +1,669 @@
+% Part II of CubicThreshold.tex. Section, equation and theorem numbers
+% restart here. Prefixes keep PDF destinations distinct across both parts.
+\clearpage
+\pdfbookmark[0]{Part II. The first-order correction}{secondpart}
+\setcounter{section}{0}
+\setcounter{equation}{0}
+\setcounter{thm}{0}
+\renewcommand{\theHsection}{ii.\arabic{section}}
+\renewcommand{\theHequation}{ii.\arabic{equation}}
+\renewcommand{\theHthm}{ii.\arabic{thm}}
+\fancyhead[L]{\small\color{navy}The first-order correction for cubic line graphs}
+\fancyhead[R]{\small\color{teal}Part II}
+\setlength{\parskip}{3pt}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{navy}The first-order correction to the $3/2$ limit\\[3pt]
+for cubic line graphs\par}
+\vspace{8pt}
+{\large Przemysław Lepiarz\par}
+\vspace{4pt}
+{\small\color{teal}Part II \enspace$\cdot$\enspace Preprint 3.0
+\enspace$\cdot$\enspace 17 December 2026}
+\end{center}
+
+\begin{abstract}
+For simple cubic graphs of resistance two, the Ptolemaic gap is
+$3/2-4/t+o(1/t)$ uniformly as the number of vertices $t$ tends to infinity.
+We resolve the equality cases in the nine-star bound by verifying
+1701 integer identities. In the limit, the two colour conflicts lie
+on disjoint odd cycles, each of which admits Grenfell's first-order
+estimate. We also determine the distribution of deficits outside
+eight stars. For resistance $r=o(t)$, we prove the lower bound
+$5r/12-O(r^2/t)$.
+\end{abstract}
+
+\section{Main result}
+Let $X$ be a finite simple cubic graph on $t$ vertices. The points
+of its line graph $\LX$ are the edges of $X$. The three edges at a
+vertex $v$ form a triangle in $\LX$, which we call the star at $v$.
+Each edge of $\LX$ belongs to exactly one star. A star is bad in a
+three-edge-colouring if a colour occurs more than once, and good
+otherwise. The resistance $r$ is the minimum number of bad stars over
+all such colourings. Equivalently, $r$ is the minimum number of edges
+whose deletion allows a proper three-edge-colouring (Part I, Section~1).
+
+A pseudometric $d$ on the points of $\LX$ is admissible if it
+satisfies Ptolemy's inequality and the mass inequality
+\[
+ d_{ij}d_{k\ell}\le d_{ik}d_{j\ell}+d_{i\ell}d_{jk},
+ \qquad 4\sum_{i<j} w_i w_j d_{ij}\le\left(\sum_i w_i\right)^2
+\]
+for all choices of points and all nonnegative masses $w_i$.
+Write $\per_d(v)$ for the perimeter of the star at $v$ and set
+$\dd_v=9/4-\per_d(v)$, $B=\sum_v\dd_v$, and $\gap(\LX)=\min_d B$.
+Three equal masses give $\dd_v\ge0$. Two equal masses give
+$d_{ij}\le1$, so compactness ensures that the minimum exists.
+
+\begin{thm}\label{main}
+For $r=2$, uniformly over $X$ as $t\to\infty$,
+\[
+ \boxed{\displaystyle\gap(\LX)=\frac32-\frac4t+o(1/t).}
+\]
+If $B=3/2-4/t+o(1/t)$ and the deficits are arranged in decreasing
+order, then
+\[
+ t^2\dd_{(t)}\longrightarrow4,\qquad
+ \sum_{j=9}^{t}|\dd_{(j)}-4/t^2|=o(1/t).
+\]
+\end{thm}
+
+Part I proves that $3/2-O(1/t)\le\gap(\LX)\le3/2-4/(t+2)$ for
+$r=2$ and $\gap(\LX)\ge13/8-O(1/t)$ for $r\ge3$
+(Part I, Theorem~\ref{sharp}). It follows that the minimum over all class~II
+cubic graphs of order $t$ has the same expansion as in
+Theorem~\ref{main} as even $t\to\infty$. The same holds for the minimum
+over connected bridgeless class~II cubic graphs, since such graphs of
+resistance two exist for every even $t\ge10$ (Part I, Section~1).
+The theorem concerns the geometric gap. The exact gap for the
+Petersen graph and the unconditional value of the tensor exponent
+remain open here.
+
+\section{Choice of colours in the limit}
+Consider an arbitrary sequence with $r=2$, $t\to\infty$, and $B<3/2$.
+Put $\rho^2=\min_v\dd_v$ and take a star attaining this minimum as our
+reference triple. Appendix~\ref{coordproof} gives the construction
+of Grenfell \cite[Lemma~2]{grenfell}. For each edge $e$ it yields a vector
+$u(e)\in[0,1]^3$ whose coordinates sum to two and a scale $K$ with
+\begin{equation}\label{ii-coords}
+ \frac34\le K\le\frac34+\frac{2\rho}{1-2\rho},\qquad
+ d_{ef}/K\le u_i(e)u_j(f)+u_j(e)u_i(f)\quad(i\ne j).
+\end{equation}
+Averaging the three bounds shows that $d_{ef}/K\le1$.
+Let $h_e=\min_i u_i(e)$, $x_e=3h_e/2$, $D_v=3-\per_d(v)/K$,
+and $Y_v=3D_v$. Then $\dd_v=KY_v/3-3(K-3/4)$. The nine-star bound
+of Part I (Proposition~\ref{nine}) and its application give
+\[
+ 3/2>B\ge 3/2-50\rho/(1-2\rho)+(t-9)\rho^2.
+\]
+As $\rho^2\le B/t$, we have $\rho\to0$. The displayed inequality
+then gives $0<\rho=O(1/t)$ and $B\to3/2$. For any sequence of
+sets of stars with uniformly bounded size, even if the stars vary
+with $X$, it follows that
+\begin{equation}\label{budget}
+ \sum Y_v\le 6+o(1).
+\end{equation}
+Indeed, for such a set $F$ the sum is at most
+$3(B+3|F|(K-3/4))/K$. The scale error is used only on bounded sets.
+
+Choose colours $c_e$ with $\max_e(u_{c_e}(e)-h_e)=o(1)$.
+Exact coordinate minima are one such choice. Whenever the argument
+uses a bounded number of stars, label the relevant positions along
+the sequence. After passage to a subsequence, their incidences and
+colours are fixed and their coordinates and distances converge.
+Each fixed colour then attains the coordinate minimum in the limit.
+The local tests of Part I (Lemma~\ref{tests}) apply to these limit
+data. For any two heights $x,y$ at the same star, with colours
+$c_x,c_y$, they give
+\begin{equation}\label{ii-tests}
+ Y\ge 2x-xy\ge x,\quad
+ Y\ge3-2x-2y+2xy\ \text{if }c_x=c_y,\quad
+ 2Y\ge3-x\ \text{at a bad star}.
+\end{equation}
+
+For any sequence of such colour choices there are at most six bad
+stars eventually. Otherwise we could follow seven bad stars on a
+subsequence, each contributing at least one in the limit by
+\eqref{ii-tests}, contrary to \eqref{budget}. Resistance gives at least
+two bad stars. Among all subsequences and admissible choices of
+colours, take one with the largest constant number $k$ of bad stars.
+Further subsequences preserve this maximality. Until the end of
+Section~\ref{cycles}, equalities involving heights, coordinates,
+distances, or deficits refer to their limits.
+
+\begin{lem}\label{strict}
+Every edge incident with a good star has limiting height $x<1$
+whenever that height is followed along a convergent subsequence.
+\end{lem}
+\begin{proof}
+If $x=1$, all three coordinates tend to $2/3$, so either other
+colour is also an admissible choice. Recolouring the edge spoils its
+good endpoint. If the other endpoint is bad, at most one of the
+two new colours can repair it. Choose a colour that leaves it bad.
+If both endpoints are good, either choice spoils both. In either
+case the new colouring increases $k$ on a further subsequence.
+\end{proof}
+
+We exclude $k=6$ and $k=5$. If there are six bad stars and no edge
+from a bad star to a good one, all bad stars lie in cubic components
+on at most six vertices. Each such simple component is properly
+three-edge-colourable. Recolouring them would give resistance zero.
+Thus there is an edge to a good star. By Lemma~\ref{strict} and
+\eqref{ii-tests} its bad endpoint has $Y>1$, exceeding the budget.
+
+For five bad stars the number of boundary edges of each colour is
+odd. There are an odd number of good stars, each with one incidence
+of that colour, and a good-to-good edge accounts for two such
+incidences. Thus at least three boundary edges leave the bad
+stars. If all leave a
+single bad star, its three edges are all boundary edges and each has
+a different colour, which would make that star good. Hence at least
+two bad stars have a good neighbour.
+
+If at least three bad stars have good neighbours, choose three of
+them and one boundary edge at each so that the good endpoints are
+not all the same. Such a choice fails only if all boundary edges
+end at one good star. Then this star and the five bad stars form
+a union of cubic components of order at most six, which can be
+properly recoloured. Each of the chosen edges supplies $(1-x)/2$
+above one at its bad endpoint and a charge of $x/2$ at its good
+endpoint. A good endpoint can cover up to two such charges by
+$Y\ge x$ for each incident height. The total is at least $13/2$,
+contrary to \eqref{budget}.
+
+If exactly two bad stars have good neighbours, they admit boundary
+edges with distinct good endpoints because the graph is simple and
+there are at least three boundary edges. Charge the full $x$ at
+each of these two good endpoints. Equality in the budget forces
+$x=0$ on both chosen edges and $Y=3/2$ at both bad endpoints.
+Each of the other three bad stars has $Y=1$, so all its heights
+are one. At least one of the three is adjacent to a boundary bad
+star, since a simple cubic component cannot have at most three
+vertices. At that boundary star the heights 1 and 0 give $Y\ge2$
+by \eqref{ii-tests}, a contradiction.
+
+\section{Equality on nine stars}\label{finite}
+\begin{lem}\label{rigid}
+For the chosen colouring, exactly two bad stars remain. Each has
+one colour occurring twice and one occurring once.
+\end{lem}
+\begin{proof}
+For $k=2,3,4$ use the search trees for target~6 from
+Part I, Section~\ref{coords}. Each tree starts with all bad stars and
+records at most nine stars. The outer endpoints of the open edges
+are good. The trees are finite, so a further subsequence follows
+the same path to a leaf with fixed incidences and colours. A
+recolouring leaf would yield a proper colouring of $X$ and is
+therefore impossible. At a polynomial leaf write $F$ for the
+recorded set of stars and set
+\[
+ W=6-\sum_{v\in F}Y_v.
+\]
+This choice of $W$ adapts the Part I certificate to the equality
+case. For any additional bounded set of stars, pass to a further
+subsequence fixing its incidences and colours and taking limits of
+its local data, while retaining the limits on $F$. By
+\eqref{budget}, $W$ covers the total limiting $Y$ on the additional
+stars outside $F$. If a group $J$ of open edges shares a colour or
+an inner endpoint, its outer endpoints are distinct by goodness
+or simplicity, respectively. It follows that $W\ge\sum_{e\in J}x_e$.
+In particular, all Part I inequalities hold. Its identity~(10)
+now has $P=0$, so every term with positive weight vanishes.
+
+\paragraph{Strict inequality for $k\ge3$.}
+For heights $x,y,z$ at $v$ put $m_v=\min(xy,xz,yz)$. We claim that
+\begin{equation}\label{sample}
+ W+\sum_{v\in F}m_v>0 .
+\end{equation}
+If equality holds, all open edges have height zero since $W=0$,
+and every recorded star has at least one edge of height zero
+since $m_v=0$. On the fixed finite configuration, independently
+sample the colours of the internal edges using the limiting
+probabilities $1-u_i(e)$. Keep every other colour fixed.
+An edge of height zero has $u_{c_e}(e)=0$ and its other
+coordinates are one, so its colour stays fixed with probability one.
+In particular, the same sampled assignment applies at both
+endpoints of each internal edge, and every open edge retains its
+original colour.
+
+For a star with a pure point of colour $k'$ and with distributions
+$P,Q$ at the other two points, let $i,j$ be the remaining colours.
+Then
+\[
+ D_v\ge 1-P_iQ_j-P_jQ_i=\Pr(v\text{ is bad}).
+\]
+Indeed, \eqref{ii-coords} bounds the sum of the two sides from the pure
+point, in units of $K$, by $2-P_{k'}-Q_{k'}$. The bound for $i,j$
+on the third side is $P_{k'}+Q_{k'}+P_iQ_j+P_jQ_i$.
+This is the local inequality used by Grenfell
+\cite[Proposition~8]{grenfell}.
+
+By linearity of expectation the expected number of bad stars is
+at most $\sum_{v\in F}Y_v/3=2$. Each outcome is a recolouring of
+the finite configuration that occurs in every graph on the
+subsequence. Its fixed exterior remains good, so resistance two
+forces at least two bad stars in every outcome. The original
+colouring has positive probability: each original colour maximizes
+its distribution and therefore has probability at least $1/3$,
+and there are finitely many internal edges. This outcome leaves
+$k\ge3$ bad stars, a contradiction.
+
+\paragraph{Finite verification.}
+We give the additional rules implemented in \texttt{rigidity.py}.
+An entry $(A,B')$ asserts $A\ge0$ and that $A=0$ implies $B'=0$.
+The value $B'=1$ denotes strictness. Start with all linear forms
+from Part I. For each vanishing product in its certificate, add
+the negative of one factor if the other is strictly positive,
+or if the two factors coincide. Likewise add the opposite sign
+of each quadratic inequality used in that certificate.
+The additional rules are as follows.
+
+\begin{itemize}
+\item If an edge of height $x$ has a good endpoint, then $1-x>0$.
+At its bad endpoint $Y>1$. At either endpoint $Y=x$ forces
+$Y=0$: if $x>0$, the bound $Y\ge2x-xy$ would require $y=1$,
+while $Y\ge y>x$. Equality in $Y-2x+y\ge0$ forces $y=0$
+for $x<1$, since the left side is at least $(1-x)y$.
+For a full group $J$, equality $W=\sum_J x_e$ forces $W=0$
+because it forces equality at every outer endpoint.
+\item Introduce a variable $xy$ for each pair at a star.
+The quantities $xy$, $x(1-y)$, $y(1-x)$, and $(1-x)(1-y)$ are
+nonnegative. If $y<1$, equality in $x(1-y)\ge0$ gives $x=0$.
+If also $x<1$, the last product is strictly positive.
+Include $m_v\le xy$ for each pair and \eqref{sample} for $k\ge3$.
+\item The coordinates $p_{ei}=3(1-u_i(e))$ are nonnegative, sum
+to three, and have maximum $3-2x_e$ at $i=c_e$. The losses
+$z_{ef}=3(1-d_{ef}/K)$ are nonnegative and sum to $Y_v$ at a star.
+We have $z_{ef}\ge p_{f,c_e}-2x_e$ because \eqref{ii-coords} with
+one index $c_e$ gives $d_{ef}/K\le u_{c_e}(f)+u_{c_e}(e)$.
+\end{itemize}
+
+Each row of the new certificate is an integer linear combination
+of forms $A$, with positive weights and with all coefficients of
+the resulting form zero. Thus every participating form vanishes
+and we can append $-B'$ as a new inequality. The final row
+forces $1=0$. The script checks all 653 polynomial leaves for
+$k=3$, all 663 for $k=4$, and all 88 for $k=2$ with a monochromatic
+star. It verifies 1701 identities in total. Only the case stated
+in the lemma remains.
+\end{proof}
+
+\section{Two disjoint cycles}\label{cycles}
+The single colour $H$ is the same at both bad stars since each
+colour has an even number of incidences over all stars. The
+edges of colour $H$ form a perfect matching. The other edges
+form disjoint cycles. A cycle with both bad stars would have
+even length, since its colour switches at all but two vertices,
+and could be recoloured alternately. This would repair both
+bad stars. The two bad stars therefore lie on distinct odd cycles.
+
+On each of these cycles let $T$ be the bad star, $U,V$ its cycle
+neighbours, and $x,y$ the edges to them. In this section and the
+next, $x,y$ name points. We use heights $a=h_x\ge b=h_y$ without
+the factor $3/2$. By \eqref{ii-tests},
+\[
+ D_T\ge f(a,b)=1-a-b+3ab/2,\qquad
+ D_U\ge g(a,c)=a(1-3c/4)
+\]
+where $c$ is the height of the next cycle edge at $U$. We apply
+the local estimates of Grenfell \cite[Propositions~4 and~8]{grenfell}
+along the cycle.
+
+For a triangle, the next edge joins $U,V$. For $c\le b$ use
+$D_U+D_V\ge(a+b)(1-3c/4)$. For $c\ge b$ use
+$D_U+D_V\ge g(a,c)+g(c,b)=a+c(1-3(a+b)/4)$. The minimum of the
+two bounds occurs at $c=b$. Adding $f$ gives at least
+$1+3b(a-b)/4$.
+
+For a longer cycle, let $m$ be the larger height of the next
+edges at $U,V$. The other endpoint of the edge attaining $m$
+is a fourth star $Z$. Then
+\[
+ D_U+D_V+D_Z\ge(a+b)(1-3m/4)+m/2.
+\]
+After adding $f$ and subtracting one we obtain an affine function
+of $m$. Its values at $0$ and $2/3$ are $3ab/2$ and
+$[(1-3a/2)(1-3b/2)+(3a/2)(3b/2)]/3$, respectively. Both are
+nonnegative.
+
+The two sets of stars are disjoint, and \eqref{budget} gives
+exactly $\sum D=1$ on each in the limit. The maximum $D$ outside
+the two sets tends to zero: if it stayed positive on a
+subsequence, we could add a star attaining it to these bounded
+sets and contradict \eqref{budget}. For a longer cycle the
+affine excess at $m=2/3$ can vanish only at $(a,b)=(2/3,0)$,
+which is excluded by Lemma~\ref{strict} at $U$. Hence equality
+requires $m=b=0$. For a triangle equality requires $b=c=0$
+or $a=b=c>0$. This follows from the slopes of the two bounds in
+$c$ and from the excess $3b(a-b)/4$. When $a+b>0$, the first
+slope is negative and the second is positive by Lemma~\ref{strict}.
+
+Suppose that $a=b=c>0$ on a triangle. If its point of colour
+$H$ at $U$ or $V$ were pure, the local inequality in the
+proof of \eqref{sample} would give $D\ge a>g(a,a)$: all entries
+of each distribution are at most $1-a$, so
+$P_iQ_j+P_jQ_i\le1-a$. At $T$ the two distributions have the
+same maximum colour. Each subtracted product is at most
+$a(1-a)$, since it uses one entry outside that colour. Thus a
+pure point of colour $H$ there would give
+$D_T\ge1-2a+2a^2>f(a,a)$. All three edges of colour $H$ have
+positive height. By the matching property and simplicity their
+outer endpoints are distinct and outside the triangle. Each
+has positive $D$ by \eqref{ii-tests}, so each belongs to the second
+set of stars. If $b=0$ there, equality gives $D_T=1-a$,
+$D_U=a$, and all other $D=0$, so there are at most two such
+stars. The other cycle must therefore also be a triangle.
+The two triangles and the three matching edges form a triangular
+prism component. Colour its matching edges with distinct colours
+and each triangle side with the colour of the opposite matching
+edge. This repairs both bad stars, a contradiction.
+
+Thus $b=0$ on both cycles. For $a>0$ write $T=(x,y,p)$ and
+$U=(x,z,q)$ with colours $I,I,H$ and $I,J,H$, respectively.
+The points $y,z$ are pure. In units of $K$, the sides
+$xy,xp,yp$ attain their upper bounds $a,1,1$, since these sum
+to $3-D_T$. The bound for $yp$ gives $u_I(p)=1$. The bound
+for $xp$ with indices $J,H$ is a weighted average of
+$u_J(x),u_H(x)$ with weights $u_H(p),u_J(p)$. Since $a>0$,
+at most one of those entries of $x$ is one, and that entry
+must receive all the weight. The selected minimum colour of $p$
+forces $u_H(p)=0$. In order $I,J,H$,
+\[
+ u(x)=(a,1-a,1),\quad 0<a\le1/2,\quad
+ u(p)=(1,1,0).
+\]
+At $U$, the bound on $xz$ is $1-a$ and the other sides are at
+most one. Equality forces all three values. Applying the same
+argument to $zq$ and $xq$ gives $u(q)=(1,1,0)$.
+
+\section{The cost of each cycle}
+We give the first-order argument of Grenfell \cite[Theorem~9]{grenfell}
+on the two disjoint cycles and keep track of the stars used.
+We now work with actual distances along the chosen subsequence.
+The colours $I,J,H$ also name the corresponding reference points,
+and $vw$ denotes $d(v,w)$.
+
+All reference sides are $3/4+O(\rho)$. For sides $b,c$ adjacent
+to one reference point and the opposite side $a$, use masses
+$(1,1+u,1-u)$, with the sign chosen so that the linear term in the mass
+sum is $|u||b-c|$. Taking $|u|=|b-c|/(2a)\le1/2$ by the triangle
+inequality gives $(b-c)^2\le4a\rho^2$. The sum of the three sides
+is $9/4-\rho^2$. By the construction in Appendix~\ref{coordproof},
+a point pure in the limit approaches its reference point: its
+coordinate for that colour tends to zero and the factor $L\ell_i$
+in the distance bound stays bounded.
+
+For any point $p$ put $c=pH$, $A=pI+pJ$, and $C=IH+JH$.
+The masses $(1,1,1,u)$ and $(1,1,1+u,u)$ on $I,J,H,p$ give,
+after minimizing over $u>0$,
+\begin{equation}\label{four}
+ A+c\le3/2+\rho,\qquad A+C+c\le3+2\rho\sqrt{1-c}.
+\end{equation}
+In the second case the inequality before minimization is
+$u(A+C+c-3)\le\rho^2+(1-c)u^2$. The triangle inequality gives
+$A+C\ge9/4-\rho^2$, hence $(\sqrt{1-c}+\rho)^2\ge1/4$ and
+$c\le M=3/4+\rho-\rho^2$.
+
+For a point $v$ approaching $I$, write $l=vI$,
+$\alpha_J=vJ-IJ$, and $\alpha_H=vH-IH$. Splitting unit mass at $I$
+into $1-u$ at $I$ and $u$ at $v$ gives
+\[
+ \alpha_J+\alpha_H\le-l+ul+\rho^2/u=-l+o(\rho).
+\]
+For $l>0$ choose $u=\min(1,\rho/\sqrt l)$, and for $l=0$ choose
+$u=1$. The error $ul+\rho^2/u$ is at most
+$2\rho\sqrt l+2\rho^2=o(\rho)$. Ptolemy's inequality gives
+$IH\,\alpha_J-IJ\,\alpha_H\le l\,JH$. Consequently
+\[
+ (IH+IJ)\alpha_J\le l(JH-IJ)+o(\rho)=o(\rho),
+\]
+and the same upper bound holds for $(IH+IJ)\alpha_H$.
+For $w$ approaching $J$, set $k=wJ$. Ptolemy gives
+$IJ\,vw\le vJ\,wI+lk$. Since $|\alpha_J|\le l$ and
+$|wI-IJ|\le k$ by the triangle inequality, expansion yields
+\[
+ vw\le IJ+\alpha_J+(wI-IJ)+O(lk).
+\]
+For a star approaching three different reference points with
+displacements $l_1,l_2,l_3$, sum these estimates and use the split
+mass bound at each point to obtain
+\begin{equation}\label{move}
+ \dd\ge\sum_i l_i-O\Big(\sum_{i<j}l_i l_j\Big)-o(\rho).
+\end{equation}
+Each product is bounded by the maximum displacement times either
+factor. We can absorb all the products into an $o(1)$ multiple of
+$l_2+l_3$, giving $\dd\ge l_1-o(\rho)$. We can also absorb them
+into an $o(1)$ multiple of $l_1+l_2+l_3$, giving
+$\dd\ge(1-o(1))(l_1+l_2)-o(\rho)$.
+All these estimates are used on a bounded number of points.
+
+For $v$ approaching $H$ and arbitrary $p$, add the Ptolemy bounds
+using $HI$ and $HJ$. The split mass bound at $H$ and the first
+inequality of \eqref{four} give
+\begin{equation}\label{last}
+ C(pv-c)\le vH\, A+c(vI+vJ-C)
+ \le vH(3/2+\rho-2c)+o(\rho).
+\end{equation}
+The error is uniform over $p$ since $c\le1$ and the split mass
+bound depends only on $v$. The upper bound for $pv$ is increasing
+in $c$ for small $\rho$, as $vH=o(1)$ and $C\to3/2$.
+Substituting $c=M$ gives $pv\le M+o(\rho)$ because
+$3/2+\rho-2M\le0$ for small $\rho$.
+
+\paragraph{Case $a=0$.}
+Both repeated points $x,y$ at $T$ approach $I$. Their distance
+is at most $xI+yI$, and each other side at $T$ is at most
+$M+o(\rho)$ by \eqref{last} with the reference labels permuted.
+The two distinct cycle neighbours have limiting $D=0$, so their
+points have height zero by \eqref{ii-tests} and their colours are
+distinct. Thus their deficits cover $xI$ and $yI$ by \eqref{move},
+up to $o(\rho)$. The total deficit on these three stars is at
+least $9/4-2M-o(\rho)\ge3/4-2\rho-o(\rho)$.
+
+\paragraph{Case $a>0$.}
+The limiting lengths of $xy,xz$ and the convergence of $y,z$
+to $I,J$ imply $xI/K\to a$ and $xJ/K\to1-a$. For $l=yI$ and
+$k=zJ$, Ptolemy's inequality gives
+\[
+ xy\le xI+(1-a+o(1))l+o(\rho),\qquad
+ xz\le xJ+(a+o(1))k+o(\rho).
+\]
+For example, $IJ\,xy\le xI\,yJ+xJ\,l$, where
+$yJ-IJ\le o(\rho)$ and $xJ/IJ=1-a+o(1)$.
+Also, $yp+zq\le C+o(1)(l+k)+o(\rho)$ by the estimate for
+points approaching different reference points. Here the products
+$l\,pH$ and $k\,qH$ give the terms $o(1)(l+k)$.
+The outer endpoints of $y,z$ have limiting $D=0$, so their
+stars approach three different reference points. By \eqref{move}
+these stars cover the displacement terms above, up to $o(\rho)$,
+whether the endpoints coincide or are distinct. Indeed, the
+two coefficients tend to $1-a$ and $a$, both less than one,
+while \eqref{move} gives a coefficient $1-o(1)$ for either
+one displacement or their sum.
+
+Now use \eqref{four} with $c=xH$ and $A=xI+xJ$. Set
+$\lambda=(pH+qH)/C=o(1)$. By \eqref{last} for $xp,xq$, the
+sum of the perimeters at $T,U$ minus the deficits of the
+outer stars just used is at most
+\begin{align*}
+ A+C+2c+\lambda(3/2+\rho-2c)+o(\rho)
+ &\le 3+c+2\rho\sqrt{1-c}+\lambda(3/2+\rho-2c)+o(\rho)\\
+ &\le 15/4+2\rho-3\rho^2+o(\rho).
+\end{align*}
+The derivative $1-\rho/\sqrt{1-c}-2\lambda$ is positive on
+$[0,M]$ for small $\rho$. Substitute $M$ and drop the
+nonpositive term with $\lambda$. Subtracting this bound from
+$9/2$ again gives a deficit of at least $3/4-2\rho-o(\rho)$.
+
+\paragraph{Proof of Theorem~\ref{main}.}
+Each cycle uses at most four stars, all on that cycle. Thus
+there is no overlap between the stars charged to the two cycles.
+The remaining deficits include at least $t-8$ terms. Their
+sum is at least the sum of the $t-8$ smallest deficits.
+Set $E=\sum_{j=9}^t(\dd_{(j)}-\rho^2)\ge0$. Since $\rho=O(1/t)$,
+completing the square gives
+\[
+ B\ge\frac32-\frac4{t-8}+(t-8)\left(\rho-\frac2{t-8}\right)^2
+ +E-o(1/t).
+\]
+For any initial subsequence with $B<3/2$, the choices of colours
+and local limits above give a further subsequence with this
+bound. For minimizers, Part I supplies the uniform upper bound
+$3/2-4/(t+2)$. The lower bound therefore yields the claimed
+expansion. If $B=3/2-4/t+o(1/t)$, the nonnegative square term
+and $E$ are both $o(1/t)$ along the further subsequence.
+Thus $t\rho\to2$ and $E=o(1/t)$ there. The minimum deficit is
+$\rho^2$, and the sum of the absolute deviations in the theorem
+is at most $E+(t-8)|\rho^2-4/t^2|$. Any failure of these
+conclusions or of the uniform expansion would give a subsequence
+with a rescaled error bounded away from zero, contradicting
+the further subsequence just obtained.
+\hfill$\square$
+
+\section{Resistance growing with graph order}
+\begin{thm}\label{ii-res}
+Let $a=5r/12$. If an admissible pseudometric has a triple of
+perimeter $9/4$, then $B\ge a$. In general, for $r>0$ and $t>3r$,
+\[
+ \gap(\LX)\ge a-\frac{(76r/9)^2}{(t-3r)(1-2\sqrt{a/t})^2}.
+\]
+In particular, $\gap(\LX)\ge5r/12-O(r^2/t)$ when $r=o(t)$.
+\end{thm}
+\begin{proof}
+Use exact coordinate minima as colours. The local tests in
+\eqref{ii-tests} then hold before taking limits, by Part I
+(Lemma~\ref{tests}). In particular, $Y\ge x$ and $Y\ge1$ at a
+bad star. If two points of a star have the same colour and
+heights $x,y$, we also have
+\begin{equation}\label{pair}
+ 3Y+x+y\ge5.
+\end{equation}
+The verification has 12 rows. Put the coordinates of the first
+point in increasing order $012$, with the chosen colour first.
+The second point has order $012$ or $021$, and the third has
+any of the six orders. For each pair, bound $d/K$ by a weighted
+average of the three bounds in \eqref{ii-coords}. The resulting
+difference of the two sides is affine in each vector separately.
+For a fixed ordering it suffices to check the three corners
+$(0,1,1)$, $(1/2,1/2,1)$, and $(2/3,2/3,2/3)$ in that order,
+as in Part I (Lemma~\ref{tests}). The function
+\texttt{pair\_bound} in \texttt{rigidity.py} contains the integer
+weights and all $12\cdot27$ checks.
+
+Let $S$ consist of the $k$ bad stars. Fix the colours of all
+edges from $S$ to good stars. At $b$ stars in $S$ at least
+two of these fixed edges share a colour. Let $F$ consist of
+the remaining $k-b$ stars.
+
+We can repair at least half the stars in $F$ while preserving
+every good star. Take the larger side of a maximum cut of the
+subgraph induced by $F$. Each vertex has at most one neighbour
+on its own side, since moving the vertex cannot increase the
+cut and its degree is at most three. The edges internal to
+that side thus form a matching. Each endpoint of such an edge
+has at least two neighbours in $F$, so it has at most one
+fixed colour. Assign each matching edge a colour that avoids
+the fixed colours of both endpoints. At each vertex on the
+chosen side the colours assigned so far are distinct. Fill
+its remaining positions independently, since any remaining
+unfixed edge reaches a vertex outside that side. The resulting
+number of bad stars is at most $k-(k-b)/2$, hence $2r\le k+b$.
+
+If $k\ge5r/3$, take $\lceil5r/3\rceil$ bad stars and use $Y\ge1$.
+Otherwise, take all bad stars and select $2r-k$ of the $b$
+stars with a repeated boundary pair. Include the good endpoints
+of both edges of each selected pair. Charge $x/3$ at the good
+endpoint of an edge of height $x$. Each good endpoint can
+cover up to three such charges by $Y\ge x$. By \eqref{pair}
+each selected bad star and its two charges give at least
+$5/3$. The other bad stars contribute at least one each. In
+total, on at most $k+2(2r-k)\le3r$ stars, we have
+\[
+ \sum Y\ge k+\tfrac23(2r-k)\ge5r/3.
+\]
+If $K=3/4$ from a triple of perimeter $9/4$, this gives $B\ge a$.
+Otherwise we may assume $B<a$. Take a minimum-deficit star
+for the reference triple and use $\rho^2\le B/t<a/t<1/4$.
+Converting the bound from $Y$ to $\dd$ on the selected stars
+and using $\dd\ge\rho^2$ on the remaining stars gives
+\[
+ B\ge a-(76r/9)(K-3/4)+(t-3r)\rho^2 .
+\]
+Apply \eqref{ii-coords}, bound $1-2\rho\ge1-2\sqrt{a/t}$, and
+minimize the resulting quadratic in $\rho$.
+\end{proof}
+
+\appendix
+\section{Construction of the coordinates}\label{coordproof}
+We give the coordinate construction from Grenfell
+\cite[Lemma~2]{grenfell} and derive the extremal bound without
+differentiating the product of the sides. Let $a,b,c$ be the
+reference sides opposite $r_1,r_2,r_3$, respectively, with
+$S=a+b+c=9/4-\rho^2>2$ and $P=ab+bc+ca$. Each side belongs to
+$(0,1]$ since a zero side would leave $S\le2$. The masses
+$a(S-2a),b(S-2b),c(S-2c)$ are positive and sum to $4P-S^2$.
+The sum of weighted distances from each of the three points is
+$2abc$. The mass inequality gives
+\begin{equation}\label{prod}
+ 4P-S^2\ge4abc.
+\end{equation}
+
+Write $\ell_1=\sqrt{bc/a}$ and define $\ell_2,\ell_3$ cyclically,
+so that $d(r_i,r_j)=\ell_i\ell_j$ for $i\ne j$. Put
+$A=\sum_i1/\ell_i=S/\sqrt{abc}$ and $z_i(v)=d(v,r_i)/\ell_i$.
+The masses $1/\ell_i$ at the reference points and an additional
+mass $w$ at $v$ give $12+4w\sum_i z_i(v)\le(A+w)^2$.
+Thus $A^2\ge12$ and minimizing over $w>0$ gives
+$\sum_i z_i(v)\le2L$, where $L=(A+\sqrt{A^2-12})/4$.
+Ptolemy gives $z_i\le z_j+z_k$, so each $z_i\le L$.
+Increase the coordinates $z_i/L$ within the unit cube to
+obtain a vector $u(v)$ with sum two. Then
+$d(v,r_i)\le L\ell_i u_i(v)$. Applying Ptolemy to $e,f,r_i,r_j$
+gives the distance bounds of \eqref{ii-coords} with $K=L^2$.
+Since $A\ge\sqrt{12}$, we have $K\ge3/4$.
+
+For fixed $S$, the largest $A$ corresponds to the smallest $abc$
+in the compact region defined by \eqref{prod}, the sum condition,
+and the unit cube. If $a=0$, then \eqref{prod} gives
+$-(b-c)^2\ge0$, so $b=c=S/2>1$, outside the cube.
+If $a=1$, the difference between the two sides of \eqref{prod}
+is $-(b+c-1)^2<0$. These arguments apply to each side, so a
+minimizer lies in the interior of the cube. If all sides are
+distinct, then $z^3-Sz^2+Pz-abc$ has three simple roots in
+$(0,1)$. Increase the constant term slightly. The polynomial
+still changes sign across the ends of three disjoint small
+intervals about the roots, so it has one root in each interval.
+The new sides have the same sum and the same $P$ but a smaller
+product, and they still satisfy \eqref{prod}. If \eqref{prod}
+were strict at a minimizer, separating two equal sides slightly
+while keeping their sum fixed would lower the product and
+preserve feasibility by continuity. Hence at a minimizer
+$b=c$ after permutation, and equality holds in \eqref{prod}.
+
+It follows that $a=4b(1-b)$. Writing $b=(1+v)/2$ gives
+$v=1/2\pm\rho$, $a=1-v^2$, and
+\[
+ K=\frac{(2-v+|1-2v|)^2}{4(1-v^2)}.
+\]
+The two increments above $3/4$ are $2\rho/(1-2\rho)$ and
+$2\rho/(1-2\rho/3)$. Since $K$ increases with $A$, this proves
+the upper bound of \eqref{ii-coords} for every reference triple.
+
+\section{Scope of verification}
+In the review package, \texttt{python -B rigidity.py} also runs
+the Part I verifier. Verification requires Python 3.10 or later
+with assertions enabled. The file \texttt{rigidity.json.gz}
+stores the proofs in the order of the depth-first tree traversal.
+A row is a list of pairs giving a zero-based form index and a
+positive weight. After checking an identity the script appends
+the forms implied by equality in row order, once per distinct
+index in that row. Verification uses integer arithmetic.
+Linear programming served only to find the weights.
+
+The proof uses the Part I nine-star results and certificates
+and its upper-bound construction. The matching bounds of
+Grenfell \cite[Section~6]{grenfell} have separate, independently
+generated certificates in the review package and are unused here.
+The limiting arguments, combinatorial reductions, and coordinate
+construction are written proofs. The argument and code were
+prepared by an OpenAI model. The paper awaits review.

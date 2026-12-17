@@ -2,6 +2,7 @@ import QuantumNetwork.Parity
 import QuantumNetwork.Bridge
 import QuantumNetwork.PetersenUpper
 import QuantumNetwork.Conflict
+import QuantumNetwork.Potential
 import QuantumNetwork.Core10
 import QuantumNetwork.ThreeClass
 import QuantumNetwork.Seven
@@ -68,6 +69,9 @@ end QuantumNetwork
 #print axioms QuantumNetwork.Labels.localTen
 #print axioms QuantumNetwork.Labels.localMargin
 #print axioms QuantumNetwork.Labels.uniformLarge
+#print axioms QuantumNetwork.Potential.threeTriangles
+#print axioms QuantumNetwork.Potential.admissibleSumLoss_gt_large
+#print axioms QuantumNetwork.Potential.minSumLoss_gt_interpolated
 #print axioms QuantumNetwork.Labels.twoPairBound
 #print axioms QuantumNetwork.Labels.petersenUpper
 #print axioms QuantumNetwork.boundsV2

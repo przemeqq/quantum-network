@@ -1,15 +1,14 @@
 # Preprints
 
-> **[Wersja 3.0 do recenzji](iteration-4/README.md)** · Nowe dowody i certyfikaty. Dla uniwersalnego 11/20 pozostają podziały na 7–10 trójkątów. Poniższy opis wydania 2.0 zachowuje stan z 13 grudnia.
+> **[Version 3.0 for review](v3.0/README.md)** · The uniform 11/20 question remains open for 7–10 triangles. The overview of version 2.0 below records the results as of 13 December.
 
 The two files at the original PDF addresses are the **first edition**. Both PDFs and both LaTeX sources here are byte-for-byte identical to [v1.0](https://github.com/przemeqq/quantum-network/tree/v1.0/paper).
 
 | Repository release | Preprint | Files | Hexagon |
 | --- | --- | --- | --- |
-| **3.0 RC** | **Cubic** · granica 3/2 | [PDF](iteration-3/CubicThreshold.pdf) · [TeX](iteration-3/cubic-threshold/CubicThreshold.tex) | Do recenzji |
-| **3.0 RC** | **Cubic** · poprawka −4/t i stabilność | [PDF](iteration-4/cubic/first-order.pdf) · [TeX](iteration-4/cubic/first-order.tex) | Do recenzji |
-| **3.0 RC** | **Pakowanie przeszkód** · ostra poprawka dla rosnącej wagi | [PDF](iteration-4/packing/packing.pdf) · [TeX](iteration-4/packing/packing.tex) | Do recenzji |
-| **3.0 RC** | **Uniform** · ponad 2/5, ponad 11/20 dla t ≥ 11 | [PDF](iteration-4/uniform/uniform.pdf) · [TeX](iteration-4/uniform/uniform.tex) | Do recenzji |
+| **3.0 RC** | **Uniform** · above 2/5, above 11/20 for t ≥ 11 | [PDF](v3.0/uniform/uniform.pdf) · [TeX](v3.0/uniform/uniform.tex) | For review |
+| **3.0 RC** | **Cubic** · the 3/2 limit, the −4/t correction and stability | [PDF](v3.0/cubic/CubicThreshold.pdf) · [TeX](v3.0/cubic/CubicThreshold.tex) | For review |
+| **3.0 RC** | **Fractional packing** · sharp first-order term for growing packing weight | [PDF](v3.0/packing/packing.pdf) · [TeX](v3.0/packing/packing.tex) | For review |
 | **2.0** | **Uniform** · gap of 3/10 | [PDF](v2.0/uniform.pdf) · [TeX](v2.0/uniform.tex) | [2612.01641v2](https://hexagonmath.org/2612.01641v2) |
 | **2.0** | **Cubic** · all class-two cubic graphs, including Petersen | [PDF](v2.0/cubic.pdf) · [TeX](v2.0/cubic.tex) | [2612.02049v1](https://hexagonmath.org/2612.02049v1) |
 | **1.0** | **Uniform** · gap of 5/32 | [PDF](uniform.pdf) · [TeX](uniform.tex) | [2612.01641v1](https://hexagonmath.org/2612.01641v1) |

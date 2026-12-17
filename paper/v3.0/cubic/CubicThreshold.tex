@@ -1,7 +1,13 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{iftex}
+\ifPDFTeX
 \usepackage[T1]{fontenc}
-\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\else
+\usepackage{fontspec}
+\setmainfont{lmroman10-regular.otf}[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf,BoldItalicFont=lmroman10-bolditalic.otf]
+\fi
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
 \usepackage[expansion=false]{microtype}
 \usepackage{hyperref}
 \definecolor{navy}{HTML}{15334B}
@@ -10,7 +16,7 @@
  pdfauthor={Przemysław Lepiarz},pdftitle={The sharp limiting Ptolemaic gap for cubic line graphs}}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\color{navy}The sharp limiting Ptolemaic gap for cubic line graphs}
-\fancyhead[R]{\small\color{teal}Research draft}
+\fancyhead[R]{\small\color{teal}Part I}
 \fancyfoot[C]{\thepage}
 \renewcommand{\headrulewidth}{0.25pt}
 \newtheorem{thm}{Theorem}
@@ -31,25 +37,28 @@
 \clubpenalty=10000 \widowpenalty=10000
 \raggedbottom
 \begin{document}
+\pdfbookmark[0]{Part I. The limiting gap}{firstpart}
 \thispagestyle{plain}
 \begin{center}
 {\LARGE\bfseries\color{navy}The sharp limiting Ptolemaic gap\\[3pt]for cubic line graphs\par}
 \vspace{7pt}
 {\large Przemysław Lepiarz\par}
 \vspace{4pt}
-{\small\color{teal}Research draft for review \enspace$\cdot$\enspace 17 December 2026}
+{\small\color{teal}Part I. The limiting gap \enspace$\cdot$\enspace Preprint 3.0 \enspace$\cdot$\enspace 17 December 2026}
 \end{center}
 \begin{abstract}
 For line graphs of simple cubic graphs with no proper three-edge-colouring,
 we prove that the minimum Ptolemaic deficit at order $t$ tends to $3/2$,
 with error of order $1/t$. The same limit holds uniformly over graphs of
-resistance two. Resistance at least three forces a deficit of at least
+resistance two. Part II identifies the first correction $-4/t$
+and proves stability at this scale. Resistance at least three forces a deficit of at least
 $13/8-O(1/t)$. The proof uses Grenfell's reference coordinates and a
 computer-assisted inequality on at most nine stars. A separate fractional
 vertex cover argument places the deficit between $3r/10$ and $3r/4$
 for resistance $r$. We also obtain a bound linear in the number of failed
 triangles for arbitrary triangle partitions and an explicit hardness gap.
-The tensor consequences are conditional.
+The tensor consequences are conditional. Sections, equations and
+theorems are numbered separately in each part.
 \end{abstract}
 
 \section{The limit and the next threshold}
@@ -130,17 +139,22 @@ have distinct colours by parity and the triangle contracts.
 Tomar \cite[Section 8.6]{tomar} established a quantitative relation
 between this relaxation and colouring. The earlier uniform and cubic
 bounds were $3/10$ and $11/20$ \cite{uniform,cubic}. Grenfell
-\cite[Theorems 5, 7, 9]{grenfell} proved the first-order asymptotic
-$3/4-1/t+o(1/t)$ for general partitions, a lower bound tending to one
-for cubic line graphs, and a finite cubic bound of $3/5$.
+\cite[Theorem~9]{grenfell} proved that the minimum for general
+non-three-colourable partitions is $3/4-1/t+o(1/t)$. For class-two
+cubic line graphs his Theorem~5 gives a lower bound tending to one.
+His Theorem~7 gives a strict finite bound of
+$\min\{(t+14)/40,7/10\}$, hence at least $3/5$.
 The new argument uses his coordinates. It charges every possible local
 failure either to a recolouring or to a polynomial inequality.
 Section~\ref{fractional} instead works with the earlier matching method.
-No result here determines the optimal uniform constant for unrestricted
-triangle partitions or the coefficient of $1/t$ in~\eqref{limit}.
+Part II strengthens~\eqref{limit} to
+$b_t=3/2-4/t+o(1/t)$. The optimal uniform constant for unrestricted
+non-three-colourable triangle partitions remains open.
 
 \section{A local inequality on nine stars}\label{coords}
-We use the following input from Grenfell \cite[Lemma~2]{grenfell}.
+We use the coordinates of Grenfell \cite[Lemma~2]{grenfell}.
+Part II, Appendix~\ref{coordproof}, gives a complete derivation from the admissibility
+conditions, independent of the results in Part I.
 If a reference triple has deficit $\rho^2<1/4$, there are vectors
 $u(e)\in[0,1]^3$, one for each point $e$, of coordinate sum two, and a scale
 $K$ satisfying
@@ -349,20 +363,29 @@ $9\beta/14$ by $\beta$. For every nonempty simple cubic graph,
 \end{thm}
 
 \begin{proof}[Proof of the lower bounds]
-Take a reference triangle of minimum deficit $s$. For each partition
+For the empty partition $\gap=\beta=H(0,0)=0$. Otherwise take a
+reference triangle of minimum deficit $s$. For each partition
 triangle choose a bijection to the reference minimizing the sum of its
 three matching distances. The matched indices are its local colours.
 The conflict graph $J$ has the triangles as vertices. Two are adjacent
-if their local colours disagree at a shared vertex. By the cancellation
-in \cite[Section 2]{uniform} with the coefficients certified in
-\cite[Theorem 7, equation (9)]{grenfell}, every edge $TU$ of $J$ satisfies
+if their local colours disagree at a shared vertex. Label the reference
+$012$ and the matched triangle $345$ in the minimizing order.
+For $(a,b,q)=(5/2,1/4,7/40)$ and $(3/2,23/100,3/20)$ we use
+\[
+ \dd_{345}+as+b(d_{13}-d_{03})+(d_{02}-d_{12})/16>q.
+\]
+These are the two rows of \cite[Section~6, equation~(9)]{grenfell}.
+The supplement supplies independent integer certificates for both.
+For an edge $TU$ of $J$, order the reference first by the disputed
+indices $i,j$ for $T$ and then by $j,i$ for $U$, permuting the matched
+positions accordingly. Both corrections cancel as in
+\cite[Section~2]{uniform}. The same minimizing matchings work for both
+rows. Thus $\dd_T+\dd_U>\max\{7/20-5s,3/10-3s\}$.
+Subtracting the two baseline deficits gives
 \begin{equation}\label{edge}
- (\dd_T-s)+(\dd_U-s)\ge
+ (\dd_T-s)+(\dd_U-s)>
  \max\{3/10-5s,\ 7/20-7s\}.
 \end{equation}
-Indeed, use the two conflicting indices in opposite orders in the two
-local estimates. Both skew corrections cancel. The hypotheses here
-are local, with the same matching for every comparison.
 
 Let $\fc$ be the minimum total weight of a fractional vertex cover of
 $J$. Each weight is in $[0,1]$ and the two weights on each edge sum to
@@ -409,7 +432,9 @@ colours at its ends. Fill the other free slots at the chosen vertices
 independently. This makes at least $h/2$ of these vertices good, so $r\le
 p+h/2=\fc$. The $13/15$ theorem of Albertson and Haas for simple
 cubic graphs \cite{ah,bel} gives $r\le(2/15)|E(X)|=t/5$ componentwise.
-Hence $H(t,r)$ gives the stated bound.
+Hence $H(t,r)$ gives the stated bound. In particular it gives
+$7r/20$ when $t\ge7r$. In the range $5r\le t<7r$ the smaller
+term is $(t+7r)/40$.
 \end{proof}
 
 
@@ -461,8 +486,13 @@ are arbitrarily large such graphs, the coefficient $3/4$ of $r$ in a
 universal upper bound cannot be decreased.
 
 \section{An explicit hardness gap}\label{hard}
-The private-vertex case lets us transfer a hardness result without a
-constant loss in the proportion of failed constraints.
+Tomar \cite[Corollary~8.29]{tomar} used the same hardness theorem of
+Austrin, O'Donnell, Tan and Wright to obtain a gap
+$10^{-6}(1/153-\epsilon)t$ for $0<\epsilon<1/153$.
+We improve the constant and restrict the output to partitions with a
+private vertex in every triangle. The reduction below removes parallel
+edges while preserving the failed fraction up to an arbitrarily small
+additive error. The private-vertex bound then applies directly.
 \begin{cor}\label{hardcor}
 For every fixed $0<\epsilon<1/17$, it is NP-hard, given a simple graph
 and a partition into $t$ triangles each with a private vertex, to distinguish
@@ -578,16 +608,21 @@ The search used floating-point linear programming and rational recovery.
 Only the resulting integer identities and the enumerations enter the
 finite proof.
 
-The coordinate construction is used from \cite[Lemma~2]{grenfell}.
-The separate resistance lower bounds and hardness corollary use the
-matching certificates of \cite[Section 6]{grenfell}. These external
-results are cited inputs. The supplement checks the new finite arguments.
+For the coordinate construction see Part II, Appendix A. For the two
+matching inequalities of \cite[Section~6]{grenfell} the supplement
+\texttt{matching/verify\_matching.py} checks eleven leaves independently
+of Grenfell's certificate files. In each leaf a positive integer
+combination of nonnegative quadratic tests and products of nonnegative
+affine forms has a negative definite matrix. The accompanying notes
+specify the branch comparisons and the tests used.
 The reductions to those checks, the applications and the asymptotics
 are written proofs. There is no Lean verification of this draft.
 
 \paragraph{Provenance.}
 An OpenAI model developed the arguments and verification code and
 drafted the manuscript. This draft awaits human review.
+
+\input{first-order.tex}
 
 \begingroup\small\raggedright
 \begin{thebibliography}{10}

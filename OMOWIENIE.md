@@ -1,6 +1,6 @@
 # Ile traci graf, którego nie da się pokolorować trzema kolorami?
 
-> **[Wersja 3.0 do recenzji](paper/iteration-4/README.md)** · Nowe dowody i certyfikaty. Dla uniwersalnego 11/20 pozostają podziały na 7–10 trójkątów. Poniższy opis wydania 2.0 zachowuje stan z 13 grudnia.
+> **[Wersja 3.0 do recenzji](paper/v3.0/README.md)** · Dla uniwersalnego 11/20 pozostają podziały na 7–10 trójkątów. Poniższe omówienie wydania 2.0 zachowuje stan z 13 grudnia.
 
 **Przemysław Lepiarz · Wersja 2.0 · 13 grudnia 2026**
 
@@ -10,10 +10,9 @@
 
 | Wydanie repozytorium | Praca | Pliki | Hexagon |
 | --- | --- | --- | --- |
-| **3.0 RC** | **Cubic** · granica 3/2 | [PDF](paper/iteration-3/CubicThreshold.pdf) · [TeX](paper/iteration-3/cubic-threshold/CubicThreshold.tex) | Do recenzji |
-| **3.0 RC** | **Cubic** · poprawka −4/t i stabilność | [PDF](paper/iteration-4/cubic/first-order.pdf) · [TeX](paper/iteration-4/cubic/first-order.tex) | Do recenzji |
-| **3.0 RC** | **Pakowanie przeszkód** · ostra poprawka dla rosnącej wagi | [PDF](paper/iteration-4/packing/packing.pdf) · [TeX](paper/iteration-4/packing/packing.tex) | Do recenzji |
-| **3.0 RC** | **Uniform** · ponad 2/5, ponad 11/20 dla t ≥ 11 | [PDF](paper/iteration-4/uniform/uniform.pdf) · [TeX](paper/iteration-4/uniform/uniform.tex) | Do recenzji |
+| **3.0 RC** | **Uniform** · ponad 2/5, ponad 11/20 dla t ≥ 11 | [PDF](paper/v3.0/uniform/uniform.pdf) · [TeX](paper/v3.0/uniform/uniform.tex) | Do recenzji |
+| **3.0 RC** | **Cubic** · granica 3/2, poprawka −4/t i stabilność | [PDF](paper/v3.0/cubic/CubicThreshold.pdf) · [TeX](paper/v3.0/cubic/CubicThreshold.tex) | Do recenzji |
+| **3.0 RC** | **Pakowanie przeszkód** · ostra poprawka dla rosnącej wagi | [PDF](paper/v3.0/packing/packing.pdf) · [TeX](paper/v3.0/packing/packing.tex) | Do recenzji |
 | **2.0** | **Uniform** · odstęp 3/10 | [PDF](paper/v2.0/uniform.pdf) · [TeX](paper/v2.0/uniform.tex) | [2612.01641v2](https://hexagonmath.org/2612.01641v2) |
 | **2.0** | **Cubic** · grafy sześcienne klasy drugiej, w tym Petersen | [PDF](paper/v2.0/cubic.pdf) · [TeX](paper/v2.0/cubic.tex) | [2612.02049v1](https://hexagonmath.org/2612.02049v1) |
 | **1.0** | **Uniform** · odstęp 5/32 | [PDF](paper/uniform.pdf) · [TeX](paper/uniform.tex) | [2612.01641v1](https://hexagonmath.org/2612.01641v1) |

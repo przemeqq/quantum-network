@@ -1,7 +1,0 @@
-Local inequalities: 72 rows, 1944 integer corner checks.
-target 6 bad 2 roots 9 grow=215 repair=649 linear=55 quadratic=339
-target 6 bad 3 roots 36 grow=236 repair=514 linear=542 quadratic=111
-target 6 bad 4 roots 715 grow=59 repair=224 linear=663 quadratic=0
-target 13/2 bad 3 roots 36 grow=24 repair=147 linear=32 quadratic=6
-target 13/2 bad 4 roots 715 grow=31 repair=565 linear=259 quadratic=10
-PASS: all seed sets, branches, recolourings and polynomial identities.

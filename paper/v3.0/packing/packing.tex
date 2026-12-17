@@ -1,0 +1,595 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{iftex}
+\ifPDFTeX
+\usepackage[T1]{fontenc}
+\else
+\usepackage{fontspec}
+\setmainfont{lmroman10-regular.otf}[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf,BoldItalicFont=lmroman10-bolditalic.otf]
+\fi
+\usepackage{amsmath,amssymb,amsthm,xcolor,fancyhdr}
+\usepackage[expansion=false]{microtype}
+\usepackage{hyperref}
+\definecolor{navy}{HTML}{15334B}
+\definecolor{teal}{HTML}{006C70}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+ pdfauthor={Przemysław Lepiarz},pdftitle={Fractional obstruction packing and the Ptolemaic gap}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Fractional obstruction packing}
+\fancyhead[R]{\small\color{teal}Preprint 3.0}
+\fancyfoot[C]{\thepage}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\per}{\operatorname{per}}
+\newcommand{\dd}{\delta}
+\newcommand{\gap}{\Delta}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\clubpenalty=10000 \widowpenalty=10000
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{navy}Fractional obstruction packing\\[4pt]
+and the Ptolemaic gap\par}
+\vspace{7pt}
+{\large Przemysław Lepiarz\par}
+\vspace{4pt}
+{\small\color{teal}17 December 2026 \enspace$\cdot$\enspace Preprint 3.0}
+\end{center}
+\begin{abstract}
+Let $\nu$ be the fractional packing number of minimal obstructions to
+three-colouring in a fixed decomposition into $t$ triangles. When $\nu=o(t)$,
+the Ptolemaic gap is at least $3\nu/4-(1+o(1))\nu^2/t$. The coefficient of
+the correction is sharp even for connected graphs with growing $\nu$.
+The lower bound also includes a positive constant times the difference
+between the minimum number of edge deletions needed for three-colourability
+and $\nu$. This gives a stability criterion and constrains sequences that
+attain the first-order correction.
+\end{abstract}
+
+\section{Definitions and main result}
+Let $\mathcal T$ be a decomposition of the edge set of a finite simple
+graph $G$ into $t$ triangles. Assume $\chi(G)>3$. A pseudometric $d$ on
+$V(G)$ is admissible if it satisfies the Ptolemy inequality and the mass
+inequality
+\[
+ d_{ij}d_{k\ell}\le d_{ik}d_{j\ell}+d_{i\ell}d_{jk},\qquad
+ 4\sum_{i<j} w_i w_j d_{ij}\le\left(\sum_i w_i\right)^2
+ \quad(w_i\ge0).
+\]
+The first inequality holds for all choices of four vertices. For a
+triangle $T$, write $\dd_T=9/4-\per_d(T)$, where $\per_d(T)$ is the sum
+of its three side lengths. Unit weights on the vertices of $T$ give
+$\dd_T\ge0$. Put $B=\sum_{T\in\mathcal T}\dd_T$ and
+$\gap(G)=\min_d B$. The admissible set is closed and $d_{ij}\le1$ by
+the mass inequality with two unit weights, so the minimum exists.
+
+An \emph{obstruction} is an inclusion-minimal subfamily
+$\mathcal A\subseteq\mathcal T$ whose union is not three-colourable.
+Define
+\[
+ \nu=\max\left\{\sum_{\mathcal A}\lambda_{\mathcal A}:
+ \lambda_{\mathcal A}\ge0,\quad
+ \sum_{\mathcal A\ni T}\lambda_{\mathcal A}\le1
+ \quad(T\in\mathcal T)\right\}.
+\]
+This is a finite linear programme. Obstructions can share triangles and
+vertices. Let $\mu$ be the minimum number of monochromatic edges in a
+three-colouring of the vertices, equivalently the minimum number of edges
+whose deletion makes $G$ three-colourable. Every obstruction contains a
+triangle with a repeated colour in any three-colouring. Summing over the
+obstructions with the packing weights shows that the number of such
+triangles is at least $\nu$. In particular, $1\le\nu\le \mu$ and
+$\nu\le t$.
+
+\begin{thm}\label{pack}
+There is an absolute constant $c>0$ such that, uniformly as $\nu/t\to0$,
+\[
+ \boxed{\displaystyle
+ \gap(G)\ge\frac{3\nu}{4}+c(\mu-\nu)
+             -(1+o(1))\frac{\nu^2}{t}.}
+\]
+If $\mu=\nu$, then $\gap(G)\le3\nu/4$. If in addition some colouring
+attaining $\mu$ uses the same pair of colours on every triangle with a
+repeated colour, then
+\[
+ \gap(G)\le\frac{3\nu}{4}-\frac{\nu^2}{t+\nu}.
+\]
+\end{thm}
+
+For fixed integer $\nu=m$ and $t\to\infty$, it follows that
+$\gap(G)\to3m/4$ if and only if $\mu=m$ eventually. Indeed, each strict
+inequality $\mu>m$ gives $\mu-m\ge1$. Under the common-pair condition the
+two bounds also determine the first correction, even when $\nu$ grows.
+For $\nu=1$ the starting point is Grenfell's argument \cite{g}. The
+local estimate below measures the excess on any obstruction relative to
+one reference triangle shared by all obstructions. Its error is uniform
+in the size and number of the obstructions.
+
+\section{The local estimate}
+Choose a reference triangle $R$ of minimum deficit $s=\rho^2$ in
+$\mathcal T$ and write $e_T=\dd_T-s\ge0$. For $\rho<1/2$ use the
+coordinates from \cite[Appendix A]{c}. For every vertex $v$ they give
+$u(v)\in[0,1]^3$ with $\sum_i u_i(v)=2$, and a common scale $K$ with
+\[
+ \frac34\le K\le\frac34+\frac{2\rho}{1-2\rho},\qquad
+ d(v,w)/K\le u_i(v)u_j(w)+u_j(v)u_i(w)\quad(i\ne j).
+\]
+Averaging over the three index pairs gives
+$d(v,w)/K\le1-(\mathbf 1-u(v))\cdot(\mathbf 1-u(w))/3\le1$.
+Colour each vertex by an index attaining $h_v=\min_i u_i(v)$, with
+one choice at each tie. Let $m_T$ count monochromatic edges of $T$
+in this colouring and put $m_{\mathcal A}=\sum_{T\in\mathcal A}m_T$.
+
+\begin{lem}\label{cost}
+For all sufficiently small $\rho$, there are a common constant $c_0>0$
+and a nonnegative function $\epsilon(\rho)\to0$ as $\rho\downarrow0$
+such that, for every obstruction,
+\[
+ \sum_{T\in\mathcal A} e_T
+ \ge 3/4-(2+\epsilon(\rho))\rho+c_0(m_{\mathcal A}-1).
+\]
+Also $e_T\ge c_0m_T$ for every triangle in the decomposition.
+\end{lem}
+\begin{proof}
+Put $D_T=3-\per_d(T)/K\ge0$, so that
+$e_T=KD_T-3(K-3/4)-s$. For heights $a,b$ of two vertices in $T$,
+the local inequalities of \cite[Lemma 2]{b}, with the heights there
+rescaled by $3/2$, give
+\[
+ D_T\ge g(a,b)=a(1-3b/4),\qquad
+ D_T\ge f(a,b)=1-a-b+3ab/2
+ \quad\text{if the two colours agree}.
+\]
+The certificate in \cite{b} verifies these tests in the 72 rows of
+\texttt{local.json}, each at 27 corners. Since $h_v\le2/3$, we have
+$D_T\ge h_v/2$ for every $v\in T$. The minimum of the bilinear
+function $f$ on $[0,2/3]^2$ is $1/3$, as seen at the four corners.
+Thus if a colour repeats, then $D_T\ge1/3$ and $e_T\ge1/8$ for
+sufficiently small $\rho$. Since $m_T\le3$, we then have $e_T\ge m_T/24$
+on every triangle.
+
+\paragraph{Four triangles and the equality cases.}
+Let $D_4$ be the largest sum of $D_T$ on at most four triangles of
+$\mathcal A$. We show
+\begin{align}
+ D_4&\ge1, \label{four}\\
+ D_4\longrightarrow1,\quad \rho\longrightarrow0
+ &\quad\Longrightarrow\quad m_{\mathcal A}=1
+ \quad\text{eventually}. \label{rigid}
+\end{align}
+We give the local argument from \cite[Propositions 4 and 8]{g}
+with all incidences taken inside $\mathcal A$, since $R$ may lie
+outside it. Call a vertex shared if it belongs to at least two
+triangles of $\mathcal A$. By minimality, each triangle has at least
+two shared vertices. Otherwise a colouring after removing that triangle
+could be extended to its private vertices. Some triangle $T=(x,y,p)$
+has shared vertices $x,y$ of the same colour $I$. If all shared
+vertices in each triangle had distinct colours, the private vertices
+could be coloured independently to complete a proper colouring.
+Choose triangles $U,V$ other than $T$ through $x,y$, respectively.
+They are distinct because two triangles share at most one vertex.
+Write $a=h_x\ge b=h_y$.
+
+If $U,V$ meet at a vertex of height $z$, then
+\[
+ D_U+D_V\ge
+ \begin{cases}
+ (a+b)(1-3z/4), & z\le b,\\
+ a+z(1-3(a+b)/4), & z\ge b.
+ \end{cases}
+\]
+These bounds follow from $g(a,z)+g(b,z)$ and $g(a,z)+g(z,b)$,
+respectively. The first is decreasing and the second is nondecreasing
+in $z$. At $z=b$ their common value plus $f(a,b)$ is
+$1+3b(a-b)/4$.
+If $U,V$ are disjoint, choose another shared vertex in each and let
+$z$ be the greater of their heights. A fourth triangle $Z$ contains
+a vertex with that height. Indeed, the chosen vertex cannot belong
+to $T$ because its triangle already meets $T$ in $x$ or $y$, and
+it cannot belong to the other of $U,V$ by disjointness. We obtain
+\[
+ D_T+D_U+D_V+D_Z\ge f(a,b)+(a+b)(1-3z/4)+z/2.
+\]
+The right side minus one is affine in $z$. At $z=0$ and $z=2/3$
+its values are, respectively,
+\[
+ 3ab/2,\qquad
+ \frac{(1-3a/2)(1-3b/2)+(3a/2)(3b/2)}{3}.
+\]
+Both are nonnegative, which proves \eqref{four}.
+
+Suppose now that $D_4\to1$ and $\rho\to0$. Pass to a subsequence
+with fixed colours and incidences at the chosen positions, and with
+convergent coordinates and distances there. In the rest of the equality
+analysis the variables denote their limiting values.
+In the disjoint case a zero at the second endpoint would require
+$(a,b)=(2/3,0)$, since $a\ge b$. But in that case $g(a,0)>f(a,0)$
+on $T$, which would make the actual sum greater than one whenever
+the affine bound equals one. Hence equality requires $z=0$ and
+$ab=0$, so $b=0$.
+In the intersecting case the two slopes and the term $3b(a-b)/4$
+show that equality requires either $b=z=0$ or $a=b=z>0$.
+Here the second slope is positive unless $a=b=2/3$, in which case
+$z\ge b$ forces $z=b$ anyway.
+
+To exclude $a=b=z>0$, observe that every triangle outside $T,U,V$
+has $D\to0$ uniformly, since any such triangle could be included as
+the fourth. The three intersection vertices occur only in $T,U,V$,
+because each has positive limiting height and $D\ge h/2$.
+If all three other vertices were private, the union of $T,U,V$
+could be recoloured by giving the intersection vertices distinct
+colours and filling the private positions. This would give a proper
+colouring of $\mathcal A$. Therefore at least one of the three other
+vertices is shared with a triangle outside $T,U,V$, and that vertex
+has limiting height zero.
+
+A vertex of height zero is called pure. Its coordinate vector has
+zero in its colour and one in the other two entries. In a triangle
+with a pure vertex of colour $k$, let $P=\mathbf 1-u(v)$ and
+$Q=\mathbf 1-u(w)$ for the other two vertices. If $i,j$ are the
+colours distinct from $k$, the two normalised sides to the pure
+vertex sum to at most $2-P_k-Q_k$. The third side is at most
+$P_k+Q_k+P_iQ_j+P_jQ_i$ by the coordinate inequality with indices
+$i,j$. Thus
+\[
+ D\ge1-P_iQ_j-P_jQ_i .
+\]
+If the pure vertex lies in $U$ or $V$, both other vertices have
+height $a$, so every entry of $P$ is at most $1-a$ and
+$P_iQ_j+P_jQ_i\le1-a$. This gives $D\ge a>g(a,a)$.
+If it lies in $T$, then the other two vertices both have colour $I$.
+Each distribution has entry $1-a$ at $I$ and off-colour entries
+at most $\min(a,1-a)$. Each subtracted product is at most $a(1-a)$,
+giving $D_T\ge1-2a+2a^2>f(a,a)$. Either strict inequality contradicts
+equality in the sum.
+
+In the remaining cases the limiting values are $D_T=1-a$,
+$D_U=a$, and $D\to0$ uniformly outside that pair. This follows
+from $b=z=0$, the lower bounds on $D_T,D_U$, and the fact that any
+third triangle can be added to the pair. Every triangle outside the
+pair therefore has three distinct colours eventually. Since $y$ is
+pure of colour $I$ in the limit, the coordinate inequality bounds
+the normalised length of $xy$ by $a$. The other two lengths are
+at most one. The perimeter forces equality, so that the lengths
+of $xy,xp,yp$ are $a,1,1$. In particular, $u_I(p)=1$, so $p$ has
+a colour $H$ different from $I$. For $a=0$, $D_U\to0$ as well,
+and $xy$ is the only monochromatic edge.
+
+For $a>0$, let $J$ be the remaining colour. The bound for $xp$ with
+indices $J,H$ is the weighted mean of $u_J(x),u_H(x)$ with weights
+$u_H(p),u_J(p)$, whose sum is one. At most one of the entries at
+$x$ can equal one since $u_I(x)=a>0$. To attain the length one,
+all weight must fall on that entry. Since $H$ is a minimum index
+at $p$, this forces
+\[
+ u(x)=(a,1-a,1),\qquad u(p)=(1,1,0),\qquad 0<a\le1/2
+\]
+in the order $I,J,H$. The bound on $a$ follows because it is a
+minimum entry. The vertex $x$ occurs only in $T,U$ since it has
+positive height. Any other shared vertex of $U$ is pure because it
+occurs outside $T,U$. Two such vertices cannot have the same colour,
+since their normalised distance would be zero, giving $D_U\ge1$.
+One of them, say $z'$, must have colour $J$. Otherwise recolouring
+$x$ with $J$, retaining the other shared colours, and filling private
+vertices in $T,U$ would give a proper colouring. In $U=(x,z',q)$
+the normalised length of $xz'$ is at most $1-a$. Its perimeter forces
+that length to equal $1-a$ and the other lengths to equal one.
+The length of $xq$ implies $u_H(q)=0$: use the coordinate bound
+with $I,J$ to obtain $1\le a u_J(q)+(1-a)u_I(q)\le1$.
+Thus $q$ is pure of colour $H$. Again $xy$ is the only monochromatic
+edge. The argument applies on a further subsequence of any proposed
+sequence violating \eqref{rigid}, which proves that assertion.
+
+\paragraph{The term linear in $\rho$.}
+Let $E_4$ be the largest sum of $e_T$ on at most four triangles of
+$\mathcal A$. We claim that, uniformly,
+\begin{equation}\label{first}
+ E_4\ge3/4-2\rho-o(\rho).
+\end{equation}
+For $\rho=0$ this follows from \eqref{four}. Otherwise, if \eqref{first}
+fails, take a sequence $\rho\downarrow0$ with
+$E_4<3/4-(2+\varepsilon)\rho$ for a fixed $\varepsilon>0$.
+The relation between $D_T$ and $e_T$ gives $D_4\to1$. Pass to a
+subsequence as in the equality analysis and work along that sequence.
+We give the first-order calculation of \cite[Section 5]{c}, including
+which triangles supply the displacement estimates.
+
+Write $vw=d(v,w)$, and use $I,J,H$ also for the reference vertices.
+Their sides are $3/4+O(\rho)$. In fact, for reference sides $a',b',c'$,
+the mass test with weights $(1,1+u,1-u)$, with the last two weights
+at the endpoints of the side $a'$ and the sign chosen so that the linear term
+is positive, gives $(b'-c')^2\le4a'\rho^2$ upon taking
+$|u|=|b'-c'|/(2a')\le1/2$. Apply this bound to each pair of sides
+and use the reference perimeter $9/4-\rho^2$. A vertex pure in the
+limit approaches its reference vertex in distance. This follows
+from $d(v,r_i)\le L\ell_i u_i(v)$ in the coordinate construction
+of \cite[Appendix A]{c}, where $L=\sqrt K$ and
+$\ell_i=\sqrt{d(r_i,r_j)d(r_i,r_k)/d(r_j,r_k)}$ stay bounded.
+
+For any point $p$ set $c'=pH$, $A=pI+pJ$, and $C=IH+JH$.
+The mass tests with weights $(1,1,1,w)$ and $(1,1,1+w,w)$
+on $I,J,H,p$ give, respectively,
+\[
+ w(A+c'-3/2)\le \rho^2+w^2/4,\qquad
+ w(A+C+c'-3)\le \rho^2+(1-c')w^2 .
+\]
+Minimising the right sides divided by $w>0$ gives
+\begin{equation}\label{masses}
+ A+c'\le3/2+\rho,\qquad A+C+c'\le3+2\rho\sqrt{1-c'} .
+\end{equation}
+The triangle inequality gives $A+C\ge9/4-\rho^2$. Consequently
+$(\sqrt{1-c'}+\rho)^2\ge1/4$, so every such distance satisfies
+$c'\le M=3/4+\rho-\rho^2$.
+
+For $v$ approaching $I$, put $l=vI$, $\alpha_J=vJ-IJ$ and
+$\alpha_H=vH-IH$. Splitting the unit mass at $I$ into $1-w$
+at $I$ and $w$ at $v$ gives
+\[
+ \alpha_J+\alpha_H\le-l+wl+\rho^2/w=-l+o(\rho).
+\]
+Take $w=\min(1,\rho/\sqrt l)$ for $l>0$ and $w=1$ for $l=0$.
+Ptolemy gives $IH\,\alpha_J-IJ\,\alpha_H\le l\,JH$.
+Combining the two bounds yields
+$(IH+IJ)\alpha_J\le l(JH-IJ)+o(\rho)=o(\rho)$, and likewise
+$\alpha_H\le o(\rho)$. If $w'$ approaches $J$ and $k=w'J$,
+Ptolemy gives $IJ\,vw'\le vJ\,w'I+lk$. Expanding the product,
+using $|\alpha_J|\le l$ and $|w'I-IJ|\le k$, gives
+\[
+ vw'\le IJ+\alpha_J+(w'I-IJ)+O(lk).
+\]
+Summing on a triangle approaching the three distinct reference
+vertices, with displacements $l_1,l_2,l_3$, gives
+\begin{equation}\label{moves}
+ \dd\ge \sum_i l_i-O\Big(\sum_{i<j}l_i l_j\Big)-o(\rho).
+\end{equation}
+In particular, its deficit is at least $l_1-o(\rho)$, because the
+product terms are $o(1)(l_2+l_3)$. It is also at least
+$(1-o(1))(l_1+l_2)-o(\rho)$.
+
+For $v$ approaching $H$ and any $p$, add the Ptolemy inequalities
+for $pv$ using the reference pairs $HI$ and $HJ$. With the notation
+of \eqref{masses} this gives
+\[
+ C(pv-c')\le vH\, A+c'(vI+vJ-C)
+ \le vH(3/2+\rho-2c')+o(\rho).
+\]
+The second bound uses the mass splitting at $H$ and \eqref{masses}.
+After dividing by $C$, the bound for $pv$ is increasing in $c'$ for
+large indices because $vH\to0$. Substituting $M$ and using
+$3/2+\rho-2M\le0$ gives $pv\le M+o(\rho)$.
+
+If $a=0$, both $x,y$ approach $I$. The side $xy$ is at most
+$xI+yI$, and each of $xp,yp$ is at most $M+o(\rho)$ by the last
+bound with $I$ in place of $H$. The distinct triangles $U,V$ have
+$D\to0$. By $D\ge h/2$ and the repeated-colour test, each approaches
+three distinct reference vertices. They supply the deficits
+$xI-o(\rho)$ and $yI-o(\rho)$ by \eqref{moves}. Thus the sum of
+the three deficits is at least $9/4-2M-o(\rho)$.
+
+If $a>0$, write $U=(x,z',q)$ as above. Both $y$ and $z'$ are
+shared, so choose a triangle of $\mathcal A$ outside $T,U$ through
+each. Count it once if the choices coincide. They all have $D\to0$
+and approach three distinct reference vertices. Set $l=yI$ and
+$k=z'J$. Since $xy/K\to a$ and $xz'/K\to1-a$, we have
+$xI/K\to a$ and $xJ/K\to1-a$. Ptolemy for $IJ$, followed by the
+individual displacement estimates, gives
+\[
+ xy\le xI+(1-a+o(1))l+o(\rho),\qquad
+ xz'\le xJ+(a+o(1))k+o(\rho).
+\]
+For example $IJ\,xy\le xI\,yJ+xJ\,l$, and $yJ-IJ\le o(\rho)$.
+The bound for vertices approaching distinct reference points gives
+$yp+z'q\le C+o(1)(l+k)+o(\rho)$. The chosen outside triangles
+cover the displacement terms by \eqref{moves} since both limiting
+coefficients $1-a$ and $a$ are less than one. This holds also when
+one triangle covers both $l$ and $k$.
+
+Apply \eqref{masses} to $x$ in place of $p$, so $A=xI+xJ$ and
+$c'=xH$. Put $\lambda=(pH+qH)/C=o(1)$. Applying the Ptolemy
+bound for a point approaching $H$ to $xp$ and $xq$, respectively,
+now bounds the sum of the two perimeters less the chosen outside
+deficits by
+\begin{align*}
+ A+C+2c'+\lambda(3/2+\rho-2c')+o(\rho)
+ &\le 3+c'+2\rho\sqrt{1-c'}+\lambda(3/2+\rho-2c')+o(\rho)\\
+ &\le 15/4+2\rho-3\rho^2+o(\rho).
+\end{align*}
+The derivative $1-\rho/\sqrt{1-c'}-2\lambda$ is positive on
+$[0,M]$ for sufficiently small $\rho$, so we may substitute $M$.
+Then $\sqrt{1-M}=1/2-\rho$ and the term with $\lambda$ is
+nonpositive. Subtracting the bound from $9/2$ gives a sum of
+deficits at least $3/4-2\rho-o(\rho)$.
+
+In both cases we have used at most four triangles. Subtracting their
+reference deficits costs at most $4\rho^2$, contradicting the
+assumed bound on $E_4$. This proves \eqref{first} with a single
+nonnegative error function $\epsilon(\rho)\to0$.
+
+\paragraph{Extra monochromatic edges.}
+By \eqref{rigid}, there is $\eta>0$ such that $D_4\ge1+\eta$
+when $\rho$ is sufficiently small and $m_{\mathcal A}\ge2$.
+Otherwise a sequence with $\rho\to0$ and $D_4\to1$ would contradict
+\eqref{rigid}. Since $K\to3/4$, we obtain $E_4\ge3/4+\gamma$ for
+some $\gamma>0$. For $2\le m_{\mathcal A}\le36$, choose
+$c_0\le\gamma/35$. For $m_{\mathcal A}>36$ use
+$\sum_{T\in\mathcal A}e_T\ge m_{\mathcal A}/24$ and $c_0\le1/48$.
+Indeed, $m_{\mathcal A}/24\ge3/4+(m_{\mathcal A}-1)/48$ in that
+range. For $m_{\mathcal A}=1$ use \eqref{first}. The same choice
+of $c_0$ satisfies the triangle bound.
+\end{proof}
+
+\section{Summing the local estimates}
+\begin{proof}[Proof of Theorem~\ref{pack}]
+Fix optimal packing weights. Apply Lemma~\ref{cost} to each
+obstruction. On each triangle use $e_T\ge c_0m_T$ on the residual
+weight $1-\sum_{\mathcal A\ni T}\lambda_{\mathcal A}$.
+Each monochromatic edge is then counted with total weight one.
+Their number is at least $\mu$. Adding $t\rho^2$ gives
+\[
+ B\ge 3\nu/4+c_0(\mu-\nu)+t\rho^2-(2+\epsilon(\rho))\nu\rho.
+\]
+Choose $\rho_0>0$ so that the lemma holds on $[0,\rho_0]$ with
+$\epsilon\le1$. For $\rho\ge\rho_0$ we have
+$B\ge t\rho_0^2\ge t\rho_0^2/2+\mu\rho_0^2/6$, since $\mu\le3t$.
+This suffices for $c=\min(c_0,\rho_0^2/6)$ and small $\nu/t$.
+For $3\nu/t\le\rho\le\rho_0$ the two terms involving $\rho$ have
+nonnegative sum. In the remaining range replace $\epsilon(\rho)$
+by its supremum on $[0,3\nu/t]$, with $\epsilon(0)=0$.
+Completing the square gives the correction
+$-(1+o(1))\nu^2/t$.
+
+If $\mu=\nu$, a colouring attaining $\mu$ has exactly $\nu$
+triangles with repetitions and each has one monochromatic edge.
+Indeed, their number is at least $\nu$ by fractional packing and
+at most $\mu$ by counting monochromatic edges. Mapping colours to
+three equilateral points of side $3/4$ gives $B=3\nu/4$. For the
+common-pair case, write $A,C$ for the repeated triangles' two
+colours and put
+\[
+ v=1/2-h,\qquad d_{AC}=1-v^2,\qquad
+ d_{AB}=d_{BC}=(1+v)/2,\qquad h=\nu/(t+\nu).
+\]
+Here $0\le h\le1/2$. These distances satisfy the triangle inequality,
+since $1-v^2\le1+v$. The Ptolemy inequality follows because there
+are at most three distinct points. With a repeated point, its left
+side either vanishes or occurs as one term on the right. The matrix
+$(1-2d_{ij})$ on the three colours equals
+$qq^\top+(1-v^2)pp^\top$ for $q=(-v,1,-v)^\top$ and
+$p=(1,0,-1)^\top$, so the mass inequality holds after aggregating
+weights at each colour. At $h=0$ the same argument gives the
+equilateral witness. The deficit is
+$B=3\nu/4-2\nu h+(t+\nu)h^2$, since a triangle with distinct
+colours has deficit $h^2$ and a repeated triangle has perimeter
+$2(1-v^2)$. Substituting $h$ proves the upper bound.
+\end{proof}
+
+\begin{cor}[Stability]
+For $\nu=o(t)$, the relation $\gap(G)/\nu\to3/4$ holds if and
+only if $\mu/\nu\to1$. Moreover, if an admissible sequence satisfies
+$B=3\nu/4-\nu^2/t+o(\nu^2/t)$, then
+\[
+ t\rho/\nu\to1,\qquad \mu-\nu=o(\nu^2/t).
+\]
+\end{cor}
+\begin{proof}
+For any colouring the equilateral witness gives a loss of $3/4$
+for each monochromatic edge, so $\gap(G)\le3\mu/4$. Together
+with Theorem~\ref{pack} this proves the equivalence.
+The assumed expansion of $B$ excludes both ranges $\rho\ge3\nu/t$
+in the proof of that theorem, since they give $B\ge3\nu/4$.
+In the remaining range $\epsilon(\rho)\nu\rho=o(\nu^2/t)$, so
+\[
+ B\ge 3\nu/4-\nu^2/t+t(\rho-\nu/t)^2
+       +c(\mu-\nu)-o(\nu^2/t).
+\]
+Both nonnegative terms are therefore $o(\nu^2/t)$.
+\end{proof}
+
+\begin{cor}\label{sharp}
+Let $b(t,m)$ be the minimum gap among connected graphs with a
+decomposition into $t$ triangles and packing number at least $m$.
+For integers $1\le m=o(t)$,
+\[
+ b(t,m)=3m/4-(1+o(1))m^2/t.
+\]
+\end{cor}
+\begin{proof}
+For the lower bound apply the proof of Theorem~\ref{pack} with
+the packing weights rescaled to sum to $m$. That proof uses only
+the triangle capacities and $\mu\ge m$, so the bound is uniform
+even over graphs with packing number greater than $m$.
+For the upper bound when $t\ge4m$, take $m$ copies of the example
+of \cite[Section 4]{u}. Each copy has triangles $012,034,135,236$
+and contains the four-clique on $0,1,2,3$. Identify all vertices
+labelled $0$, and attach $t-4m$ triangles at that vertex, with two
+new vertices in each. The copies are triangle-disjoint, and each
+contains an obstruction, so $\nu\ge m$. In each copy colour
+$\{0,1,6\}$ with $A$, $\{3\}$ with $B$, and $\{2,4,5\}$ with $C$.
+Extend the colouring to the added triangles with three distinct
+colours on each. Only $012$ has a repeated colour in each copy,
+and its colour pair is $A,C$. Thus $\mu\le m$ and $\mu=\nu=m$.
+Theorem~\ref{pack} gives the required upper bound.
+\end{proof}
+
+\paragraph{Connected cubic graphs with growing resistance.}
+Take two cycles of even length $n\ge4$ with corresponding vertices
+joined by rungs. Delete $m/2<n$ rungs for even $m\ge2$. To each of
+the $m$ exposed endpoints attach a new copy of $K_4$ with one edge
+subdivided, joining the endpoint to the subdivision vertex by a
+bridge. The result is a simple connected cubic graph $X$ on
+$t=2n+5m$ vertices, whose vertex stars give a triangle decomposition
+of the line graph $L(X)$. The five stars of each attached copy
+cannot be properly three-coloured. If they could, each colour
+would occur five times in the stars. Internal edges count twice,
+so each colour would have to occur on the single bridge. Choosing
+a minimal obstruction in each copy gives $\nu\ge m$.
+
+Colour the remaining rungs and the bridges with $C$, and each cycle
+alternately with $A,B$. In each copy use a proper edge-colouring of
+$K_4$ with $A$ on the edge that was subdivided, and give both halves
+of that edge colour $A$. Only the subdivision star repeats a
+colour, with the pair $A,C$. Thus $\mu=\nu=m$. Because the
+triangle family in each copy is noncolourable and vertex-disjoint
+in $X$ from the other such families, any three-edge-colouring
+has at least $m$ bad stars. The displayed colouring has exactly
+$m$. Thus the resistance, equivalently the minimum number of
+edge deletions needed for a proper three-edge-colouring
+\cite[Section 1]{b}, is $m$. For $m=o(n)$ the two bounds give
+$\gap(L(X))=3m/4-(1+o(1))m^2/t$.
+
+\section{Finite bounds}
+For every $\nu$, we have $\gap(G)>2\nu/5$. To see this, apply
+\cite[Theorem 1]{v} to the union of the triangles of each
+obstruction. The admissible pseudometric restricts to
+that subgraph. Summing with the packing weights and using
+$\dd_T\ge0$ gives $B>2\nu/5$ at a minimiser.
+
+For $t\ge11\nu$, we have the stronger bound $\gap(G)>11\nu/20$.
+Choose a triple $T,U,V$ within each obstruction using the colouring
+of \cite[Section 2]{v}, with the same global reference triangle $R$
+for all obstructions. The repeated shared colour in $T$ supplies
+one vertex in each of $U,V$. The potential bounds of
+\cite[Section 6]{v} require only $s\le\dd_Q$ for each triangle
+$Q$ under test, which the global choice ensures. They give
+\[
+ \dd_T+\dd_U+\dd_V+8s>11/20,\qquad
+ e_T+e_U+e_V>11/20-11s.
+\]
+Summing with the packing weights and adding $ts$ gives
+$B>11\nu/20+(t-11\nu)s$. In the same way, the potential of
+\cite[Section 4]{v} gives $B>2\nu/5+(t-7\nu)s$.
+For $7\nu\le t\le11\nu$, weight the $2\nu/5$ bound by
+$(11\nu-t)/(4\nu)$ and the $11\nu/20$ bound by $(t-7\nu)/(4\nu)$.
+Their sum cancels $s$ and gives
+\[
+ \gap(G)>2\nu/5+\frac{3(t-7\nu)}{80}.
+\]
+The strict bounds on the gap follow by evaluating at a minimiser.
+
+\paragraph{Scope and disclosure.}
+The proof gives existence of the constant $c$. The asymptotic
+argument uses the certified local tests of Part I and the written
+first-order estimates of Part II. The finite bounds use the
+certificates of the uniform companion, including its reliance on
+\cite[Section 5]{u} for small obstructions. An OpenAI model
+developed the proofs and wrote the preprint. The work awaits review.
+
+\begingroup\small\raggedright
+\begin{thebibliography}{9}
+\bibitem{g} M. Grenfell. \emph{The limiting Ptolemaic gap for triangle decompositions}.
+\href{https://hexagonmath.org/2612.03155v1}{Hexagon 2612.03155v1}, 2026.
+\bibitem{u} P. Lepiarz. \emph{A uniform Ptolemaic gap of $3/10$
+for graphs with a triangle decomposition}.
+\href{https://hexagonmath.org/2612.01641v2}{Hexagon 2612.01641v2}, 2026.
+\bibitem{b} P. Lepiarz. \emph{The sharp limiting Ptolemaic gap for cubic line graphs, Part I}.
+Companion preprint, \texttt{cubic/CubicThreshold.tex}, 2026.
+\bibitem{c} P. Lepiarz. \emph{The sharp limiting Ptolemaic gap for cubic line graphs, Part II}.
+Companion preprint, \texttt{cubic/first-order.tex}, 2026.
+\bibitem{v} P. Lepiarz. \emph{A uniform Ptolemaic gap for graphs with a triangle decomposition}.
+Companion preprint, \texttt{uniform/uniform.tex}, 2026.
+\end{thebibliography}
+\endgroup
+\end{document}
