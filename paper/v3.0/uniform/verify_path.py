@@ -4,6 +4,7 @@ Recover the matrix of -2F from evaluations at the basis vectors and their
 pairwise sums. The first coordinate is the homogenising variable.
 """
 
+from fractions import Fraction as F
 from itertools import combinations
 import json
 from pathlib import Path
@@ -54,7 +55,31 @@ def evaluate(vector, rows, masses):
                            else linear[row[0]] * linear[row[1]]) for row in rows)
 
 
+def check_constants():
+    """Scalar bounds in Theorem 6. Decimal strings stand for exact rationals."""
+    eps, goal = F("0.004"), F(11, 20)
+    floor = F(1, 16) - 2*eps**2
+    assert goal/7 < F("0.079")
+    assert F(3, 4) - goal/21 > F("0.723")
+    assert F(3, 4) - goal/9 > F("0.688")
+    assert F("0.723") * F("0.688") > 2*F("0.49")**2 + 2*eps**2
+    assert goal**2 < 12 * (9*F("0.018"))**2
+    assert F("0.49") - 3*eps > F("0.45") and F("0.518") + 3*eps < F("0.54")
+    assert floor * F(36, 17) > F("0.1322")
+    assert 3*F("0.1322") + F("0.154") > goal
+    scale, lam = F("7.59"), F("1.53")
+    assert scale*(F(1, 4) + 2*lam/9) <= F("4.5")
+    assert scale*(F(1, 4) + 2/(9*lam)) <= 3
+    assert scale*floor + F("0.077") > goal
+    det = F(6, 11) * F(1, 11) - F(2, 9)**2
+    assert det/F(7, 11) > F("0.0003")
+    assert F("0.0003") * F("0.1322") > 2*eps**2
+
+
 def main():
+    if not __debug__:
+        raise RuntimeError("Run without -O.")
+    check_constants()
     rows, masses = json.loads(Path(__file__).with_name("path.json").read_text())
     for mass in masses:
         if len(mass) != 7 or any(type(v) is not int or v < 0 for v in mass):
