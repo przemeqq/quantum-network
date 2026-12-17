@@ -13,9 +13,9 @@
 \definecolor{navy}{HTML}{15334B}
 \definecolor{teal}{HTML}{006C70}
 \hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
- pdfauthor={Przemysław Lepiarz},pdftitle={Pierwsza poprawka do granicy 3/2 dla grafów liniowych grafów kubicznych}}
+ pdfauthor={Przemysław Lepiarz},pdftitle={Pierwsza poprawka do granicy 3/2 dla grafów krawędziowych grafów sześciennych}}
 \pagestyle{fancy}\fancyhf{}
-\fancyhead[L]{\small\color{navy}Deficyt Ptolemeusza w grafach liniowych grafów kubicznych}
+\fancyhead[L]{\small\color{navy}Deficyt Ptolemeusza w grafach liniowych grafów sześciennych}
 \fancyhead[R]{\small\color{teal}Wersja do recenzji}
 \fancyfoot[C]{\thepage}
 \newtheorem{thm}{Twierdzenie}
@@ -36,7 +36,7 @@
 \thispagestyle{plain}
 \begin{center}
 {\LARGE\bfseries\color{navy}Pierwsza poprawka do granicy $3/2$\\[4pt]
-dla grafów liniowych grafów kubicznych\par}
+dla grafów krawędziowych grafów sześciennych\par}
 \vspace{7pt}
 {\large Przemysław Lepiarz\par}
 \vspace{4pt}
@@ -44,7 +44,7 @@ dla grafów liniowych grafów kubicznych\par}
 17 grudnia 2026 \enspace$\cdot$\enspace wersja do recenzji}
 \end{center}
 \begin{abstract}
-Dla wszystkich prostych grafów kubicznych o oporze dwa wyznaczamy
+Dla wszystkich prostych grafów sześciennych o oporze dwa wyznaczamy
 jednostajnie pierwszy wyraz poprawki do granicy deficytu Ptolemeusza.
 Wynosi on $-4/t$, gdzie $t$ oznacza liczbę wierzchołków.
 Rozstrzygamy przypadki równości w oszacowaniu na dziewięciu gwiazdach
@@ -56,8 +56,8 @@ uzyskujemy dolne oszacowanie $5r/12-O(r^2/t)$.
 \end{abstract}
 
 \section{Wynik}
-Niech $X$ będzie skończonym prostym grafem kubicznym na $t$ wierzchołkach.
-Punktami grafu liniowego $\LX$ są krawędzie $X$. Trzy krawędzie przy
+Niech $X$ będzie skończonym prostym grafem sześciennym na $t$ wierzchołkach.
+Punktami grafu krawędziowego $\LX$ są krawędzie $X$. Trzy krawędzie przy
 wierzchołku $v$ tworzą gwiazdę, czyli trójkąt w $\LX$. Każda krawędź
 $\LX$ należy do jednej takiej gwiazdy. Opór $r$ to najmniejsza liczba
 złych gwiazd w kolorowaniu krawędzi $X$ trzema kolorami. Gwiazda jest
@@ -100,7 +100,8 @@ Petersena ani bezwarunkowej wartości wykładnika tensorowego.
 \section{Wybór kolorów w granicy}
 Rozważmy dowolny ciąg z $r=2$, $t\to\infty$ i $B<3/2$.
 Niech $\rho^2=\min_v\dd_v$. Wybieramy gwiazdę o tym deficycie
-jako trójkę odniesienia. Z \cite[lemat~2]{grenfell} dostajemy dla każdej
+jako trójkę odniesienia. Z konstrukcji z dodatku~\ref{coordproof}
+według \cite[lemat~2]{grenfell} dostajemy dla każdej
 krawędzi $e$ wektor $u(e)\in[0,1]^3$ o sumie współrzędnych dwa oraz
 \begin{equation}\label{coords}
  \frac34\le K\le\frac34+\frac{2\rho}{1-2\rho},\qquad
@@ -151,7 +152,7 @@ zwiększamy $k$, zachowując warunek $o(1)$. Jest to sprzeczne z maksymalności�
 \end{proof}
 
 Wykluczamy $k=6$ i $k=5$. Dla sześciu złych gwiazd istnieje krawędź
-do dobrej, gdyż każdy prosty komponent kubiczny rzędu co najwyżej
+do dobrej, gdyż każdy prosty komponent sześcienny rzędu co najwyżej
 sześć jest poprawnie kolorowalny. Przy tej krawędzi zła gwiazda ma
 $Y>1$ z lematu~\ref{strict}, co przekracza budżet.
 Dla pięciu złych gwiazd na zewnątrz prowadzi nieparzysta liczba
@@ -531,7 +532,8 @@ Ptolemeusz dla $e,f,r_i,r_j$ daje \eqref{coords} z $K=L^2$.
 
 Przy ustalonym $S$ największe $A$ odpowiada najmniejszemu $abc$
 w zwartym obszarze wyznaczonym przez \eqref{prod}, sumę i sześcian
-jednostkowy. Żaden bok nie jest zerem. Dla $a=1$ różnica stron
+jednostkowy. Żaden bok nie jest zerem, bo przy $a=0$
+nierówność \eqref{prod} wymusza $-(b-c)^2\ge0$, czyli $b=c=S/2>1$. Dla $a=1$ różnica stron
 \eqref{prod} to $-(b+c-1)^2<0$. Minimum ma więc wszystkie boki
 we wnętrzu. Jeśli są różne, to wielomian
 $z^3-Sz^2+Pz-abc$ ma trzy pojedyncze pierwiastki wewnątrz $(0,1)$.

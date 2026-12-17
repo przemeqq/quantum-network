@@ -26,23 +26,24 @@ Obwody zachowanych trójek pozostają takie same. Deficyt każdej trójki
 względem `9/4` jest nieujemny, co wynika z nierówności masy dla trzech
 jednakowych wag. Deficyt układu wyjściowego jest więc co najmniej tak
 duży jak deficyt uzyskanego reprezentanta. Dla układu o co najwyżej
-dziesięciu trójkach wystarczy zatem wykazać żądane dolne ograniczenie
+jedenastu trójkach wystarczy zatem wykazać żądane dolne ograniczenie
 dla reprezentantów w tabeli. Tutaj obliczamy klasy kombinatoryczne.
 Oszacowanie liczbowe pozostaje do wykazania dla reprezentantów, dla
 których brak odrębnego świadectwa.
 
 ## Klasy izomorfizmu
 
-| Liczba trójek | Kandydaci po ograniczeniu etykiet | Klasy minimalne |
+| Liczba trójek | Kandydaci po ograniczeniu etykiet i odcięciach | Klasy minimalne |
 | ---: | ---: | ---: |
 | 3 | 1 | 0 |
 | 4 | 4 | 1 |
 | 5 | 25 | 1 |
 | 6 | 259 | 5 |
-| 7 | 3 637 | 10 |
-| 8 | 64 560 | 44 |
-| 9 | 1 424 490 | 175 |
-| 10 | 38 085 460 | 1 073 |
+| 7 | 2 161 | 10 |
+| 8 | 34 157 | 44 |
+| 9 | 653 719 | 175 |
+| 10 | 15 178 491 | 1 073 |
+| 11 | 412 887 873 | 6 588 |
 
 Każdy plik `smallN.json` zawiera tablicę reprezentantów dla `N` trójek.
 Reprezentant jest listą trójek. Etykiety punktów to kolejne liczby od
@@ -96,6 +97,17 @@ w układzie minimalnym. Gdyby graf był niekolorowalny, po usunięciu
 tego wierzchołka nadal byłby niekolorowalny. Każde rozszczepienie
 tego punktu pozostawiłoby ten niekolorowalny podgraf.
 
+Dla układów o więcej niż sześciu trójkach program odcina gałąź,
+gdy cztery bloki tworzą klikę w grafie przecięć. Sześć krawędzi tej
+kliki pochodzi z co najwyżej sześciu trójek. Dowolne rozszerzenie
+gałęzi zachowuje tę klikę, więc można usunąć trójkę spoza ich zbioru
+i nadal otrzymać układ niekolorowalny.
+
+Program rozpatruje równolegle niezależne konfiguracje rozmiarów
+bloków trójki zero. Każda konfiguracja ma inną sygnaturę. Dwa układy
+izomorficzne mają tę samą najmniejszą sygnaturę trójki, więc zawsze
+trafiają do tej samej konfiguracji.
+
 Program sprawdza kolorowalność dokładnie i rozpatruje każde
 rozszczepienie jednego wystąpienia punktu wspólnego. W grafie
 przecięć usuwa wtedy krawędzie od tego punktu do innych punktów
@@ -116,7 +128,7 @@ Skopiuj `Program.cs` i `qnsmall.csproj` do osobnego katalogu,
 a następnie uruchom w nim enumerator. Program wymaga .NET 8.
 
 ```powershell
-dotnet run -c Release -- 3 4 5 6 7 8 9 10
+dotnet run -c Release -- 3 4 5 6 7 8 9 10 11
 ```
 
 Skrypt poniżej niezależnie sprawdza kolorowalność na wejściowych
@@ -126,5 +138,5 @@ Uruchom go w tym katalogu lub skopiuj razem z własnymi
 wynikami do jednego katalogu. Wystarczy standardowy Python.
 
 ```powershell
-python verify_small.py 4 5 6 7 8 9 10
+python verify_small.py 4 5 6 7 8 9 10 11
 ```

@@ -1,0 +1,398 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{iftex}
+\ifPDFTeX
+\usepackage[T1]{fontenc}
+\else
+\usepackage{fontspec}
+\setmainfont{lmroman10-regular.otf}[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf,BoldItalicFont=lmroman10-bolditalic.otf]
+\fi
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\usepackage[expansion=false]{microtype}
+\usepackage{hyperref}
+\definecolor{navy}{HTML}{15334B}
+\definecolor{teal}{HTML}{006C70}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+ pdfauthor={Przemysław Lepiarz},pdftitle={Ułamkowe pakowanie przeszkód i deficyt Ptolemeusza}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Ułamkowe pakowanie przeszkód}
+\fancyhead[R]{\small\color{teal}Wersja do recenzji}
+\fancyfoot[C]{\thepage}
+\newtheorem{thm}{Twierdzenie}
+\newtheorem{lem}[thm]{Lemat}
+\newtheorem{cor}[thm]{Wniosek}
+\renewcommand{\proofname}{Dowód}
+\renewcommand{\abstractname}{Streszczenie}
+\renewcommand{\refname}{Literatura}
+\newcommand{\per}{\operatorname{per}}
+\newcommand{\LX}{L(X)}
+\newcommand{\dd}{\delta}
+\newcommand{\gap}{\Delta}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\clubpenalty=10000 \widowpenalty=10000
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{navy}Ułamkowe pakowanie przeszkód\\[4pt]
+i deficyt Ptolemeusza\par}
+\vspace{7pt}
+{\large Przemysław Lepiarz\par}
+\vspace{4pt}
+{\small\color{teal}17 grudnia 2026 \enspace$\cdot$\enspace wersja do recenzji}
+\end{center}
+\begin{abstract}
+Ile kosztuje jednoczesna obecność wielu przeszkód w kolorowaniu?
+Niech $\nu$ oznacza maksymalną sumę ich wag, gdy na każdy trójkąt
+przypada łącznie najwyżej jedna jednostka wagi. Przy $\nu=o(t)$
+dowodzimy, że deficyt wynosi co najmniej
+$3\nu/4-(1+o(1))\nu^2/t$. Stała przy poprawce jest ostra
+nawet dla grafów spójnych i rosnącego $\nu$. Dodatkowy składnik
+mierzy różnicę między liczbą krawędzi do usunięcia a wagą pakowania.
+Dla ustalonej całkowitej wagi charakteryzuje to ciągi o najmniejszym
+deficycie granicznym.
+\end{abstract}
+
+\section{Wielkości i wynik}
+Niech $\mathcal T$ będzie podziałem krawędzi skończonego grafu
+prostego $G$ na $t$ trójkątów. Przyjmujemy $\chi(G)>3$.
+Pseudometryka $d$ jest dopuszczalna, jeśli
+\[
+ d_{ij}d_{k\ell}\le d_{ik}d_{j\ell}+d_{i\ell}d_{jk},\qquad
+ 4\sum_{i<j} w_i w_j d_{ij}\le\left(\sum_i w_i\right)^2
+ \quad(w_i\ge0).
+\]
+Piszemy $\dd_T=9/4-\per_d(T)\ge0$, $B=\sum_T\dd_T$ i
+$\gap(G)=\min_d B$. Minimum istnieje dzięki zwartości.
+\emph{Przeszkodą} nazywamy podrodzinę $\mathcal A\subseteq\mathcal T$
+minimalną względem zawierania, której suma nie daje się poprawnie
+pokolorować trzema kolorami. Definiujemy
+\[
+ \nu=\max\left\{\sum_{\mathcal A}\lambda_{\mathcal A}:
+ \lambda_{\mathcal A}\ge0,\quad
+ \sum_{\mathcal A\ni T}\lambda_{\mathcal A}\le1
+ \quad(T\in\mathcal T)\right\}.
+\]
+To skończony program liniowy. Przeszkody mogą mieć wspólne trójkąty
+i wspólne wierzchołki. Niech $\mu$ będzie najmniejszą liczbą
+jednobarwnych krawędzi w kolorowaniu wierzchołków trzema kolorami,
+czyli najmniejszą liczbą krawędzi, których usunięcie umożliwia takie
+poprawne kolorowanie. Każda przeszkoda ma co najmniej jeden trójkąt
+z powtórzonym kolorem. Sumowanie z wagami daje $1\le\nu\le\mu$.
+
+\begin{thm}\label{pack}
+Istnieje stała bezwzględna $c>0$ taka, że gdy $\nu/t\to0$, to
+\[
+ \boxed{\displaystyle
+ \gap(G)\ge\frac{3\nu}{4}+c(\mu-\nu)
+             -(1+o(1))\frac{\nu^2}{t}.}
+\]
+Jeżeli $\mu=\nu$, to $\gap(G)\le3\nu/4$. Jeśli ponadto w pewnym
+kolorowaniu realizującym $\mu$ wszystkie trójkąty z powtórzeniem
+używają tej samej pary kolorów, to
+\[
+ \gap(G)\le\frac{3\nu}{4}-\frac{\nu^2}{t+\nu}.
+\]
+\end{thm}
+
+Dla ustalonego całkowitego $\nu=m$ i $t\to\infty$ mamy więc
+$\gap(G)\to3m/4$ wtedy i tylko wtedy, gdy od pewnego miejsca
+$\mu=m$. Rzeczywiście, każda większa wartość $\mu$ daje co najmniej
+jedną dodatkową jednostkę w $\mu-m$.
+Pod warunkiem o wspólnej parze obie granice wyznaczają także
+pierwszą poprawkę, nawet gdy $\nu$ rośnie. Dla $\nu=1$ punktem
+wyjścia jest argument Grenfella \cite{g}. Nowym krokiem jest lokalne
+oszacowanie nadwyżki dla dowolnej przeszkody względem jednej,
+wspólnej trójki odniesienia. Błąd jest jednostajny względem
+rozmiarów i liczby przeszkód.
+
+\section{Oszacowanie lokalne}
+Wybierzmy z całego podziału trójkąt odniesienia $R$ o minimalnym
+deficycie $s=\rho^2$. Dla każdego $T$ połóżmy $e_T=\dd_T-s\ge0$.
+Przy $\rho<1/2$ stosujemy współrzędne z \cite[dodatek A]{c}:
+$u(v)\in[0,1]^3$, $\sum_i u_i(v)=2$, $3/4\le K\le3/4+2\rho/(1-2\rho)$
+oraz $d(v,w)/K\le u_i(v)u_j(w)+u_j(v)u_i(w)$ dla $i\ne j$.
+Uśrednienie trzech ograniczeń daje
+$d(v,w)/K\le1-(1-u(v))\cdot(1-u(w))/3\le1$, gdzie $1$ oznacza
+wektor jedynek. Kolor to indeks minimum $h_v=\min_i u_i(v)$, wybrany raz przy remisie.
+Niech $m_T$ liczy jednobarwne krawędzie $T$ w tym kolorowaniu i
+$m_{\mathcal A}=\sum_{T\in\mathcal A}m_T$.
+
+\begin{lem}\label{cost}
+Dla wszystkich dostatecznie małych $\rho$ istnieją wspólne stała
+$c_0>0$ i funkcja $\epsilon(\rho)\ge0$, $\epsilon(\rho)\to0$ przy
+$\rho\downarrow0$, takie że dla każdej przeszkody
+\[
+ \sum_{T\in\mathcal A} e_T
+ \ge 3/4-(2+\epsilon(\rho))\rho+c_0(m_{\mathcal A}-1).
+\]
+Ponadto $e_T\ge c_0 m_T$ dla każdego trójkąta podziału.
+\end{lem}
+\begin{proof}
+Niech $D_T=3-\per_d(T)/K$. Mamy
+$e_T=K D_T-3(K-3/4)-s$. Dla $a,b$ będących wysokościami
+dwóch punktów trójkąta obowiązują
+\[
+ D_T\ge g(a,b)=a(1-3b/4),\qquad
+ D_T\ge f(a,b)=1-a-b+3ab/2
+ \quad\text{przy zgodnych kolorach}.
+\]
+Wynikają one z testów \cite[lemat 2]{b}, w których wysokości
+przeskalowano przez $3/2$. Dowód obu testów jest zawarty
+w weryfikacji 72 wierszy pliku \texttt{local.json} pracy \cite{b}
+na 27 narożnikach każdy. Mamy $h\le2/3$, a więc $D_T\ge h/2$.
+Przy powtórzeniu $D_T\ge1/3$, zatem
+dla dostatecznie małych $\rho$ mamy $e_T\ge1/8$ i zawsze
+$e_T\ge m_T/24$.
+
+Niech $D_4$ będzie największą sumą $D_T$ z co najwyżej czterech
+trójkątów $\mathcal A$. Pokażemy dwie własności
+\begin{align}
+ D_4&\ge1, \label{four}\\
+ D_4\longrightarrow1,\ \rho\longrightarrow0
+ &\quad\Longrightarrow\quad m_{\mathcal A}=1
+ \ \text{od pewnego miejsca}. \label{rigid}
+\end{align}
+Przedstawiamy szczegóły lokalizacji z \cite[propozycje 4 i 8]{g},
+ponieważ $R$ może leżeć poza $\mathcal A$.
+Wspólność punktu odnosi się teraz wyłącznie do $\mathcal A$.
+Każdy trójkąt ma co najmniej dwa wspólne punkty przez minimalność.
+Pewien $T=(x,y,p)$ ma wspólne $x,y$ tego samego koloru $I$,
+inaczej można by niezależnie dopełnić pozycje prywatne.
+Weźmy inne trójkąty $U,V$ przez $x,y$. Są różne.
+Piszmy $a=h_x\ge b=h_y$.
+
+Jeśli $U,V$ spotykają się w punkcie wysokości $z$, dolne
+oszacowanie na $D_U+D_V$ to $(a+b)(1-3z/4)$ dla $z\le b$
+i $a+z(1-3(a+b)/4)$ dla $z\ge b$, przez zastosowanie $g$
+w odpowiedniej kolejności. Dodanie $f(a,b)$ daje co najmniej
+$1+3b(a-b)/4$. Jeżeli $U,V$ są rozłączne, wybieramy w każdym
+jeszcze jeden wspólny punkt. Ten o większej wysokości $z$
+występuje w czwartym trójkącie $Z$. Wtedy
+\[
+ D_T+D_U+D_V+D_Z\ge f(a,b)+(a+b)(1-3z/4)+z/2.
+\]
+Prawa strona po odjęciu jedności jest afiniczna w $z$ i na końcach
+$0,2/3$ wynosi $3ab/2$ oraz
+$[(1-3a/2)(1-3b/2)+(3a/2)(3b/2)]/3$. To dowodzi \eqref{four}.
+
+Załóżmy teraz $D_4\to1$ i $\rho\to0$. Przechodzimy do podciągu
+z ustalonymi kolorami i incydencjami na użytych pozycjach oraz
+granicami współrzędnych i odległości. W przypadku rozłącznym
+drugi koniec przedziału wymagałby $(a,b)=(2/3,0)$, gdy
+$g(a,0)>f(a,0)$ na $T$. W dopuszczalnej granicy prawy koniec nadwyżki jest więc
+dodatni. Lewy musi być zerem i $z=0$, a z $ab=0$ wynika $b=0$.
+W przypadku przecięcia albo $b=z=0$, albo $a=b=z>0$.
+W tym ostatnim przypadku wszystkie inne trójkąty mają jednostajnie
+$D\to0$, bo można dołożyć dowolny czwarty. Trzy punkty przecięć
+nie występują więc poza $T,U,V$, gdyż $D\ge h/2$.
+Jeden z trzech pozostałych punktów musi być wspólny z zewnętrzem,
+inaczej można pokolorować tę trójkę trójkątów niezależnie.
+Ma on graniczną wysokość zero. W jego trójkącie dla rozkładów
+$P,Q$ równych $1-u$ pozostałych dwóch punktów i kolorów $i,j$
+innych niż kolor punktu czystego dostajemy
+$D\ge1-P_iQ_j-P_jQ_i$, jak w \cite[sekcja 3]{c}.
+Na $U,V$ daje to $D\ge a>g(a,a)$, a na $T$
+daje $D\ge1-2a+2a^2>f(a,a)$. To wyklucza drugi przypadek.
+
+W obu sytuacjach graniczne wartości to $D_T=1-a$, $D_U=a$,
+zaś poza nimi $D\to0$ jednostajnie, bo do pary można dołączyć
+dowolny trzeci trójkąt. Poza parą wszystkie trójkąty mają więc
+trzy różne kolory. W jednostkach $K$ boki $xy,xp,yp$ mają
+długości $a,1,1$. Mamy $u_I(p)=1$, zatem $p$ nie ma koloru $I$.
+Przy $a=0$ trójkąt $U$ ma trzy różne kolory.
+Przy $a>0$ mamy $a\le1/2$ i po nazwaniu koloru $p$ literą $H$
+oraz trzeciego koloru literą $J$ dostajemy w kolejności $I,J,H$
+\[
+ u(x)=(a,1-a,1),\qquad u(p)=(1,1,0).
+\]
+Wynika to z długości $xp$ przez średnią ważoną z \cite[sekcja 4]{c}.
+Punkt $x$ nie występuje poza $T,U$. Pozostałe wspólne punkty
+w $U$ są czyste i mają różne kolory, bo w przeciwnym razie
+$D_U\ge1$. Jeden z nich, powiedzmy $z'$, ma kolor $J$.
+Inaczej zmiana koloru $x$ na $J$ i dopełnienie prywatnych pozycji
+dałyby poprawne kolorowanie. W $U=(x,z',q)$ mamy teraz w jednostkach
+$K$ długość $xz'$ co najwyżej $1-a$. Równość obwodu wymusza
+$xz'=1-a$ w tych jednostkach i oba pozostałe boki równe jeden.
+Stąd $u(q)=(1,1,0)$. Jedyną jednobarwną krawędzią jest $xy$,
+co dowodzi \eqref{rigid} przez kryterium podciągowe.
+
+Niech $E_4$ oznacza największą sumę $e_T$ na najwyżej czterech
+trójkątach z $\mathcal A$. Twierdzimy, że jednostajnie
+\begin{equation}\label{first}
+ E_4\ge3/4-2\rho-o(\rho).
+\end{equation}
+Dla $\rho=0$ wystarcza \eqref{four}. W przeciwnym razie rozważmy
+ciąg z $\rho\downarrow0$, na którym $E_4<3/4-(2+\epsilon)\rho$
+dla pewnego ustalonego $\epsilon>0$. Z \eqref{four} i wzoru na
+$e_T$ wynika $D_4\to1$. Stosujemy poprzednią klasyfikację oraz
+rachunek dla jednego bloku z \cite[sekcja 5]{c}. Podajemy dokładnie,
+które trójkąty pokrywają przemieszczenia.
+
+Przy $a=0$ oba punkty $x,y$ zbliżają się do $I$.
+Bok $xy$ ma długość co najwyżej $d(x,I)+d(y,I)$,
+a pozostałe dwa co najwyżej $M+o(\rho)$, gdzie
+$M=3/4+\rho-\rho^2$. Przemieszczenia pokrywają osobno
+$U,V$, które zbliżają się do trzech różnych punktów odniesienia.
+Daje to sumę deficytów co najmniej $9/4-2M-o(\rho)$.
+Przy $a>0$ bierzemy $T,U$ oraz po jednym trójkącie spoza tej pary
+przez $y,z'$ w obrębie $\mathcal A$. Są one dostępne, bo oba
+punkty są wspólne i $T,U$ przecinają się wyłącznie w $x$.
+Jeżeli to ten sam trójkąt, liczymy go tylko raz. Oszacowanie
+przemieszczeń z \cite[wzór (6)]{c} pokrywa oba koszty, bo ich
+współczynniki dążą do $1-a$ i $a$, obu mniejszych od jedności.
+Z \cite[sekcja 5, przypadek $a>0$]{c} dostajemy dla pary obwodów
+pomniejszonej o deficyty tych zewnętrznych trójkątów co najwyżej
+$15/4+2\rho-3\rho^2+o(\rho)$. W obu przypadkach użyliśmy
+co najwyżej czterech trójkątów. Przejście od $\dd_T$ do $e_T$
+kosztuje najwyżej $4\rho^2$. Otrzymujemy sprzeczność, co daje
+\eqref{first} z jednym nieujemnym modułem błędu
+$\epsilon(\rho)\to0$ niezależnym od $\mathcal A$.
+
+Z \eqref{rigid} przez sprzeczność istnieje $\eta>0$ taka, że dla
+wszystkich dostatecznie małych $\rho$ przy $m_{\mathcal A}\ge2$
+mamy $D_4\ge1+\eta$. Stąd $E_4\ge3/4+\gamma$ z pewnym $\gamma>0$.
+Dla $2\le m_{\mathcal A}\le36$ wystarczy $c_0\le\gamma/35$.
+Dla $m_{\mathcal A}>36$ korzystamy z
+$\sum_{\mathcal A}e_T\ge m_{\mathcal A}/24$ i $c_0\le1/48$.
+Dla $m_{\mathcal A}=1$ stosujemy \eqref{first}.
+\end{proof}
+
+\section{Sumowanie bez wielokrotnego liczenia}
+\begin{proof}[Dowód twierdzenia~\ref{pack}]
+Ustalmy optymalne wagi. Do każdej przeszkody stosujemy
+lemat~\ref{cost}. Na każdym trójkącie część niewykorzystaną
+$1-\sum_{\mathcal A\ni T}\lambda_{\mathcal A}$ mnożymy przez
+$e_T\ge c_0 m_T$. Łącznie każda jednobarwna krawędź ma wagę jeden,
+a ich liczba jest co najmniej $\mu$. Po dodaniu $t\rho^2$ dostajemy
+\[
+ B\ge 3\nu/4+c_0(\mu-\nu)+t\rho^2-(2+\epsilon(\rho))\nu\rho.
+\]
+Wybierzmy $\rho_0>0$ tak, by lemat obowiązywał dla
+$0\le\rho\le\rho_0$ z $\epsilon\le1$. Przy $\rho\ge\rho_0$
+mamy $B\ge t\rho_0^2\ge t\rho_0^2/2+\mu\rho_0^2/6$, bo $\mu\le3t$.
+To wystarcza dla $c=\min(c_0,\rho_0^2/6)$ i $\nu/t$ małego.
+Dla $3\nu/t\le\rho\le\rho_0$ dwa ostatnie składniki mają
+nieujemną sumę. W pozostałym zakresie zastępujemy $\epsilon(\rho)$
+przez supremum na $[0,3\nu/t]$, przyjmując $\epsilon(0)=0$.
+Dopełnienie kwadratu daje żądaną poprawkę
+$-(1+o(1))\nu^2/t$.
+
+Gdy $\mu=\nu$, w optymalnym kolorowaniu każdy zły trójkąt ma
+dokładnie jedną jednobarwną krawędź. Istotnie, liczba złych
+trójkątów jest co najmniej $\nu$ i co najwyżej $\mu$.
+Mapując kolory na trzy punkty równoboczne o boku $3/4$, dostajemy
+$B=3\nu/4$. Jeśli każde powtórzenie używa tylko kolorów $A,C$,
+wybierzmy $v=1/2-h$ i odległości
+\[
+ d_{AC}=1-v^2,\qquad d_{AB}=d_{BC}=(1+v)/2,\qquad
+ h=\nu/(t+\nu).
+\]
+Są dopuszczalne dla $0\le h\le1/2$. Trójkąt spełnia nierówności
+trójkąta, w czwórce powtarza się punkt, a macierz $(1-2d_{ij})$
+jest sumą $qq^\top+(1-v^2)pp^\top$ dla $q=(-v,1,-v)^\top$
+i $p=(1,0,-1)^\top$. Dostajemy
+$B=3\nu/4-2\nu h+(t+\nu)h^2$, co kończy dowód.
+\end{proof}
+
+\begin{cor}[Stabilność]
+Dla $\nu=o(t)$ zachodzi $\gap(G)/\nu\to3/4$ wtedy i tylko wtedy,
+gdy $\mu/\nu\to1$. Ponadto, jeżeli
+$B=3\nu/4-\nu^2/t+o(\nu^2/t)$, to
+\[
+ t\rho/\nu\to1,\qquad \mu-\nu=o(\nu^2/t).
+\]
+\end{cor}
+\begin{proof}
+Dla dowolnego kolorowania świadek równoboczny daje stratę $3/4$
+za każdą jednobarwną krawędź, czyli $\gap(G)\le3\mu/4$.
+Wraz z twierdzeniem daje to równoważność.
+Przy założeniu o $B$ odpadają oba zakresy $\rho\ge3\nu/t$
+z poprzedniego dowodu, bo dawałyby $B\ge3\nu/4$.
+Na pozostałym zakresie $\epsilon(\rho)\nu\rho=o(\nu^2/t)$, więc
+\[
+ B\ge 3\nu/4-\nu^2/t+t(\rho-\nu/t)^2+c(\mu-\nu)-o(\nu^2/t).
+\]
+Oba nieujemne składniki są zatem rzędu $o(\nu^2/t)$.
+\end{proof}
+
+\begin{cor}\label{sharp}
+Niech $b(t,m)$ oznacza najmniejszy deficyt wśród spójnych grafów
+z podziałem na $t$ trójkątów i pakowaniem wagi co najmniej $m$.
+Dla całkowitych $1\le m=o(t)$ zachodzi
+\[
+ b(t,m)=3m/4-(1+o(1))m^2/t .
+\]
+\end{cor}
+\begin{proof}
+Dla dolnej granicy stosujemy dowód twierdzenia z wagami
+przeskalowanymi do sumy $m$. Wystarczy $\mu\ge m$.
+Dla górnej, gdy $t\ge4m$, bierzemy $m$ kopii przykładu
+z \cite[sekcja 4]{u}. Każda ma trójkąty $012,034,135,236$ i zawiera
+czteroklik na $0,1,2,3$. Utożsamiamy wierzchołki $0$ wszystkich
+kopii i dodajemy $t-4m$ trójkątów, każdy z dwoma nowymi punktami
+przy $0$. Kopie są rozłączne na poziomie trójkątów, więc $\nu\ge m$.
+Kolorujemy $\{0,1,6\}$ kolorem $A$, $\{3\}$ kolorem $B$,
+$\{2,4,5\}$ kolorem $C$ i uzupełniamy dodane trójkąty bez powtórzeń.
+Wtedy $\mu\le m$ i wspólną parą jest $A,C$.
+\end{proof}
+
+\paragraph{Spójne grafy sześcienne o rosnącym oporze.}
+Weźmy dwa cykle parzystej długości $n\ge4$ z odpowiadającymi sobie
+wierzchołkami połączonymi szczeblami. Usuńmy $m/2<n$ szczebli dla
+parzystego $m\ge2$. Do każdego z $m$ odsłoniętych końców dołączmy
+mostem nową kopię $K_4$ z jedną podzieloną krawędzią, łącząc most
+z punktem podziału. Graf $X$ jest prosty, spójny i sześcienny.
+Ma $t=2n+5m$ wierzchołków. Pięć gwiazd każdej kopii stanowi
+niekolorowalną podrodzinę w grafie krawędziowym. Każdy kolor musiałby
+bowiem wystąpić nieparzyście na jedynym moście. Biorąc w każdej
+kopii minimalną przeszkodę, uzyskujemy $\nu\ge m$.
+Kolorujemy szczeble i mosty kolorem $C$, cykle naprzemiennie
+kolorami $A,B$. W każdej kopii zachowujemy poprawne kolorowanie
+krawędzi $K_4$, z kolorem $A$ na obu połówkach podzielonej krawędzi.
+Stąd $\mu=\nu=m$ i opór $X$ wynosi $m$. Dla $m=o(n)$ otrzymujemy
+$\gap(\LX)=3m/4-(1+o(1))m^2/t$. Nie zakładamy, że każdy graf
+sześcienny oporu $m$ ma takie pakowanie.
+
+\section{Wersja skończona}
+Dla każdego $\nu$ mamy $\gap(G)>2\nu/5$, przez zastosowanie
+\cite[tw.~1]{v} osobno do przeszkód i zsumowanie z wagami.
+Dla $t\ge11\nu$ mamy mocniej $\gap(G)>11\nu/20$.
+Istotnie, w każdej przeszkodzie wybieramy trzy trójkąty $T,U,V$
+jak w dowodzie \cite[sekcja 6]{v}. Wykorzystujemy jeden globalny
+$R$, co jest dozwolone, gdyż wymagane jest tylko $s\le\dd_Q$
+dla każdego badanego $Q$. Dostajemy
+\[
+ e_T+e_U+e_V>11/20-11s.
+\]
+Po zsumowaniu z wagami mamy $B>11\nu/20+(t-11\nu)s$.
+Tak samo \cite[sekcja 4]{v} daje $B>2\nu/5+(t-7\nu)s$.
+Interpolacja dla $7\nu\le t\le11\nu$ daje
+$\gap(G)>2\nu/5+3(t-7\nu)/80$.
+
+\paragraph{Zakres dowodu.}
+Wynik jest geometryczny. Stała $c$ ma dowód istnienia bez wyznaczenia
+jej wartości. Część asymptotyczna korzysta z nierówności lokalnych
+i pisemnego rachunku pierwszego rzędu, bez klasyfikacji dziewięciu
+gwiazd. Część skończona korzysta z certyfikatów pracy ogólnej
+oraz, dla małych przeszkód, z \cite[sekcja 5]{u}.
+Model OpenAI opracował dowody i tekst. Praca czeka na recenzję.
+
+\begingroup\small\raggedright
+\begin{thebibliography}{9}
+\bibitem{g} M. Grenfell. \emph{The limiting Ptolemaic gap for triangle decompositions}.
+\href{https://hexagonmath.org/2612.03155v1}{Hexagon 2612.03155v1}, 2026.
+\bibitem{u} P. Lepiarz. \emph{A uniform Ptolemaic gap of $3/10$
+for graphs with a triangle decomposition}.
+\href{https://hexagonmath.org/2612.01641v2}{Hexagon 2612.01641v2}, 2026.
+\bibitem{b} P. Lepiarz. \emph{The sharp limiting Ptolemaic gap for cubic line graphs}.
+Wersja do recenzji, \texttt{paper/iteration-3/CubicThreshold.pdf}.
+\bibitem{c} P. Lepiarz. \emph{Pierwsza poprawka do granicy $3/2$
+dla grafów krawędziowych grafów sześciennych}.
+Wersja do recenzji, \texttt{cubic/first-order.pdf}.
+\bibitem{v} P. Lepiarz. \emph{Luka ptolemejska dla podziałów na trójkąty}.
+Wersja do recenzji, \texttt{uniform/uniform.pdf}.
+\end{thebibliography}
+\endgroup
+\end{document}

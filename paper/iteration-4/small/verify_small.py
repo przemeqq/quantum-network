@@ -8,7 +8,7 @@ import sys
 
 
 COLOURS = tuple(permutations(range(3)))
-EXPECTED_COUNTS = {3: 0, 4: 1, 5: 1, 6: 5, 7: 10, 8: 44, 9: 175, 10: 1073}
+EXPECTED_COUNTS = {3: 0, 4: 1, 5: 1, 6: 5, 7: 10, 8: 44, 9: 175, 10: 1073, 11: 6588}
 
 
 def colourable(triangles, assignment=None):

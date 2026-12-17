@@ -2,7 +2,7 @@ using System.Numerics;
 using System.Text.Json;
 
 foreach (string arg in args)
-    new Search(int.Parse(arg)).Run();
+    Search.Run(int.Parse(arg));
 
 sealed class Search(int n)
 {
@@ -15,36 +15,50 @@ sealed class Search(int n)
     int count, firstSignature;
     long tested, minimallyBad, uncolourable;
 
-    public void Run()
+    public static void Run(int n)
     {
         if (n is < 3 or > 12)
             throw new ArgumentOutOfRangeException(nameof(n));
-        Root(1, 1);
+
+        var sizes = new List<int[]>();
+        var lengths = new List<int>();
+        void Roots(int available, int minimum)
+        {
+            if (lengths.Count >= 2)
+                sizes.Add(lengths.ToArray());
+            if (lengths.Count == 3)
+                return;
+            for (int length = minimum; length <= available; length++)
+            {
+                lengths.Add(length);
+                Roots(available - length, length);
+                lengths.RemoveAt(lengths.Count - 1);
+            }
+        }
+        Roots(n - 1, 1);
+
+        var searches = new Search[sizes.Count];
+        Parallel.For(0, sizes.Count, new ParallelOptions { MaxDegreeOfParallelism = 8 }, index =>
+        {
+            var search = new Search(n);
+            searches[index] = search;
+            int next = 1;
+            foreach (int length in sizes[index])
+            {
+                search.Push(1 | (((1 << length) - 1) << next));
+                next += length;
+            }
+            search.firstSignature = search.Signature(0);
+            search.Visit(1, next);
+            Console.WriteLine($"{n}: root={search.firstSignature:x}, tested={search.tested}, classes={search.results.Count}");
+        });
+
+        // Each signature specifies the multiset of lengths at row zero.
+        // Isomorphic patterns therefore never occur in different searches.
+        var results = searches.SelectMany(search => search.results).ToList();
         results.Sort((a, b) => string.CompareOrdinal(JsonSerializer.Serialize(a), JsonSerializer.Serialize(b)));
         File.WriteAllText($"small{n}.json", JsonSerializer.Serialize(results));
-        Console.WriteLine($"{n}: tested={tested}, bad={uncolourable}, labelled minimal={minimallyBad}, classes={results.Count}");
-    }
-
-    // Labels of the triangles adjacent to triangle zero are assigned consecutively
-    // within each block. Root block lengths are generated in ascending order.
-    void Root(int next, int minLength)
-    {
-        if (degree[0] >= 2)
-        {
-            long before = tested;
-            firstSignature = Signature(0);
-            Visit(1, next);
-            Console.WriteLine($"{n}: root={firstSignature:x}, tested={tested-before}, classes so far={results.Count}");
-        }
-        if (degree[0] == 3)
-            return;
-        for (int length = minLength; next + length <= n; length++)
-        {
-            int mask = 1 | (((1 << length) - 1) << next);
-            Push(mask);
-            Root(next + length, length);
-            Pop(mask);
-        }
+        Console.WriteLine($"{n}: tested={searches.Sum(s => s.tested)}, bad={searches.Sum(s => s.uncolourable)}, labelled minimal={searches.Sum(s => s.minimallyBad)}, classes={results.Count}");
     }
 
     int Signature(int row)
@@ -91,7 +105,8 @@ sealed class Search(int n)
                 if (!Fits(mask))
                     continue;
                 Push(mask);
-                AddForRow(row, frontier + length, BitOperations.TrailingZeroCount(mask ^ (1 << row)));
+                if (n <= 6 || !NewClique())
+                    AddForRow(row, frontier + length, BitOperations.TrailingZeroCount(mask ^ (1 << row)));
                 Pop(mask);
             }
             if (known == 0)
@@ -114,6 +129,16 @@ sealed class Search(int n)
 
     void Push(int mask)
     {
+        int neighbors = 0;
+        for (int i = 0; i < count; i++)
+        {
+            if ((blocks[i] & mask) != 0)
+            {
+                neighbors |= 1 << i;
+                adjacency[i] |= 1 << count;
+            }
+        }
+        adjacency[count] = neighbors;
         blocks[count++] = mask;
         for (int rest = mask; rest != 0; rest &= rest - 1)
         {
@@ -126,6 +151,8 @@ sealed class Search(int n)
     void Pop(int mask)
     {
         count--;
+        for (int remaining = adjacency[count]; remaining != 0; remaining &= remaining - 1)
+            adjacency[BitOperations.TrailingZeroCount(remaining)] ^= 1 << count;
         for (int rest = mask; rest != 0; rest &= rest - 1)
         {
             int row = BitOperations.TrailingZeroCount(rest);
@@ -134,20 +161,29 @@ sealed class Search(int n)
         }
     }
 
+    // Four pairwise intersecting blocks give six edges in the graph of
+    // shared vertices. These edges use at most six triangles. With more
+    // than six triangles, such a candidate cannot be minimal.
+    bool NewClique()
+    {
+        int nearby = adjacency[count - 1];
+        for (int rest = nearby; rest != 0; rest &= rest - 1)
+        {
+            int i = BitOperations.TrailingZeroCount(rest);
+            int laterNeighbors = adjacency[i] & (rest & (rest - 1));
+            for (int other = laterNeighbors; other != 0; other &= other - 1)
+            {
+                int j = BitOperations.TrailingZeroCount(other);
+                if ((adjacency[j] & (other & (other - 1))) != 0)
+                    return true;
+            }
+        }
+        return false;
+    }
+
     void Test()
     {
         tested++;
-        Array.Clear(adjacency, 0, count);
-        for (int i = 0; i < count; i++)
-        {
-            for (int j = 0; j < i; j++)
-            {
-                if ((blocks[i] & blocks[j]) == 0)
-                    continue;
-                adjacency[i] |= 1 << j;
-                adjacency[j] |= 1 << i;
-            }
-        }
         // A shared vertex of graph degree at most two cannot be essential.
         for (int i = 0; i < count; i++)
             if (BitOperations.PopCount((uint)adjacency[i]) < 3)

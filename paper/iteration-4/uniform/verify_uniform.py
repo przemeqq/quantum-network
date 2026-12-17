@@ -13,7 +13,7 @@ SIZE = len(EDGES) + 1
 UNIT = {0: 1}
 DISTANCES = {edge: {index: 1} for index, edge in enumerate(EDGES, 1)}
 KINDS = ("U", "A", "B", "C")
-THRESHOLDS = (7, 12, 20)
+THRESHOLDS = (7, 11, 12, 20)
 
 
 def d(i, j):
@@ -54,6 +54,22 @@ def cyclic_skew(i):
 
 
 def potential_slacks(kind, threshold, s, t):
+    # Here s and t represent four times the deficits of R and Q.
+    if threshold == 11:
+        def p(i):
+            return linear((1400, d(0, i)), (-300, d(1, 2)), (219, UNIT))
+
+        def q(i):
+            return linear((360, UNIT), (200, d(1, i)), (200, d(2, i)),
+                          (-400, d(0, i)), (-200, s))
+
+        if kind == "U":
+            total = linear((500, t), (1000, s))
+            return [linear((1, f(3)), (-1, total)) for f in (q, p)]
+        left, right = {"A": (p, p), "B": (p, q), "C": (q, q)}[kind]
+        return [linear((1100, UNIT), (-500, t), (-2000, s),
+                       (-1, left(3)), (-1, right(4)))]
+
     if threshold == 12:
         if kind == "U":
             total = linear((2, t), (5, s))

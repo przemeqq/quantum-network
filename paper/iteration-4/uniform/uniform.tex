@@ -44,12 +44,12 @@
 \begin{abstract}
 Jeśli krawędzie grafu dzielą się na $t$ trójkątów, a grafu nie można
 poprawnie pokolorować trzema kolorami, to jego luka ptolemejska przekracza
-$2/5$. Dla $t\ge12$ przekracza $11/20$. Dowód dla $t\ge7$ korzysta
+$2/5$. Dla $t\ge11$ przekracza $11/20$. Dowód dla $t\ge7$ korzysta
 z dwóch oszacowań dla sześciu punktów. Przypisujemy wierzchołkowi kolor
 i potencjał. Dwa wierzchołki tego samego koloru wskazują trzy różne
 trójkąty, dla których potencjały się redukują. Dla $t\le6$ stosujemy
 znane oszacowanie $11/20$.
-Pozostaje ustalić, czy granica $11/20$ obowiązuje dla $7\le t\le11$.
+Pozostaje ustalić, czy granica $11/20$ obowiązuje dla $7\le t\le10$.
 \end{abstract}
 
 \section{Wynik}
@@ -72,7 +72,7 @@ ograniczony i zawiera pseudometrykę zerową.
 
 \begin{thm}\label{glowne}
 Jeśli $\chi(G)>3$, to $\Delta(G)>2/5$.
-Jeśli dodatkowo $t\ge12$, to $\Delta(G)>11/20$.
+Jeśli dodatkowo $t\ge11$, to $\Delta(G)>11/20$.
 \end{thm}
 
 Tomar~\cite{tomar} powiązał zerową lukę z kolorowaniem trzema kolorami.
@@ -81,7 +81,7 @@ i przykład równości przy $t=4$~\cite{uniform}.
 Grenfell~\cite[wniosek~6 i twierdzenie~7]{grenfell} uzyskał
 $\Delta(G)>7/20$ dla $t\ge7$ i ograniczył poszukiwanie minimum
 po wszystkich takich grafach do $t\le654$. Twierdzenie~\ref{glowne}
-zmniejsza ten zakres do $t\le11$. Dla każdego ustalonego $t$ wystarczy
+zmniejsza ten zakres do $t\le10$. Dla każdego ustalonego $t$ wystarczy
 rozważyć skończenie wiele grafów, bo po usunięciu wierzchołków izolowanych
 pozostaje co najwyżej $3t$ wierzchołków. Pseudometrykę można rozszerzyć
 na wierzchołki izolowane, utożsamiając je z dowolnym pozostałym punktem.
@@ -198,7 +198,7 @@ każdego składnika $F$ i kończy dowód lematu~\ref{lok}.
 
 \paragraph{Weryfikacja.}
 Polecenie \texttt{python3 verify\_uniform.py} w katalogu suplementu
-sprawdza wszystkie 136 liści na liczbach całkowitych. Skrypt ustala
+sprawdza wszystkie 272 liście na liczbach całkowitych. Skrypt ustala
 kolejność form i testów. Liść zawiera dwie listy, wiersze i dodatkowe
 wektory mas. Formy dla tych wektorów dopisujemy w kolejności pliku
 po warunkach gałęzi. Wiersz $(k,w)$ oznacza wagę $w$ testu $k$,
@@ -282,18 +282,57 @@ Sumując trzy oszacowania jak poprzednio, otrzymujemy
  \dd_T+\dd_U+\dd_V+9s>\frac{11}{20},\qquad
  B(d)>\frac{11}{20}+(t-12)s.
 \]
+
+\section{Potencjał zależny od trójkąta odniesienia}
+Przy $t=11$ potrzebujemy zmniejszyć łączny współczynnik przy $s$
+o jednostkę. Uzyskujemy to przez zmianę obu składników minimum.
+Dla $v$ o kolorze $i$ określamy
+\begin{align*}
+ p(v)&=1400d(v,r_i)-300d(r_j,r_k)+219,\\
+ q(v)&=360+200\big(d(v,r_j)+d(v,r_k)-2d(v,r_i)\big)-800s,\\
+ P_{11}(v)&=\frac1{2000}\min\{p(v),q(v)\}.
+\end{align*}
+W warunkach lematu~\ref{lok} zachodzą odpowiednio
+\[
+ \dd_Q+2s>P_{11}(x),\qquad
+ \dd_Q+4s+P_{11}(x)+P_{11}(y)>\frac{11}{20}.
+\]
+W pliku \texttt{potential11.json.gz} sprawdzamy zaprzeczenia
+jak poprzednio. Piszemy $J_a=2000(\dd_Q+a s)$,
+$p_i=p(i)$ i $q_i=q(i)$ dla pozycji $i$ o kolorze $0$.
+\begin{center}
+\begin{tabular}{cclc}
+\toprule
+Kod & Punkty koloru $0$ & Wykluczone warunki & Liczba liści\\
+\midrule
+U & $3$ & $J_2\le q_3$ oraz $J_2\le p_3$ & 96\\
+A & $3,4$ & $J_4+p_3+p_4\le1100$ & 33\\
+B & $3,4$ & $J_4+p_3+q_4\le1100$ & 4\\
+C & $3,4$ & $J_4+q_3+q_4\le1100$ & 3\\
+\bottomrule
+\end{tabular}
+\end{center}
+Obie funkcje są symetryczne względem zamiany $1$ i $2$.
+W wierszu U ponownie można założyć
+$d_{14}\le\min(d_{15},d_{24},d_{25})$. W wierszu B zamiana
+$3$ z $4$ obejmuje drugą kolejność składników.
+Wybór trzech trójkątów z sekcji 2 daje teraz
+\[
+ \dd_T+\dd_U+\dd_V+8s>\frac{11}{20},\qquad
+ B(d)>\frac{11}{20}+(t-11)s.
+\]
 To kończy dowód twierdzenia~\ref{glowne} po minimalizacji.
 
 \begin{cor}
-Jeśli $\chi(G)>3$ oraz $7\le t\le12$, to
+Jeśli $\chi(G)>3$ oraz $7\le t\le11$, to
 \[
- \Delta(G)>\frac25+\frac{3(t-7)}{100}.
+ \Delta(G)>\frac25+\frac{3(t-7)}{80}.
 \]
 \end{cor}
 \begin{proof}
 Bierzemy średnią ważoną oszacowań
-$B(d)>2/5+(t-7)s$ i $B(d)>11/20+(t-12)s$
-z wagami odpowiednio $(12-t)/5$ i $(t-7)/5$.
+$B(d)>2/5+(t-7)s$ i $B(d)>11/20+(t-11)s$
+z wagami odpowiednio $(11-t)/4$ i $(t-7)/4$.
 Składniki z $s$ znikają, co daje tezę po minimalizacji.
 \end{proof}
 
