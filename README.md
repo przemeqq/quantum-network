@@ -1,5 +1,7 @@
 # Ptolemaic bounds for graphs with a triangle decomposition
 
+> **[Wersja 3.0 do recenzji](paper/iteration-4/README.md)** · Nowe dowody i certyfikaty. Dla uniwersalnego 11/20 pozostają podziały na 7–11 trójkątów. Poniższy opis wydania 2.0 zachowuje stan z 13 grudnia.
+
 **Przemysław Lepiarz · 13 December 2026** · [Omówienie po polsku](OMOWIENIE.md) · [Lean proofs](QuantumNetwork.lean) · [Verification record](verification/build.txt)
 
 **Can AI apply new mathematics to a known open problem?** We also wanted to know how long it would take to find an application, check a result and improve it. In [this experiment](#the-research-experiment), two iterations took **about a day**, with **less than eight hours of human work** by the author’s estimate.
@@ -8,6 +10,9 @@
 
 | Repository release | Preprint | Files | Hexagon |
 | --- | --- | --- | --- |
+| **3.0 RC** | **Cubic** · granica 3/2 | [PDF](paper/iteration-3/CubicThreshold.pdf) · [TeX](paper/iteration-3/cubic-threshold/CubicThreshold.tex) | Do recenzji |
+| **3.0 RC** | **Cubic** · poprawka −4/t i stabilność | [PDF](paper/iteration-4/cubic/first-order.pdf) · [TeX](paper/iteration-4/cubic/first-order.tex) | Do recenzji |
+| **3.0 RC** | **Uniform** · ponad 2/5, ponad 11/20 dla t ≥ 12 | [PDF](paper/iteration-4/uniform/uniform.pdf) · [TeX](paper/iteration-4/uniform/uniform.tex) | Do recenzji |
 | **2.0** | **Uniform** · gap of 3/10 | [PDF](paper/v2.0/uniform.pdf) · [TeX](paper/v2.0/uniform.tex) | [2612.01641v2](https://hexagonmath.org/2612.01641v2) |
 | **2.0** | **Cubic** · all class-two cubic graphs, including Petersen | [PDF](paper/v2.0/cubic.pdf) · [TeX](paper/v2.0/cubic.tex) | [2612.02049v1](https://hexagonmath.org/2612.02049v1) |
 | **1.0** | **Uniform** · gap of 5/32 | [PDF](paper/uniform.pdf) · [TeX](paper/uniform.tex) | [2612.01641v1](https://hexagonmath.org/2612.01641v1) |
