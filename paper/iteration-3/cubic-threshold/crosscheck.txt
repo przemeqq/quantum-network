@@ -1,0 +1,3 @@
+Interpolation: {'identities': 2017, 'evaluations': 383473}
+Witness scores: exact for each even order from 10 to 200 at both parameter values.
+Cutoff at 5400: both rational inequalities passed.
