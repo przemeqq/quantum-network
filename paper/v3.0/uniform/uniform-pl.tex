@@ -1,0 +1,406 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=24mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{iftex}
+\ifPDFTeX
+\usepackage[T1]{fontenc}
+\else
+\usepackage{fontspec}
+\setmainfont{lmroman10-regular.otf}[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf,BoldItalicFont=lmroman10-bolditalic.otf]
+\fi
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\usepackage[expansion=false]{microtype}
+\usepackage[polish]{babel}
+\usepackage{hyperref}
+\definecolor{navy}{HTML}{15334B}
+\definecolor{teal}{HTML}{006C70}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+ pdfauthor={Przemysław Lepiarz},pdftitle={Optymalna luka ptolemejska dla grafów z rozkładem na trójkąty}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Optymalna luka ptolemejska dla rozkładów na trójkąty}
+\fancyhead[R]{\small\color{teal}Preprint 3.0}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newtheorem{thm}{Twierdzenie}
+\newtheorem{lem}[thm]{Lemat}
+\newtheorem{cor}[thm]{Wniosek}
+\newcommand{\T}{\mathcal T}
+\newcommand{\dd}{\delta}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.1em}
+\clubpenalty=10000 \widowpenalty=10000
+\raggedbottom
+\renewcommand{\abstractname}{Streszczenie}\renewcommand{\proofname}{Dowód}\renewcommand{\refname}{Bibliografia}\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{navy}Optymalna luka ptolemejska dla grafów\\[3pt]
+z rozkładem na trójkąty\par}
+\vspace{7pt}
+{\large Przemysław Lepiarz\par}
+\vspace{4pt}
+{\small\color{teal}Preprint 3.0 \enspace$\cdot$\enspace 17 grudnia 2026}
+\end{center}
+\begin{abstract}
+Niech krawędzie skończonego grafu prostego tworzą rozkład na $t$ trójkątów. Dowodzimy, że luka ptolemejska każdego takiego grafu o liczbie chromatycznej większej niż trzy wynosi co najmniej $11/20$. Równość zachodzi dla czterech trójkątów. Dla $t\ge7$ nierówność jest ostra. Podajemy dokładniejsze oszacowanie dla każdej pseudometryki, zależne od najmniejszego deficytu trójkąta. Śledzimy krótką ścieżkę przecinających się trójkątów od trójkąta odniesienia do konfliktu kolorów. Potencjał ogranicza koszt tej ścieżki. Dwa lokalne oszacowania uwzględniają konflikt zależnie od końca ścieżki. Wszystkie nierówności sprawdzane komputerowo weryfikujemy w dokładnej arytmetyce całkowitej.
+\end{abstract}
+
+\section{Wynik główny}
+Niech $G$ będzie skończonym grafem prostym, a $\T$ rozkładem jego krawędzi na $t$ trójkątów. Pseudometryka $d$ na wierzchołkach jest dopuszczalna, jeśli spełnia
+\begin{equation}\label{war}
+ d_{ij}d_{k\ell}\le d_{ik}d_{j\ell}+d_{i\ell}d_{jk},\qquad
+ 4\sum_{i<j} w_i w_j d_{ij}\le\left(\sum_i w_i\right)^2
+\end{equation}
+odpowiednio dla każdej czwórki wierzchołków i każdego wektora nieujemnych wag wierzchołków. Pierwszy warunek to nierówność Ptolemeusza. Nadając wartość jeden dwóm lub trzem wagom, a pozostałym zero, otrzymujemy odpowiednio $d_{ij}\le1$ i $\dd_{ijk}:=9/4-d_{ij}-d_{ik}-d_{jk}\ge0$. Definiujemy
+\[
+ B(d)=\sum_{T\in\T}\dd_T,\qquad
+ \Delta(G)=\min_d B(d)=\frac{9t}{4}-\max_d\sum_{ij\in E(G)}d_{ij},
+\]
+gdzie ekstrema przebiegają po dopuszczalnych pseudometrykach. Ich zbiór jest domknięty i ograniczony oraz zawiera pseudometrykę zerową, więc oba ekstrema są osiągane.
+
+\begin{thm}\label{glowne}
+Załóżmy, że $\chi(G)>3$. Wówczas $\Delta(G)\ge 11/20$. Stała jest optymalna. Jeśli $t\ge7$, przyjmijmy $s=\min_{Q\in\T}\dd_Q$. Każda dopuszczalna $d$ spełnia
+\begin{equation}\label{pointwise}
+ B(d)>\frac{11}{20}+\max\{\lceil t/2\rceil-4,\,t-11\}\,s .
+\end{equation}
+W szczególności $\Delta(G)>11/20$ dla $t\ge7$.
+\end{thm}
+
+Tomar~\cite{tomar} wykazał, że luka zerowa jest równoważna 3-kolorowalności. Dolne ograniczenie $11/20$ było znane dla $t\le6$ i dla grafów zawierających klikę czterowierzchołkową~\cite{uniform}. Grenfell~\cite[Wniosek~6 i Twierdzenie~7]{grenfell} uzyskał $7/20$ dla $t\ge7$ i ograniczył poszukiwanie minimum do $t\le654$. Wyznaczamy to minimum. Nasz dowód nie korzysta z lokalnych nierówności z pracy~\cite{grenfell}.
+
+
+Oznaczmy przez $c_*$ infimum $\Delta(G)$ po wszystkich rozkładach na
+trójkąty z $\chi(G)>3$. Twierdzenie~\ref{glowne} daje $c_*=11/20$.
+Dla $t=7$ współczynnik przy $s$ w \eqref{pointwise} wynosi zero.
+Nierówność pozostaje ostra. Związane wyniki dla grafów liniowych
+grafów kubicznych zawierają obie części pracy~\cite{cubic}.
+
+\paragraph{Baza skończona.}
+Korzystamy z ograniczenia dla $t\le6$ z pracy~\cite[Sekcje~4--5]{uniform}. Skończoną weryfikację zawiera skrypt \texttt{certificates.py} w katalogu \texttt{scripts} repozytorium. Na potrzeby wyliczenia dopełnijmy krótsze rodziny do sześciu pozycji izolowanymi trójkątami. Wspólny wierzchołek kodujemy przez zbiór pozycji zawierających go trójkątów. Każdy zbiór ma co najmniej dwa elementy. Dwa zbiory mają najwyżej jedną wspólną pozycję, a każda pozycja należy do najwyżej trzech zbiorów. I odwrotnie, dopełnienie pozostałych miejsc wierzchołkami prywatnymi realizuje każdą taką rodzinę. Spośród $89\,105$ etykietowanych rodzin
+$63\,425$ jest 3-kolorowalnych, a $21\,240$ zawiera klikę czterowierzchołkową.
+Te ostatnie zawierają certyfikat z czterech lub sześciu trójkątów z pracy~\cite{uniform}, z możliwością powtórzenia wierzchołków. Pozostałe $4\,440$ rodzin zawiera jeden z pięciu szablonów z certyfikatami. Żaden szablon nie używa izolowanej pozycji. Wszystkie pominięte deficyty są nieujemne. Dla $t=4$ rodzina $012,034,135,236$ z pracy~\cite{uniform} osiąga
+$11/20$. Jej suma zawiera klikę $\{0,1,2,3\}$. Ściągnij zbiory
+$\{0,1,6\},\{3\},\{2,4,5\}$ do punktów $A,B,C$ i przyjmij
+$d_{AB}=d_{BC}=13/20$, $d_{AC}=91/100$. Są to odległości metryczne.
+Każdy wybór czterech punktów ma powtórzenie, więc zachodzi
+nierówność Ptolemeusza. Macierz $(1-2d_{ij})$ jest równa
+$(xx^\top+91yy^\top)/100$ dla $x=(-3,10,-3)^\top$ i
+$y=(1,0,-1)^\top$. Jej nieujemna forma kwadratowa daje nierówność
+wagową po zsumowaniu wag w każdym zbiorze. Suma odległości na
+krawędziach wynosi $169/20$, więc $B=9-169/20=11/20$.
+Uzupełnienie rozszerza konstrukcję na każde $t\ge4$.
+
+
+\paragraph{Zakres dowodu i weryfikacji.}
+Wynik dla $t\le6$ korzysta z pracy~\cite[Sekcje~4--5]{uniform}.
+Dla $t\ge7$ używamy dwóch lematów lokalnych z Sekcji~\ref{sec:short}
+i oszacowania z Dodatku~\ref{app:eleven}. Argument w tekście sprowadza
+lematy do certyfikatów weryfikowanych w dokładnej arytmetyce całkowitej.
+Ten sam model AI napisał obie implementacje w Pythonie. Korzystają
+ze wspólnych plików certyfikatów i osobnego kodu weryfikacji.
+Certyfikaty z rewizji
+\href{https://github.com/przemeqq/quantum-network/commit/2118f5b04c9484a63789f2bcaf58e642565cdff8}{\texttt{2118f5b04c9484a63789f2bcaf58e642565cdff8}} obejmują $2780$ liści
+dla trójkątów konfliktu, $23$ dla ścieżki i $136$ dla oszacowania $t-11$.
+Skończona enumeracja dla $t\le6$ sprawdza $89\,105$ etykietowanych rodzin.
+Lean dowodzi małych przypadków, w tym \texttt{Sharp.clique\_bound}.
+W dowodach \texttt{Sharp.two\_neighbors} i \texttt{Sharp.path\_cost}
+zlicza warstwy odległości. Lematy lokalne sprowadzają się do $9+4$
+układów. Dodatek wymaga czterech dalszych układów. Lean sprawdza
+te redukcje, kryterium określoności macierzy i osiąganie ekstremum.
+\texttt{Sharp.cStar} zakłada dwa wyniki skończonych obliczeń,
+sprawdzenie drzew i przegląd układów o sześciu wierszach.
+Twierdzenia końcowe \texttt{Compiled.exactConstant},
+\texttt{Compiled.uniform} i \texttt{Compiled.refinement} korzystają
+z \texttt{native\_decide} do wykazania obu przesłanek. Te dwa obliczenia
+wymagają zaufania do kompilatora i środowiska wykonawczego Lean.
+Plik \texttt{FORMALIZATION.md} opisuje osobne raporty o aksjomatach.
+
+\paragraph{Wniosek dla tensorów.}
+Przy założeniach (H1), (H3), (H5) i (H6) z Propozycji~8.4
+w pracy~\cite{tomar} zachodzi $\tau\le\kappa\le\kappa_P$. W zapisie
+tej pracy otrzymujemy więc $9t/4-\kappa\ge11/20$ oraz
+$9t/4-\tau\ge11/20$ dla $\chi(G)>3$, z nierównościami ostrymi dla
+$t\ge7$. Poprawia to stałą z Propozycji~8.25 i uzupełnia zależne
+od $r$ oszacowanie z Wniosku~8.28 w pracy~\cite{tomar}.
+
+\section{Od konfliktu kolorów do krótkiej ścieżki}\label{sec:short}
+Wybierz trójkąt odniesienia $R=(r_0,r_1,r_2)$ o najmniejszym deficycie $s$. Każdemu wierzchołkowi $v$ nadaj kolor $i$, który minimalizuje
+\[
+ 2d(v,r_i)+d(r_i,r_j)+d(r_i,r_k), \qquad \{i,j,k\}=\{0,1,2\}.
+\]
+W razie remisu ustal jeden wybór. Wierzchołek wspólny należy do co najmniej dwóch trójkątów rozkładu. Pewien trójkąt $T$ zawiera dwa wspólne wierzchołki
+$x,y$ tego samego koloru. W przeciwnym razie można zachować kolory wszystkich wspólnych
+wierzchołków i niezależnie dopełnić poprawne kolorowanie na prywatnych wierzchołkach każdego trójkąta. Wybierz $U\ne T$ zawierający $x$ oraz $V\ne T$ zawierający
+$y$. Mamy $U\ne V$, ponieważ tylko $T$ zawiera krawędź $xy$.
+
+Przyjmij
+\[
+ \rho(v)=\min_i d(v,r_i),\qquad
+ G_R(v)=\max\{s,\rho(v)/2-s-1/10000\}.
+\]
+Najbliższy punkt odniesienia może mieć inny indeks niż kolor. Używamy dwóch lokalnych lematów. Sekcja~\ref{sec:checks} podaje ich certyfikaty całkowitoliczbowe. Wszystkie skończone rozwinięcia dziesiętne w pracy są dokładne.
+
+\begin{lem}[Koszt ścieżki]\label{transport}
+Niech $s\le .079$, a trójkąt $Q=(u,v,w)$ ma deficyt $q\ge s$. Wówczas
+\[
+ v\in R\ \Longrightarrow\ q\ge G_R(u),\qquad
+ q+G_R(v)\ge G_R(u).
+\]
+\end{lem}
+
+\begin{lem}[Koszt na końcu ścieżki]\label{endpoint}
+Weź $T,U,V,x,y$ jak wyżej. Niech $z$ będzie dowolnym wierzchołkiem ich sumy. Załóżmy, że
+\[
+ \dd_Q+6s\le .55\quad(Q=T,U,V),\qquad
+ \dd_Q+5s+G_R(z)\le .55
+ \quad (Q=T,U,V).
+\]
+Wówczas
+\begin{equation}\label{endbound}
+ \dd_T+\dd_U+\dd_V+3s+G_R(z)>.55.
+\end{equation}
+\end{lem}
+
+\begin{proof}[Dowód Twierdzenia~\ref{glowne}]
+Argument z trzema trójkątami w Dodatku~\ref{app:eleven} daje $B>.55+(t-11)s$. Wystarczy udowodnić drugie ograniczenie w \eqref{pointwise}. Najpierw załóżmy, że $\T$ jest minimalna względem usuwania trójkątów przy zachowaniu braku 3-kolorowalności i że $t\ge7$. Graf przecięć trójkątów jest spójny i nie ma wierzchołka rozcinającego. Rozłączne składowe można bowiem pokolorować osobno. Gdyby usunięcie trójkąta rozspójniło graf, z minimalności można by pokolorować każdą składową razem z tym trójkątem. Następnie wystarczyłoby permutować kolory, aby uzgodnić je na tym trójkącie. Dałoby to poprawne kolorowanie całego grafu.
+
+W grafie przecięć rozważ najkrótszą ścieżkę od $R$ do zbioru $\{T,U,V\}$. Niech $m$ oznacza liczbę jej trójkątów wewnętrznych. Przyjmij $m=0$ również wtedy, gdy $R$ należy do zbioru. Jeśli $R$ leży poza zbiorem, dodaj wierzchołek sąsiadujący dokładnie z $T,U,V$. Żaden pojedynczy wierzchołek poza końcami nie oddziela $R$ od nowego wierzchołka. Z wierzchołkowej wersji twierdzenia Mengera~\cite[Wniosek~3.3.5(i)]{diestel} wynikają dwie ścieżki wewnętrznie rozłączne. Zatrzymaj je przy pierwszym wejściu do zbioru. Ich trójkąty wewnętrzne są rozłączne i omijają $R,T,U,V$. Zatem $2m\le t-4$. We wszystkich przypadkach
+\[
+ k=\max(1,m)\le\lfloor(t-4)/2\rfloor.
+\]
+Dowodzimy, że $B>.55+(t-6-k)s$. Załóżmy przeciwną nierówność nieostrą. Wówczas $(6+k)s\le .55$, więc $s<.079$, a każdy trójkąt ma deficyt co najwyżej $.55-(5+k)s\le .55-6s$.
+
+Dla $m>0$ niech $z$ będzie punktem przecięcia ostatniego trójkąta wewnętrznego z trójkątem końcowym. Zastosuj Lemat~\ref{transport} wzdłuż ścieżki. Kolejne punkty przecięcia są wierzchołkami wejściowymi i wyjściowymi. Pierwszy krok pokrywa potencjał na swoim wyjściu. Indukcja z użyciem drugiej nierówności pokazuje, że suma $m$ wewnętrznych deficytów wynosi co najmniej $G_R(z)$. Dla $m=0$ weź $z$ w przecięciu $R$ z trójkątem końcowym, więc $G_R(z)=s$. Tę wartość pokrywa jeden trójkąt spoza $T,U,V$. Zatem
+\[
+ B\ge\dd_T+\dd_U+\dd_V+G_R(z)+(t-3-k)s.
+\]
+Z założenia wynika $\dd_T+\dd_U+\dd_V+3s+G_R(z)\le .55$. Ponieważ suma dowolnych dwóch deficytów wynosi co najmniej $2s$, założenia Lematu~\ref{endpoint} są spełnione. Jest to sprzeczne z
+\eqref{endbound}. Ponieważ $t-6-k\ge\lceil t/2\rceil-4$, otrzymujemy tezę.
+
+W ogólnym przypadku ogranicz się do minimalnej podrodziny o rozmiarze $n$, której nie da się pokolorować trzema kolorami. Jeśli $n\ge7$, jej najmniejszy deficyt wynosi co najmniej $s$. Po ponownym dodaniu pozostałych deficytów współczynnik przy $s$ wynosi co najmniej
+$t-n+\lceil n/2\rceil-4\ge\lceil t/2\rceil-4$. Jeśli $n\le6$, to
+z bazy skończonej wynika $B\ge .55+(t-n)s$. Dla $t\ge7$ wystarcza to, gdy $s>0$, ponieważ $t-6>\lceil t/2\rceil-4$. Gdy $s=0$, użyj Dodatku~\ref{app:eleven}. Nierówność ostrą dla $\Delta$ otrzymujemy, podstawiając pseudometrykę minimalizującą.
+\end{proof}
+
+\section{Sześciopunktowe certyfikaty obu lematów}\label{sec:checks}
+Oznacz pozycje $R$ przez $0,1,2$, a badanego trójkąta $Q$ przez $3,4,5$. Pozycje mogą się pokrywać. W nierówności wagowej zsumuj wagi na pokrywających się pozycjach. Zapisz $q=\dd_Q$, więc w każdym teście $q\ge s$.
+
+\subsection{Przenoszenie potencjału wzdłuż ścieżki}
+W Lemacie~\ref{transport} przyjmij $u=3,v=4$. Zmień etykiety $R$ tak, aby
+$\rho(3)=d_{03}$ i $\rho(4)=d_{j4}$, gdzie $j=0$ lub $1$.
+Jeśli $j=0$, przyjmij $d_{15}\le d_{25}$, zamieniając $1,2$. Przyjmij $\epsilon=1/10000$. Przy $s\le .079$ cztery drzewa w pliku
+\texttt{transport.json.gz} wykluczają następujące układy dla obu
+wyborów $j$.
+\[
+\begin{array}{ll}
+ \mathrm{a}:&d_{j4}=0,\quad
+ q\le d_{03}/2-s-\epsilon,\quad
+ q\le(d_{03}-d_{j4})/2-\epsilon,\\[2pt]
+ \mathrm{b}:&q\le d_{03}/2-2s-\epsilon,\quad
+ q\le(d_{03}-d_{j4})/2.
+\end{array}
+\]
+Jeśli $v\in R$, drugie górne ograniczenie w wierszu a wynika z pierwszego. Ponieważ $q\ge s$, zaprzeczenie pierwszej tezy prowadzi do wiersza a. Zaprzeczenie drugiej wymusza $q+G_R(v)<d_{03}/2-s-\epsilon$. Użycie obu argumentów maksimum daje wiersz b. Liczby liści dla $0\mathrm a$,
+$1\mathrm a$, $0\mathrm b$, $1\mathrm b$ wynoszą $2,4,6,11$.
+To dowodzi Lematu~\ref{transport}. Błąd $\epsilon$ występuje w samym potencjale i nie rośnie wraz z długością ścieżki.
+
+\subsection{Trzy potencjały kwadratowe}
+W Lemacie~\ref{endpoint} oznacz wspólny kolor $x,y$ przez $0$. Wierzchołek $u$ tego koloru spełnia
+\[
+ 2(d_{iu}-d_{0u})+d_{12}-d_{0,3-i}\ge0\qquad (i=1,2).
+\]
+Używamy potencjałów $A,B_0,C$ takiego wierzchołka. Definiujemy
+\[
+ a(u)=(1,s,d_{0u},(d_{1u}+d_{2u})/2-3/4,d_{12}-3/4),\qquad
+ b(u)=(d_{1u}-d_{2u},d_{01}-d_{02}).
+\]
+Dla wektora $a$ niech $[a]_2$ oznacza listę iloczynów $a_i a_j$ dla $i\le j$ w porządku leksykograficznym, po jednym razie. Potencjał to iloczyn skalarny $([a(u)]_2,[b(u)]_2)$ i odpowiedniej kolumny poniższej tabeli, podzielony przez
+$100000$. Jest niezmienniczy względem zamiany $1,2$.
+\begin{center}\small
+\begin{tabular}{crrr@{\qquad}crrr}
+\toprule
+Indeks & $A$ & $B_0$ & $C$ & Indeks & $A$ & $B_0$ & $C$\\
+\midrule
+1 & -720 & -538 & -248 & 10 & 51554 & 41098 & 15420\\
+2 & -77437 & -127941 & 45300 & 11 & 320112 & 358760 & 0\\
+3 & 15156 & 28695 & 25660 & 12 & 174738 & 127597 & 89549\\
+4 & -186793 & -149360 & -120061 & 13 & -170075 & 0 & -242139\\
+5 & -96927 & -80659 & -61100 & 14 & 0 & 0 & 0\\
+6 & -113055 & 412878 & 256424 & 15 & 0 & 0 & -45992\\
+7 & -207932 & -145477 & -347440 & 16 & 39185 & 39790 & 7413\\
+8 & 0 & 0 & 0 & 17 & -27365 & -30291 & 22244\\
+9 & 111647 & 0 & 0 & 18 & 16130 & 24946 & -2842\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Drugiego warunku budżetowego Lematu~\ref{endpoint} używamy wyłącznie na wybranym trójkącie zawierającym $z$. Są dwie możliwości.
+\begin{enumerate}
+\item Jeśli $z\in T$, lokalne oszacowania mają postać
+\begin{align*}
+ \dd_U>A(x),\qquad &\dd_V>A(y),\\
+ \dd_T+3s+G_R(z)+A(x)+A(y)&>.55 .
+\end{align*}
+\item W przeciwnym razie wybierz trójkąt boczny zawierający $z$ i nazwij go $V$,
+zamieniając w razie potrzeby role trójkątów bocznych. Wtedy $z\in V\setminus\{y\}$. W tym przypadku oszacowania mają postać
+\begin{align*}
+ \dd_U>B_0(x),\qquad &\dd_V+G_R(z)>C(y),\\
+ \dd_T+3s+B_0(x)+C(y)&>.55 .
+\end{align*}
+\end{enumerate}
+W obu przypadkach dodawanie daje \eqref{endbound}.
+
+\paragraph{Dokładne testy lokalne.}
+W trójkącie bocznym umieść wybrany wierzchołek koloru $0$ na pozycji $3$. Dla $T$ umieść $x,y$ odpowiednio na pozycjach $3,4$. W każdym teście wymagaj $q+6s\le .55$. W teście uwzględniającym $G_R(z)$ wymagaj także
+$q+5s+G_R(z)\le .55$. Dwie cyfry po każdej literze poniżej
+oznaczają pozycję $z$ i najbliższą pozycję odniesienia $j$, przy czym
+$00$ oznacza test bez składnika ścieżki.
+\begin{center}
+\begin{tabular}{llr}
+\toprule
+Drzewo & Sprawdzana nierówność ostra & Liście\\
+\midrule
+\texttt{1U00} & $q>A(3)$ & 615\\
+\texttt{1T30}, \texttt{1T31} & $q+3s+G_R(3)+A(3)+A(4)>.55$ & 81, 7\\
+\texttt{1T50}, \texttt{1T51} & $q+3s+G_R(5)+A(3)+A(4)>.55$ & 14, 47\\
+\texttt{2U00} & $q>B_0(3)$ & 1437\\
+\texttt{2V40}, \texttt{2V41} & $q+G_R(4)>C(3)$ & 110, 382\\
+\texttt{2T00} & $q+3s+B_0(3)+C(4)>.55$ & 87\\
+\bottomrule
+\end{tabular}
+\end{center}
+W teście U możemy zamienić $1,2$ oraz niezależnie $4,5$, zatem
+$d_{14}\le\min(d_{15},d_{24},d_{25})$. W teście ze składnikiem ścieżki
+możemy przyjąć $j=0$ lub $1$ po zmianie etykiet $1,2$. Jeśli ta zamiana nadal jest dowolna w teście T lub V, w tym w \texttt{2T00}, przyjmij $d_{13}\le d_{23}$. W przypadku 1 możemy zamienić $x,y$. Wybieramy $z=3$, jeśli jest jednym z nich, i wymagamy $d_{03}\le d_{04}$, jeśli $z=5$. Te symetrie obejmują wszystkie remisy.
+
+Dla każdego wiersza skrypt weryfikujący dodaje zaprzeczenie nierówności ostrej jako test nieujemności wyrażenia kwadratowego, przeskalowany przez $1600000$. Gdy występuje $G_R(z)$, dodaje dwa testy, po jednym dla każdego argumentu maksimum. Budżet dla tego trójkąta wymaga dodatkowego warunku afinicznego
+$.5501-q-4s-d_{jz}/2\ge0$. Ten warunek i $q+6s\le.55$ kodują oba
+argumenty. Poniższa weryfikacja dowodzi wszystkich wierszy, a stąd Lematu~\ref{endpoint}.
+
+\subsection{Weryfikacja certyfikatów}\label{how}
+Funkcja \texttt{base\_inequalities} w pliku \texttt{verify\_uniform.py}
+zwraca $133$ bazowe testy afiniczne i $165$ kwadratowych. Dodatek~\ref{app:certs} je wyprowadza. Założenia gałęzi, dodatkowe testy wagowe i nieujemne iloczyny stosują te same reguły.
+
+W pliku \texttt{conflict.json.gz} węzeł wewnętrzny zawiera wektor szesnastu liczb całkowitych i dwa poddrzewa. Oblicz jego iloczyn skalarny z
+$(1,d_{01},d_{02},\ldots,d_{45})$ w leksykograficznym porządku par.
+Pierwsze poddrzewo nakłada warunek nieujemnego wyniku, a drugie niedodatniego. Pokrywa to całą dziedzinę. Kierunek rozgałęzienia jest dowolny.
+
+W każdym liściu skrypt tworzy kombinację nieujemnych składników z dodatnimi wagami całkowitymi. Sprawdza wszystkie szesnaście wiodących minorów głównych macierzy przeciwnej do macierzy symetrycznej tej kombinacji. Dodatnie minory oznaczają, że kombinacja ma wartość ściśle ujemną dla wektora odległości o pierwszej współrzędnej $1$. Jest to sprzeczne z nieujemnością. Uruchom \texttt{verify\_transport.py} i \texttt{verify\_conflict.py} w Pythonie 3.10 lub nowszym. Testy nie używają arytmetyki zmiennoprzecinkowej. Skrypt \texttt{crosscheck\_sharp.py} odtwarza wielomiany ze współczynników wymiernych i eliminuje zmienne w odwrotnej kolejności. Sprawdza też ograniczenie $t-11$ z Dodatku~\ref{app:eleven}. Współczynniki wielomianów i rozgałęzienia znaleziono numerycznie.
+
+
+\paragraph{Motywacja i uzupełnienie.}
+Dwie rozłączne trójki równoboczne o bokach $74/100$ i $71/100$ oraz
+stałej odległości między nimi $513/1000$ tworzą dopuszczalny układ.
+Odległości do pierwszej trójki nie odróżniają wierzchołków drugiej.
+Uzupełnienie omawia wynikające stąd ograniczenie metody trzech
+trójkątów, rozstępy odległości i wyniki dla co najwyżej czterech lub
+pięciu punktów metrycznych. W tych ostatnich przypadkach dolne
+ograniczenie $3/4-1/(t+1)$ ma ten sam wyraz pierwszego rzędu co
+oszacowanie Grenfella~\cite{grenfell}.
+
+\appendix
+\section{Oszacowanie z trzema trójkątami}\label{app:eleven}
+
+Użyj kolorów i trójkątów $R,T,U,V$ z Sekcji~\ref{sec:short}.
+Indeksy $j,k$ oznaczają dwa kolory różne od $i$.
+Dla $v$ o kolorze $i$ definiujemy
+\begin{align*}
+ p(v)&=1400d(v,r_i)-300d(r_j,r_k)+219,\\
+ q(v)&=360+200\big(d(v,r_j)+d(v,r_k)-2d(v,r_i)\big)-800s,\\
+ P_{11}(v)&=\frac1{2000}\min\{p(v),q(v)\}.
+\end{align*}
+Dla wierzchołka $x$ trójkąta $Q$ zachodzi pierwsza z poniższych nierówności. Dla różnych wierzchołków $x,y$ trójkąta $Q$ tego samego koloru zachodzi również druga.
+\[
+ \dd_Q+2s>P_{11}(x),\qquad
+ \dd_Q+4s+P_{11}(x)+P_{11}(y)>\frac{11}{20}.
+\]
+Plik \texttt{potential11.json.gz} wyklucza zaprzeczenia. Zapisujemy $J_a=2000(\dd_Q+a s)$,
+$p_i=p(i)$ i $q_i=q(i)$ dla pozycji $i$ koloru $0$.
+\begin{center}
+\begin{tabular}{cclc}
+\toprule
+Przypadek & Pozycje koloru $0$ & Wykluczone warunki & Liście\\
+\midrule
+U & $3$ & $J_2\le q_3$ i $J_2\le p_3$ & 96\\
+A & $3,4$ & $J_4+p_3+p_4\le1100$ & 33\\
+B & $3,4$ & $J_4+p_3+q_4\le1100$ & 4\\
+C & $3,4$ & $J_4+q_3+q_4\le1100$ & 3\\
+\bottomrule
+\end{tabular}
+\end{center}
+Obie funkcje są niezmiennicze względem zamiany $1$ i $2$. W wierszu U możemy przyjąć
+$d_{14}\le\min(d_{15},d_{24},d_{25})$. W wierszu B zamiana
+$3$ i $4$ uwzględnia drugą kolejność składników.
+Dodaj pierwszą nierówność dla $(U,x)$ i $(V,y)$ oraz drugą dla $(T,x,y)$ z Sekcji~\ref{sec:short}. Każdy z pozostałych $t-3$ deficytów wynosi co najmniej $s$. Otrzymujemy
+\[
+ \dd_T+\dd_U+\dd_V+8s>\frac{11}{20},\qquad
+ B(d)>\frac{11}{20}+(t-11)s.
+\]
+W szczególności $B(d)>.55$, gdy $s=0$, także dla rodziny niespójnej.
+
+
+\subsection{Dokładne certyfikaty}\label{app:certs}
+Oznacz pozycje $R$ przez $0,1,2$ i pozycje $Q$ przez $3,4,5$ jak
+w Sekcji~\ref{sec:checks}. Zsumuj wagi pokrywających się pozycji.
+Każdy test zakłada $\dd_Q\ge s$ i warunki kolorów z tej sekcji.
+W wierszu U obie nierówności pochodzą z zaprzeczenia pierwszej tezy.
+W wierszach A, B i C porównujemy odpowiednio dwie wartości $p$, jedną
+$p$ i jedną $q$ albo dwie wartości $q$ przy zaprzeczeniu drugiej tezy.
+
+\paragraph{Budowa certyfikatu.}
+Używamy kwadratowych certyfikatów z pracy~\cite{uniform} i sprawdzamy określoność macierzy jak w pracy~\cite[Sekcja~6]{grenfell}. Każdy węzeł wewnętrzny dzieli dziedzinę według $b d_{ij}-a\ge0$ i
+$b d_{ij}-a\le0$. Liść używa form afinicznych nieujemnych
+wzdłuż jego gałęzi. Są to między innymi $1$, odległości i ich dopełnienia do $1$, czterokrotności deficytów oraz różnice stron w nierównościach trójkąta, wagowych i warunkach danego przypadku. Znak każdej różnicy wybieramy tak, aby nierówność oznaczała jej nieujemność.
+
+Dokładnie $133$ formy bazowe to $1$, $15$ odległości, ich $15$
+dopełnień do $1$, $20$ czterokrotności deficytów, $60$ różnic
+w nierównościach trójkąta oraz $22$ różnice w nierównościach
+wagowych z wagami równymi jeden na podzbiorach o rozmiarze
+od czterech do sześciu i zero poza nimi.
+Testy kwadratowe obejmują prawą stronę nierówności Ptolemeusza pomniejszoną o lewą oraz, dla $x=d_{ij}, y=d_{ik}, z=d_{jk}$, wyrażenia
+\[
+ 4z\dd_{ijk}-(x-y)^2,\qquad 1-z-(x+y-1)^2.
+\]
+Pierwsze wyrażenie jest nieujemne dla $z=0$, ponieważ wtedy $x=y$. Dla $z>0$ zastosuj \eqref{war} z wagami $(1,1+u,1-u)$, gdzie $u=(x-y)/(2z)$, a nierówność trójkąta daje
+$|u|\le1/2$. Dla drugiego wyrażenia użyj wag
+$(2(x+y-1),1,1)$, gdy $x+y\ge1$. Gdy $x+y<1$, nierówność
+trójkąta daje $(1-x-y)^2\le1-x-y\le1-z$.
+
+Użyj leksykograficznego porządku par i przyjmij $v=(1,d_{01},\ldots,d_{45})^\top$.
+
+W pliku \texttt{potential11.json.gz} każdy liść wyznacza sumę $F$ testów kwadratowych i iloczynów dwóch form afinicznych z dodatnimi współczynnikami całkowitymi. Wtedy $2F=v^\top Mv$ dla macierzy symetrycznej $M$. Skrypt sprawdza, czy wszystkie szesnaście wiodących minorów głównych $-M$ jest dodatnich. Z kryterium Sylvestera wynika $F<0$, ponieważ $v\ne0$. Każdy składnik $F$ jest nieujemny. Ta sprzeczność wyklucza układ w danym liściu.
+
+
+\paragraph{Weryfikacja.}
+W katalogu preprintu uruchom \texttt{python verify\_uniform.py} lub
+\texttt{python crosscheck\_sharp.py}, aby sprawdzić $136$ liści
+w dokładnej arytmetyce całkowitej.
+Każdy liść jest parą JSON \texttt{[rows, masses]}. Lista
+\texttt{masses} zawiera wektory sześciu nieujemnych liczb całkowitych
+w kolejności pozycji $0,\ldots,5$. Dla każdego wektora $w$ skrypt dodaje formę afiniczną
+$(\sum_i w_i)^2-4\sum_{i<j}w_iw_jd_{ij}$ po warunkach
+gałęzi, w kolejności pliku. Lista \texttt{rows} podaje składniki $F$. Wiersz \texttt{[k, w]} nadaje wagę $w$ testowi kwadratowemu $k$. Wiersz \texttt{[i, j, w]} nadaje wagę $w$ iloczynowi form afinicznych $i$ i $j$. Wszystkie indeksy zaczynają się od zera. Certyfikaty znaleziono za pomocą programowania półokreślonego. Weryfikacja wymaga tylko standardowej biblioteki Pythona.
+
+\paragraph{Autorstwo i status.}
+Model OpenAI opracował argument, wygenerował certyfikaty, napisał kod weryfikacji i przygotował tekst. Preprint czeka na recenzję.
+
+\begingroup\small\raggedright
+\begin{thebibliography}{10}
+\bibitem{tomar} T.~S. Tomar. \emph{Euclidean prices for tensors and graphs}.
+\href{https://hexagonmath.org/2612.00226v5}{Hexagon 2612.00226v5}, 2026.
+\bibitem{uniform} P. Lepiarz. \emph{A uniform Ptolemaic gap of $3/10$
+for graphs with a triangle decomposition}.
+\href{https://hexagonmath.org/2612.01641v2}{Hexagon 2612.01641v2}, 2026,
+sekcje 4--5 (małe rodziny).
+\bibitem{cubic} P. Lepiarz.
+\emph{The sharp limiting Ptolemaic gap for cubic line graphs}
+oraz \emph{The first-order correction to the $3/2$ limit for cubic line graphs}.
+\href{https://github.com/przemeqq/quantum-network/blob/2118f5b04c9484a63789f2bcaf58e642565cdff8/paper/v3.0/cubic/CubicThreshold.pdf}{Preprint 3.0, części I i II}, 2026.
+\bibitem{diestel} R. Diestel. \emph{Graph Theory}. wyd. 5.,
+Graduate Texts in Mathematics 173, Springer, 2017.
+\href{https://doi.org/10.1007/978-3-662-53622-3}{doi:10.1007/978-3-662-53622-3}.
+\bibitem{grenfell} M. Grenfell. \emph{The limiting Ptolemaic gap for
+triangle decompositions}.
+\href{https://hexagonmath.org/2612.03155v1}{Hexagon 2612.03155v1}, 2026.
+\end{thebibliography}
+\endgroup
+\end{document}

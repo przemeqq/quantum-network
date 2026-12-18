@@ -1,101 +1,99 @@
-# Ile traci graf, którego nie da się pokolorować trzema kolorami?
+[English](#english) · [Polski](#polski)
 
-> **[Wersja 3.0 do recenzji](paper/v3.0/README.md)** · Nowy dowód daje ostrą granicę 11/20 dla wszystkich rozmiarów i nierówność ostrą od siedmiu trójkątów. Poniższe omówienie wydania 2.0 zachowuje stan z 13 grudnia.
+## English
 
-**Przemysław Lepiarz · Wersja 2.0 · 13 grudnia 2026**
+### How much does a graph lose when three colours are not enough?
 
-**Czy AI potrafi zastosować nową matematykę do znanego problemu otwartego?** Chcieliśmy też sprawdzić, ile czasu zajmie znalezienie zastosowania, weryfikacja wyniku i jego poprawienie. W [tym eksperymencie](#jak-przebiegał-eksperyment) dwie iteracje zajęły **około doby**. Autor szacuje swój łączny czas pracy na **mniej niż osiem godzin**.
+Przemysław Lepiarz · Version 3.0 for review · 17 December 2026
 
-## Prace według wydania
+**The smallest possible deficit is $11/20$.** Take a graph whose edges are partitioned into triangles. If its vertices cannot be properly coloured with three colours, the total perimeter of the triangles falls at least $11/20$ short of the sum of their individual maxima. One graph with four triangles attains equality. Every such graph with at least seven triangles has a strictly larger deficit. In symbols, the sharp uniform constant is $c_* = \inf_G \Delta(G) = 11/20$. [Version 3.0 results](paper/v3.0/README.md)
 
-| Wydanie repozytorium | Praca | Pliki | Hexagon |
-| --- | --- | --- | --- |
-| **3.0 RC** | **Uniform** · minimum 11/20, ponad 11/20 dla t ≥ 7 | [PDF](paper/v3.0/uniform/uniform.pdf) · [TeX](paper/v3.0/uniform/uniform.tex) | Do recenzji |
-| **3.0 RC** | **Cubic** · granica 3/2, poprawka −4/t i stabilność | [PDF](paper/v3.0/cubic/CubicThreshold.pdf) · [TeX](paper/v3.0/cubic/CubicThreshold.tex) | Do recenzji |
-| **3.0 RC** | **Pakowanie przeszkód** · granica 11ν/20 i ostra poprawka dla rosnącej wagi | [PDF](paper/v3.0/packing/packing.pdf) · [TeX](paper/v3.0/packing/packing.tex) | Do recenzji |
-| **2.0** | **Uniform** · odstęp 3/10 | [PDF](paper/v2.0/uniform.pdf) · [TeX](paper/v2.0/uniform.tex) | [2612.01641v2](https://hexagonmath.org/2612.01641v2) |
-| **2.0** | **Cubic** · grafy sześcienne klasy drugiej, w tym Petersen | [PDF](paper/v2.0/cubic.pdf) · [TeX](paper/v2.0/cubic.tex) | [2612.02049v1](https://hexagonmath.org/2612.02049v1) |
-| **1.0** | **Uniform** · odstęp 5/32 | [PDF](paper/uniform.pdf) · [TeX](paper/uniform.tex) | [2612.01641v1](https://hexagonmath.org/2612.01641v1) |
-| **1.0** | **Petersen** · przypadek szczególny | [PDF](paper/petersen.pdf) · [TeX](paper/petersen.tex) | — |
+### Why colour a graph to study a quantum network?
 
-Hexagon numeruje wersje każdej pracy osobno. Wydanie 2.0 repozytorium zawiera drugą wersję pracy *Uniform* i pierwszą wersję pracy *Cubic*.
+The project began with OpenAI’s work on the geometry of the asymptotic spectrum of tensors. We asked an OpenAI model to look for applications to five open problems in physics, including at least two in quantum physics. The test was whether the resulting arguments would survive verification. [Starting paper](https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf)
 
-Obie prace z pierwszego wydania pozostały pod dotychczasowymi adresami. Dostępne są też [dowody w Lean dla v1.0](https://github.com/przemeqq/quantum-network/tree/v1.0) i [aktualne dowody](QuantumNetwork.lean).
+Imagine **15 laboratories** sharing a supply of GHZ states. Each state spans all the laboratories. They want one independent entangled pair of qubits, called a Bell pair, on each of **30 links**. When the laboratories make many copies of the network, how many GHZ states do they need per copy? In the original problem, the laboratories use stochastic local operations and classical communication. They must produce the exact state when they succeed, and any positive probability of success is allowed. [Original Petersen preprint, Section 5](paper/petersen.pdf)
 
-## Jak przebiegał eksperyment
+The Petersen graph has ten vertices and fifteen edges. Each edge represents one laboratory. Two laboratories need a Bell pair if their edges meet. The three edges meeting at each vertex therefore give one triangle of links. The ten triangles together form the line graph of Petersen. The geometry models the price of a link as a distance. The question becomes how close all ten perimeters can get to their individual maxima at the same time. [Tomar v5](https://hexagonmath.org/2612.00226v5)
 
-Zaczęliśmy od [pracy OpenAI o geometrii asymptotycznego spektrum tensorów](https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf). Poprosiliśmy model, żeby zbadał pięć otwartych problemów fizyki, w tym co najmniej dwa kwantowe. Liczyło się to, czy argument wytrzyma weryfikację. Wykrycie błędu też byłoby wartościowym wynikiem eksperymentu.
+### How a colour conflict creates a deficit
 
-### Jak sieć kwantowa stała się problemem geometrycznym
+Start with $t$ triangles that partition the edges, with each edge used once. Assign a distance to each pair of vertices. Distinct vertices may be at distance zero. The distances must satisfy Ptolemy’s inequality and an inequality for weighted sums of distances. Using equal weights on the three vertices of a triangle bounds its perimeter by $9/4$. The deficit $\Delta(G)$ is $9t/4$ minus the largest admissible total perimeter.
 
-Nazwa `quantum-network` pochodzi od sieci **15 laboratoriów**. Wyobraźmy sobie, że mają one zapas wspólnych stanów kwantowych GHZ. Każdy taki stan obejmuje wszystkie laboratoria. Na każdym z **30 połączeń** laboratoria chcą uzyskać niezależną parę splątanych kubitów, czyli parę Bella. Gdy przygotowują wiele kopii sieci, ile stanów GHZ potrzeba w przeliczeniu na jedną kopię? W [pierwszej pracy o grafie Petersena, §5](paper/petersen.pdf) dopuszczamy stochastyczne operacje lokalne i komunikację klasyczną (SLOCC). W razie sukcesu wynik ma być dokładny, ale prawdopodobieństwo sukcesu może być dowolnie małe, byle dodatnie.
+A proper three-colouring attains $9t/4$. Place the vertices on three points at mutual distance $3/4$, one point per colour. Every triangle then uses all three points. When three colours are insufficient, the new proof starts from a triangle with the smallest deficit and uses it to assign tentative colours. It locates a triangle with a colour conflict and two neighbouring triangles, one for each of the conflicting vertices. A short chain of intersecting triangles connects the reference triangle to this conflict. The proof bounds the perimeter loss along the chain and at its end. It also uses a second estimate with a term proportional to $t-11$. The cases with at most six triangles come from the earlier finite argument. [Uniform PDF in English](paper/v3.0/uniform/uniform.pdf) · [Uniform PDF in Polish](paper/v3.0/uniform/uniform-pl.pdf)
 
-Graf Petersena ma 10 wierzchołków i 15 krawędzi. Każda krawędź odpowiada jednemu laboratorium. Dwa laboratoria mają współdzielić parę Bella, jeśli ich krawędzie mają wspólny koniec. Tak powstaje **graf krawędziowy Petersena**. W każdym z dziesięciu wierzchołków oryginalnego grafu spotykają się trzy krawędzie, więc odpowiadające im laboratoria tworzą trójkąt.
+### What the other two papers measure
 
-Nowa geometria pozwala przedstawić cenę połączenia jako odległość. Ile tracimy w sumie, gdy próbujemy jednocześnie zmaksymalizować obwody wszystkich dziesięciu trójkątów? Tak doszliśmy do [otwartego pytania Tomara o tensory grafowe, §10.2](https://hexagonmath.org/pdf/2612.00226v4#page=51). Oszacowania geometryczne są bezwarunkowe. Przeniesienie ich na koszt kwantowy wymaga [dodatkowych założeń](#związek-z-pytaniem-tomara). Dokładny koszt pozostaje nieznany.
+- **Cubic graphs.** In a cubic graph, each vertex meets three edges. Those edges form a triangle in its line graph. When the cubic graph has no proper three-edge-colouring, the smallest deficit at order $t$ tends to $3/2$. When removing two edges is the minimum needed to allow such a colouring, the first correction is $-4/t$. The paper also describes how deficits concentrate in almost optimal configurations. The exact geometric optimum for the Petersen line graph remains open. [Cubic PDF in English](paper/v3.0/cubic/CubicThreshold.pdf) · [Cubic PDF in Polish](paper/v3.0/cubic/CubicThreshold-pl.pdf)
+- **Fractional packing.** An obstruction is a minimal group of triangles that cannot be three-coloured. Assign weights to these groups so that the weights of groups containing any one triangle sum to at most one. If $\nu$ is the largest total weight, then $\Delta\ge11\nu/20$. The inequality is strict when $t>6\nu$. The paper also gives a sharp first-order correction for connected examples when the packing weight is small compared with $t$. [Packing PDF in English](paper/v3.0/packing/packing.pdf) · [Packing PDF in Polish](paper/v3.0/packing/packing-pl.pdf)
 
-### Ile czasu zajęły dwie iteracje
+### What transfers to tensors?
 
-Autor wyznaczył cel, poprosił o formalną weryfikację, sprawdził część pracy i zlecił próbę poprawienia wyniku. Model OpenAI opracował argumenty matematyczne, napisał dowody w Lean i skrypty weryfikacyjne oraz przygotował teksty prac. [Opis weryfikacji](#co-zweryfikowaliśmy) pokazuje, które kroki sprawdził Lean, a które opierają się na dokładnych obliczeniach lub dowodach pisemnych.
+The geometric results require only the assumptions on the graph and its distances. Under (H1), (H3), (H5) and (H6) of Tomar v5, Proposition 8.4 gives $\tau\le\kappa\le\kappa_{\mathrm P}$. Here $\tau$ is the tensor exponent and $\kappa_{\mathrm P}$ is the geometric optimum used above. Both $9t/4-\kappa$ and $9t/4-\tau$ are therefore at least $11/20$ for graphs that require more than three colours, with strict inequalities for $t\ge7$. This complements the bound in Corollary 8.28, which depends on the number of edges that must be removed to allow a three-edge-colouring. The exact tensor exponent for the Petersen network remains open. [Tomar v5, Proposition 8.4 and Corollary 8.28](https://hexagonmath.org/2612.00226v5)
 
-| Data i godzina (UTC, 2026) | Etap udokumentowany w repozytorium |
+### How the first two releases evolved
+
+The author set the goal, requested formal verification, reviewed parts of the work and asked for a stronger result. An OpenAI model developed the mathematical arguments, generated the checks and drafted the preprints.
+
+| UTC in 2026 | Record |
 | --- | --- |
-| 12 grudnia, 21:03:40 | [Pierwszy commit](https://github.com/przemeqq/quantum-network/commit/9960c0b542ce72a45b830a5c9749763d65530420) około pół godziny po pierwszym pytaniu. |
-| 12 grudnia, 22:02:20 | [Dowody v1](https://github.com/przemeqq/quantum-network/commit/2c686b272331cb1ab305bff98df5694bcd5cd6cc) dla przypadku Petersena i ogólnego odstępu $5/32$. |
+| 12 December, 21:03:40 | [First commit](https://github.com/przemeqq/quantum-network/commit/9960c0b542ce72a45b830a5c9749763d65530420), about half an hour after the first question. |
+| 12 December, 22:02:20 | [Version 1 proofs](https://github.com/przemeqq/quantum-network/commit/2c686b272331cb1ab305bff98df5694bcd5cd6cc) for Petersen and the uniform bound $5/32$. |
+| 13 December, 08:46:49 | [Version 1.0 release](https://github.com/przemeqq/quantum-network/commit/70e8455fd1295a32c363d7a3528595ddbd90508e) after a review of both papers. |
+| 13 December, 20:20:35 | [Version 2 proofs](https://github.com/przemeqq/quantum-network/commit/aca2ca4e71c97e500e9a80ca9b4014bca3c677c6) for the uniform bound $3/10$ and the stronger bound $11/20$ for line graphs of cubic graphs with no three-edge-colouring. |
+| 13 December, 21:18:10 | [Version 2.0 release](https://github.com/przemeqq/quantum-network/commit/1e1d10b3d96d9ca880930785f76e32a44624fdf7), 24 hours and 14 minutes after the first commit. |
+
+Version 1 traced colours around cycles. Version 2 compared each triangle with a single reference triangle. The author estimates about four hours of human work on v1 and under eight hours across v1 and v2. The elapsed time includes the overnight break and ends before later Hexagon moderation. Both editions remain available. [Archived v2 overview in Polish](https://github.com/przemeqq/quantum-network/blob/v2.0/OMOWIENIE.md) · [Preprint index](paper/README.md) · [Version 1.0 on Zenodo](https://doi.org/10.5281/zenodo.25150237) · [Version 2.0 on Zenodo](https://doi.org/10.5281/zenodo.25166748) · [Draft history](https://github.com/przemeqq/quantum-network/tree/65f39e7ecb317e89fc4d61630448254420739795/paper)
+
+### What we checked
+
+The papers give the mathematical reductions and limiting arguments. Python verifies finite certificates, enumerated cases and examples with exact arithmetic. Two separate implementations of the principal uniform checks use the same certificate data. The same OpenAI model wrote both. Lean proves selected steps and the reduction to explicit inputs. The formalization record gives the exact scope. [Lean formalization](FORMALIZATION.md) · [Run the v3 checks](paper/v3.0/README.md#reproduce-the-checks) · [Archived v2 verification record](verification/build.txt)
+
+## Polski
+
+### Ile traci graf, kiedy trzy kolory nie wystarczają?
+
+Przemysław Lepiarz · Wersja 3.0 do recenzji · 17 grudnia 2026
+
+**Najmniejszy możliwy deficyt wynosi $11/20$.** Weźmy graf z podziałem krawędzi na trójkąty. Jeżeli jego wierzchołków nie da się poprawnie pokolorować trzema kolorami, suma obwodów trójkątów jest co najmniej o $11/20$ mniejsza od sumy ich indywidualnych maksimów. Jeden graf z czterema trójkątami osiąga równość. Każdy taki graf z co najmniej siedmioma trójkątami ma większy deficyt. Ostra stała ogólna wynosi więc $c_* = \inf_G \Delta(G) = 11/20$. [Wyniki wersji 3.0](paper/v3.0/README.md)
+
+### Dlaczego kolorujemy graf, żeby badać sieć kwantową?
+
+Punktem wyjścia była praca OpenAI o geometrii asymptotycznego spektrum tensorów. Poprosiliśmy model OpenAI o szukanie zastosowań do pięciu otwartych problemów fizyki, w tym co najmniej dwóch problemów fizyki kwantowej. Chcieliśmy sprawdzić, czy uzyskane argumenty wytrzymają weryfikację. [Praca wyjściowa](https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf)
+
+Wyobraźmy sobie **15 laboratoriów** ze wspólnym zapasem stanów GHZ. Każdy stan obejmuje wszystkie laboratoria. Na każdym z **30 połączeń** laboratoria chcą uzyskać niezależną parę splątanych kubitów, czyli parę Bella. Gdy przygotowują wiele kopii sieci, ile stanów GHZ potrzebują na jedną kopię? W pierwotnym problemie laboratoria używają stochastycznych operacji lokalnych i komunikacji klasycznej. W razie sukcesu mają uzyskać dokładny stan, a prawdopodobieństwo sukcesu może być dowolne, byle dodatnie. [Pierwsza praca o grafie Petersena, sekcja 5](paper/petersen.pdf)
+
+Graf Petersena ma dziesięć wierzchołków i piętnaście krawędzi. Każda krawędź oznacza jedno laboratorium. Dwa laboratoria potrzebują pary Bella, jeśli ich krawędzie mają wspólny koniec. Trzy krawędzie przy każdym wierzchołku wyznaczają więc jeden trójkąt połączeń. Dziesięć trójkątów tworzy graf krawędziowy Petersena. Geometria przedstawia cenę połączenia jako odległość. Pytanie brzmi, jak blisko swoich maksimów mogą jednocześnie znaleźć się wszystkie dziesięć obwodów. [Tomar v5](https://hexagonmath.org/2612.00226v5)
+
+### Jak konflikt kolorów powoduje deficyt
+
+Weźmy $t$ trójkątów, które tworzą podział krawędzi. Każda krawędź należy do dokładnie jednego trójkąta. Przypiszmy odległość każdej parze wierzchołków. Różne wierzchołki mogą mieć odległość zero. Odległości muszą spełniać nierówność Ptolemeusza i warunek na ważoną sumę odległości. Wzięcie równych wag dla trzech wierzchołków ogranicza obwód trójkąta do $9/4$. Deficyt $\Delta(G)$ to $9t/4$ pomniejszone o największą dopuszczalną sumę obwodów.
+
+Poprawne kolorowanie trzema kolorami pozwala osiągnąć $9t/4$. Umieszczamy wierzchołki na trzech punktach w odległości $3/4$ od siebie, po jednym punkcie na kolor. Każdy trójkąt wykorzystuje wtedy wszystkie trzy punkty. Gdy trzy kolory nie wystarczają, nowy dowód zaczyna od trójkąta o najmniejszym deficycie i używa go do wstępnego przypisania kolorów. Znajduje trójkąt z konfliktem i dwa sąsiednie trójkąty, po jednym dla każdego z dwóch wierzchołków konfliktu. Krótki ciąg przecinających się trójkątów łączy trójkąt odniesienia z konfliktem. Dowód ogranicza od dołu stratę obwodu wzdłuż ciągu i na jego końcu. Korzysta też z osobnego oszacowania ze składnikiem proporcjonalnym do $t-11$. Przypadki z co najwyżej sześcioma trójkątami pochodzą z wcześniejszego argumentu skończonego. [PDF granicy ogólnej po angielsku](paper/v3.0/uniform/uniform.pdf) · [PDF granicy ogólnej po polsku](paper/v3.0/uniform/uniform-pl.pdf)
+
+### Co mierzą pozostałe dwie prace
+
+- **Grafy sześcienne.** W grafie sześciennym przy każdym wierzchołku spotykają się trzy krawędzie. Tworzą trójkąt w jego grafie krawędziowym. Gdy grafu sześciennego nie da się poprawnie pokolorować trzema kolorami na krawędziach, najmniejszy deficyt przy $t$ wierzchołkach dąży do $3/2$. Jeżeli do uzyskania takiego kolorowania trzeba usunąć co najmniej dwie krawędzie i dwie wystarczają, poprawka pierwszego rzędu wynosi $-4/t$. Praca opisuje też, jak skupiają się deficyty w prawie optymalnych układach. Dokładne optimum geometryczne dla grafu krawędziowego Petersena pozostaje otwarte. [PDF o grafach sześciennych po angielsku](paper/v3.0/cubic/CubicThreshold.pdf) · [PDF o grafach sześciennych po polsku](paper/v3.0/cubic/CubicThreshold-pl.pdf)
+- **Pakowanie ułamkowe.** Przeszkoda to minimalna grupa trójkątów, której nie da się pokolorować trzema kolorami. Przypisujemy wagi grupom tak, by suma wag grup zawierających dowolny trójkąt wynosiła co najwyżej jeden. Jeśli $\nu$ to największa łączna waga, to $\Delta\ge11\nu/20$. Nierówność jest ścisła dla $t>6\nu$. Praca podaje też ostrą poprawkę pierwszego rzędu dla spójnych przykładów, gdy waga pakowania jest mała w stosunku do $t$. [PDF o pakowaniu po angielsku](paper/v3.0/packing/packing.pdf) · [PDF o pakowaniu po polsku](paper/v3.0/packing/packing-pl.pdf)
+
+### Co przenosi się na tensory?
+
+Wyniki geometryczne wymagają tylko założeń o grafie i odległościach. Przy założeniach (H1), (H3), (H5) i (H6) stwierdzenie 8.4 Tomara v5 daje $\tau\le\kappa\le\kappa_{\mathrm P}$. Tutaj $\tau$ to wykładnik tensorowy, a $\kappa_{\mathrm P}$ to użyte wyżej optimum geometryczne. Dla grafów wymagających więcej niż trzech kolorów zarówno $9t/4-\kappa$, jak i $9t/4-\tau$ wynoszą więc co najmniej $11/20$. Dla $t\ge7$ obie nierówności są ścisłe. Wynik uzupełnia oszacowanie z wniosku 8.28, które zależy od liczby krawędzi, jakie trzeba usunąć, aby poprawnie pokolorować krawędzie trzema kolorami. Dokładny wykładnik tensorowy dla sieci Petersena pozostaje otwarty. [Tomar v5, stwierdzenie 8.4 i wniosek 8.28](https://hexagonmath.org/2612.00226v5)
+
+### Jak powstały pierwsze dwa wydania
+
+Autor wyznaczył cel, poprosił o weryfikację formalną, przejrzał część pracy i poprosił o mocniejszy wynik. Model OpenAI opracował argumenty matematyczne, przygotował testy i napisał szkice preprintów.
+
+| Czas UTC w 2026 roku | Zapis w repozytorium |
+| --- | --- |
+| 12 grudnia, 21:03:40 | [Pierwszy commit](https://github.com/przemeqq/quantum-network/commit/9960c0b542ce72a45b830a5c9749763d65530420), około pół godziny po pierwszym pytaniu. |
+| 12 grudnia, 22:02:20 | [Dowody v1](https://github.com/przemeqq/quantum-network/commit/2c686b272331cb1ab305bff98df5694bcd5cd6cc) dla Petersena i ogólnej granicy $5/32$. |
 | 13 grudnia, 08:46:49 | [Wydanie v1.0](https://github.com/przemeqq/quantum-network/commit/70e8455fd1295a32c363d7a3528595ddbd90508e) po przeglądzie obu prac. |
-| 13 grudnia, 20:20:35 | [Dowody v2](https://github.com/przemeqq/quantum-network/commit/aca2ca4e71c97e500e9a80ca9b4014bca3c677c6) dla ogólnego odstępu $3/10$ oraz mocniejszego wyniku $11/20$ dla grafów krawędziowych grafów sześciennych klasy drugiej. |
-| 13 grudnia, 21:18:10 | [Wydanie v2.0](https://github.com/przemeqq/quantum-network/commit/1e1d10b3d96d9ca880930785f76e32a44624fdf7) z obiema poprawionymi pracami, **24 godz. 14 min** od pierwszego commitu. |
+| 13 grudnia, 20:20:35 | [Dowody v2](https://github.com/przemeqq/quantum-network/commit/aca2ca4e71c97e500e9a80ca9b4014bca3c677c6) dla granicy ogólnej $3/10$ i mocniejszej granicy $11/20$ dla grafów krawędziowych grafów sześciennych bez poprawnego kolorowania krawędzi trzema kolorami. |
+| 13 grudnia, 21:18:10 | [Wydanie v2.0](https://github.com/przemeqq/quantum-network/commit/1e1d10b3d96d9ca880930785f76e32a44624fdf7), 24 godziny i 14 minut po pierwszym commicie. |
 
-Pierwsza iteracja zajęła kilka godzin aktywnej pracy wieczorem i następnego ranka. Autor szacuje, że poświęcił **około 4 godzin na v1** i **łącznie mniej niż 8 godzin na v1 i v2**. Czas od pierwszego commitu do wydania v2.0 obejmuje nocną przerwę. Do tego czasu nie wliczamy późniejszej moderacji na Hexagonie.
+W v1 śledziliśmy kolory wzdłuż cykli. W v2 porównaliśmy każdy trójkąt z jednym trójkątem odniesienia. Autor szacuje swój czas na około cztery godziny dla v1 i łącznie mniej niż osiem godzin dla v1 i v2. Czas od pierwszego commitu do wydania obejmuje nocną przerwę. Kończy się przed późniejszą moderacją na Hexagonie. Oba wydania pozostają dostępne. [Archiwalne omówienie v2 po polsku](https://github.com/przemeqq/quantum-network/blob/v2.0/OMOWIENIE.md) · [Indeks preprintów](paper/README.md) · [Wersja 1.0 w Zenodo](https://doi.org/10.5281/zenodo.25150237) · [Wersja 2.0 w Zenodo](https://doi.org/10.5281/zenodo.25166748) · [Historia szkiców](https://github.com/przemeqq/quantum-network/tree/65f39e7ecb317e89fc4d61630448254420739795/paper)
 
-W v1 śledziliśmy kolory wzdłuż cykli. W v2 porównaliśmy każdy trójkąt z jednym trójkątem odniesienia. Między wydaniami minęło **12 godzin i 31 minut**. W tym czasie udało się opracować i sprawdzić nowy argument, który zwiększył gwarantowany odstęp o **92%**.
+### Co zweryfikowaliśmy
 
-## Co się zmieniło
-
-| Pytanie | Wersja 1.0 | Wersja 2.0 |
-| --- | ---: | ---: |
-| Jak duży odstęp gwarantujemy dla dowolnego rozkładu na trójkąty bez poprawnego kolorowania trzema kolorami? | 5/32 | **3/10** |
-| Gdzie leży najlepsza możliwa stała ogólna c∗? | [5/32, 7/6] | **[3/10, 11/20]** |
-| Jaki odstęp ma graf krawędziowy Λ(X), gdy X jest sześcienny i klasy drugiej? | 5/32 | **11/20** |
-| Ile wynosi κₚ(Λ(P)) dla grafu Petersena P? | [64/3, 1241/56] | **[64/3, 439/20]** |
-
-Pierwsza gwarancja wzrosła o 92%. Przedział dla c∗ ma teraz szerokość 1/4. Przedział dla Petersena zwęził się o 25,5%.
-
-## Skąd bierze się odstęp
-
-Dzielimy krawędzie skończonego grafu prostego na trójkąty. Każda krawędź należy do dokładnie jednego z wybranych trójkątów. Wierzchołkom przypisujemy punkty, które mogą się pokrywać. Odległości muszą spełniać nierówność Ptolemeusza i warunek na ważoną sumę odległości opisany w pierwszej pracy.
-
-Każdy trójkąt może mieć obwód najwyżej 9/4. Jeśli jest ich t, suma obwodów może więc wynosić najwyżej 9t/4. Przez κₚ oznaczamy supremum tej sumy po wszystkich dopuszczalnych odległościach. Odstęp to różnica 9t/4 − κₚ.
-
-Przy poprawnym kolorowaniu trzema kolorami wystarczą trzy punkty w równych odległościach 3/4. Każdy trójkąt wykorzystuje wszystkie trzy kolory i osiąga maksymalny obwód. Pytanie brzmi, ile musimy stracić, kiedy takie kolorowanie jest niemożliwe.
-
-## Jeden trójkąt odniesienia
-
-Wybieramy trójkąt o największym obwodzie. Każdy pozostały dopasowujemy do niego, wybierając spośród sześciu przyporządkowań to o najmniejszej sumie odległości. W ten sposób każdy trójkąt dostaje własne trzy kolory.
-
-Jeżeli grafu nie można pokolorować trzema kolorami, pewien wspólny wierzchołek dostanie od dwóch trójkątów różne kolory. W nierównościach dla tych trójkątów pewien składnik ma tę samą wartość z przeciwnym znakiem. Po dodaniu nierówności znika. Po uwzględnieniu pozostałych trójkątów otrzymujemy 3/10 dla t ≥ 7. Mniejsze rozkłady dają nawet 11/20.
-
-Wynik 11/20 jest ostry w każdym z trzech przypadków, gdy graf zawiera klikę czterowierzchołkową, gdy ma co najwyżej sześć trójkątów w rozkładzie lub gdy ograniczamy się do najwyżej sześciu różnych punktów metrycznych. Ten sam graf na siedmiu wierzchołkach z czterema trójkątami osiąga we wszystkich trzech przypadkach 9 − 169/20 = 11/20.
-
-## Dlaczego grafy sześcienne dają więcej
-
-W grafie sześciennym X z każdego wierzchołka wychodzą trzy krawędzie. Stają się one trzema wierzchołkami jednego trójkąta w grafie krawędziowym Λ(X). Gdy krawędzi X nie można poprawnie pokolorować trzema kolorami, lemat parzystości wymusza co najmniej dwa konflikty o rozłącznych końcach.
-
-Dla grafu X na t wierzchołkach daje to odstęp co najmniej **min{(t+34)/80, 3/5}**.
-
-- Dla t ≥ 12 dostajemy co najmniej 23/40, a dla t ≥ 14 co najmniej 3/5.
-- Przy obecności mostu mamy co najmniej 3/5. Przy 10 wierzchołkach jest to co najmniej 11/10, a przy 12 co najmniej 17/20.
-- Dla Petersena mamy teraz 45/2 − 11/20 = 439/20, czyli 21,95 jako górną granicę. Szerokość przedziału wynosi 37/60. Tylko dla Petersena nie wiemy jeszcze, czy odstęp sięga 23/40.
-- Aby zagwarantować 3/5 dla całej klasy, trzeba jeszcze rozstrzygnąć przypadki 10 i 12 wierzchołków bez mostu.
-
-## Co zweryfikowaliśmy
-
-Lean sprawdza pełny przedział dla Petersena, obie nierówności lokalne, ogólny wynik 3/10 od siedmiu trójkątów, lemat parzystości oraz oszacowanie dla grafów sześciennych od dziesięciu wierzchołków w zapisie za pomocą trójek incydentnych krawędzi. Obejmuje też przykład na siedmiu wierzchołkach i certyfikat dla pięciowierzchołkowej strony mostu.
-
-Przejście od grafu do trójek, klasyfikacja małych grafów sześciennych i rozcięcie mostu są opisane w pracy. Dla małych rozkładów i małych przestrzeni metrycznych część dowodu opiera się na dokładnym sprawdzeniu w Pythonie. [Opis weryfikacji](README.md#verification-scope) i [zapis obliczeń](verification/build.txt) podają szczegóły.
-
-## Związek z pytaniem Tomara
-
-[Tomar w §10.2](https://hexagonmath.org/pdf/2612.00226v4#page=51) pyta o najlepszą stałą dla wykładnika tensorowego τ. Przy założeniach (H1), (H5), (H6) i (H14) nasze ograniczenia górne dla κₚ przenoszą się na τ. Wtedy gwarantowany odstęp dla grafów sześciennych klasy drugiej rośnie z 10⁻⁶ do 11/20. Dolna granica 64/3 dla τ w przypadku Petersena korzysta osobno z (H13). Już dla macierzy kwadratowych z tej hipotezy wynika ω ≥ 9/4 > 2. Dolna granica 64/3 dla κₚ jest bezwarunkowa. Dokładna wartość τ i najlepsza stała pozostają otwarte.
-
-[Wydanie 2.0 na Zenodo](https://doi.org/10.5281/zenodo.25166748) · [Wydanie 1.0 na Zenodo](https://doi.org/10.5281/zenodo.25150237) · [Historia szkiców](https://github.com/przemeqq/quantum-network/tree/65f39e7ecb317e89fc4d61630448254420739795/paper)
+Preprinty zawierają redukcje matematyczne i przejścia graniczne. Python sprawdza certyfikaty skończone, enumeracje i przykłady w arytmetyce dokładnej. Dwie osobne implementacje głównych testów granicy ogólnej używają tych samych danych certyfikatów. Obie napisał ten sam model OpenAI. Lean dowodzi wybranych kroków i redukcji do jawnych założeń. Dokument formalizacji podaje dokładny zakres. [Formalizacja w Lean](FORMALIZATION.md) · [Uruchomienie testów v3](paper/v3.0/README.md#odtworzenie-kontroli) · [Archiwalny zapis weryfikacji v2](verification/build.txt)

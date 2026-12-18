@@ -1,67 +1,117 @@
-# Wersja 3.0 do recenzji
+[English](#english) · [Polski](#polski)
 
-Przemysław Lepiarz · 17 grudnia 2026
+## English
 
-**Minimum wynosi $11/20$.** Rozpatrujemy grafy, których krawędzie można podzielić na trójkąty i których nie da się poprawnie pokolorować trzema kolorami. Każdy taki graf ma $\Delta\ge11/20$. Przykład z czterema trójkątami osiąga równość. Dla $t\ge7$ mamy $\Delta>11/20$.
+### Version 3.0 for review
 
-Liczba $t$ oznacza liczbę trójkątów w podziale. Dla grafu krawędziowego grafu sześciennego $X$ jest to liczba wierzchołków $X$. Deficyt $\Delta$ to różnica między $9t/4$ a największą sumą długości krawędzi w dopuszczalnej pseudometryce ptolemejskiej. Opór $r$ określa, ile co najmniej krawędzi trzeba usunąć z $X$, żeby resztę można było poprawnie pokolorować trzema kolorami.
+Przemysław Lepiarz · 17 December 2026
 
-## Trzy prace do recenzji
+**The sharp uniform constant is $c_* = \inf \Delta = 11/20$.** A graph with a triangle decomposition and no proper three-colouring has deficit $\Delta\ge11/20$. A four-triangle example attains equality. For $t\ge7$, the inequality is strict.
 
-1. **[Ostra granica ogólna](uniform/uniform.pdf)** · [TeX](uniform/uniform.tex) · [Ścieżka](uniform/verify_transport.py) · [Konflikt](uniform/verify_conflict.py). Jeśli $t\ge7$, to dla każdej dopuszczalnej pseudometryki suma deficytów spełnia $B>11/20+\max\{\lceil t/2\rceil-4,t-11\}s$, gdzie $s$ jest najmniejszym deficytem trójkąta. Dla $t\le6$ korzystamy z [Uniform v2, sekcje 4 i 5](../v2.0/uniform.pdf). Dołączony test ponownie sprawdza jego część skończoną.
-2. **[Granica 3/2 i poprawka −4/t](cubic/CubicThreshold.pdf)** · [Część I](cubic/CubicThreshold.tex) · [Część II](cubic/first-order.tex) · [Weryfikacja](cubic/README.md). Część I wyznacza granicę dla grafów krawędziowych grafów sześciennych klasy II. Przy $r\ge3$ deficyt wynosi co najmniej $13/8-O(1/t)$. Część II wyznacza pierwszą poprawkę dla $r=2$. Wtedy w prawie optymalnych tablicach najmniejszy deficyt gwiazdy jest asymptotycznie równy $4/t^2$. Poza ośmioma największymi deficytami suma odchyleń od $4/t^2$ jest rzędu $o(1/t)$. Dla rosnącego oporu $r=o(t)$ dostajemy $\Delta\ge5r/12-O(r^2/t)$.
-3. **[Ułamkowe pakowanie przeszkód](packing/packing.pdf)** · [TeX](packing/packing.tex) · [Test przykładów](packing/check_examples.py). Ważymy minimalne niekolorowalne podrodziny tak, by przez każdy trójkąt przechodziła łączna waga co najwyżej jeden. Dla optymalnej wagi $\nu$ otrzymujemy $\Delta\ge11\nu/20$. Nierówność jest ostra dla $t>6\nu$. Dla całkowitego $1\le m=o(t)$ minimum deficytu wśród grafów spójnych z pakowaniem wagi co najmniej $m$ wynosi $3m/4-(1+o(1))m^2/t$. Dla $m=1$ odzyskujemy wynik Grenfella. Dowód obejmuje także rosnące $m$ i daje warunki stabilności.
+Here $t$ is the number of triangles in the decomposition. For the line graph of a cubic graph $X$, it is the number of vertices of $X$. The deficit $\Delta$ is $9t/4$ minus the maximum sum of edge lengths in an admissible Ptolemaic pseudometric. The resistance $r$ is the minimum number of edges to delete from $X$ to make it three-edge-colourable.
 
-## Jak zamknęliśmy przypadki 7–10
+### Three preprints
 
-Samo badanie trzech trójkątów konfliktu nie wystarczało. Dla 7, 8 i 9 trójek znaleźliśmy [dokładne przykłady](uniform/verify_ranges.py), które blokują tę metodę przy rozstępie odległości do trójkąta odniesienia równym odpowiednio 0,15602, 0,09028 i 0,05299. Poprzedni argument obejmował tylko rozstęp do 0,004.
+| Preprint | English | Polish |
+| --- | --- | --- |
+| Sharp uniform bound | [PDF](uniform/uniform.pdf) · [TeX](uniform/uniform.tex) | [PDF](uniform/uniform-pl.pdf) · [TeX](uniform/uniform-pl.tex) |
+| The $3/2$ limit and the $-4/t$ correction | [PDF](cubic/CubicThreshold.pdf) · [TeX](cubic/CubicThreshold.tex) | [PDF](cubic/CubicThreshold-pl.pdf) · [TeX](cubic/CubicThreshold-pl.tex) |
+| Fractional packing of obstructions | [PDF](packing/packing.pdf) · [TeX](packing/packing.tex) | [PDF](packing/packing-pl.pdf) · [TeX](packing/packing-pl.tex) |
 
-W minimalnym układzie idziemy najkrótszą ścieżką od trójkąta odniesienia $R$ do konfliktu. Koszt dojścia do wierzchołka $z$ kontroluje funkcja $G_R(z)=\max\{s,d(z,R)/2-s-1/10000\}$, gdzie $d(z,R)$ to odległość do najbliższego wierzchołka $R$. Rachunek zależy od tego, czy ścieżka kończy się w trójkącie z konfliktem, czy w jednym z dwóch trójkątów bocznych. Nie nakładamy ograniczeń na rozstęp.
+1. **Uniform.** For $t\ge7$ the pointwise total deficit satisfies $B>11/20+\max\{\lceil t/2\rceil-4,t-11\}s$, where $s$ is the smallest triangle deficit.
+2. **Cubic.** Part I gives the asymptotic threshold $3/2$ for line graphs of class-two cubic graphs. For $r\ge3$ the bound is at least $13/8-O(1/t)$. [Part II](cubic/first-order.tex) gives the first correction $-4/t$ for $r=2$. In near-optimal arrays the minimum star deficit is asymptotic to $4/t^2$. Outside the eight largest deficits, the sum of deviations from $4/t^2$ is $o(1/t)$. For growing $r=o(t)$ the lower bound is $5r/12-O(r^2/t)$. See the [verification guide](cubic/README.md).
+3. **Fractional packing.** Weight minimal non-three-colourable subfamilies so that the total weight through each triangle is at most one. For maximum total weight $\nu$, the deficit satisfies $\Delta\ge 11\nu/20$, strictly if $t>6\nu$. For integers $1\le m=o(t)$ the minimum among connected graphs with packing weight at least $m$ is $3m/4-(1+o(1))m^2/t$. At $m=1$ this recovers Grenfell’s result. The paper also treats growing $m$ and gives stability conditions. See the [example checks](packing/check_examples.py).
 
-## Co wiemy o minimum dla konkretnego rozmiaru
+### What the uniform proof uses
 
-| Trójkąty | 7 | 8 | 9 | 10 |
+The finite base for $t\le6$ comes from [Uniform v2, Sections 4 and 5](../v2.0/uniform.pdf). The [v2 certificate script](../../scripts/certificates.py) rechecks the finite computations. For larger minimal families the written proof uses a shortest path from a reference triangle $R$ to a colour conflict. Its cost is controlled by $G_R(z)=\max\{s,d(z,R)/2-s-1/10000\}$, where $d(z,R)$ is the distance to the nearest vertex of $R$. The [path-cost verifier](uniform/verify_transport.py) and [endpoint verifier](uniform/verify_conflict.py) check the corresponding local certificates. The written proof also uses Appendix A’s $t-11$ bound with [potential11.json.gz](uniform/potential11.json.gz) and evaluates the pointwise result at a minimizer. [verify_uniform.py](uniform/verify_uniform.py) checks this certificate.
+
+The uniform supplement collects [results on four sites](uniform/four-sites.tex) and [five sites](uniform/five-sites.tex), [examples that limit the earlier conflict-only approach](uniform/ranges.tex) for 7, 8 and 9 triples, and other potentials. The [range checker](uniform/verify_ranges.py) verifies those examples and the reported bounds. [English supplement](uniform/supplement.tex) · [Polish supplement](uniform/supplement-pl.tex)
+
+### Fixed-size results for seven to ten triangles
+
+| Triangles | 7 | 8 | 9 | 10 |
 | --- | ---: | ---: | ---: | ---: |
-| Klasy minimalne | 10 | 44 | 175 | 1073 |
-| Dolna granica, nierówność ostra | 11/20 | 11/20 | 11/20 | 11/20 |
-| Górna granica, osiągnięta na trzech punktach | 5/8 | 23/36 | 13/20 | 29/44 |
+| Minimal classes | 10 | 44 | 175 | 1073 |
+| Strict lower bound for $\Delta$ | 11/20 | 11/20 | 11/20 | 11/20 |
+| Upper bound attained on three metric points | 5/8 | 23/36 | 13/20 | 29/44 |
 
-[Weryfikator](small/verify_upper.py) znajduje konstrukcję dla każdej z [1302 klas](small/README.md). [Druga enumeracja](independent/README.md) potwierdziła katalog. Dla każdej z tych klas ostatni wiersz podaje dokładne minimum przy najwyżej pięciu punktach po utożsamieniu odległości zerowej. [Dowód dla pięciu punktów](uniform/five-sites.tex) wymaga spójnego grafu przecięć i używa [44 tożsamości](uniform/verify_five.py). Dokładne minima dla każdego z tych rozmiarów przy dowolnej liczbie punktów pozostają otwarte. Nie wyznaczyliśmy też dokładnego optimum dla grafu Petersena.
+The [upper-bound checker](small/verify_upper.py) finds a construction for every one of the [1302 representatives](small/README.md). Two implementations by the same model gave the same sets of classes for sizes 4–10. See the [catalogue cross-check](independent/README.md). The last row gives the exact minima with at most five metric points after identifying points at zero distance. The five-point proof uses a connected intersection graph and [44 checked identities](uniform/verify_five.py). The unrestricted minima at these sizes and the exact Petersen optimum remain open.
 
-## Zależności i sprawdzenie
+### Reproduce the checks
 
-[Grenfell, wersja 1](https://hexagonmath.org/pdf/2612.03155v1) uzyskał dla klasy ogólnej ścisłą granicę dolną $7/20$ przy $t\ge7$ i ograniczył poszukiwanie minimum do $t\le654$. Dla grafów sześciennych klasy II jego oszacowanie dolne dąży do 1. Jego wynik $3/4-1/t+o(1/t)$ dotyczy minimum w szerszej klasie. W części II pracy o granicy 3/2 podajemy wyprowadzenie współrzędnych oraz rachunek pierwszego rzędu. Dla obu nierówności z jego wzoru (9) przygotowaliśmy [niezależne certyfikaty](matching/). Dowód współczynnika 4 nie używa wzoru (9).
-
-[Geometria asymptotycznego spektrum tensorów OpenAI](https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf) była punktem wyjścia. Dowody geometryczne nie wymagają hipotez tensorowych. Przeniesienie wyników na wykładnik tensora wymaga dodatkowych założeń opisanych w sekcji 5 części I według [Tomara v5](https://hexagonmath.org/2612.00226v5).
-
-Uruchom w katalogu głównym repozytorium z Pythonem 3.10 lub nowszym. Wystarcza biblioteka standardowa. Zostaw włączone asercje.
+Run from the repository root with Python 3.10 or later and assertions enabled. The standard library suffices.
 
 ~~~sh
 python -B paper/v3.0/check.py
 ~~~
 
-[Drugi weryfikator](uniform/crosscheck_sharp.py) osobno odtwarza wielomiany z tabeli współczynników i sprawdza minory w odwrotnej kolejności. Obejmuje wszystkie dziewięć nierówności konfliktu, lemat o ścieżce i oszacowanie z czynnikiem $t-11$. Nie importuje kodu pierwszego weryfikatora. Oba programy sprawdzają te same certyfikaty. Pełny test uruchamia je kolejno.
+The Python suite checks finite certificates, enumerated cases and examples with exact arithmetic. The uniform certificates are pinned at [2118f5b04c9484a63789f2bcaf58e642565cdff8](https://github.com/przemeqq/quantum-network/tree/2118f5b04c9484a63789f2bcaf58e642565cdff8/paper/v3.0/uniform). [The second uniform verifier](uniform/crosscheck_sharp.py) reconstructs the polynomials and evaluates the principal minors in reverse order. The same OpenAI model produced both implementations. They share certificate inputs and use separate code for the path cost, the nine endpoint inequalities and the $t-11$ bound. The papers give the mathematical reductions, the limiting arguments and the conclusions. See [Lean formalization](../../FORMALIZATION.md) for what Lean proves and the assumptions it uses.
 
-| Zakres | Kontrola |
-| --- | --- |
-| Granica 3/2 | 1944 testy narożników, 2017 tożsamości i 383 473 ewaluacje przez interpolację |
-| Poprawka −4/t | 1404 liście i 1701 tożsamości całkowitoliczbowych |
-| Opór | 324 dodatkowe testy narożników |
-| Ścieżka do konfliktu | 23 liście dla przejścia i 2780 dla dziewięciu nierówności lokalnych, po 16 dodatnich minorów |
-| Dodatki | 272 liście dla potencjałów z dodatku A, sześć przykładów blokujących poprzednią metodę i trzy granice rozstępu |
-| Małe obrazy | 1024 zbiory typów trójek, 44 tożsamości i 1302 przykłady na trzech punktach |
-| Ścieżka między trójkątami | [Weryfikator](uniform/verify_path.py) sprawdza 168 składników i 22 minory |
-| Dopasowania | 11 liści dla dwóch oszacowań |
-| Podziały na najwyżej sześć trójkątów | 89 105 rodzin oznaczonych |
-| Pakowanie | 64 przykłady z czteroklikami i 99 grafów sześciennych, dokładne wartości funkcji celu |
-| Klasy minimalne | Brak poprawnego kolorowania trzema kolorami i minimalność wszystkich reprezentantów dla 4–10 trójek |
+The TeX sources for this version were compiled with `tectonic -X compile` and the file name.
 
-Pliki TeX w tej iteracji kompilowano poleceniem `tectonic -X compile` z nazwą pliku. Model OpenAI opracował argumenty, kod i tekst. Sprawdzenia obejmują część skończoną. Redukcje matematyczne, przejścia graniczne i wnioski wymagają recenzji. Pełna formalizacja nowych twierdzeń w Lean pozostaje otwarta.
+### Related work and history
 
-### Zakres formalizacji
+[Grenfell v1](https://hexagonmath.org/pdf/2612.03155v1) proved the strict lower bound $7/20$ for $t\ge7$ and reduced the search for the uniform minimum to $t\le654$. His class-two cubic lower bound tends to 1. The asymptotic formula $3/4-1/t+o(1/t)$ applies to the wider class. Part II of the cubic paper derives the coordinates and the first-order formula. The [matching supplement](matching/README.md) gives separately constructed certificates for both inequalities in Grenfell’s (9). The proof of the coefficient 4 proceeds without (9).
 
-[Potential.lean](../../QuantumNetwork/Potential.lean) zapisuje część kombinatoryczną i sumowanie dla wcześniejszych potencjałów z dodatku A. Moduł wyprowadza istnienie trzech różnych trójkątów konfliktu, definiuje oba potencjały i dowodzi oszacowania punktowego oraz interpolacji **przy założeniu nierówności lokalnych**. Nierówności lokalne sprawdza Python na liczbach całkowitych. Nowy dowód ścieżkowy oraz weryfikacja lokalnych nierówności i dowód osiągania minimum nie są jeszcze sformalizowane w Lean. Moduł można sprawdzić poleceniem `lake build QuantumNetwork.Potential` w katalogu głównym repozytorium.
+The starting point was [OpenAI’s geometry of the asymptotic spectrum of tensors](https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf). The geometric proofs are unconditional. Transferring the bounds to a tensor exponent requires the additional hypotheses in Part I, Section 5, following [Tomar v5](https://hexagonmath.org/2612.00226v5).
 
-## Historia
+The [original PDF, overview and ZIP](https://github.com/przemeqq/quantum-network/tree/a7a7850829119a9df818eceb370bdbaeaef29bb6/paper/iteration-3) are preserved in the first commit of the branch. The [Polish drafts](https://github.com/przemeqq/quantum-network/tree/7c99725191ada51629f355677efc4e934cb67244/paper/iteration-4) predate the merger of Parts I and II and the expansion of Section 8 of the uniform paper.
 
-[Oryginalny PDF, omówienie i ZIP](https://github.com/przemeqq/quantum-network/tree/a7a7850829119a9df818eceb370bdbaeaef29bb6/paper/iteration-3) zachowano w pierwszym commicie gałęzi. [Polskie szkice](https://github.com/przemeqq/quantum-network/tree/7c99725191ada51629f355677efc4e934cb67244/paper/iteration-4) poprzedzają scalenie części I i II oraz rozwinięcie sekcji 8 pracy ogólnej. Aktualnym punktem odniesienia są trzy angielskie teksty w tym katalogu.
+## Polski
+
+### Wersja 3.0 do recenzji
+
+Przemysław Lepiarz · 17 grudnia 2026
+
+**Ostra stała ogólna wynosi $c_* = \inf \Delta = 11/20$.** Graf z podziałem krawędzi na trójkąty, którego nie da się poprawnie pokolorować trzema kolorami, ma deficyt $\Delta\ge11/20$. Przykład z czterema trójkątami osiąga równość. Dla $t\ge7$ nierówność jest ścisła.
+
+Liczba $t$ oznacza liczbę trójkątów w podziale. Dla grafu krawędziowego grafu sześciennego $X$ jest to liczba wierzchołków $X$. Deficyt $\Delta$ to $9t/4$ pomniejszone o największą sumę długości krawędzi w dopuszczalnej pseudometryce ptolemejskiej. Opór $r$ to najmniejsza liczba krawędzi, które trzeba usunąć z $X$, aby można było poprawnie pokolorować pozostałe krawędzie trzema kolorami.
+
+### Trzy preprinty
+
+| Preprint | Angielski | Polski |
+| --- | --- | --- |
+| Ostra granica ogólna | [PDF](uniform/uniform.pdf) · [TeX](uniform/uniform.tex) | [PDF](uniform/uniform-pl.pdf) · [TeX](uniform/uniform-pl.tex) |
+| Granica $3/2$ i poprawka $-4/t$ | [PDF](cubic/CubicThreshold.pdf) · [TeX](cubic/CubicThreshold.tex) | [PDF](cubic/CubicThreshold-pl.pdf) · [TeX](cubic/CubicThreshold-pl.tex) |
+| Ułamkowe pakowanie przeszkód | [PDF](packing/packing.pdf) · [TeX](packing/packing.tex) | [PDF](packing/packing-pl.pdf) · [TeX](packing/packing-pl.tex) |
+
+1. **Granica ogólna.** Dla $t\ge7$ suma deficytów każdej dopuszczalnej pseudometryki spełnia $B>11/20+\max\{\lceil t/2\rceil-4,t-11\}s$, gdzie $s$ jest najmniejszym deficytem trójkąta.
+2. **Grafy sześcienne.** Część I wyznacza granicę asymptotyczną $3/2$ dla grafów krawędziowych grafów sześciennych klasy II. Przy $r\ge3$ dolna granica wynosi co najmniej $13/8-O(1/t)$. [Część II](cubic/first-order.tex) daje poprawkę pierwszego rzędu $-4/t$ przy $r=2$. W prawie optymalnych tablicach najmniejszy deficyt gwiazdy jest asymptotycznie równy $4/t^2$. Poza ośmioma największymi deficytami suma odchyleń od $4/t^2$ jest rzędu $o(1/t)$. Dla rosnącego $r=o(t)$ dolna granica wynosi $5r/12-O(r^2/t)$. Zobacz [opis weryfikacji](cubic/README.md).
+3. **Pakowanie ułamkowe.** Ważymy minimalne niekolorowalne podrodziny tak, aby łączna waga przez każdy trójkąt wynosiła co najwyżej jeden. Dla maksymalnej wagi $\nu$ zachodzi $\Delta\ge11\nu/20$, ze ścisłą nierównością dla $t>6\nu$. Dla całkowitego $1\le m=o(t)$ minimum wśród grafów spójnych z pakowaniem wagi co najmniej $m$ wynosi $3m/4-(1+o(1))m^2/t$. Dla $m=1$ odzyskujemy wynik Grenfella. Praca obejmuje rosnące $m$ i daje warunki stabilności. Zobacz [testy przykładów](packing/check_examples.py).
+
+### Z czego korzysta dowód granicy ogólnej
+
+Skończona baza dla $t\le6$ pochodzi z [Uniform v2, sekcji 4 i 5](../v2.0/uniform.pdf). [Skrypt certyfikatów v2](../../scripts/certificates.py) ponownie sprawdza rachunek skończony. Dla większych rodzin minimalnych dowód używa najkrótszej ścieżki od trójkąta odniesienia $R$ do konfliktu kolorów. Jej koszt kontroluje $G_R(z)=\max\{s,d(z,R)/2-s-1/10000\}$, gdzie $d(z,R)$ jest odległością od najbliższego wierzchołka $R$. [Weryfikator kosztu ścieżki](uniform/verify_transport.py) i [weryfikator końca ścieżki](uniform/verify_conflict.py) sprawdzają odpowiednie certyfikaty lokalne. Dowód używa także oszacowania z czynnikiem $t-11$ z dodatku A i certyfikatu [potential11.json.gz](uniform/potential11.json.gz). Certyfikat sprawdza [verify_uniform.py](uniform/verify_uniform.py). Na końcu stosuje oszacowanie punktowe do pseudometryki, która osiąga minimum.
+
+Suplement zbiera wyniki dla obrazów na [czterech](uniform/four-sites.tex) i [pięciu punktach](uniform/five-sites.tex), [przykłady ograniczające poprzednią metodę opartą na samym konflikcie](uniform/ranges.tex) dla 7, 8 i 9 trójek oraz pozostałe potencjały. [Weryfikator rozstępów](uniform/verify_ranges.py) sprawdza te przykłady i podane granice. [Suplement po angielsku](uniform/supplement.tex) · [Suplement po polsku](uniform/supplement-pl.tex)
+
+### Wyniki dla podziałów na siedem do dziesięciu trójkątów
+
+| Trójkąty | 7 | 8 | 9 | 10 |
+| --- | ---: | ---: | ---: | ---: |
+| Klasy minimalne | 10 | 44 | 175 | 1073 |
+| Ścisła dolna granica dla $\Delta$ | 11/20 | 11/20 | 11/20 | 11/20 |
+| Górna granica osiągnięta na trzech punktach | 5/8 | 23/36 | 13/20 | 29/44 |
+
+[Weryfikator górnej granicy](small/verify_upper.py) znajduje konstrukcję dla każdego z [1302 reprezentantów](small/README.md). Dwie implementacje tego samego modelu dały te same zbiory klas dla rozmiarów od 4 do 10. Zobacz [porównanie katalogów](independent/README.md). Ostatni wiersz podaje dokładne minima przy najwyżej pięciu punktach po utożsamieniu punktów w odległości zero. Dowód dla pięciu punktów używa spójnego grafu przecięć i [44 sprawdzonych tożsamości](uniform/verify_five.py). Minima dla dowolnej liczby punktów przy tych rozmiarach oraz dokładne optimum dla grafu Petersena pozostają otwarte.
+
+### Odtworzenie kontroli
+
+Uruchom w katalogu głównym repozytorium z Pythonem 3.10 lub nowszym i włączonymi asercjami. Wystarcza biblioteka standardowa.
+
+~~~sh
+python -B paper/v3.0/check.py
+~~~
+
+Testy w Pythonie sprawdzają certyfikaty skończone, enumeracje i przykłady w arytmetyce dokładnej. Stała rewizja certyfikatów granicy ogólnej to [2118f5b04c9484a63789f2bcaf58e642565cdff8](https://github.com/przemeqq/quantum-network/tree/2118f5b04c9484a63789f2bcaf58e642565cdff8/paper/v3.0/uniform). [Drugi weryfikator granicy ogólnej](uniform/crosscheck_sharp.py) odtwarza wielomiany i oblicza minory główne w odwrotnej kolejności. Obie implementacje przygotował ten sam model OpenAI. Używają tych samych certyfikatów i osobnego kodu dla kosztu ścieżki, dziewięciu nierówności dla jej końca i oszacowania z czynnikiem $t-11$. Preprinty podają redukcje matematyczne, przejścia graniczne i wnioski. [Opis formalizacji w Lean](../../FORMALIZATION.md) podaje zakres twierdzeń w Lean oraz ich założenia.
+
+Pliki TeX w tej wersji kompilowano poleceniem `tectonic -X compile` z nazwą pliku.
+
+### Powiązane wyniki i historia
+
+[Grenfell v1](https://hexagonmath.org/pdf/2612.03155v1) podał ścisłą dolną granicę $7/20$ dla $t\ge7$ i ograniczył poszukiwanie minimum ogólnego do $t\le654$. Jego dolna granica dla grafów sześciennych klasy II dąży do 1. Wzór asymptotyczny $3/4-1/t+o(1/t)$ dotyczy szerszej klasy. Część II pracy o grafach sześciennych wyprowadza współrzędne i wzór pierwszego rzędu. [Suplement o dopasowaniach](matching/README.md) daje osobno skonstruowane certyfikaty obu nierówności ze wzoru (9) Grenfella. Dowód współczynnika 4 przebiega bez wzoru (9).
+
+Punktem wyjścia była [geometria asymptotycznego spektrum tensorów OpenAI](https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf). Dowody geometryczne są bezwarunkowe. Przeniesienie granic na wykładnik tensora wymaga dodatkowych założeń opisanych w sekcji 5 części I za [Tomarem v5](https://hexagonmath.org/2612.00226v5).
+
+[Oryginalny PDF, omówienie i ZIP](https://github.com/przemeqq/quantum-network/tree/a7a7850829119a9df818eceb370bdbaeaef29bb6/paper/iteration-3) zachowano w pierwszym commicie gałęzi. [Polskie szkice](https://github.com/przemeqq/quantum-network/tree/7c99725191ada51629f355677efc4e934cb67244/paper/iteration-4) poprzedzają scalenie części I i II oraz rozwinięcie sekcji 8 pracy o granicy ogólnej.

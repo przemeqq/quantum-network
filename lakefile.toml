@@ -10,3 +10,7 @@ rev = "v4.24.0"
 [[lean_lib]]
 moreLeanArgs = ["-s262144"]
 name = "QuantumNetwork"
+
+[[lean_exe]]
+name = "sharpReplay"
+root = "scripts.CheckSharp"

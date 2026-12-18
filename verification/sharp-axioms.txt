@@ -1,0 +1,109 @@
+Lean (version 4.24.0, x86_64-w64-windows-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+
+scripts/AuditSharp.lean
+
+QuantumNetwork.Sharp.cStar (trees : QuantumNetwork.Sharp.Certified) (small : QuantumNetwork.Sharp.scanPass = true) :
+  sInf QuantumNetwork.Sharp.deficits = 11 / 20
+QuantumNetwork.Sharp.checked_gap {X : Type} [Fintype X] {s : Finset (QuantumNetwork.Frame X)}
+  (trees : QuantumNetwork.Sharp.Certified) (small : QuantumNetwork.Sharp.scanPass = true)
+  (hs : QuantumNetwork.TrianglePartition s) (bad : ¬QuantumNetwork.ThreeColourable s) :
+  11 / 20 ≤ 9 * ↑s.card / 4 - QuantumNetwork.partitionKappa s ∧
+    (7 ≤ s.card → 11 / 20 < 9 * ↑s.card / 4 - QuantumNetwork.partitionKappa s)
+QuantumNetwork.Sharp.Certified : Prop
+QuantumNetwork.Sharp.scanPass : Bool
+'QuantumNetwork.Sharp.partitionKappa_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumNetwork.Sharp.partitionKappa_lt_of_sumLoss_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumNetwork.Sharp.exists_minimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumNetwork.Sharp.two_neighbors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumNetwork.Sharp.path_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumNetwork.Sharp.clique_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumNetwork.Sharp.minimal_pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumNetwork.Sharp.pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumNetwork.Sharp.strict_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumNetwork.Sharp.uniform_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumNetwork.Sharp.tensor_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumNetwork.Sharp.checkPositive_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumNetwork.Sharp.eval_neg_of_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumNetwork.Sharp.BaseTest.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumNetwork.Sharp.CertificateTree.check_excludes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumNetwork.Sharp.Certified.excludes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumNetwork.Sharp.transport_of_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumNetwork.Sharp.endpoint_of_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumNetwork.Sharp.transport_link' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumNetwork.Sharp.endpoint_link' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumNetwork.Sharp.appendix_link' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumNetwork.Sharp.Certified.local_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumNetwork.Sharp.Certified.minimal_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumNetwork.Sharp.small_template_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumNetwork.Sharp.small_link' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumNetwork.Sharp.coveredSmall_of_fin18' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumNetwork.Sharp.sharp_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumNetwork.Sharp.checked_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumNetwork.Sharp.checked_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumNetwork.Sharp.sharp_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumNetwork.Sharp.cStar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumNetwork.small0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumNetwork.small1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumNetwork.small2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumNetwork.small3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumNetwork.small4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumNetwork.Example.exactSeven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumNetwork.Sharp.certified_of_replay' depends on axioms: [propext, Quot.sound]
+'QuantumNetwork.Sharp.legal_mask_family_graded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumNetwork.Sharp.incidence_of_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumNetwork.Sharp.colour_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumNetwork.Sharp.cliqueOf_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumNetwork.Sharp.checkPlacement_sound' depends on axioms: [propext, Quot.sound]
+'QuantumNetwork.Sharp.Placement.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumNetwork.Sharp.subset_template_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumNetwork.Sharp.small_of_scan' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checked logical dependencies of 46 Lean theorems.
+
+scripts/SharpResult.lean
+
+QuantumNetwork.Sharp.Compiled.exactMinimum : IsLeast deficits (11 / 20)
+QuantumNetwork.Sharp.Compiled.exactConstant : sInf deficits = 11 / 20
+QuantumNetwork.Sharp.Compiled.uniform {X : Type} [Fintype X] {s : Finset (Frame X)} (hs : TrianglePartition s)
+  (bad : ¬ThreeColourable s) :
+  11 / 20 ≤ 9 * ↑s.card / 4 - partitionKappa s ∧ (7 ≤ s.card → 11 / 20 < 9 * ↑s.card / 4 - partitionKappa s)
+QuantumNetwork.Sharp.Compiled.refinement {X : Type} [Fintype X] {s : Finset (Frame X)} {d : X → X → ℝ}
+  (hd : Admissible d) (hs : TrianglePartition s) (bad : ¬ThreeColourable s) (n : 7 ≤ s.card) {r : Frame X} (hr : r ∈ s)
+  (mn : ∀ Q ∈ s, refLoss d r ≤ refLoss d Q) :
+  11 / 20 + max (↑(half s.card)) (↑s.card - 11) * refLoss d r < ∑ T ∈ s, refLoss d T
+QuantumNetwork.Sharp.Compiled.tensor {X : Type} [Fintype X] {s : Finset (Frame X)} (hs : TrianglePartition s)
+  (bad : ¬ThreeColourable s) {τ : ℝ} (transfer : τ ≤ partitionKappa s) : 11 / 20 ≤ 9 * ↑s.card / 4 - τ
+QuantumNetwork.Sharp.Compiled.tensorStrict {X : Type} [Fintype X] {s : Finset (Frame X)} (hs : TrianglePartition s)
+  (bad : ¬ThreeColourable s) (n : 7 ≤ s.card) {τ : ℝ} (transfer : τ ≤ partitionKappa s) : 11 / 20 < 9 * ↑s.card / 4 - τ
+'QuantumNetwork.Sharp.Compiled.exactMinimum' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'QuantumNetwork.Sharp.Compiled.exactConstant' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'QuantumNetwork.Sharp.Compiled.uniform' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'QuantumNetwork.Sharp.Compiled.refinement' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'QuantumNetwork.Sharp.Compiled.tensor' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'QuantumNetwork.Sharp.Compiled.tensorStrict' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+
+Checked logical dependencies of 6 Lean theorems.

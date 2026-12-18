@@ -1,19 +1,45 @@
-# Preprints
+[English](#english) · [Polski](#polski)
 
-> **[Version 3.0 for review](v3.0/README.md)** · The new proof gives the sharp uniform bound 11/20, with strict inequality from seven triangles on. The overview of version 2.0 below records the results as of 13 December.
+## English
 
-The two files at the original PDF addresses are the **first edition**. Both PDFs and both LaTeX sources here are byte-for-byte identical to [v1.0](https://github.com/przemeqq/quantum-network/tree/v1.0/paper).
+### Preprints
+
+[Version 3.0 for review](v3.0/README.md) gives the sharp uniform constant $c_* = \inf \Delta = 11/20$. The inequality is strict for decompositions with at least seven triangles.
 
 | Repository release | Preprint | Files | Hexagon |
 | --- | --- | --- | --- |
-| **3.0 RC** | **Uniform** · sharp bound 11/20, strict for t ≥ 7 | [PDF](v3.0/uniform/uniform.pdf) · [TeX](v3.0/uniform/uniform.tex) | For review |
-| **3.0 RC** | **Cubic** · the 3/2 limit, the −4/t correction and stability | [PDF](v3.0/cubic/CubicThreshold.pdf) · [TeX](v3.0/cubic/CubicThreshold.tex) | For review |
-| **3.0 RC** | **Fractional packing** · sharp bound 11ν/20 and sharp first-order correction | [PDF](v3.0/packing/packing.pdf) · [TeX](v3.0/packing/packing.tex) | For review |
-| **2.0** | **Uniform** · gap of 3/10 | [PDF](v2.0/uniform.pdf) · [TeX](v2.0/uniform.tex) | [2612.01641v2](https://hexagonmath.org/2612.01641v2) |
+| **3.0 RC** | **Uniform** · sharp bound $11/20$, strict for $t \ge 7$ | [PDF](v3.0/uniform/uniform.pdf) · [TeX](v3.0/uniform/uniform.tex) · [Polish PDF](v3.0/uniform/uniform-pl.pdf) · [Polish TeX](v3.0/uniform/uniform-pl.tex) · [English supplement](v3.0/uniform/supplement.tex) · [Polish supplement](v3.0/uniform/supplement-pl.tex) | For review |
+| **3.0 RC** | **Cubic** · the $3/2$ limit, the $-4/t$ correction and stability | [PDF](v3.0/cubic/CubicThreshold.pdf) · [TeX](v3.0/cubic/CubicThreshold.tex) · [Polish PDF](v3.0/cubic/CubicThreshold-pl.pdf) · [Polish TeX](v3.0/cubic/CubicThreshold-pl.tex) | For review |
+| **3.0 RC** | **Fractional packing** · sharp bound $11\nu/20$ and sharp first-order correction | [PDF](v3.0/packing/packing.pdf) · [TeX](v3.0/packing/packing.tex) · [Polish PDF](v3.0/packing/packing-pl.pdf) · [Polish TeX](v3.0/packing/packing-pl.tex) | For review |
+| **2.0** | **Uniform** · gap of $3/10$ | [PDF](v2.0/uniform.pdf) · [TeX](v2.0/uniform.tex) | [2612.01641v2](https://hexagonmath.org/2612.01641v2) |
 | **2.0** | **Cubic** · all class-two cubic graphs, including Petersen | [PDF](v2.0/cubic.pdf) · [TeX](v2.0/cubic.tex) | [2612.02049v1](https://hexagonmath.org/2612.02049v1) |
-| **1.0** | **Uniform** · gap of 5/32 | [PDF](uniform.pdf) · [TeX](uniform.tex) | [2612.01641v1](https://hexagonmath.org/2612.01641v1) |
+| **1.0** | **Uniform** · gap of $5/32$ | [PDF](uniform.pdf) · [TeX](uniform.tex) | [2612.01641v1](https://hexagonmath.org/2612.01641v1) |
 | **1.0** | **Petersen** · original case study | [PDF](petersen.pdf) · [TeX](petersen.tex) | — |
 
-Hexagon numbers each paper independently. Repository release 2.0 contains the second version of *Uniform* and the first version of *Cubic*.
+The original PDF and TeX paths contain the first edition. All four files are byte-for-byte identical to their copies in [v1.0](https://github.com/przemeqq/quantum-network/tree/v1.0/paper).
 
-[Results and proof coverage](../README.md) · [Version 2.0 on Zenodo](https://doi.org/10.5281/zenodo.25166748) · [Version 1.0 on Zenodo](https://doi.org/10.5281/zenodo.25150237)
+Hexagon numbers each paper separately. Repository release 2.0 contains the second version of *Uniform* and the first version of *Cubic*.
+
+[Results and proof coverage](../README.md) · [Lean formalization](../FORMALIZATION.md) · [Version 2.0 on Zenodo](https://doi.org/10.5281/zenodo.25166748) · [Version 1.0 on Zenodo](https://doi.org/10.5281/zenodo.25150237)
+
+## Polski
+
+### Preprinty
+
+[Wersja 3.0 do recenzji](v3.0/README.md) daje ostrą stałą ogólną $c_* = \inf \Delta = 11/20$. Dla podziałów na co najmniej siedem trójkątów nierówność jest ścisła.
+
+| Wydanie repozytorium | Preprint | Pliki | Hexagon |
+| --- | --- | --- | --- |
+| **3.0 RC** | **Granica ogólna** · ostra granica $11/20$, ścisła dla $t \ge 7$ | [PDF](v3.0/uniform/uniform.pdf) · [TeX](v3.0/uniform/uniform.tex) · [PDF po polsku](v3.0/uniform/uniform-pl.pdf) · [TeX po polsku](v3.0/uniform/uniform-pl.tex) · [Suplement po angielsku](v3.0/uniform/supplement.tex) · [Suplement po polsku](v3.0/uniform/supplement-pl.tex) | Do recenzji |
+| **3.0 RC** | **Grafy sześcienne** · granica $3/2$, poprawka $-4/t$ i stabilność | [PDF](v3.0/cubic/CubicThreshold.pdf) · [TeX](v3.0/cubic/CubicThreshold.tex) · [PDF po polsku](v3.0/cubic/CubicThreshold-pl.pdf) · [TeX po polsku](v3.0/cubic/CubicThreshold-pl.tex) | Do recenzji |
+| **3.0 RC** | **Pakowanie ułamkowe** · ostra granica $11\nu/20$ i ostra poprawka pierwszego rzędu | [PDF](v3.0/packing/packing.pdf) · [TeX](v3.0/packing/packing.tex) · [PDF po polsku](v3.0/packing/packing-pl.pdf) · [TeX po polsku](v3.0/packing/packing-pl.tex) | Do recenzji |
+| **2.0** | **Granica ogólna** · deficyt co najmniej $3/10$ | [PDF](v2.0/uniform.pdf) · [TeX](v2.0/uniform.tex) | [2612.01641v2](https://hexagonmath.org/2612.01641v2) |
+| **2.0** | **Grafy sześcienne** · wszystkie grafy sześcienne klasy II, w tym graf Petersena | [PDF](v2.0/cubic.pdf) · [TeX](v2.0/cubic.tex) | [2612.02049v1](https://hexagonmath.org/2612.02049v1) |
+| **1.0** | **Granica ogólna** · deficyt co najmniej $5/32$ | [PDF](uniform.pdf) · [TeX](uniform.tex) | [2612.01641v1](https://hexagonmath.org/2612.01641v1) |
+| **1.0** | **Graf Petersena** · pierwotna analiza | [PDF](petersen.pdf) · [TeX](petersen.tex) | — |
+
+Pod pierwotnymi ścieżkami PDF i TeX znajdują się pliki pierwszego wydania. Wszystkie cztery pliki są identyczne bajt po bajcie z kopiami w [v1.0](https://github.com/przemeqq/quantum-network/tree/v1.0/paper).
+
+Hexagon numeruje każdą pracę osobno. Wydanie 2.0 repozytorium zawiera drugą wersję pracy o granicy ogólnej i pierwszą wersję pracy o grafach sześciennych.
+
+[Wyniki i zakres dowodów](../README.md) · [Formalizacja w Lean](../FORMALIZATION.md) · [Wersja 2.0 w Zenodo](https://doi.org/10.5281/zenodo.25166748) · [Wersja 1.0 w Zenodo](https://doi.org/10.5281/zenodo.25150237)

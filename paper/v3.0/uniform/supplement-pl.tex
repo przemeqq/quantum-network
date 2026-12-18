@@ -1,0 +1,482 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=24mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{iftex}
+\ifPDFTeX
+\usepackage[T1]{fontenc}
+\else
+\usepackage{fontspec}
+\setmainfont{lmroman10-regular.otf}[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf,BoldItalicFont=lmroman10-bolditalic.otf]
+\fi
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\usepackage[expansion=false]{microtype}
+\usepackage[polish]{babel}
+\usepackage{hyperref}
+\definecolor{navy}{HTML}{15334B}
+\definecolor{teal}{HTML}{006C70}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+ pdfauthor={Przemysław Lepiarz},pdftitle={Suplement do optymalnej luki ptolemejskiej}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Suplement do optymalnej luki ptolemejskiej}
+\fancyhead[R]{\small\color{teal}Preprint 3.0}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newtheorem{thm}{Twierdzenie}
+\newtheorem{lem}[thm]{Lemat}
+\newtheorem{cor}[thm]{Wniosek}
+\newcommand{\T}{\mathcal T}
+\newcommand{\dd}{\delta}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.1em}
+\clubpenalty=10000 \widowpenalty=10000
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{navy}Suplement do optymalnej luki ptolemejskiej\par}
+\vspace{7pt}
+{\large Przemysław Lepiarz\par}
+\vspace{4pt}
+{\small\color{teal}Preprint 3.0 \enspace$\cdot$\enspace 17 grudnia 2026}
+\end{center}
+
+Suplement towarzyszy pracy \emph{Optymalna luka ptolemejska dla grafów
+z rozkładem na trójkąty}. Zawiera wyniki dla co najwyżej czterech
+lub pięciu punktów metrycznych, ograniczenia metody trzech trójkątów
+i dodatkowe oszacowania lokalne. Niech $t$ oznacza liczbę trójkątów
+w rozkładzie krawędziowym $\T$, $s=\min_{Q\in\T}\dd_Q$ najmniejszy
+deficyt, a $B(d)=\sum_{Q\in\T}\dd_Q$ sumę deficytów. Dopuszczalna
+pseudometryka na wierzchołkach spełnia
+\begin{equation}\label{war}
+ d_{ij}d_{k\ell}\le d_{ik}d_{j\ell}+d_{i\ell}d_{jk},\qquad
+ 4\sum_{i<j} w_i w_j d_{ij}\le\left(\sum_i w_i\right)^2
+\end{equation}
+dla każdego wyboru czterech wierzchołków i wszystkich nieujemnych
+wag. Deficyt trójkąta wynosi $\dd_{ijk}=9/4-d_{ij}-d_{ik}-d_{jk}$.
+Piszemy $\Delta(G)=\min_d B(d)$, gdzie minimum przebiega po
+dopuszczalnych pseudometrykach. Wspólne ograniczenie $3/4-1/(t+1)$
+dla co najwyżej czterech lub pięciu punktów metrycznych ma ten sam
+wyraz pierwszego rzędu co asymptotyczne ograniczenie
+Grenfella~\cite{grenfell}.
+
+\section{Wyniki dla czterech i pięciu punktów metrycznych}\label{sec:sites}
+\input{four-sites-pl.tex}
+\input{five-sites-pl.tex}
+
+\section{Ograniczenie metody trzech trójkątów}\label{limitation}
+Rozważ regułę, która przypisuje kolor i liczbę $P(v)$ na podstawie
+długości boków $R$ i trzech odległości od $v$ do $R$. Załóżmy, że
+każda dopuszczalna tablica odległości na sześciu pozycjach
+z $\dd_Q\ge s$ spełnia
+\[
+ \dd_Q+\alpha s\ge P(x),\qquad
+ \dd_Q+\beta s+P(x)+P(y)\ge 11/20,
+\]
+gdzie druga nierówność dotyczy różnych wierzchołków o tym samym
+kolorze. Aby uzyskać $11/20$ przez dodanie tych trzech ograniczeń
+i użycie wyłącznie najmniejszego deficytu pozostałych trójkątów,
+trzeba mieć $2\alpha+\beta\le t-3$. Dla $t\le9$ taka para nierówności
+nie istnieje.
+
+Weź dwie rozłączne trójki równoboczne o długościach boków
+$a=74/100$, $b=71/100$ i stałej odległości między nimi
+$h=513/1000$. Jest to wariant przykładu z pracy~\cite[sekcja~6]{uniform}.
+Nierówności trójkąta zachodzą, a jedyne nietrywialne porównanie
+Ptolemeusza to $ab\le2h^2$. Dla sum wag $u,v$ na dwóch trójkach
+lewa strona nierówności wagowej osiąga maksimum, gdy każdą sumę
+rozdzielimy równomiernie wewnątrz jej trójki. Maksimum wynosi
+$4au^2/3+4bv^2/3+4huv$. Jest ono nie większe niż $(u+v)^2$, ponieważ
+$(2h-1)^2=676/10^6<4/5625=(1-4a/3)(1-4b/3)$.
+
+Mamy $s=3/100$ i $\dd_Q=12/100$. Wszystkie trzy punkty $Q$ otrzymują
+ten sam kolor i potencjał. Dodanie dwóch kopii pierwszej nierówności
+i jednej kopii drugiej wymagałoby
+\[
+ 11/20\le3\dd_Q+(2\alpha+\beta)s\le54/100,
+\]
+co daje sprzeczność. Jest to ograniczenie metody dowodu.
+Graf złożony z tych dwóch trójek można poprawnie pokolorować trzema
+kolorami.
+
+\input{ranges-pl.tex}
+
+\appendix
+\section{Wcześniejsze potencjały dla metody trzech trójkątów}
+\subsection{Kolory wierzchołków i potencjały}\label{sec:potential}
+Wybierz trójkąt odniesienia $R=(r_0,r_1,r_2)\in\T$ o najmniejszym
+deficycie $s$. Dla każdego $i\in\{0,1,2\}$ niech $j,k$ oznaczają
+pozostałe dwa indeksy. Przypisz każdemu wierzchołkowi $v$ kolor $i$,
+który minimalizuje
+\[
+ 2d(v,r_i)+d(r_i,r_j)+d(r_i,r_k).
+\]
+Jeśli jest kilka minimów, wybierz jeden indeks dla każdego
+wierzchołka i zachowaj ten wybór. Dla wybranego koloru zdefiniuj
+potencjał dla przypadku $t\ge20$.
+\[
+ P(v)=\min\left\{\frac{13}{20}d(v,r_i)-\frac1{500},
+                         \frac{103}{500}\right\}.
+\]
+Potencjał może być ujemny.
+
+\begin{lem}\label{lok}
+Dla $Q\in\T$ i $x\in Q$ zachodzi
+\begin{equation}\label{jedno}
+ \dd_Q+5s>P(x).
+\end{equation}
+Jeśli $x,y$ są różnymi wierzchołkami $Q$ o tym samym kolorze, to
+\begin{equation}\label{dwa}
+ \dd_Q+7s+P(x)+P(y)>\frac{11}{20}.
+\end{equation}
+\end{lem}
+
+\begin{proof}[Dowód ograniczenia dla $t\ge20$ z lematu~\ref{lok}]
+Wierzchołek jest wspólny, jeśli należy do co najmniej dwóch trójkątów
+rozkładu. Pewien trójkąt $T$ ma dwa wspólne wierzchołki $x,y$ o tym
+samym kolorze. Inaczej każdy trójkąt miałby różne kolory na wspólnych
+wierzchołkach. Można by zachować te kolory i niezależnie dopełnić
+każdy trójkąt do poprawnego kolorowania trzema kolorami.
+Wierzchołkom izolowanym można by nadać dowolny kolor. Przeczyłoby
+to $\chi(G)>3$.
+
+Wybierz trójkąty $U,V$ różne od $T$ i zawierające odpowiednio $x,y$.
+Mamy $U\ne V$, ponieważ krawędź $xy$ należy tylko do $T$. Dodaj
+\eqref{jedno} dla $(U,x)$ i $(V,y)$ do \eqref{dwa} dla $(T,x,y)$.
+\[
+ \dd_T+\dd_U+\dd_V+17s>\frac{11}{20}.
+\]
+Każdy z pozostałych $t-3$ trójkątów ma deficyt co najmniej $s$.
+Zatem $B(d)>11/20+(t-20)s\ge11/20$. Trójkątem odniesienia $R$
+może być dowolny spośród $T,U,V$. Podstawienie dopuszczalnej
+pseudometryki minimalizującej $B$ daje żądane ograniczenie.
+\end{proof}
+
+\subsection{Dowód lematu lokalnego}\label{app:certs}
+Oznacz punkty $R$ przez $0,1,2$, a punkty $Q$ przez $3,4,5$.
+Różne pozycje mogą oznaczać ten sam punkt. W nierówności wagowej
+dodaj wagi pokrywających się pozycji. Zmień etykiety tak, aby
+$x=3$ miał kolor $0$. Dla \eqref{dwa} przyjmij też $y=4$
+o kolorze $0$. Każdy punkt $u$ tego koloru spełnia
+\[
+ 2(d_{uj}-d_{u0})+d_{jk}-d_{0k}\ge0,\qquad
+ (j,k)\in\{(1,2),(2,1)\}.
+\]
+Dla \eqref{jedno} możemy zamienić $1$ z $2$ oraz niezależnie
+$4$ z $5$. Możemy więc przyjąć $d_{14}\le\min(d_{15},d_{24},d_{25})$.
+
+Niech $H_a=500(\dd_Q+a s)$. Certyfikaty wykluczają cztery układy
+z tabeli. Każdy zawiera $s\le\dd_Q$ i warunki kolorów podane powyżej.
+Tylko wiersz U używa warunku na $d_{14}$.
+\begin{center}
+\begin{tabular}{cclc}
+\toprule
+Przypadek & Pozycje koloru $0$ & Wykluczone warunki & Liście\\
+\midrule
+U & $3$ & $H_5\le103$ i $H_5\le325d_{03}-1$ & 14\\
+A & $3,4$ & $H_7+325(d_{03}+d_{04})\le277$ & 3\\
+B & $3,4$ & $H_7+325d_{03}\le173$ & 5\\
+C & $3,4$ & $H_7\le69$ & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+Wiersz U wyklucza zaprzeczenie \eqref{jedno}. Pomnóż \eqref{dwa}
+przez $500$. Każdy przeskalowany potencjał jest minimum z
+$325d_{0u}-1$ i $103$. Jeśli nierówność nie zachodzi, wybór obu
+wyrażeń liniowych daje A, wybór jednego daje B po ewentualnej
+zamianie $3$ i $4$, a wybór obu stałych daje C.
+
+\paragraph{Budowa certyfikatu.}
+Używamy metody certyfikatów kwadratowych z pracy~\cite{uniform}
+i sprawdzamy określoność macierzy jak w pracy~\cite[sekcja~6]{grenfell}.
+Każdy węzeł wewnętrzny dzieli dziedzinę według warunków
+$b d_{ij}-a\ge0$ i $b d_{ij}-a\le0$. Liść używa form afinicznych
+nieujemnych wzdłuż jego gałęzi. Są to między innymi $1$, odległości
+i ich dopełnienia do $1$, czterokrotności deficytów oraz różnice
+stron w nierównościach trójkąta, wagowych i warunkach danego
+przypadku. Znak każdej różnicy wybieramy tak, aby nierówność
+oznaczała jej nieujemność.
+
+Testy kwadratowe obejmują prawą stronę nierówności Ptolemeusza
+pomniejszoną o lewą oraz, dla $x=d_{ij}, y=d_{ik}, z=d_{jk}$,
+wyrażenia
+\[
+ 4z\dd_{ijk}-(x-y)^2,\qquad 1-z-(x+y-1)^2.
+\]
+Pierwsze wyrażenie jest nieujemne dla $z=0$, ponieważ wtedy $x=y$.
+Dla $z>0$ zastosuj \eqref{war} z wagami $(1,1+u,1-u)$, gdzie
+$u=(x-y)/(2z)$, a nierówność trójkąta daje $|u|\le1/2$.
+Dla drugiego wyrażenia użyj wag $(2(x+y-1),1,1)$, gdy $x+y\ge1$.
+Gdy $x+y<1$, nierówność trójkąta daje $(1-x-y)^2\le1-x-y\le1-z$.
+
+Uporządkuj pary leksykograficznie i przyjmij
+$v=(1,d_{01},\ldots,d_{45})^\top$. Każdy liść pliku
+\texttt{potential20.json.gz} wyznacza sumę $F$ testów kwadratowych
+i iloczynów dwóch form afinicznych z dodatnimi współczynnikami
+całkowitymi. Wtedy $2F=v^\top Mv$ dla macierzy symetrycznej $M$.
+Skrypt sprawdza dodatniość wszystkich szesnastu wiodących minorów
+głównych $-M$. Kryterium Sylvestera daje $F<0$, ponieważ $v\ne0$.
+Każdy składnik $F$ jest nieujemny. Sprzeczność dowodzi lematu~\ref{lok}.
+
+\paragraph{Weryfikacja.}
+W katalogu suplementu uruchom \texttt{python3 verify\_uniform.py},
+aby sprawdzić wszystkie 272 liście w dokładnej arytmetyce całkowitej.
+Skrypt określa kolejność form afinicznych i testów kwadratowych.
+Każdy liść to para JSON \texttt{[rows, masses]}. Lista
+\texttt{masses} zawiera wektory sześciu nieujemnych liczb całkowitych
+w kolejności pozycji $0,\ldots,5$. Dla każdego wektora wag $w$
+skrypt dodaje formę afiniczną
+$(\sum_i w_i)^2-4\sum_{i<j}w_iw_jd_{ij}$ po warunkach gałęzi,
+w kolejności z pliku. Lista \texttt{rows} podaje składniki $F$.
+Wiersz \texttt{[k, w]} nadaje wagę $w$ testowi kwadratowemu $k$.
+Wiersz \texttt{[i, j, w]} nadaje wagę $w$ iloczynowi form
+afinicznych $i$ i $j$. Wszystkie indeksy zaczynają się od zera.
+Certyfikaty znaleziono za pomocą programowania półokreślonego.
+Weryfikacja wymaga tylko standardowej biblioteki Pythona.
+
+\subsection{Ograniczenie jednostajne i małe rozkłady}
+Zachowaj te same kolory i zdefiniuj
+\[
+ P_7(v)=\frac1{500}\min\{230d(v,r_i)-1,60\}.
+\]
+Przy odpowiednich założeniach lematu~\ref{lok} zachodzi
+\[
+ \dd_Q+s>P_7(x),\qquad \dd_Q+2s+P_7(x)+P_7(y)>\frac25.
+\]
+Dowód przebiega jak w lemacie~\ref{lok}. Plik
+\texttt{potential7.json.gz} wyklucza poniższe układy przy tych samych
+założeniach dla każdego przypadku.
+\begin{center}
+\begin{tabular}{cclc}
+\toprule
+Przypadek & Pozycje koloru $0$ & Wykluczone warunki & Liście\\
+\midrule
+U & $3$ & $H_1\le60$ i $H_1\le230d_{03}-1$ & 16\\
+A & $3,4$ & $H_2+230(d_{03}+d_{04})\le202$ & 2\\
+B & $3,4$ & $H_2+230d_{03}\le141$ & 4\\
+C & $3,4$ & $H_2\le80$ & 11\\
+\bottomrule
+\end{tabular}
+\end{center}
+Dodaj ograniczenia dla $U,V,T$ jak w dowodzie dla $t\ge20$.
+Współczynnik przy $s$ wynosi teraz $1+1+2=4$. Po uwzględnieniu
+pozostałych $t-3$ trójkątów otrzymujemy
+\[
+ B(d)>\frac25+(t-7)s.
+\]
+Dla $t\ge7$ daje to $\Delta(G)>2/5$. Dla $t\le6$ wystarcza
+ograniczenie z pracy~\cite{uniform}.
+
+\subsection{Mocniejsze ograniczenie dla co najmniej 12 trójkątów}
+Drugi składnik minimum definiującego $P$ jest stały. Można go
+zwiększyć, gdy wybrany kolor ma niższy koszt niż pozostałe.
+Dla punktu $v$ o kolorze $i$ niech $g(v)$ będzie sumą różnic
+między kosztami pozostałych dwóch kolorów a minimum. Zatem
+\[
+ g(v)=2d(v,r_j)+2d(v,r_k)-4d(v,r_i)
+       +2d(r_j,r_k)-d(r_i,r_j)-d(r_i,r_k)\ge0.
+\]
+Zdefiniuj
+\[
+ P_{12}(v)=\frac1{500}\min\{350d(v,r_i)-1,87+30g(v)\}.
+\]
+Przy odpowiednich założeniach lematu~\ref{lok} zachodzi
+\[
+ \dd_Q+\frac52s>P_{12}(x),\qquad
+ \dd_Q+4s+P_{12}(x)+P_{12}(y)>\frac{11}{20}.
+\]
+Zapisz $g_u=g(u)$ dla pozycji $u$ o kolorze $0$. Plik
+\texttt{potential12.json.gz} wyklucza poniższe układy przy
+założeniach i oznaczeniach z dowodu lematu~\ref{lok}.
+\begin{center}
+\begin{tabular}{cclc}
+\toprule
+Przypadek & Pozycje koloru $0$ & Wykluczone warunki & Liście\\
+\midrule
+U & $3$ & $H_{5/2}\le87+30g_3$ i $H_{5/2}\le350d_{03}-1$ & 70\\
+A & $3,4$ & $H_4+350(d_{03}+d_{04})\le277$ & 3\\
+B & $3,4$ & $H_4+350d_{03}+30g_4\le189$ & 4\\
+C & $3,4$ & $H_4+30(g_3+g_4)\le101$ & 3\\
+\bottomrule
+\end{tabular}
+\end{center}
+W wierszu U skrypt mnoży obie nierówności przez dwa, aby zachować
+całkowite współczynniki. Zamiana $1$ i $2$ zachowuje $g_3$.
+Dodanie trzech nierówności jak poprzednio daje
+\[
+ \dd_T+\dd_U+\dd_V+9s>\frac{11}{20},\qquad
+ B(d)>\frac{11}{20}+(t-12)s.
+\]
+
+\section{Test na siedmiu pozycjach dla niemal stałych odległości między trójkątami}
+Ten niezależny przypadek szczególny pokazuje koszt połączenia dwóch
+trójek. Główne twierdzenie preprintu obejmuje dowolne odległości
+między trójkątami.
+
+Test na niespójnej podrodzinie może pominąć koszt ścieżki od
+trójkąta odniesienia do konfliktu kolorów. Rozważ rodzinę $t=7$
+lub $8$ trójkątów bez poprawnego kolorowania trzema kolorami,
+minimalną względem usuwania trójkątów. Wybierz podrodzinę właściwą
+z $R$ i $T$ w różnych składowych grafu przecięć. Istnieje
+dopuszczalna tablica na tej podrodzinie, w której $R$ ma najmniejszy
+deficyt, wszystkie trzy wierzchołki $T$ mają te same odległości
+od $R$, a suma deficytów jest mniejsza niż $11/20$ nawet po
+doliczeniu $s$ za każdy pominięty trójkąt.
+
+Pokoloruj składową $R$ trzema kolorami i przypisz jej kolorom
+punkty pierwszej równobocznej trójki. W pozostałych składowych
+przypisz kolorom punkty drugiej trójki. Użyj poprawnych kolorowań
+trzema kolorami, które istnieją dzięki minimalności.
+Przyjmij dokładne wartości
+\[
+ a=0.7276,\qquad b=0.7275,\qquad h=0.5148.
+\]
+Testy z sekcji~\ref{limitation} mają zastosowanie, ponieważ
+$ab=0.529329<2h^2=0.53003808$ i
+$(2h-1)^2=0.00087616<0.000896=(1-4a/3)(1-4b/3)$.
+Dla powtórzonych punktów dodaj odpowiadające im wagi. Mamy
+$s=0.0672$, a każdy deficyt wynosi co najwyżej $0.0675$, więc
+wskazana suma wynosi co najwyżej $8\cdot0.0675=0.54$.
+
+\begin{lem}
+Niech $a=d(r_1,r_2)>0$, $l=d(x,r_0)$ i
+$h=\max_i d(y,r_i)\le a$. Dla $Q=(x,y,p)$ mamy
+\[
+ \dd_Q\ge5/4-h-(h/a)(1/2+\sqrt s)-2l .
+\]
+\end{lem}
+\begin{proof}
+Przyjmij $c=d(p,r_0)$ i $X=d(p,r_1)+d(p,r_2)$. Nierówność
+wagowa na $R,p$ z wagami $(1,1,1,w)$ daje
+$c+X\le3/2+s/w+w/4$ dla $w>0$. Biorąc kres dolny, otrzymujemy
+$c+X\le3/2+\sqrt s$. Z nierówności Ptolemeusza wynika
+$d(y,p)\le hX/a$. Suma dwóch pozostałych boków wynosi co najwyżej
+$2l+h+c$. Użyj $c\le1$ i $1-h/a\ge0$, aby uzyskać ograniczenie.
+\end{proof}
+
+\begin{lem}[Dwa kroki od trójkąta odniesienia]\label{path}
+Na siedmiu pozycjach przyjmij $R=012$, $A=034$, $D=356$.
+Załóż $x=\dd_R\le\min(0.079,\dd_A,\dd_D)$.
+Jeśli $d_{05},d_{15},d_{25}$ należą do $[0.45,0.54]$, a ich
+rozstęp wynosi co najwyżej $0.004$, to
+\[
+ \dd_A+\dd_D>1.5x+0.077 .
+\]
+\end{lem}
+\begin{proof}
+Użyj tych samych testów kwadratowych co w dodatku~\ref{app:certs},
+na siedmiu pozycjach. Możemy zamienić $1,2$ i przyjąć
+$d_{13}\ge d_{23}$. Dla $s'=4x$, $a'=4\dd_A$ i $b'=4\dd_D$
+dodaj formy $a'-s'$, $b'-s'$ oraz $77-250(a'+b')+375s'$.
+Ostatnia forma wyraża zaprzeczenie tezy. Dla $0\le i\le2$
+dodaj też $54-100d_{i5}$, $100d_{i5}-45$ i
+$1+250(d_{i5}-d_{j5})$ dla każdego innego $0\le j\le2$.
+Na końcu dodaj $d_{13}-d_{23}$ oraz $79-250s'$.
+Jedyny liść w \texttt{path.json} podaje 30 dodatkowych wektorów
+wag i 168 składników z dodatnimi wagami. Skrypt
+\texttt{verify\_path.py} oblicza ich sumę $F$ na 22 wektorach
+współrzędnych i na sumie każdej pary. Te wartości wyznaczają przez
+polaryzację macierz $-2F$. Dokładna eliminacja całkowitoliczbowa
+daje dodatniość wszystkich 22 wiodących minorów głównych.
+Przeczy to $F\ge0$. Dowód dopuszcza powtórzone pozycje.
+\end{proof}
+
+\begin{thm}\label{cross}
+Niech $7\le t\le10$ i niech $\mathcal T$ będzie rodziną
+bez poprawnego kolorowania trzema kolorami, minimalną względem
+usuwania trójkątów. Ustal trójkąt $R$ o najmniejszym deficycie.
+Niech $T,U,V$ będą trzema różnymi trójkątami rozłącznymi z $R$,
+przy czym $T$ przecina $U$ i $V$. Załóż, że dla każdego
+$Q\in\{T,U,V\}$ dziewięć odległości między $Q$ i $R$ leży
+w przedziale długości $0.004$. Przedział może zależeć od $Q$.
+Wtedy $B(d)>11/20$.
+\end{thm}
+\begin{proof}
+Załóż $B(d)\le0.55$. Zapisz $x=\dd_R$, $Y=\min(\dd_T,\dd_U,\dd_V)$
+i $\epsilon=0.004$. Wtedy $x\le Y$, $4x+3Y\le0.55$ i $x<0.079$.
+Weź $Q$ o deficycie $Y$. Zapisz $h$ jako średnią odległość
+między $Q$ i $R$ oraz przyjmij $a=3/4-x/3$, $b=3/4-Y/3$ jako
+średnie długości boków. Użyj równych wag wewnątrz każdej trójki
+i zmieniaj stosunek całkowitych wag trójek. Nierówność
+kwadratowa daje $h\le1/2+2\sqrt{xY}/9$ jak w sekcji~\ref{limitation}.
+Uśrednij dziewięć nierówności Ptolemeusza, które ograniczają
+iloczyny długości boku $R$ i boku $Q$. Po prawej stronie zapisz
+każdą odległość między trójkątami jako $h+e$. Każdy wpis pojawia
+się cztery razy i $\sum e=0$, więc składniki liniowe się znoszą.
+Ponieważ $|e|\le\epsilon$, mamy
+\begin{equation}\label{mean}
+ ab\le2h^2+2\epsilon^2,\qquad
+ 1/16-2\epsilon^2\le(x+Y)/4+4\sqrt{xY}/9\le17(x+Y)/36 .
+\end{equation}
+Zatem $x+Y>0.1322$. Ponadto $a>0.723$ i $b>0.688$, więc $h>0.49$.
+Ponieważ $2\sqrt{12xY}\le4x+3Y$, mamy $h<0.518$. Przedziały
+dla przecinających się trójkątów mają wspólną wartość. Ponieważ
+$T$ przecina oba pozostałe trójkąty, każda z 27 odległości
+między trójkątami różni się od $h$ o co najwyżej $3\epsilon$.
+Wszystkie należą do $[0.45,0.54]$.
+
+Graf przecięć rodziny jest spójny. Z minimalności wynika,
+że osobne składowe można by kolorować niezależnie. Graf nie ma
+wierzchołka rozcinającego. Gdyby usunięcie trójkąta $A$ rozspajało
+graf, z minimalności wynikałoby poprawne kolorowanie każdej
+składowej razem z $A$. Zmień kolejność kolorów, aby uzgodnić
+kolorowania na $A$, i połącz je. Dodaj nowy wierzchołek sąsiadujący
+z $T,U,V$. Żaden pojedynczy wierzchołek poza końcami nie oddziela
+go od $R$. Z wierzchołkowej wersji twierdzenia Mengera wynikają
+dwie wewnętrznie rozłączne ścieżki od $R$ do nowego wierzchołka.
+Zatrzymaj każdą ścieżkę po pierwszym wejściu do $\{T,U,V\}$
+i skróć ją wzdłuż ewentualnych cięciw. Ścieżki mają łącznie
+co najwyżej $t-4$ trójkąty wewnętrzne i każda ma co najmniej
+jeden, ponieważ $R$ nie przecina $T,U,V$.
+
+Ścieżka z jednym lub dwoma trójkątami wewnętrznymi daje nadwyżkę
+nad ich podstawowymi deficytami $x$ większą niż $0.077-0.5x$.
+Na ścieżce $R,A,D,Q'$ z $Q'\in\{T,U,V\}$ wybierz kolejne
+punkty przecięcia jako pozycje $0,3,5$ z lematu~\ref{path}.
+Punkty są różne, ponieważ ścieżka nie ma cięciwy. Na ścieżce
+$R,D,Q'$ przyjmij $A=R$. Nadaj pozycję $3$ punktowi $R\cap D$,
+pozycję $5$ punktowi $D\cap Q'$, a pozycje $0,4$ pozostałym
+dwóm punktom $R$. Pozycje $1,2$ powtarzają wtedy $3,4$ w dowolnej
+kolejności. Z lematu wynika $\dd_D>0.5x+0.077$.
+Nadwyżka dotyczy tylko trójkątów wewnętrznych.
+
+Dla $t=7$ każda ścieżka ma co najwyżej dwa trójkąty wewnętrzne.
+Zatem
+\[
+ B>4x+3Y+2(0.077-0.5x)=3(x+Y)+0.154>0.55.
+\]
+Dla $t=8,9$ co najmniej jedna ścieżka ma co najwyżej dwa trójkąty
+wewnętrzne. Z $2\sqrt{xY}\le1.53x+Y/1.53$ wynika, że środkowe
+wyrażenie z $x,Y$ w~\eqref{mean} wynosi co najwyżej $(4.5x+3Y)/7.59$.
+Stąd
+\[
+ B>4.5x+3Y+0.077\ge7.59(1/16-2\epsilon^2)+0.077>0.55.
+\]
+Dla $t=10$ najmniejsza wartość własna formy
+$(6x+Y)/11-4\sqrt{xY}/9$ względem $\sqrt{x},\sqrt{Y}$ jest
+co najmniej równa ilorazowi jej wyznacznika i śladu,
+$2/6237>0.0003$. Wartość formy przekracza zatem
+$0.0003\cdot0.1322>2\epsilon^2$. Z~\eqref{mean} wynika
+$5(7x+3Y)/44>1/16$, a więc $B\ge7x+3Y>11/20$.
+Każdy przypadek przeczy naszemu założeniu.
+\end{proof}
+
+W minimalnym kontrprzykładzie trzy trójkąty konfliktu z preprintu
+nie mogą tworzyć układu z otoczenia żadnej z dwóch konfiguracji
+równobocznych. Wniosek jest niezależny od potencjałów kwadratowych.
+
+\paragraph{Autorstwo i status.}
+Model OpenAI opracował argument, wygenerował certyfikaty, napisał
+kod weryfikacji i przygotował tekst. Preprint czeka na recenzję.
+\begingroup\small\raggedright
+\begin{thebibliography}{10}
+\bibitem{tomar} T.~S. Tomar. \emph{Euclidean prices for tensors and graphs}.
+\href{https://hexagonmath.org/2612.00226v5}{Hexagon 2612.00226v5}, 2026.
+\bibitem{uniform} P. Lepiarz. \emph{A uniform Ptolemaic gap of $3/10$
+for graphs with a triangle decomposition}.
+\href{https://hexagonmath.org/2612.01641v2}{Hexagon 2612.01641v2}, 2026.
+\bibitem{grenfell} M. Grenfell. \emph{The limiting Ptolemaic gap for
+triangle decompositions}.
+\href{https://hexagonmath.org/2612.03155v1}{Hexagon 2612.03155v1}, 2026.
+\end{thebibliography}
+\endgroup
+\end{document}

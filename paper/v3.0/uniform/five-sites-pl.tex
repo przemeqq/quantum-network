@@ -1,0 +1,132 @@
+\subsection{Ograniczenie na pięciu punktach dla 7--10 trójkątów}
+
+\begin{thm}\label{five-sites}
+Niech $\mathcal T$ będzie rodziną $7\le t\le10$ trójkątów z rozkładu
+krawędziowego, bez poprawnego kolorowania trzema kolorami. Załóżmy,
+że jej graf przecięć jest spójny. W tym grafie dwa trójkąty są
+sąsiednie, jeśli mają wspólny wierzchołek. Każda dopuszczalna
+pseudometryka $d$, której iloraz względem odległości zerowej ma
+co najwyżej pięć punktów, spełnia
+\[
+ B(d)\ge \frac34-\frac1{t+1}.
+\]
+Jeśli $\mathcal T$ jest także minimalna względem rozszczepiania
+incydencji, to prawa strona jest minimum po takich pseudometrykach.
+\end{thm}
+
+Rodzina bez poprawnego kolorowania trzema kolorami, minimalna
+względem usuwania trójkątów, spełnia warunek spójności.
+Inaczej jej składowe można by kolorować niezależnie, więc pewna
+podrodzina właściwa nie miałaby poprawnego kolorowania trzema kolorami.
+
+\begin{proof}
+Twierdzenie~\ref{four-sites} obejmuje ilorazy o co najwyżej czterech
+punktach. Użyj etykiet $0,\ldots,4$ dla ilorazu o pięciu punktach.
+Niech $P(T)$ będzie obwodem obrazu trójkąta $T$. Typ, na przykład
+$012$ lub $334$, zapisuje multizbiór etykiet w obrazie. Niech $Q$
+będzie typem o największym obwodzie wśród występujących obrazów.
+Jeśli $P(Q)\le2$, to wystarczy nierówność $B(d)\ge t/4$.
+W przeciwnym razie $Q$ ma trzy różne etykiety, ponieważ każda
+odległość wynosi co najwyżej jeden. Trójkąt o trzech jednakowych
+etykietach wnosi deficyt $9/4$, więc można założyć, że każdy obraz
+ma co najmniej dwie etykiety.
+
+Załóżmy najpierw, że każdy obraz ma trzy różne etykiety.
+\emph{Nośnik} to zbiór wszystkich występujących typów. Nie ma on
+poprawnego kolorowania trzema kolorami, ponieważ takie kolorowanie
+wyznaczałoby poprawne kolorowanie $\mathcal T$. Opisana niżej
+weryfikacja skończona znajduje w nośniku trzy różne typy
+$T_1,T_2,T_3$. Po zmianie etykiet i kolejności pierwszych trzech
+pozycji układ $(T_1,T_2,T_3,Q)$ odpowiada jednemu z pierwszych
+dziewięciu wierszy tabeli~\ref{five-sites-cases}. Wybrane typy należą
+do nośnika. Jeden z nich może być typu $Q$. Zachowaj po jednym
+wystąpieniu każdego z wybranych typów, a każdy pozostały obwód
+ogranicz przez $P(Q)$.
+
+Załóżmy teraz, że pewien obraz ma dokładnie dwie etykiety.
+Jeśli ma wspólną etykietę z $Q$, oznacz ją przez $A$,
+drugą etykietę tego obrazu przez $D$ i zapisz $Q=ABC$.
+Etykieta $D$ może pokrywać się z $B$ lub $C$. Suma obwodów
+wynosi co najwyżej $(t-1)P(Q)+2d_{AD}$, a z~\eqref{four-sites-mass}
+wynika ograniczenie $(3t+1)^2/[4(t+1)]$. To dowodzi żądanego
+ograniczenia w tym przypadku.
+
+W pozostałym przypadku przyjmij $Q=012$. Każdy obraz o dwóch
+etykietach używa pary $3,4$. Pewien obraz zawiera etykiety zarówno
+z grupy $\{0,1,2\}$, jak i z grupy $\{3,4\}$. Inaczej trójkąty
+o obrazach w jednej grupie nie miałyby wspólnych pierwotnych
+wierzchołków z trójkątami o obrazach w drugiej, wbrew spójności.
+Taki obraz ma trzy etykiety, ponieważ każdy obraz dwuelementowy jest
+rozłączny z $Q$. Zmiana etykiet w każdej grupie sprowadza jego typ
+do $013$ lub $034$. Obraz o dwóch etykietach ma obwód $2d_{34}$.
+W sumie obwodów można więc zastąpić $334$ lub $344$ przez $334$.
+Zachowaj te dwa wystąpienia i jedno wystąpienie $Q$. Ogranicz
+pozostałe obwody przez $P(Q)$. Odpowiada to ostatnim dwóm wierszom
+tabeli~\ref{five-sites-cases}.
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{ccc}
+\toprule
+Przypadek & Wybrane typy & $Q$\\
+\midrule
+$0$ & $012,013,023$ & $012$\\
+$1$ & $012,013,023$ & $014$\\
+$2$ & $012,013,023$ & $123$\\
+$3$ & $012,013,023$ & $124$\\
+$4$ & $012,013,234$ & $012$\\
+$5$ & $012,013,234$ & $014$\\
+$6$ & $012,013,234$ & $023$\\
+$7$ & $012,013,234$ & $024$\\
+$8$ & $012,013,234$ & $234$\\
+$9$ & $012,013,334$ & $012$\\
+$10$ & $012,034,334$ & $012$\\
+\bottomrule
+\end{tabular}
+\caption{Ograniczenia sumy obwodów używają trzech wybranych typów
+i $t-3$ kopii $Q$. Dwa wiersze z typem $334$ pochodzą z obrazów
+o powtarzającej się etykiecie.}
+\label{five-sites-cases}
+\end{table}
+
+\paragraph{Weryfikacja skończona.}
+Skrypt \texttt{verify\_five.py} sprawdza wszystkie $2^{10}$
+podzbiorów dziesięciu typów o trzech etykietach. Dla każdego
+nośnika sprawdza $3^5$ przypisań kolorów. Dla każdego nośnika
+bez poprawnego kolorowania trzema kolorami i każdego możliwego
+$Q$ skrypt znajduje zmianę etykiet jednego z dziewięciu wierszy
+bez powtórzeń, której trzy wybrane typy należą do nośnika.
+Test dopuszcza także $Q$ spoza nośnika.
+
+Dla każdego z jedenastu wierszy i każdego $t\in\{7,8,9,10\}$
+przyjmij $S=P(T_1)+P(T_2)+P(T_3)+(t-3)P(Q)$. Niech $H$ będzie
+grupą permutacji zachowujących $Q$ i multizbiór wybranych
+typów, a $d^\pi_{ij}=d_{\pi(i)\pi(j)}$. Odpowiedni wpis
+w \texttt{five.json} podaje dodatnią liczbę całkowitą $N$
+i dodatnie współczynniki całkowite $a_j$ dla tożsamości
+\[
+ N|H|\big((3t+1)^2-4(t+1)S\big)
+ =\sum_{\pi\in H}\sum_j a_j F_j(d^\pi).
+\]
+Każde $F_j$ jest różnicą prawej i lewej strony nierówności
+Ptolemeusza albo iloczynem dwóch nieujemnych wyrażeń afinicznych.
+Wyrażenia afiniczne to $1$, odległości, ich dopełnienia do jedności
+oraz różnice prawej i lewej strony nierówności trójkąta lub
+nierówności wagowej. Certyfikat określa wagi dla każdej nierówności
+wagowej. Każdy składnik prawej strony jest więc nieujemny.
+
+Skrypt sprawdza 44 tożsamości, obliczając obie strony w zerze,
+w $e_i$ i $2e_i$ dla każdego z dziesięciu wektorów współrzędnych
+oraz w $e_i+e_j$ dla $i<j$. Te wartości wyznaczają współczynniki
+stałe, liniowe, kwadratowe i mieszane wielomianu stopnia co najwyżej
+dwa. Wszystkie obliczenia są całkowitoliczbowe.
+
+Stąd $S\le(3t+1)^2/[4(t+1)]$. Odjęcie tego ograniczenia sumy obwodów
+od $9t/4$ daje żądane dolne ograniczenie. Przy minimalności względem
+rozszczepiania incydencji konstrukcja z twierdzenia~\ref{four-sites}
+osiąga je na trzech punktach.
+\end{proof}
+
+W katalogu suplementu uruchom \texttt{python verify\_five.py},
+aby sprawdzić redukcję nośników i tożsamości. Skrypt używa tylko
+biblioteki standardowej Pythona.

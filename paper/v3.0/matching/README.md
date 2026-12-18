@@ -1,6 +1,41 @@
-# Dwa certyfikaty dla dopasowania trójkątów
+[English](#english) · [Polski](#polski)
 
-Suplement daje niezależne certyfikaty obu nierówności (9) z sekcji 6 pracy
+## English
+
+### Two certificates for triangle matching
+
+This supplement gives separately constructed certificates for both inequalities (9) in Section 6 of M. Grenfell’s [The limiting Ptolemaic gap for triangle decompositions](https://hexagonmath.org/2612.03155v1). An OpenAI model generated the coefficients from scratch by semidefinite programming. Verification uses the files in this directory and the Python 3 standard library.
+
+~~~sh
+python3 verify_matching.py
+~~~
+
+### Inequalities checked
+
+Let $d$ be a Ptolemaic pseudometric on six positions satisfying $4\sum_{i<j} w_i w_j d_{ij}\le(\sum_i w_i)^2$ for all $w_i\ge0$. The points may coincide. Let $\delta_{ijk}=9/4-d_{ij}-d_{ik}-d_{jk}$ and $s=\delta_{012}\le\delta_{345}$. Assume that $d_{03}+d_{14}+d_{25}$ is the least sum among the six matchings from positions $345$ to $012$. Ties are allowed. Each row gives a strict inequality
+
+$$
+\delta_{345}+a s+b(d_{13}-d_{03})+\frac{d_{02}-d_{12}}{16}>q.
+$$
+
+| Code | $a$ | $b$ | $q$ | Leaves |
+|---|---|---|---|---|
+| G | $5/2$ | $1/4$ | $7/40$ | 5 |
+| M | $3/2$ | $23/100$ | $3/20$ | 6 |
+
+### How the check works
+
+The verifier assumes that the selected inequality fails. It multiplies the right side minus the left side by 400 and adds the resulting expression to the nonnegative affine forms from the hypotheses. At each tree branch it adds either $b' d_{ij}-a'\ge0$ or $b' d_{ij}-a'\le0$. These two cases exhaust the possibilities.
+
+Each leaf forms a positively weighted sum of products of two affine forms, Ptolemy slacks and two three-point tests. With $x=d_{ij}, y=d_{ik}, z=d_{jk}$, the tests are $4z\delta_{ijk}-(x-y)^2$ and $1-z-(x+y-1)^2$. The first follows from the mass inequality with weights $(1,1+u,1-u)$ for $u=(x-y)/(2z)$. The triangle inequality gives $|u|\le1/2$ and also gives $x=y$ if $z=0$. The second follows from weights $(2(x+y-1),1,1)$ for $x+y\ge1$. Otherwise $(1-x-y)^2\le1-x-y\le1-z$.
+
+Twice the sum equals $v^\top Mv$, where $v$ starts with one and contains the fifteen distances. Every leaf has positive leading principal minors of $-M$. By Sylvester’s criterion the sum is negative. This contradicts the nonnegativity of its terms. The verifier uses integer arithmetic and checks each division for exactness.
+
+## Polski
+
+### Dwa certyfikaty dla dopasowania trójkątów
+
+Suplement daje osobno skonstruowane certyfikaty obu nierówności (9) z sekcji 6 pracy
 M. Grenfella [The limiting Ptolemaic gap for triangle decompositions](https://hexagonmath.org/2612.03155v1).
 Model OpenAI wygenerował współczynniki od początku metodą programowania półokreślonego.
 Do sprawdzenia wystarczą pliki z tego katalogu i biblioteka standardowa Pythona 3.
@@ -9,7 +44,7 @@ Do sprawdzenia wystarczą pliki z tego katalogu i biblioteka standardowa Pythona
 python3 verify_matching.py
 ~~~
 
-## Sprawdzane nierówności
+### Sprawdzane nierówności
 
 Niech $d$ będzie pseudometryką ptolemejską na sześciu pozycjach
 spełniającą $4\sum_{i<j} w_i w_j d_{ij}\le(\sum_i w_i)^2$
@@ -28,7 +63,7 @@ $$
 | G | $5/2$ | $1/4$ | $7/40$ | 5 |
 | M | $3/2$ | $23/100$ | $3/20$ | 6 |
 
-## Dlaczego sprawdzenie wystarcza
+### Dlaczego sprawdzenie wystarcza
 
 Skrypt zakłada zaprzeczenie wybranej nierówności. Mnoży różnicę
 prawej i lewej strony przez 400. Otrzymaną formę dodaje do nieujemnych

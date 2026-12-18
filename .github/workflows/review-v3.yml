@@ -11,3 +11,23 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 paper/v3.0/check.py
+
+  sharp-lean:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    env:
+      LEAN_NUM_THREADS: "2"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Install elan
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch the pinned Lean and Mathlib dependencies
+        run: |
+          lean --version
+          lake exe cache get Mathlib.Topology.Algebra.Ring.Real Mathlib.Topology.Order.Compact Mathlib.Data.Fin.Embedding Mathlib.Data.Fintype.Perm Mathlib.Data.List.Forall2 Mathlib.Data.Fintype.Sum Mathlib.Data.Finset.Powerset Mathlib.Tactic.Linarith Mathlib.Tactic.Ring Mathlib.Tactic.NormNum
+      - name: Replay the trees, check template proofs and audit theorem dependencies
+        run: python3 -B scripts/verify_sharp.py

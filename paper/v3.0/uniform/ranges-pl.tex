@@ -1,0 +1,143 @@
+\subsection{Zakres przeszkody dla metody}\label{sec:potential-ranges}
+
+Niech $s=\dd_R$, $y=\dd_Q$ i $g=t-3$. Rozważ dopuszczalne
+tablice odległości na sześciu pozycjach $R$ i $Q$ z $s\le y$
+oraz $gs+3y<11/20$. Rozstęp odległości między trójkątami to
+największa z dziewięciu odległości między $R$ i $Q$ minus najmniejsza.
+Każda kolumna podaje trzy odległości od wierzchołka $Q$ do
+wierzchołków $R$.
+
+Jeśli dwie kolumny są równe, odpowiadające im wierzchołki otrzymują
+ten sam kolor i potencjał według każdej reguły powyższej postaci.
+Dodanie dwóch kopii pierwszego ograniczenia lokalnego na $Q$
+i jednej kopii drugiego daje
+\[
+ \frac{11}{20}\le 3y+(2\alpha+\beta)s\le3y+gs.
+\]
+Poniższych sześć tablic stanowi przeszkodę dla metody przy
+wskazanych rozstępach.
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+ & \multicolumn{2}{c}{Trzy równe kolumny} & Dwie równe kolumny\\
+\cmidrule(lr){2-3}
+$t$ & Przykładowy rozstęp & Górne ograniczenie & Przykładowy rozstęp\\
+\midrule
+$7$ & $0.09261$ & $<0.105$ & $0.15602$\\
+$8$ & $0.06806$ & $<0.078$ & $0.09028$\\
+$9$ & $0.04343$ & $<0.051$ & $0.05299$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Skrypt \texttt{verify\_ranges.py} zawiera całkowite liczniki
+sześciu tablic odległości o wspólnym mianowniku $100000$.
+Sprawdza nierówności trójkąta i Ptolemeusza dla różnych pozycji.
+Przy powtórzeniach nierówności zachodzą bezpośrednio. Skrypt
+sprawdza dodatniość wszystkich wiodących minorów głównych macierzy
+$100000(1-2d_{ij})$. Z kryterium Sylvestera wynika dodatnia
+określoność tej macierzy, a stąd nierówność wagowa.
+Wszystkie obliczenia są dokładne. Każda tablica opisuje dwa
+rozłączne trójkąty z poprawnym kolorowaniem trzema kolorami.
+
+W przykładach o trzech równych kolumnach przy tej samej wartości
+$gs+3y$ występuje każdy rozstęp między zerem a wartością z tabeli.
+Utwórz kombinację wypukłą tablicy i jej kopii z dwiema zamienionymi
+pozycjami $R$. Nierówności trójkąta i wagowe są liniowe względem
+odległości. Oba obwody pozostają stałe. Dla dwóch pozycji $R$
+i dwóch pozycji $Q$ niech $b$ będzie wspólną długością boku $Q$,
+$a_{ij}$ długością boku $R$, a $x_i$ wspólną odległością od
+pozycji $i$ w $R$ do wierzchołków $Q$. Jedyne nietrywialne
+porównanie Ptolemeusza to $ba_{ij}\le 2x_ix_j$. Jeśli zamiana
+dotyczy $i,j$, iloczyn $x_ix_j$ jest wklęsły wzdłuż tej
+kombinacji, ponieważ suma $x_i+x_j$ jest stała. Dla innych par
+obie strony są liniowe. Przy trzech pozycjach $R$ każdy iloczyn
+mieści się między $0.66\cdot0.47$ a $0.80\cdot0.57$.
+Górna granica jest mniejsza niż dwukrotność dolnej. Przy trzech
+pozycjach $Q$ iloczyny są równe. Najpierw połącz dwa skrajne
+wiersze, aż jeden osiągnie średnią odległość między trójkątami.
+Następnie uśrednij dwa pozostałe wiersze, aby wszystkie trzy
+były równe. Rozstęp zmienia się w sposób ciągły w obu etapach.
+
+\paragraph{Górne ograniczenia dla trzech równych kolumn.}
+Niech $S=9/4-s$ będzie obwodem $R$, a $b=3/4-y/3$ średnią
+długością boku $Q$. Oznacz wartości we wspólnej kolumnie
+przez $x_+,x_-,x_0$, odpowiednio największą, najmniejszą
+i środkową. Niech $h$ będzie ich średnią, a $r=x_+-x_-$
+rozstępem. Uśrednienie nierówności Ptolemeusza po trzech
+bokach $Q$ daje $ba_{ij}\le2x_ix_j$ dla każdego boku $a_{ij}$
+trójkąta $R$. Przyjmij $L=\sum_{i<j}(2x_ix_j/b-a_{ij})\ge0$.
+Wtedy
+\begin{equation}\label{eq:range-slack}
+ 6h^2=Sb+bL+\sum_i(x_i-h)^2\ge Sb+bL+r^2/2.
+\end{equation}
+Ponieważ $s+y<11/60$, mamy $b>0.6888$ i
+$Sb\ge27/16-3(s+y)/4\ge1.55$, zatem $h>0.508$.
+Nadaj trzem wierzchołkom każdego trójkąta równe wagi i zmieniaj
+stosunek całkowitych wag obu trójkątów. Nierówność wagowa daje
+\[
+ h\le\frac12+\frac{2\sqrt{sy}}9
+ <\frac12+\frac{11/20}{9\sqrt{3g}} .
+\]
+Dla całkowitych wag $u,v$ daje ona
+$4su^2/9+4yv^2/9\ge4(h-1/2)uv$. Ponadto
+$2\sqrt{3gsy}\le gs+3y$. W każdym wierszu następnej tabeli
+$6(h+1/2)\le D<6.108$, więc $h<0.518$.
+\begin{center}
+\begin{tabular}{ccccc}
+\toprule
+$t$ & $D$ & $q$ & $k$ & Sprawdzane ograniczenie $r_*$\\
+\midrule
+$7$ & $6.106$ & $0.7388$  & $0.22$ & $0.105$\\
+$8$ & $6.095$ & $0.58415$ & $0.14$ & $0.078$\\
+$9$ & $6.087$ & $0.48228$ & $0.09$ & $0.051$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Nadaj wagi $1+k,1-k,1$ wierzchołkom $R$ w kolejności $+,-,0$,
+a każdemu wierzchołkowi $Q$ wagę $q$. Rozwinięcie nierówności
+wagowej daje
+\[
+ s+q^2y\ge
+ 9q(h-1/2)+3qkr+k(a_{+0}-a_{-0})-k^2a_{+-}.
+\]
+Definicja $L$ daje $a_{+0}-a_{-0}\ge 2x_0r/b-L$.
+Ponieważ $x_0\ge h-r/3$ i $b\le3/4$, mamy
+$2x_0/b\ge1.35-0.89r$. Ponadto $(x_++x_-)/2\le h+r/6$,
+więc ograniczenie $ba_{+-}$ daje
+\[
+ a_{+-}\le\frac{2(0.518+r/6)^2-r^2/2}{0.6888}
+ \le 0.78+0.51r-0.64r^2.
+\]
+Licznik pierwszego ograniczenia jest nieujemny, ponieważ ogranicza
+od góry $2x_+x_-$. Zdefiniuj
+\[
+ A=\frac{9q}{D},\qquad
+ M=\max\left\{\frac{1+3A/4}{g},\frac{q^2+3A/4}{3}\right\}.
+\]
+Z~\eqref{eq:range-slack} i $h>1/2$ wynika
+$9q(h-1/2)\ge A(Sb-1.5+bL+r^2/2)$. Użyj
+$Sb-1.5\ge3/16-3(s+y)/4$, $Ab>k$ i $gs+3y<11/20$.
+Podstawienie do nierówności wagowej daje
+\begin{align*}
+ &(A/2-0.89k+0.64k^2)r^2\\
+ &\quad +\big((3q+1.35)k-0.51k^2\big)r
+ +3A/16-0.78k^2-\tfrac{11}{20}M\le0 .
+\end{align*}
+Skrypt \texttt{verify\_ranges.py} sprawdza oszacowania liczbowe,
+dodatniość współczynników kwadratowego i liniowego oraz dodatnią
+wartość wielomianu dla $r=r_*$. Ponieważ $r\ge0$, otrzymujemy
+$r<r_*$.
+
+\paragraph{Wykluczenie dla co najmniej dziesięciu trójkątów.}
+Przy trzech równych kolumnach z~\eqref{eq:range-slack} wynika
+$(S/3)b\le2h^2$. Ograniczenie $h\le1/2+2\sqrt{sy}/9$ daje
+\[
+ \frac1{16}+\frac{sy}{81}
+ \le \frac{s+y}{4}+\frac49\sqrt{sy}
+ <\frac5{44}(7s+3y).
+\]
+Druga różnica jest dodatnio określoną formą kwadratową względem
+$\sqrt{s},\sqrt{y}$, o elementach diagonalnych $6/11,1/11$
+i wyznaczniku $2/9801$. Pierwsza nierówność wyklucza $s=y=0$.
+Zatem $7s+3y>11/20$, co wyklucza przeszkodę z trzema równymi
+kolumnami przy $t\ge10$.

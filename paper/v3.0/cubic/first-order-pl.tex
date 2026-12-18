@@ -1,0 +1,633 @@
+% Część II pliku CubicThreshold-pl.tex. Numeracja zaczyna się od nowa.
+% Przedrostki zapobiegają powtarzaniu nazw celów odsyłaczy w PDF.
+\clearpage
+\pdfbookmark[0]{Część II. Poprawka pierwszego rzędu}{secondpart}
+\setcounter{section}{0}
+\setcounter{equation}{0}
+\setcounter{thm}{0}
+\renewcommand{\theHsection}{ii.\arabic{section}}
+\renewcommand{\theHequation}{ii.\arabic{equation}}
+\renewcommand{\theHthm}{ii.\arabic{thm}}
+\fancyhead[L]{\small\color{navy}Poprawka pierwszego rzędu dla grafów liniowych grafów kubicznych}
+\fancyhead[R]{\small\color{teal}Część II}
+\setlength{\parskip}{3pt}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{navy}Poprawka pierwszego rzędu do granicy $3/2$\\[3pt]
+dla grafów liniowych grafów kubicznych\par}
+\vspace{8pt}
+{\large Przemysław Lepiarz\par}
+\vspace{4pt}
+{\small\color{teal}Część II \enspace$\cdot$\enspace Preprint 3.0
+\enspace$\cdot$\enspace 17 grudnia 2026}
+\end{center}
+
+\begin{abstract}
+Dla prostych grafów kubicznych o oporze dwa luka ptolemejska wynosi
+$3/2-4/t+o(1/t)$ jednostajnie, gdy liczba wierzchołków $t$ dąży do nieskończoności.
+Aby ustalić przypadki równości w ograniczeniu dla dziewięciu gwiazd, sprawdzamy
+1701 tożsamości całkowitoliczbowych. W granicy dwa konflikty kolorów leżą
+na rozłącznych cyklach nieparzystych. Na każdym z nich stosujemy oszacowanie
+pierwszego rzędu Grenfella. Wyznaczamy też rozkład deficytów poza ośmioma
+gwiazdami. Dla oporu $r=o(t)$ dowodzimy dolnego ograniczenia $5r/12-O(r^2/t)$.
+\end{abstract}
+
+\section{Wynik główny}
+Niech $X$ będzie skończonym prostym grafem kubicznym na $t$ wierzchołkach.
+Punktami jego grafu liniowego $\LX$ są krawędzie $X$. Trzy krawędzie przy
+wierzchołku $v$ tworzą w $\LX$ trójkąt, który nazywamy gwiazdą przy $v$.
+Każda krawędź $\LX$ należy do dokładnie jednej gwiazdy. W kolorowaniu krawędzi
+trzema kolorami gwiazda jest zła, gdy któryś kolor się powtarza. W przeciwnym
+razie jest dobra. Opór $r$ to najmniejsza liczba złych gwiazd po wszystkich
+takich kolorowaniach. Równoważnie $r$ to najmniejsza liczba krawędzi, które
+trzeba usunąć, aby poprawnie pokolorować krawędzie trzema kolorami (część I,
+sekcja~1).
+
+Pseudometryka $d$ na punktach $\LX$ jest dopuszczalna, jeśli spełnia nierówność
+Ptolemeusza i nierówność dla mas
+\[
+ d_{ij}d_{k\ell}\le d_{ik}d_{j\ell}+d_{i\ell}d_{jk},
+ \qquad 4\sum_{i<j} w_i w_j d_{ij}\le\left(\sum_i w_i\right)^2
+\]
+dla wszystkich wyborów punktów i wszystkich nieujemnych mas $w_i$.
+Niech $\per_d(v)$ oznacza obwód gwiazdy przy $v$. Przyjmujemy
+$\dd_v=9/4-\per_d(v)$, $B=\sum_v\dd_v$ oraz $\gap(\LX)=\min_d B$.
+Trzy równe masy dają $\dd_v\ge0$. Dwie równe masy dają $d_{ij}\le1$,
+więc ze zwartości wynika, że minimum istnieje.
+
+\begin{thm}\label{main}
+Dla $r=2$, jednostajnie względem $X$, gdy $t\to\infty$,
+\[
+ \boxed{\displaystyle\gap(\LX)=\frac32-\frac4t+o(1/t).}
+\]
+Jeśli $B=3/2-4/t+o(1/t)$ i porządkujemy deficyty malejąco, to
+\[
+ t^2\dd_{(t)}\longrightarrow4,\qquad
+ \sum_{j=9}^{t}|\dd_{(j)}-4/t^2|=o(1/t).
+\]
+\end{thm}
+
+W części I dowodzimy $3/2-O(1/t)\le\gap(\LX)\le3/2-4/(t+2)$ dla $r=2$
+oraz $\gap(\LX)\ge13/8-O(1/t)$ dla $r\ge3$ (część I, twierdzenie~\ref{sharp}).
+Zatem minimum po wszystkich grafach kubicznych klasy II rzędu $t$ ma takie
+samo rozwinięcie jak w twierdzeniu~\ref{main}, gdy parzyste $t$ dąży do
+nieskończoności. To samo zachodzi dla minimum po spójnych grafach
+kubicznych klasy II bez mostów, ponieważ dla każdego parzystego $t\ge10$
+istnieją takie grafy o oporze dwa (część I, sekcja~1).
+Twierdzenie dotyczy luki geometrycznej. Dokładna luka dla grafu Petersena
+i bezwarunkowa wartość wykładnika tensorowego pozostają tu otwarte.
+
+\section{Wybór kolorów w granicy}
+Rozważmy dowolny ciąg, dla którego $r=2$, $t\to\infty$ i $B<3/2$.
+Niech $\rho^2=\min_v\dd_v$. Jako trójkę odniesienia wybieramy gwiazdę
+osiągającą to minimum. Dodatek~\ref{coordproof} podaje konstrukcję Grenfella
+\cite[lemat~2]{grenfell}. Dla każdej krawędzi $e$ daje ona wektor $u(e)\in[0,1]^3$
+o sumie współrzędnych dwa oraz skalę $K$ spełniającą
+\begin{equation}\label{ii-coords}
+ \frac34\le K\le\frac34+\frac{2\rho}{1-2\rho},\qquad
+ d_{ef}/K\le u_i(e)u_j(f)+u_j(e)u_i(f)\quad(i\ne j).
+\end{equation}
+Średnia z trzech ograniczeń daje $d_{ef}/K\le1$. Niech
+$h_e=\min_i u_i(e)$, $x_e=3h_e/2$, $D_v=3-\per_d(v)/K$ oraz $Y_v=3D_v$.
+Wtedy $\dd_v=KY_v/3-3(K-3/4)$. Z ograniczenia dla dziewięciu gwiazd z
+części I (stwierdzenie~\ref{nine}) i jego zastosowania wynika
+\[
+ 3/2>B\ge 3/2-50\rho/(1-2\rho)+(t-9)\rho^2.
+\]
+Ponieważ $\rho^2\le B/t$, mamy $\rho\to0$. Powyższa nierówność daje wtedy
+$0<\rho=O(1/t)$ oraz $B\to3/2$. Dla każdego ciągu zbiorów gwiazd o
+jednostajnie ograniczonej liczności, nawet jeśli gwiazdy zależą od $X$,
+otrzymujemy
+\begin{equation}\label{budget}
+ \sum Y_v\le 6+o(1).
+\end{equation}
+Dla takiego zbioru $F$ suma wynosi bowiem co najwyżej
+$3(B+3|F|(K-3/4))/K$. Błąd skali stosujemy tylko do ograniczonych zbiorów.
+
+Wybieramy kolory $c_e$ tak, by $\max_e(u_{c_e}(e)-h_e)=o(1)$.
+Można na przykład wybrać dokładne minima współrzędnych. Gdy dowód korzysta
+z ograniczonej liczby gwiazd, oznaczamy właściwe pozycje wzdłuż ciągu.
+Przechodzimy do podciągu, w którym ich połączenia i kolory są ustalone,
+a współrzędne i odległości zbiegają. Każdy ustalony kolor osiąga wtedy
+w granicy minimum współrzędnych. Nierówności lokalne z części I
+(lemat~\ref{tests}) obowiązują dla tych danych granicznych. Dla dowolnych
+dwóch wysokości $x,y$ w tej samej gwieździe, o kolorach $c_x,c_y$, dają
+\begin{equation}\label{ii-tests}
+ Y\ge 2x-xy\ge x,\quad
+ Y\ge3-2x-2y+2xy\ \text{gdy }c_x=c_y,\quad
+ 2Y\ge3-x\ \text{przy złej gwieździe}.
+\end{equation}
+
+Dla każdego ciągu takich wyborów kolorów od pewnego miejsca jest co najwyżej
+sześć złych gwiazd. W przeciwnym razie można by śledzić siedem złych gwiazd na
+podciągu. Każda wniosłaby w granicy co najmniej jeden na mocy~\eqref{ii-tests},
+wbrew~\eqref{budget}. Opór wymusza co najmniej dwie złe gwiazdy. Spośród wszystkich
+podciągów i dopuszczalnych wyborów kolorów bierzemy podciąg o największej
+stałej liczbie $k$ złych gwiazd. Dalsze podciągi zachowują tę maksymalność.
+Do końca sekcji~\ref{cycles} równości dotyczące wysokości, współrzędnych,
+odległości i deficytów odnoszą się do ich granic.
+
+\begin{lem}\label{strict}
+Każda krawędź przy dobrej gwieździe ma w granicy wysokość $x<1$,
+gdy śledzimy tę wysokość wzdłuż zbieżnego podciągu.
+\end{lem}
+\begin{proof}
+Jeśli $x=1$, wszystkie trzy współrzędne dążą do $2/3$, więc oba pozostałe
+kolory też są dopuszczalne. Zmiana koloru krawędzi psuje jej dobry koniec.
+Jeśli drugi koniec jest zły, co najwyżej jeden z dwóch nowych kolorów
+może go naprawić. Wybieramy kolor, po którym pozostaje zły. Jeśli oba końce
+są dobre, każdy z dwóch wyborów psuje oba. W obu przypadkach nowe kolorowanie
+zwiększa $k$ na dalszym podciągu.
+\end{proof}
+
+Wykluczamy $k=6$ i $k=5$. Jeśli jest sześć złych gwiazd i żadna krawędź
+nie łączy złej gwiazdy z dobrą, wszystkie złe gwiazdy leżą w składowych
+kubiczych o co najwyżej sześciu wierzchołkach. Każda taka prosta składowa
+ma poprawne kolorowanie krawędzi trzema kolorami. Zmiana kolorowania dałaby
+opór zero. Zatem istnieje krawędź do dobrej gwiazdy. Na mocy lematu~\ref{strict}
+i~\eqref{ii-tests} jej zły koniec ma $Y>1$, więc suma przekracza dopuszczalną wartość.
+
+Dla pięciu złych gwiazd liczba krawędzi brzegowych każdego koloru jest
+nieparzysta. Dobrych gwiazd jest nieparzyście wiele, a przy każdej występuje
+po jednej krawędzi danego koloru. Krawędź łącząca dwie dobre gwiazdy jest
+liczona dwa razy. Zatem ze złych gwiazd wychodzą co najmniej trzy krawędzie
+brzegowe. Gdyby wszystkie wychodziły z jednej złej gwiazdy, byłyby to jej
+trzy krawędzie i każda miałaby inny kolor. Taka gwiazda byłaby dobra.
+Zatem co najmniej dwie złe gwiazdy mają dobrego sąsiada.
+
+Jeśli co najmniej trzy złe gwiazdy mają dobrych sąsiadów, wybieramy trzy
+z nich i po jednej krawędzi brzegowej przy każdej tak, by dobre końce
+nie były wszystkie takie same. Taki wybór jest niemożliwy tylko wtedy,
+gdy wszystkie krawędzie brzegowe kończą się w jednej dobrej gwieździe.
+Ta gwiazda i pięć złych tworzą wtedy sumę składowych kubicznych rzędu
+co najwyżej sześć, które można poprawnie pokolorować. Każda wybrana
+krawędź wnosi $(1-x)/2$ ponad jeden przy złym końcu i $x/2$ przy dobrym.
+Dobry koniec może pokryć co najwyżej dwa takie wkłady, bo $Y\ge x$ dla
+każdej wysokości przy tym końcu. Suma wynosi co najmniej $13/2$,
+wbrew~\eqref{budget}.
+
+Jeśli dokładnie dwie złe gwiazdy mają dobrych sąsiadów, można przy nich
+wybrać krawędzie brzegowe o różnych dobrych końcach. Graf jest bowiem
+prosty i krawędzi brzegowych jest co najmniej trzy. Przy każdym z dwóch
+dobrych końców liczymy pełne $x$. Równość w ograniczeniu sumy wymusza $x=0$
+na obu wybranych krawędziach i $Y=3/2$ przy obu złych końcach. Pozostałe
+trzy złe gwiazdy mają $Y=1$, więc wszystkie ich wysokości są równe jeden.
+Co najmniej jedna z tych trzech gwiazd sąsiaduje ze złą gwiazdą na brzegu,
+bo prosta składowa kubiczna nie może mieć co najwyżej trzech wierzchołków.
+Przy tej brzegowej gwieździe wysokości 1 i 0 dają $Y\ge2$ na
+mocy~\eqref{ii-tests}, co jest sprzecznością.
+
+\section{Przypadek równości dla dziewięciu gwiazd}\label{finite}
+\begin{lem}\label{rigid}
+W wybranym kolorowaniu pozostają dokładnie dwie złe gwiazdy. W każdej
+jeden kolor występuje dwa razy, a drugi raz.
+\end{lem}
+\begin{proof}
+Dla $k=2,3,4$ używamy drzew przeszukiwania dla celu~6 z części I,
+sekcja~\ref{coords}. Każde drzewo zaczyna od wszystkich złych gwiazd i
+zapisuje co najwyżej dziewięć gwiazd. Zewnętrzne końce półkrawędzi są dobre.
+Drzewa są skończone, więc dalszy podciąg biegnie tą samą ścieżką do liścia
+o ustalonych połączeniach i kolorach. Liść zmieniający kolorowanie dałby
+poprawne kolorowanie $X$, więc jest niemożliwy. W liściu wielomianowym
+oznaczamy przez $F$ zapisany zbiór gwiazd i przyjmujemy
+\[
+ W=6-\sum_{v\in F}Y_v.
+\]
+Ten wybór $W$ dostosowuje certyfikat z części I do przypadku równości.
+Dla każdego dodatkowego ograniczonego zbioru gwiazd przechodzimy do dalszego
+podciągu. Ustalamy w nim połączenia i kolory oraz bierzemy granice danych
+lokalnych, zachowując granice na $F$. Z~\eqref{budget} wynika, że $W$
+ogranicza z góry sumę granicznych wartości $Y$ na dodatkowych gwiazdach
+poza $F$. Jeśli półkrawędzie w grupie $J$ mają wspólny kolor lub wspólny
+wewnętrzny koniec, ich zewnętrzne końce są różne odpowiednio dlatego, że są
+dobre, albo dlatego, że graf jest prosty. Stąd $W\ge\sum_{e\in J}x_e$.
+W szczególności zachodzą wszystkie nierówności z części I. W jej
+tożsamości~(10) mamy teraz $P=0$, więc każdy składnik o dodatniej wadze znika.
+
+\paragraph{Nierówność ścisła dla $k\ge3$.}
+Dla wysokości $x,y,z$ przy $v$ niech $m_v=\min(xy,xz,yz)$. Twierdzimy, że
+\begin{equation}\label{sample}
+ W+\sum_{v\in F}m_v>0 .
+\end{equation}
+Gdyby zachodziła równość, wszystkie półkrawędzie miałyby wysokość zero,
+bo $W=0$. Każda zapisana gwiazda miałaby co najmniej jedną krawędź
+wysokości zero, bo $m_v=0$. W tej ustalonej skończonej konfiguracji losujemy
+kolory krawędzi wewnętrznych niezależnie według granicznych prawdopodobieństw
+$1-u_i(e)$. Pozostałe kolory zachowujemy.
+Krawędź o wysokości zero ma $u_{c_e}(e)=0$, a jej pozostałe współrzędne
+są równe jeden, więc zachowuje kolor z prawdopodobieństwem jeden.
+W szczególności to samo wylosowane przypisanie obowiązuje przy obu
+końcach każdej krawędzi wewnętrznej, a każda półkrawędź zachowuje
+pierwotny kolor.
+
+Rozważmy gwiazdę z punktem czystym o kolorze $k'$ i rozkładami $P,Q$
+w dwóch pozostałych punktach. Niech $i,j$ będą pozostałymi kolorami. Wtedy
+\[
+ D_v\ge 1-P_iQ_j-P_jQ_i=\Pr(v\text{ jest zły}).
+\]
+Istotnie, po podzieleniu długości przez $K$ nierówność~\eqref{ii-coords}
+ogranicza sumę dwóch boków od punktu czystego przez $2-P_{k'}-Q_{k'}$.
+Ograniczenie dla $i,j$ na trzeci bok wynosi $P_{k'}+Q_{k'}+P_iQ_j+P_jQ_i$.
+Z tej nierówności lokalnej korzysta Grenfell \cite[stwierdzenie~8]{grenfell}.
+
+Z liniowości wartości oczekiwanej wynika, że oczekiwana liczba złych
+gwiazd to co najwyżej $\sum_{v\in F}Y_v/3=2$. Każdy wynik losowania zmienia
+kolorowanie skończonej konfiguracji, która występuje w każdym grafie podciągu.
+Ustalone otoczenie pozostaje dobre, więc opór dwa wymusza co najmniej dwie
+złe gwiazdy w każdym wyniku. Pierwotne kolorowanie ma dodatnie
+prawdopodobieństwo. Każdy pierwotny kolor maksymalizuje swój rozkład i ma
+prawdopodobieństwo co najmniej $1/3$, a krawędzi wewnętrznych jest skończenie
+wiele. Ten wynik pozostawia $k\ge3$ złych gwiazd, co jest sprzecznością.
+
+\paragraph{Weryfikacja skończona.}
+Podajemy dodatkowe reguły z \texttt{rigidity.py}. Wpis $(A,B')$ stwierdza
+$A\ge0$ oraz wynikanie $B'=0$ z $A=0$. Wartość $B'=1$ oznacza nierówność
+ścisłą. Zaczynamy od wszystkich form liniowych z części I. Dla każdego
+zerowego iloczynu w jej certyfikacie dodajemy przeciwny znak jednego
+czynnika, jeśli drugi jest ściśle dodatni albo oba czynniki są takie same.
+Dodajemy też przeciwne znaki nierówności kwadratowych z tego certyfikatu.
+Stosujemy następujące dodatkowe reguły.
+
+\begin{itemize}
+\item Jeśli krawędź o wysokości $x$ ma dobry koniec, to $1-x>0$.
+Przy jej złym końcu $Y>1$. Przy każdym końcu równość $Y=x$ wymusza $Y=0$.
+Gdyby $x>0$, ograniczenie $Y\ge2x-xy$ wymagałoby $y=1$, a wtedy $Y\ge y>x$.
+Równość w $Y-2x+y\ge0$ wymusza $y=0$ dla $x<1$, ponieważ lewa strona
+wynosi co najmniej $(1-x)y$. Dla pełnej grupy $J$ równość $W=\sum_J x_e$
+daje $W=0$, ponieważ wymusza równość przy każdym zewnętrznym końcu.
+\item Dla każdej pary przy gwieździe wprowadzamy zmienną $xy$.
+Wyrażenia $xy$, $x(1-y)$, $y(1-x)$ i $(1-x)(1-y)$ są nieujemne.
+Jeśli $y<1$, równość w $x(1-y)\ge0$ daje $x=0$. Jeśli ponadto $x<1$,
+ostatni iloczyn jest ściśle dodatni. Dodajemy $m_v\le xy$ dla każdej
+pary i~\eqref{sample} dla $k\ge3$.
+\item Współrzędne $p_{ei}=3(1-u_i(e))$ są nieujemne, sumują się do trzech
+i osiągają maksimum $3-2x_e$ dla $i=c_e$. Ubytki $z_{ef}=3(1-d_{ef}/K)$
+są nieujemne i przy gwieździe sumują się do $Y_v$. Zachodzi
+$z_{ef}\ge p_{f,c_e}-2x_e$, ponieważ~\eqref{ii-coords} dla jednego
+indeksu $c_e$ daje $d_{ef}/K\le u_{c_e}(f)+u_{c_e}(e)$.
+\end{itemize}
+
+Każdy wiersz nowego certyfikatu jest całkowitoliczbową kombinacją liniową
+form $A$ o dodatnich wagach. Wszystkie współczynniki wynikowej formy są
+równe zero. Każda użyta forma znika, więc możemy dopisać $-B'$ jako nową
+nierówność. Ostatni wiersz wymusza $1=0$. Skrypt sprawdza wszystkie 653 liście
+wielomianowe dla $k=3$, wszystkie 663 dla $k=4$ i wszystkie 88 dla $k=2$
+z gwiazdą jednobarwną. Łącznie weryfikuje 1701 tożsamości. Pozostaje tylko
+przypadek z lematu.
+\end{proof}
+
+\section{Dwa rozłączne cykle}\label{cycles}
+Pojedynczy kolor $H$ jest ten sam przy obu złych gwiazdach, bo każdy kolor
+występuje parzyście wiele razy przy wszystkich gwiazdach. Krawędzie koloru
+$H$ tworzą skojarzenie doskonałe. Pozostałe krawędzie tworzą rozłączne cykle.
+Cykl zawierający obie złe gwiazdy miałby parzystą długość, ponieważ kolor
+zmienia się we wszystkich wierzchołkach poza dwoma. Można by go wtedy
+pokolorować naprzemiennie i naprawić obie złe gwiazdy. Zatem obie złe
+gwiazdy leżą na różnych cyklach nieparzystych.
+
+Na każdym z tych cykli niech $T$ oznacza złą gwiazdę, $U,V$ jej sąsiadów
+na cyklu, a $x,y$ krawędzie do nich. W tej i następnej sekcji $x,y$
+oznaczają punkty. Używamy wysokości $a=h_x\ge b=h_y$ bez mnożnika $3/2$.
+Z~\eqref{ii-tests} wynika
+\[
+ D_T\ge f(a,b)=1-a-b+3ab/2,\qquad
+ D_U\ge g(a,c)=a(1-3c/4)
+\]
+gdzie $c$ jest wysokością następnej krawędzi cyklu przy $U$. Wzdłuż całego
+cyklu stosujemy oszacowania lokalne Grenfella
+\cite[stwierdzenia~4 i~8]{grenfell}.
+
+W trójkącie następna krawędź łączy $U,V$. Dla $c\le b$ używamy
+$D_U+D_V\ge(a+b)(1-3c/4)$. Dla $c\ge b$ używamy
+$D_U+D_V\ge g(a,c)+g(c,b)=a+c(1-3(a+b)/4)$. Minimum obu ograniczeń
+wypada przy $c=b$. Po dodaniu $f$ otrzymujemy co najmniej $1+3b(a-b)/4$.
+
+Dla dłuższego cyklu niech $m$ będzie większą wysokością następnych
+krawędzi przy $U,V$. Drugi koniec krawędzi osiągającej $m$ to czwarta
+gwiazda $Z$. Wtedy
+\[
+ D_U+D_V+D_Z\ge(a+b)(1-3m/4)+m/2.
+\]
+Po dodaniu $f$ i odjęciu jedności otrzymujemy funkcję afiniczną zmiennej
+$m$. Jej wartości w $0$ i $2/3$ to odpowiednio $3ab/2$ oraz
+$[(1-3a/2)(1-3b/2)+(3a/2)(3b/2)]/3$. Obie są nieujemne.
+
+Oba zbiory gwiazd są rozłączne, a~\eqref{budget} daje w granicy dokładnie
+$\sum D=1$ w każdym z nich. Maksimum $D$ poza tymi dwoma zbiorami dąży
+do zera. Gdyby pozostawało dodatnie na podciągu, dodanie gwiazdy, która
+je osiąga, do tych ograniczonych zbiorów dałoby sprzeczność z~\eqref{budget}.
+Dla dłuższego cyklu nadwyżka funkcji afinicznej przy $m=2/3$ może zniknąć
+tylko dla $(a,b)=(2/3,0)$, co przy $U$ wyklucza lemat~\ref{strict}.
+Zatem równość wymaga $m=b=0$. Dla trójkąta równość wymaga $b=c=0$
+lub $a=b=c>0$. Wynika to ze współczynników kierunkowych obu ograniczeń
+względem $c$ i z nadwyżki $3b(a-b)/4$. Gdy $a+b>0$, pierwszy współczynnik
+jest ujemny, a drugi dodatni na mocy lematu~\ref{strict}.
+
+Załóżmy, że $a=b=c>0$ na trójkącie. Gdyby jego punkt koloru $H$ przy
+$U$ lub $V$ był czysty, nierówność lokalna z dowodu~\eqref{sample}
+dałaby $D\ge a>g(a,a)$. Każda wartość obu rozkładów wynosi bowiem co
+najwyżej $1-a$, więc $P_iQ_j+P_jQ_i\le1-a$. Przy $T$ oba rozkłady mają
+maksimum dla tego samego koloru. Każdy odejmowany iloczyn jest nie większy
+niż $a(1-a)$, bo jeden z jego czynników odpowiada innemu kolorowi.
+Zatem czysty punkt koloru $H$ dałby tam $D_T\ge1-2a+2a^2>f(a,a)$.
+Wszystkie trzy krawędzie koloru $H$ mają dodatnią wysokość. Ich zewnętrzne
+końce są różne i nie należą do trójkąta, ponieważ krawędzie tworzą
+skojarzenie, a graf jest prosty. Każdy z tych końców ma dodatnie $D$
+na mocy~\eqref{ii-tests}, więc należy do drugiego zbioru gwiazd.
+Gdyby w nim $b=0$, przypadek równości dawałby $D_T=1-a$, $D_U=a$, a
+pozostałe wartości $D=0$. Byłyby więc co najwyżej dwie takie gwiazdy.
+Drugi cykl też musi być trójkątem. Dwa trójkąty i trzy krawędzie skojarzenia
+tworzą składową będącą graniastosłupem trójkątnym. Krawędziom skojarzenia
+nadajemy różne kolory, a każdemu bokowi trójkąta kolor przeciwległej krawędzi
+skojarzenia. To naprawia obie złe gwiazdy, co jest sprzecznością.
+
+Zatem $b=0$ na obu cyklach. Dla $a>0$ zapisujemy $T=(x,y,p)$ i
+$U=(x,z,q)$ z kolorami odpowiednio $I,I,H$ oraz $I,J,H$. Punkty $y,z$
+są czyste. Po podzieleniu przez $K$ boki $xy,xp,yp$ osiągają swoje górne
+ograniczenia $a,1,1$, bo ich suma wynosi $3-D_T$. Ograniczenie dla $yp$
+daje $u_I(p)=1$. Ograniczenie dla $xp$ z indeksami $J,H$ to średnia
+ważona $u_J(x),u_H(x)$ o wagach $u_H(p),u_J(p)$. Ponieważ $a>0$,
+co najwyżej jedna z tych współrzędnych $x$ jest równa jeden i musi dostać
+całą wagę. Wybór koloru $p$ na podstawie minimum wymusza $u_H(p)=0$.
+W kolejności $I,J,H$ mamy
+\[
+ u(x)=(a,1-a,1),\quad 0<a\le1/2,\quad
+ u(p)=(1,1,0).
+\]
+Przy $U$ ograniczenie dla $xz$ wynosi $1-a$, a pozostałe boki mają długość
+co najwyżej jeden. Równość wymusza wszystkie trzy wartości. To samo
+rozumowanie dla $zq$ i $xq$ daje $u(q)=(1,1,0)$.
+
+\section{Koszt każdego cyklu}
+Stosujemy dowód pierwszego rzędu Grenfella \cite[twierdzenie~9]{grenfell}
+na dwóch rozłącznych cyklach i zapisujemy użyte gwiazdy.
+Przechodzimy do rzeczywistych odległości w wybranym podciągu.
+Kolory $I,J,H$ oznaczają także odpowiednie punkty odniesienia,
+a $vw$ oznacza $d(v,w)$.
+
+Wszystkie boki trójki odniesienia mają długość $3/4+O(\rho)$. Dla boków
+$b,c$ przy jednym punkcie odniesienia i przeciwległego boku $a$ stosujemy
+masy $(1,1+u,1-u)$. Znak dobieramy tak, by składnik liniowy w sumie ważonej
+wynosił $|u||b-c|$. Bierzemy $|u|=|b-c|/(2a)\le1/2$, co wynika z nierówności
+trójkąta. Otrzymujemy $(b-c)^2\le4a\rho^2$. Suma trzech boków wynosi
+$9/4-\rho^2$. Konstrukcja z dodatku~\ref{coordproof} pokazuje, że punkt
+czysty w granicy zbliża się do swojego punktu odniesienia. Jego współrzędna
+dla tego koloru dąży do zera, a czynnik $L\ell_i$ w ograniczeniu odległości
+pozostaje ograniczony.
+
+Dla dowolnego punktu $p$ niech $c=pH$, $A=pI+pJ$ i $C=IH+JH$.
+Masy $(1,1,1,u)$ i $(1,1,1+u,u)$ na $I,J,H,p$ po minimalizacji
+względem $u>0$ dają
+\begin{equation}\label{four}
+ A+c\le3/2+\rho,\qquad A+C+c\le3+2\rho\sqrt{1-c}.
+\end{equation}
+W drugim przypadku przed minimalizacją mamy
+$u(A+C+c-3)\le\rho^2+(1-c)u^2$. Nierówność trójkąta daje
+$A+C\ge9/4-\rho^2$, stąd $(\sqrt{1-c}+\rho)^2\ge1/4$ i
+$c\le M=3/4+\rho-\rho^2$.
+
+Dla punktu $v$ zbliżającego się do $I$ niech $l=vI$, $\alpha_J=vJ-IJ$
+oraz $\alpha_H=vH-IH$. Rozdzielamy masę jednostkową w $I$ na $1-u$ w $I$
+i $u$ w $v$. Dostajemy
+\[
+ \alpha_J+\alpha_H\le-l+ul+\rho^2/u=-l+o(\rho).
+\]
+Dla $l>0$ wybieramy $u=\min(1,\rho/\sqrt l)$, a dla $l=0$ wybieramy
+$u=1$. Błąd $ul+\rho^2/u$ wynosi co najwyżej $2\rho\sqrt l+2\rho^2=o(\rho)$.
+Nierówność Ptolemeusza daje $IH\,\alpha_J-IJ\,\alpha_H\le l\,JH$.
+Wynika stąd
+\[
+ (IH+IJ)\alpha_J\le l(JH-IJ)+o(\rho)=o(\rho),
+\]
+i tak samo ograniczamy z góry $(IH+IJ)\alpha_H$. Dla $w$ zbliżającego się do
+$J$ niech $k=wJ$. Nierówność Ptolemeusza daje $IJ\,vw\le vJ\,wI+lk$.
+Z nierówności trójkąta mamy $|\alpha_J|\le l$ i $|wI-IJ|\le k$.
+Po rozwinięciu otrzymujemy
+\[
+ vw\le IJ+\alpha_J+(wI-IJ)+O(lk).
+\]
+Dla gwiazdy zbliżającej się do trzech różnych punktów odniesienia z
+przesunięciami $l_1,l_2,l_3$ sumujemy te oszacowania. Przy każdym punkcie
+stosujemy ograniczenie z podziału masy i otrzymujemy
+\begin{equation}\label{move}
+ \dd\ge\sum_i l_i-O\Big(\sum_{i<j}l_i l_j\Big)-o(\rho).
+\end{equation}
+Każdy iloczyn ogranicza z góry maksymalne przesunięcie pomnożone przez
+którykolwiek z czynników. Wszystkie iloczyny można ująć w składniku
+$o(1)(l_2+l_3)$, co daje $\dd\ge l_1-o(\rho)$. Można je też ująć w składniku
+$o(1)(l_1+l_2+l_3)$, co daje $\dd\ge(1-o(1))(l_1+l_2)-o(\rho)$.
+Wszystkich tych oszacowań używamy na ograniczonej liczbie punktów.
+
+Dla $v$ zbliżającego się do $H$ i dowolnego $p$ dodajemy ograniczenia
+Ptolemeusza z użyciem $HI$ i $HJ$. Ograniczenie z podziału masy przy
+$H$ i pierwsza nierówność z~\eqref{four} dają
+\begin{equation}\label{last}
+ C(pv-c)\le vH\, A+c(vI+vJ-C)
+ \le vH(3/2+\rho-2c)+o(\rho).
+\end{equation}
+Błąd jest jednostajny względem $p$, ponieważ $c\le1$, a ograniczenie
+z podziału masy zależy tylko od $v$. Górne ograniczenie dla $pv$ rośnie
+względem $c$ dla małych $\rho$, ponieważ $vH=o(1)$ i $C\to3/2$.
+Podstawienie $c=M$ daje $pv\le M+o(\rho)$, bo dla małych $\rho$
+mamy $3/2+\rho-2M\le0$.
+
+\paragraph{Przypadek $a=0$.}
+Oba punkty $x,y$ o powtarzającym się kolorze przy $T$ zbliżają się do $I$.
+Ich odległość wynosi co najwyżej $xI+yI$, a każdy inny bok w $T$ ma długość
+co najwyżej $M+o(\rho)$ na mocy~\eqref{last} po przestawieniu oznaczeń
+odniesienia. Dwie różne sąsiednie gwiazdy na cyklu mają graniczne $D=0$,
+więc ich punkty mają wysokość zero na mocy~\eqref{ii-tests}, a kolory
+są różne. Z~\eqref{move} wynika, że ich deficyty pokrywają $xI$ i $yI$
+z dokładnością do $o(\rho)$. Suma deficytów na tych trzech gwiazdach
+wynosi co najmniej $9/4-2M-o(\rho)\ge3/4-2\rho-o(\rho)$.
+
+\paragraph{Przypadek $a>0$.}
+Graniczne długości $xy,xz$ i zbieżność $y,z$ do $I,J$ dają $xI/K\to a$
+i $xJ/K\to1-a$. Dla $l=yI$ i $k=zJ$ nierówność Ptolemeusza daje
+\[
+ xy\le xI+(1-a+o(1))l+o(\rho),\qquad
+ xz\le xJ+(a+o(1))k+o(\rho).
+\]
+Na przykład $IJ\,xy\le xI\,yJ+xJ\,l$, gdzie $yJ-IJ\le o(\rho)$ oraz
+$xJ/IJ=1-a+o(1)$. Z oszacowania dla punktów zbliżających się do różnych
+punktów odniesienia mamy też $yp+zq\le C+o(1)(l+k)+o(\rho)$. Iloczyny
+$l\,pH$ i $k\,qH$ dają tu składniki $o(1)(l+k)$.
+Zewnętrzne końce $y,z$ mają graniczne $D=0$, więc punkty ich gwiazd
+zbliżają się do trzech różnych punktów odniesienia. Na mocy~\eqref{move}
+gwiazdy te pokrywają powyższe składniki przesunięć z dokładnością do
+$o(\rho)$, zarówno gdy końce są wspólne, jak i gdy są różne. Oba współczynniki
+dążą do $1-a$ i $a$, które są mniejsze od jedności. Nierówność~\eqref{move}
+daje współczynnik $1-o(1)$ dla jednego przesunięcia lub dla ich sumy.
+
+Teraz stosujemy~\eqref{four} z $c=xH$ i $A=xI+xJ$. Niech
+$\lambda=(pH+qH)/C=o(1)$. Z~\eqref{last} dla $xp,xq$ wynika, że suma
+obwodów w $T,U$ pomniejszona o deficyty użytych gwiazd zewnętrznych
+jest nie większa niż
+\begin{align*}
+ A+C+2c+\lambda(3/2+\rho-2c)+o(\rho)
+ &\le 3+c+2\rho\sqrt{1-c}+\lambda(3/2+\rho-2c)+o(\rho)\\
+ &\le 15/4+2\rho-3\rho^2+o(\rho).
+\end{align*}
+Pochodna $1-\rho/\sqrt{1-c}-2\lambda$ jest dodatnia na $[0,M]$ dla małych
+$\rho$. Podstawiamy $M$ i pomijamy niedodatni składnik z $\lambda$. Po odjęciu
+tego ograniczenia od $9/2$ znowu mamy deficyt co najmniej $3/4-2\rho-o(\rho)$.
+
+\paragraph{Dowód twierdzenia~\ref{main}.}
+Każdy cykl wykorzystuje co najwyżej cztery gwiazdy i wszystkie leżą na tym
+cyklu. Zatem gwiazdy uwzględnione na obu cyklach są rozłączne. Pozostałe
+deficyty dają co najmniej $t-8$ składników. Ich suma jest co najmniej
+sumą $t-8$ najmniejszych deficytów. Przyjmujemy
+$E=\sum_{j=9}^t(\dd_{(j)}-\rho^2)\ge0$. Ponieważ $\rho=O(1/t)$,
+uzupełnienie do kwadratu daje
+\[
+ B\ge\frac32-\frac4{t-8}+(t-8)\left(\rho-\frac2{t-8}\right)^2
+ +E-o(1/t).
+\]
+Dla każdego początkowego podciągu z $B<3/2$ powyższe wybory kolorów i granic
+lokalnych dają dalszy podciąg z tym ograniczeniem. Dla minimizatorów część I
+daje jednostajne górne ograniczenie $3/2-4/(t+2)$. Dolne ograniczenie daje
+więc podane rozwinięcie. Jeśli $B=3/2-4/t+o(1/t)$, zarówno nieujemny składnik
+kwadratowy, jak i $E$ są rzędu $o(1/t)$ wzdłuż dalszego podciągu. Mamy
+tam więc $t\rho\to2$ i $E=o(1/t)$. Najmniejszy deficyt to $\rho^2$,
+a suma bezwzględnych odchyleń w twierdzeniu jest nie większa niż
+$E+(t-8)|\rho^2-4/t^2|$. Gdyby któryś wniosek lub jednostajne rozwinięcie
+nie zachodziły, istniałby podciąg, na którym przeskalowany błąd jest
+oddzielony od zera. Przeczy temu otrzymany właśnie dalszy podciąg.
+\hfill$\square$
+
+\section{Opór rosnący z rzędem grafu}
+\begin{thm}\label{ii-res}
+Niech $a=5r/12$. Jeśli w dopuszczalnej pseudometryce istnieje trójka o
+obwodzie $9/4$, to $B\ge a$. Ogólnie dla $r>0$ i $t>3r$ zachodzi
+\[
+ \gap(\LX)\ge a-\frac{(76r/9)^2}{(t-3r)(1-2\sqrt{a/t})^2}.
+\]
+W szczególności $\gap(\LX)\ge5r/12-O(r^2/t)$, gdy $r=o(t)$.
+\end{thm}
+\begin{proof}
+Jako kolory wybieramy dokładne minima współrzędnych. Nierówności lokalne
+z~\eqref{ii-tests} zachodzą wtedy przed przejściem do granicy, na mocy
+części I (lemat~\ref{tests}). W szczególności $Y\ge x$, a przy złej gwieździe
+$Y\ge1$. Jeśli dwa punkty gwiazdy mają ten sam kolor i wysokości $x,y$,
+zachodzi też
+\begin{equation}\label{pair}
+ 3Y+x+y\ge5.
+\end{equation}
+Weryfikacja ma 12 wierszy. Ustawiamy współrzędne pierwszego punktu w kolejności
+rosnącej $012$, zaczynając od wybranego koloru. Drugi punkt ma kolejność $012$
+lub $021$, a trzeci dowolną z sześciu kolejności. Dla każdej pary ograniczamy
+$d/K$ przez średnią ważoną trzech ograniczeń z~\eqref{ii-coords}. Różnica
+stron jest wtedy afiniczna osobno w każdym wektorze. Dla ustalonej kolejności
+wystarczy sprawdzić wierzchołki $(0,1,1)$, $(1/2,1/2,1)$ i $(2/3,2/3,2/3)$,
+jak w części I (lemat~\ref{tests}). Funkcja \texttt{pair\_bound} w
+\texttt{rigidity.py} zawiera wagi całkowite i wszystkie $12\cdot27$ sprawdzeń.
+
+Niech $S$ będzie zbiorem $k$ złych gwiazd. Ustalamy kolory wszystkich
+krawędzi prowadzących z $S$ do dobrych gwiazd. Przy $b$ gwiazdach w $S$
+co najmniej dwie tak ustalone krawędzie mają wspólny kolor. Niech $F$
+będzie zbiorem pozostałych $k-b$ gwiazd.
+
+Możemy naprawić co najmniej połowę gwiazd w $F$, zachowując wszystkie dobre
+gwiazdy. Wybieramy większą stronę maksymalnego cięcia podgrafu indukowanego
+przez $F$. Każdy wierzchołek ma po swojej stronie co najwyżej jednego sąsiada,
+bo przeniesienie wierzchołka nie może powiększyć cięcia, a jego stopień
+wynosi co najwyżej trzy. Zatem krawędzie wewnątrz tej strony tworzą skojarzenie.
+Każdy koniec takiej krawędzi ma co najmniej dwóch sąsiadów w $F$, więc ma
+co najwyżej jeden ustalony kolor. Każdej krawędzi skojarzenia nadajemy kolor
+inny niż ustalone kolory na obu końcach. Przy każdym wierzchołku wybranej
+strony dotąd nadane kolory są różne. Pozostałe miejsca wypełniamy niezależnie,
+bo każda krawędź bez ustalonego koloru prowadzi do wierzchołka poza tą stroną.
+Liczba złych gwiazd po tej zmianie to co najwyżej $k-(k-b)/2$, więc $2r\le k+b$.
+
+Jeśli $k\ge5r/3$, bierzemy $\lceil5r/3\rceil$ złych gwiazd i używamy $Y\ge1$.
+W przeciwnym razie bierzemy wszystkie złe gwiazdy i wybieramy $2r-k$ z $b$
+gwiazd o parze krawędzi brzegowych z powtórzonym kolorem. Uwzględniamy dobre
+końce obu krawędzi każdej wybranej pary. Przy dobrym końcu krawędzi o
+wysokości $x$ liczymy wkład $x/3$. Każdy dobry koniec może pokryć co najwyżej
+trzy takie wkłady dzięki $Y\ge x$. Na mocy~\eqref{pair} każda wybrana zła
+gwiazda z dwoma wkładami daje co najmniej $5/3$. Pozostałe złe gwiazdy
+wnoszą co najmniej jeden każda. Łącznie na co najwyżej $k+2(2r-k)\le3r$
+gwiazdach mamy
+\[
+ \sum Y\ge k+\tfrac23(2r-k)\ge5r/3.
+\]
+Jeśli $K=3/4$ dla trójki o obwodzie $9/4$, otrzymujemy $B\ge a$. W przeciwnym
+razie możemy założyć $B<a$. Jako trójkę odniesienia bierzemy gwiazdę
+o najmniejszym deficycie i używamy $\rho^2\le B/t<a/t<1/4$. Przeliczamy
+ograniczenie z $Y$ na $\dd$ na wybranych gwiazdach, a na pozostałych
+stosujemy $\dd\ge\rho^2$. Otrzymujemy
+\[
+ B\ge a-(76r/9)(K-3/4)+(t-3r)\rho^2 .
+\]
+Stosujemy~\eqref{ii-coords} i ograniczenie $1-2\rho\ge1-2\sqrt{a/t}$,
+a następnie minimalizujemy wynikową funkcję kwadratową względem $\rho$.
+\end{proof}
+
+\appendix
+\section{Konstrukcja współrzędnych}\label{coordproof}
+Podajemy konstrukcję współrzędnych Grenfella \cite[lemat~2]{grenfell}
+i wyprowadzamy ograniczenie ekstremalne bez różniczkowania iloczynu boków.
+Niech $a,b,c$ będą bokami trójki odniesienia naprzeciwko odpowiednio
+$r_1,r_2,r_3$. Niech $S=a+b+c=9/4-\rho^2>2$ oraz $P=ab+bc+ca$.
+Każdy bok należy do $(0,1]$, bo bok zerowy dawałby $S\le2$. Masy
+$a(S-2a),b(S-2b),c(S-2c)$ są dodatnie i sumują się do $4P-S^2$.
+Suma ważonych odległości od każdego z tych trzech punktów wynosi $2abc$.
+Nierówność dla mas daje
+\begin{equation}\label{prod}
+ 4P-S^2\ge4abc.
+\end{equation}
+
+Niech $\ell_1=\sqrt{bc/a}$. Definiujemy $\ell_2,\ell_3$ przez cykliczną
+zamianę oznaczeń, tak że $d(r_i,r_j)=\ell_i\ell_j$ dla $i\ne j$.
+Przyjmujemy $A=\sum_i1/\ell_i=S/\sqrt{abc}$ i $z_i(v)=d(v,r_i)/\ell_i$.
+Masy $1/\ell_i$ przy punktach odniesienia i dodatkowa masa $w$ w $v$
+dają $12+4w\sum_i z_i(v)\le(A+w)^2$. Zatem $A^2\ge12$, a minimalizacja
+po $w>0$ daje $\sum_i z_i(v)\le2L$, gdzie $L=(A+\sqrt{A^2-12})/4$.
+Nierówność Ptolemeusza daje $z_i\le z_j+z_k$, więc każdy $z_i\le L$.
+Zwiększamy współrzędne $z_i/L$ w obrębie sześcianu jednostkowego do
+wektora $u(v)$ o sumie dwa. Wtedy $d(v,r_i)\le L\ell_i u_i(v)$.
+Nierówność Ptolemeusza dla $e,f,r_i,r_j$ daje ograniczenia odległości
+z~\eqref{ii-coords} przy $K=L^2$. Ponieważ $A\ge\sqrt{12}$, mamy $K\ge3/4$.
+
+Dla ustalonego $S$ największe $A$ odpowiada najmniejszemu $abc$ w zwartym
+obszarze określonym przez~\eqref{prod}, warunek sumy i sześcian jednostkowy.
+Jeśli $a=0$, nierówność~\eqref{prod} daje $-(b-c)^2\ge0$, zatem
+$b=c=S/2>1$, poza sześcianem. Jeśli $a=1$, różnica stron~\eqref{prod}
+wynosi $-(b+c-1)^2<0$. Rozumowanie dotyczy każdego boku, więc minimum
+leży wewnątrz sześcianu. Jeśli wszystkie boki są różne, wielomian
+$z^3-Sz^2+Pz-abc$ ma trzy pojedyncze pierwiastki w $(0,1)$. Zwiększamy
+nieco wyraz wolny. Wielomian nadal zmienia znak między końcami trzech
+małych rozłącznych przedziałów wokół pierwiastków. Ma więc po jednym
+pierwiastku w każdym przedziale. Nowe boki mają tę samą sumę i to samo
+$P$, mniejszy iloczyn i nadal spełniają~\eqref{prod}. Gdyby nierówność
+w~\eqref{prod} była ścisła w minimum, niewielka zmiana dwóch równych boków
+przy zachowaniu ich sumy zmniejszyłaby iloczyn. Z ciągłości nowe boki
+pozostałyby dopuszczalne. Zatem w minimum po zmianie kolejności mamy
+$b=c$ oraz równość w~\eqref{prod}.
+
+Wynika stąd $a=4b(1-b)$. Przy $b=(1+v)/2$ otrzymujemy $v=1/2\pm\rho$,
+$a=1-v^2$ oraz
+\[
+ K=\frac{(2-v+|1-2v|)^2}{4(1-v^2)}.
+\]
+Dwie nadwyżki ponad $3/4$ to $2\rho/(1-2\rho)$ oraz $2\rho/(1-2\rho/3)$.
+Ponieważ $K$ rośnie względem $A$, otrzymujemy górne ograniczenie
+z~\eqref{ii-coords} dla każdej trójki odniesienia.
+
+\section{Zakres weryfikacji}
+W pakiecie do recenzji polecenie \texttt{python -B rigidity.py} uruchamia
+również weryfikator części I. Weryfikacja wymaga Pythona 3.10 lub nowszego
+z włączonymi asercjami. Plik \texttt{rigidity.json.gz} przechowuje dowody
+w kolejności przechodzenia drzewa w głąb. Wiersz jest listą par obejmujących
+indeks formy liczony od zera i dodatnią wagę. Po sprawdzeniu tożsamości
+skrypt dopisuje formy wynikające z równości w kolejności wiersza, po jednej
+dla każdego różnego indeksu. Weryfikacja używa arytmetyki całkowitej.
+Programowanie liniowe służyło wyłącznie do znalezienia wag.
+
+Dowód używa wyników i certyfikatów części I dla dziewięciu gwiazd oraz
+konstrukcji górnego ograniczenia z tej części. Osobne certyfikaty dla
+nierówności z dopasowań Grenfella \cite[sekcja~6]{grenfell} są w pakiecie do
+recenzji. Przygotowano je bez plików certyfikatów Grenfella. Dowód ich nie
+używa. Argumenty graniczne, redukcje kombinatoryczne i konstrukcja
+współrzędnych mają dowody pisemne. Dowody i kod przygotował model OpenAI.
+Praca czeka na recenzję.

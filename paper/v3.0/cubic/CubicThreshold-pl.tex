@@ -1,0 +1,658 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{iftex}
+\ifPDFTeX
+\usepackage[T1]{fontenc}
+\else
+\usepackage{fontspec}
+\setmainfont{lmroman10-regular.otf}[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf,BoldItalicFont=lmroman10-bolditalic.otf]
+\fi
+\usepackage[polish]{babel}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\usepackage[expansion=false]{microtype}
+\usepackage{hyperref}
+\definecolor{navy}{HTML}{15334B}
+\definecolor{teal}{HTML}{006C70}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+ pdfauthor={Przemysław Lepiarz},pdftitle={Ostra graniczna luka ptolemejska dla grafów liniowych grafów kubicznych}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Graniczna luka ptolemejska dla grafów liniowych grafów kubicznych}
+\fancyhead[R]{\small\color{teal}Część I}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newtheorem{thm}{Twierdzenie}
+\newtheorem{lem}[thm]{Lemat}
+\newtheorem{cor}[thm]{Wniosek}
+\newtheorem{prop}[thm]{Stwierdzenie}
+\newcommand{\kp}{\kappa_{\rm P}}
+\newcommand{\LX}{\Lambda(X)}
+\newcommand{\T}{\mathcal T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\per}{\operatorname{per}}
+\newcommand{\dd}{\delta}
+\newcommand{\gap}{\Delta}
+\newcommand{\fc}{\nu_{\!f}}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.1em}
+\clubpenalty=10000 \widowpenalty=10000
+\raggedbottom
+\begin{document}
+\pdfbookmark[0]{Część I. Luka graniczna}{firstpart}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{navy}Ostra graniczna luka ptolemejska\\[3pt]dla grafów liniowych grafów kubicznych\par}
+\vspace{7pt}
+{\large Przemysław Lepiarz\par}
+\vspace{4pt}
+{\small\color{teal}Część I. Luka graniczna \enspace$\cdot$\enspace Preprint 3.0 \enspace$\cdot$\enspace 17 grudnia 2026}
+\end{center}
+\begin{abstract}
+Rozważamy grafy liniowe prostych grafów kubicznych bez poprawnego kolorowania
+krawędzi trzema kolorami. Dowodzimy, że minimalny deficyt ptolemejski dla grafów
+kubicznych rzędu $t$ dąży do $3/2$ z błędem rzędu $1/t$. Ta sama granica obowiązuje
+jednostajnie dla grafów o oporze dwa. W części II wyznaczamy poprawkę pierwszego
+rzędu $-4/t$ i dowodzimy stabilności w tej skali. Opór co najmniej trzy wymusza
+deficyt co najmniej $13/8-O(1/t)$. Dowód wykorzystuje współrzędne odniesienia
+Grenfella i nierówność wspomaganą komputerowo dla co najwyżej dziewięciu gwiazd.
+Osobny dowód z użyciem ułamkowego pokrycia wierzchołkowego daje przedział od
+$3r/10$ do $3r/4$ dla deficytu przy oporze $r$. Dla dowolnego rozkładu na trójkąty
+otrzymujemy też ograniczenie liniowe względem liczby trójkątów bez trzech różnych
+kolorów oraz jawną lukę trudności obliczeniowej. Wnioski dla tensorów są warunkowe.
+Sekcje, równania i twierdzenia mają osobną numerację w każdej części.
+\end{abstract}
+
+\section{Granica i kolejny próg}
+Niech $G$ będzie skończonym grafem prostym, którego krawędzie tworzą rozkład $\T$
+na $t$ trójkątów. Pseudometryka $d$ na wierzchołkach jest dopuszczalna, gdy
+\begin{equation}\label{adm}
+ d_{ij}d_{k\ell}\le d_{ik}d_{j\ell}+d_{i\ell}d_{jk},\qquad
+ 4\sum_{i<j}w_iw_jd_{ij}\le\Big(\sum_i w_i\Big)^2
+\end{equation}
+dla wszystkich czwórek punktów i wszystkich nieujemnych wag. Definiujemy
+\[
+ \dd_T=\tfrac94-\per_d(T),\quad B(d)=\sum_{T\in\T}\dd_T,\quad
+ \gap(G)=\min_d B(d)=\tfrac94 t-\kp(G),
+\]
+gdzie $\kp$ jest maksymalną sumą długości krawędzi. Wybór dwóch i trzech równych
+mas daje odpowiednio $d_{ij}\le1$ i $\dd_T\ge0$. Zbiór dopuszczalny jest zwarty.
+\emph{Trójka doskonała} to dowolne trzy punkty o obwodzie $9/4$.
+
+Niech $\LX$ oznacza graf liniowy prostego grafu kubicznego $X$ na $t$ wierzchołkach.
+Trzy krawędzie przy każdym wierzchołku tworzą gwiazdę, a więc trójkąt w $\LX$.
+Te $t$ trójkątów tworzy rozkład krawędzi grafu liniowego. Kolorujemy trzema
+kolorami i dopuszczamy ich powtórzenia. Wierzchołek $X$ jest zły, jeśli jego
+gwiazda nie ma trzech różnych kolorów. Niech $r=r(X)$ będzie najmniejszą liczbą
+złych wierzchołków. To opór wierzchołkowy, równy najmniejszej liczbie krawędzi,
+które trzeba usunąć, aby uzyskać graf o poprawnym kolorowaniu krawędzi trzema
+kolorami \cite[s.~45]{tomar}. Usunięcie złych wierzchołków pozostawia graf
+poprawnie pokolorowany. Z kolei poprawne kolorowanie po usunięciu wierzchołków
+można rozszerzyć, używając brakujących kolorów przy każdym pozostałym wierzchołku.
+Równoważność z usuwaniem krawędzi wynika z \cite[twierdzenie~7(iii)]{fiol}.
+Parzystość wyklucza $r=1$.
+
+\begin{thm}[Wspomagane komputerowo]\label{sharp}
+Dla prostego grafu kubicznego $X$, którego krawędzi nie da się poprawnie
+pokolorować trzema kolorami, definiujemy
+\[
+ F_a(t)=a-\frac{(27-4a/3)^2}{(t-9)(1-2\sqrt{a/t})^2}\qquad(t>9).
+\]
+Wtedy
+\[
+\begin{array}{ll}
+ r=2\quad\Longrightarrow&\displaystyle F_{3/2}(t)\le\gap(\LX)\le\frac32-\frac4{t+2},\\[4pt]
+ r\ge3\quad\Longrightarrow&\displaystyle \gap(\LX)\ge F_{13/8}(t).
+\end{array}
+\]
+Dla każdego takiego grafu i $t>9$ zachodzi dolne ograniczenie $F_{3/2}(t)$.
+Jeśli istnieje trójka doskonała, odpowiednie dolne ograniczenia na $B(d)$
+wynoszą dokładnie $3/2$ i $13/8$. Pierwsze z nich jest ostre dla każdego $X$
+o $r=2$.
+\end{thm}
+
+\noindent
+W szczególności dla $t\ge5400$ i $r>0$ warunek $\gap(\LX)<3/2$ jest
+równoważny $r=2$. Istotnie, $2\sqrt{(13/8)/t}<1/28$ oraz
+$8(149/6)^2<5391(27/28)^2$. Jest to próg wystarczający.
+
+Niech $b_t$ będzie minimum $\gap(\LX)$ po spójnych prostych grafach kubicznych
+rzędu $t$ o $r>0$. Dla każdego parzystego $t\ge10$ istnieje przykład o oporze
+dwa. Bierzemy dwie kopie $K_4$, dzielimy po jednej krawędzi w każdej i łączymy
+nowe wierzchołki mostem. Poprawne kolorowanie krawędzi trzema kolorami jest
+niemożliwe, bo każdy kolor musiałby przecinać nieparzyste cięcie. Z poprawnych
+kolorowań obu kopii $K_4$ dostajemy kolorowanie, w którym złe są tylko nowe
+wierzchołki. Wystarczy zachować dawny kolor na obu połówkach każdej podzielonej
+krawędzi. Aby zwiększyć rząd o dwa, zastępujemy dobry wierzchołek trójkątem,
+zachowując trzy krawędzie wychodzące. Trzy różne kolory zewnętrzne rozszerzamy
+na trójkąt, nadając każdy z nich krawędzi naprzeciwko. Most pozostaje w grafie.
+Stąd
+\begin{equation}\label{limit}
+ \boxed{\quad \lim_{t\to\infty,\ t\ \text{parzyste}} b_t=\frac32,
+ \qquad \frac32-b_t=\Theta(1/t).\quad}
+\end{equation}
+Granica jest taka sama, gdy dopuszczamy grafy niespójne lub gdy wymagamy
+spójnych grafów bez mostów. W drugim przypadku zaczynamy od grafu Petersena
+\cite{cubic}. Pięciu krawędziom łączącym cykle nadajemy jeden kolor. Na każdym
+z dwóch cykli długości pięć stosujemy naprzemiennie dwa pozostałe kolory, co
+daje po jednym złym wierzchołku na cykl. Zastąpienie wierzchołka trójkątem nie
+tworzy mostu i nie daje poprawnego kolorowania. W takim kolorowaniu trzy
+krawędzie wychodzące z trójkąta miałyby z parzystości różne kolory, więc
+kontrakcja trójkąta zachowałaby poprawność.
+
+\paragraph{Kontekst.}
+Tomar \cite[sekcja~8.6]{tomar} wykazał ilościowy związek tej relaksacji
+z kolorowaniem. Wcześniejsze ograniczenia wynosiły $3/10$ ogólnie i $11/20$
+w przypadku kubicznym \cite{uniform,cubic}. Grenfell \cite[twierdzenie~9]{grenfell}
+udowodnił, że minimum dla ogólnych rozkładów bez poprawnego kolorowania trzema
+kolorami wynosi $3/4-1/t+o(1/t)$. Dla grafów liniowych grafów kubicznych klasy
+drugiej jego twierdzenie~5 daje dolne ograniczenie dążące do jedności. Jego
+twierdzenie~7 daje ścisłe ograniczenie dla skończonego $t$ równe
+$\min\{(t+14)/40,7/10\}$, a więc co najmniej $3/5$.
+Nasz dowód korzysta z jego współrzędnych. Każdy przypadek lokalny prowadzi
+do zmiany kolorowania lub do nierówności wielomianowej.
+W sekcji~\ref{fractional} korzystamy z wcześniejszej metody dopasowań.
+W części II wzmacniamy~\eqref{limit} do $b_t=3/2-4/t+o(1/t)$.
+Optymalna stała jednostajna dla dowolnych rozkładów na trójkąty bez poprawnego
+kolorowania trzema kolorami pozostaje problemem otwartym.
+
+\section{Lokalna nierówność dla dziewięciu gwiazd}\label{coords}
+Używamy współrzędnych Grenfella \cite[lemat~2]{grenfell}. W dodatku~\ref{coordproof}
+części II wyprowadzamy je w całości z warunków dopuszczalności, bez odwołań do
+wyników części I. Jeśli trójka odniesienia ma deficyt $\rho^2<1/4$, dla każdego
+punktu $e$ istnieje wektor $u(e)\in[0,1]^3$ o sumie współrzędnych dwa.
+Istnieje też skala $K$ spełniająca
+\begin{equation}\label{coords1}
+ \frac34\le K\le\frac34+\frac{2\rho}{1-2\rho},
+ \quad
+ \frac{d_{ef}}K\le u_i(e)u_j(f)+u_j(e)u_i(f)\qquad(i\ne j).
+\end{equation}
+Punktami są tutaj krawędzie $X$. Kolorem każdej krawędzi jest indeks
+najmniejszej współrzędnej $u(e)$. Remisy rozstrzygamy raz. Niech
+\[
+ x_e=\tfrac32\min_i u_i(e)\in[0,1],\qquad
+ Y_v=9-\frac3K\sum_{\{e,f\}\subseteq E(v)} d_{ef},
+\]
+gdzie $E(v)$ to trójka krawędzi przy $v$. Zatem $Y_v$ jest trzykrotnością
+znormalizowanego deficytu z \cite{grenfell}. W szczególności
+\begin{equation}\label{transfer}
+ \dd_v=\frac K3 Y_v-3(K-3/4).
+\end{equation}
+
+\begin{lem}[Nierówności lokalne]\label{tests}
+Niech $x,y,z$ oznaczają trzy przeskalowane wysokości przy wierzchołku,
+w dowolnej kolejności, a $Y$ jego wartość. Wtedy
+\begin{align}
+ Y&\ge 2x-xy,\label{g}\\
+ Y&\ge 3-2x-2y+2xy &&\text{gdy pierwsze dwa kolory są równe},\label{f}\\
+ 2Y&\ge 3-x &&\text{gdy wierzchołek jest zły}.\label{new}
+\end{align}
+W szczególności $Y\ge x$, a w każdym złym wierzchołku $Y\ge1$. Gwiazda
+jednobarwna spełnia $Y\ge9-4(x+y+z)$. Gwiazda o trzech różnych kolorach spełnia
+\begin{equation}\label{rain}
+ 3Y\ge 6(x+y+z)-8(xy+xz+yz).
+\end{equation}
+\end{lem}
+\begin{proof}
+Pierwsze dwie nierówności to lemat~3 Grenfella w tej skali. Sprawdzamy obie
+nierówności oraz~\eqref{new} w arytmetyce całkowitej. Porządkujemy każdy
+wektor rosnąco, zaczynając od współrzędnej wybranego koloru. Dla każdej ustalonej
+kolejności obszar ma wierzchołki $(0,1,1),(1/2,1/2,1),(2/3,2/3,2/3)$, ponieważ
+wektor dopełnień jest malejącym wektorem prawdopodobieństwa. Każdą z trzech
+odległości ograniczamy kombinacją wypukłą trzech ograniczeń z~\eqref{coords1}.
+Po podstawieniu różnica stron jest afiniczna osobno w każdym wektorze. Wystarczy
+więc sprawdzić $27$ trójek wierzchołków obszaru.
+Przez wspólną permutację współrzędnych ustalamy pierwszą kolejność na $012$.
+Dla~\eqref{g} pozostaje $36$ par kolejności. Dla pozostałych nierówności
+zaczynamy od pary krawędzi tego samego koloru. Mamy $12$ wyborów kolejności
+i trzy testy. Sprawdzamy~\eqref{f} oraz~\eqref{new} dla jednej krawędzi pary
+i dla trzeciej krawędzi. Zamiana kolejności w parze obejmuje drugą krawędź.
+Suplement zawiera wszystkie $72$ zestawy współczynników.
+
+Dla gwiazdy jednobarwnej w każdej parze używamy wspólnego indeksu i dowolnego
+innego indeksu. Ogranicza to każdą odległość podzieloną przez $K$ przez sumę
+jej dwóch nieprzeskalowanych wysokości. Dla gwiazdy o trzech różnych kolorach
+oznaczamy krawędzie ich kolorami i przyjmujemy $p_{ij}=1-u_j(e_i)$ oraz
+$h_i=u_i(e_i)=2x_i/3$. Dla $i\ne j$ indeksy $i,j$ dają górne ograniczenie
+$1-p_{ij}-p_{ji}+p_{ij}p_{ji}+h_i h_j$ na znormalizowaną odległość.
+Mamy $\sum_{j\ne i}p_{ij}=h_i$. Ograniczamy $p_{ij}p_{ji}$ przez $h_i h_j$
+i sumujemy, uzyskując~\eqref{rain}.
+\end{proof}
+
+\begin{prop}[Dziewięć gwiazd]\label{nine}
+Załóżmy~\eqref{coords1}. Jeśli $r>0$, istnieje zbiór co najwyżej dziewięciu
+wierzchołków $X$, na którym $\sum Y_v\ge6$. Jeśli $r\ge3$, istnieje taki zbiór,
+na którym $\sum Y_v\ge13/2$.
+\end{prop}
+\begin{proof}
+Niech $k$ oznacza liczbę złych wierzchołków w kolorowaniu wyznaczonym przez
+współrzędne. Dla każdego koloru łączna liczba wystąpień przy wierzchołkach jest
+parzysta. Również $t$ jest parzyste. Zatem przy złych wierzchołkach liczba
+wystąpień każdego koloru jest przystająca do $k\bmod 2$ modulo dwa. Gdy $k=1$,
+przy jedynym złym wierzchołku występują wszystkie trzy kolory, co jest sprzecznością.
+
+Gdy $k\ge7$, bierzemy siedem złych wierzchołków. Gdy $k=6$, sześć złych
+wierzchołków wystarcza do pierwszego ograniczenia. Istnieje krawędź prowadząca
+do dobrego wierzchołka. W przeciwnym razie wszystkie złe wierzchołki należą do
+składowych rzędu co najwyżej sześć, które można poprawnie pokolorować. Wystarczy
+wziąć dopełnienia, aby zobaczyć, że jedynymi spójnymi prostymi grafami kubicznymi
+tych rzędów są $K_4$, graniastosłup trójkątny i $K_{3,3}$. Dla krawędzi
+brzegowej o wysokości $x$ zły koniec wnosi co najmniej $3/2-x/2$, a dobry
+co najmniej $x$. Zyskujemy w ten sposób dodatkowe pół jednostki.
+
+Gdy $k=5$, ze zbioru złych wierzchołków wychodzą co najmniej trzy krawędzie.
+Z parzystości wynika, że wychodzi co najmniej jedna każdego koloru. Co najmniej
+dwa różne złe wierzchołki są końcami tych krawędzi. Jeden wspólny koniec miałby
+bowiem trzy różne kolory. Wybieramy po jednej krawędzi brzegowej przy dwóch
+takich wierzchołkach. Jej zły koniec wnosi co najmniej $(1-x)/2$ ponad jeden.
+Dobry koniec może wnieść $x/2$ na każdą z wybranych krawędzi, także gdy jest
+końcem obu, ponieważ $Y\ge x$. Otrzymujemy sześć.
+Do mocniejszego stwierdzenia potrzeba co najmniej trzech złych wierzchołków
+na brzegu. Gdyby było ich mniej, moglibyśmy wybrać trzy złe wierzchołki,
+których wszyscy sąsiedzi są źli, poprawnie pokolorować krawędzie między tymi
+trzema wierzchołkami i niezależnie uzupełnić kolory pozostałych krawędzi przy
+każdym z nich. Pozostałyby co najwyżej dwa złe wierzchołki. Możemy wybrać trzy
+różne złe wierzchołki i po jednej krawędzi brzegowej przy każdym z nich tak,
+aby żaden dobry koniec nie przyjął wszystkich trzech. W przeciwnym razie
+każda krawędź brzegowa kończyłaby się w tym samym dobrym wierzchołku. Tych
+sześć wierzchołków tworzyłoby sumę składowych kubicznych rzędu co najwyżej
+sześć. Trzy zyski po pół jednostki dają zatem $13/2$.
+
+\paragraph{Część skończona dowodu.}
+Pozostają przypadki $k=2,3,4$ dla pierwszego stwierdzenia oraz $k=3,4$ dla
+drugiego. Zaczynamy od wszystkich $k$ złych wierzchołków. Zapisujemy krawędzie
+między nimi oraz kolor i wewnętrzny koniec każdej wychodzącej półkrawędzi.
+Fragment ma $n$ zapisanych wierzchołków. Wszystkie wierzchołki poza fragmentem
+są dobre. Dowód ma postać skończonego drzewa z trzema operacjami.
+
+\emph{Zmiana kolorów.} Zachowujemy kolory półkrawędzi i zmieniamy kolory
+krawędzi wewnętrznych. Jeśli nie zostaje żaden zły wierzchołek, otrzymujemy
+sprzeczność z $r>0$. Dla drugiego stwierdzenia wystarczy, że zostaną co najwyżej
+dwa złe wierzchołki. Weryfikator próbuje wszystkich trzech kolorów na każdej
+krawędzi wewnętrznej i odrzuca gałąź po przekroczeniu dopuszczalnej liczby.
+
+\emph{Rozszerzenie.} Odsłaniamy drugi koniec wskazanej półkrawędzi. Dodajemy w ten
+sposób dobry wierzchołek. Pozostałe krawędzie, które wracają do fragmentu, muszą
+prowadzić do różnych starych wierzchołków i mieć różne kolory. Żaden z tych
+końców ani kolorów nie może być tym wskazanym. Wyliczamy wszystkie wybory
+zera, jednej lub dwóch krawędzi powrotnych. Nowym półkrawędziom nadajemy
+brakujące kolory. Półkrawędzie tego samego koloru przy jednym starym wierzchołku
+są wymienne, ponieważ wcześniejszy węzeł nie narzuca warunków na ich wysokości.
+
+\emph{Certyfikacja.} Niech $W$ będzie sumą $9-n$ największych wartości $Y$
+poza fragmentem lub wszystkich takich wartości, jeśli zostało ich mniej.
+W grupie półkrawędzi o wspólnym wewnętrznym końcu końce zewnętrzne są różne,
+bo graf jest prosty. Są też różne w grupie półkrawędzi o wspólnym kolorze,
+ponieważ wierzchołki zewnętrzne są dobre. Zatem dla każdej takiej grupy $J$
+\begin{equation}\label{outside}
+ W\ge\sum_{e\in I}x_e\quad
+ \bigl(I\subseteq J,\ |I|=\min(|J|,9-n)\bigr).
+\end{equation}
+Niech $S=W+\sum_{v\ \text{zapisany}}Y_v$. Jeśli stwierdzenie nie zachodzi,
+odpowiednia forma afiniczna $P=6-S$ lub $P=13-2S$ jest ściśle dodatnia.
+Każdy certyfikat podaje tożsamość
+\begin{equation}\label{cert}
+ N P+\sum_{i,j}a_{ij}L_iL_j+\sum_\ell b_\ell Q_\ell=0,
+ \qquad N>0,\quad a_{ij},b_\ell\ge0
+\end{equation}
+o współczynnikach całkowitych. Formy $L_i$ obejmują $1$, $P$, różnice stron
+nierówności wyrażających nieujemność i przynależność odpowiednich zmiennych
+do przedziału jednostkowego, różnice stron w~\eqref{outside} oraz lokalne
+nierówności afiniczne z lematu~\ref{tests}, w tym $Y\ge2x-y$ i $Y\ge3-2x-2y$.
+Formy $Q_\ell$ to różnice stron w~\eqref{g}, \eqref{f} i \eqref{rain}.
+Dodatni znak $P$ wyklucza~\eqref{cert}. Wszystkie zmienne są formalne.
+Każda krawędź lub półkrawędź ma jedno $x$, a każdy zapisany wierzchołek jedno $Y$.
+
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+Próg & $k$ & Fragmenty pocz. & Rozszerzenia & Zmiany kolorów & Liniowe & Kwadratowe\\
+\midrule
+$6$ &2&9&215&649&55&339\\
+&3&36&236&514&542&111\\
+&4&715&59&224&663&0\\
+\midrule
+$13/2$ &3&36&24&147&32&6\\
+&4&715&31&565&259&10\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Aby sprawdzić zupełność, wyliczamy multizbiory kolorów z powtórzeniami przy
+$k$ wierzchołkach. Porządkujemy je i utożsamiamy wyniki różniące się wspólną
+permutacją kolorów. Zostawiamy dokładnie te, które spełniają warunek parzystości.
+Łączymy miejsca o tym samym kolorze przy różnych wierzchołkach, co najwyżej raz
+dla danej pary wierzchołków. Pozostałe miejsca są półkrawędziami. Permutacje
+wierzchołków tego samego typu dają równoważne fragmenty początkowe. Weryfikator
+wyznacza ten zbiór bez korzystania z certyfikatu i sprawdza każdy węzeł
+rozszerzenia ze wszystkimi jego możliwymi dziećmi. Tabela podaje pełne liczby
+przypadków. Każdy liść zmienia kolorowanie albo dowodzi~\eqref{cert}.
+Sekcja~\ref{check} opisuje obliczenia. To kończy dowód stwierdzenia.
+\end{proof}
+
+\paragraph{Przeniesienie ograniczenia lokalnego.}
+Niech $a=3/2$ dla pierwszego stwierdzenia lub $13/8$ dla drugiego. Stwierdzenie
+\ref{nine} daje $\sum Y_v\ge4a$ na co najwyżej dziewięciu gwiazdach. Doskonała
+trójka odniesienia daje $K=3/4$, a z~\eqref{transfer} wynika $B(d)\ge a$.
+W przeciwnym razie wystarczy rozważyć $B(d)<a$ i $t>9$. Jako trójkę odniesienia
+bierzemy gwiazdę o najmniejszym deficycie $\rho^2\le B(d)/t<a/t<1/4$.
+Niech $e=K-3/4$. Dodajemy minimalny deficyt dla każdej nieużytej gwiazdy i mamy
+\begin{align*}
+ B(d)&\ge a-(27-4a/3)e+(t-9)\rho^2\\
+ &\ge a-\frac{2(27-4a/3)}{1-2\sqrt{a/t}}\rho+(t-9)\rho^2
+ \ \ge\ F_a(t).
+\end{align*}
+W ostatnim kroku minimalizujemy funkcję kwadratową. To dowodzi dolnego
+ograniczenia w twierdzeniu~\ref{sharp}.
+
+\section{Opór i nierówności z dopasowań}\label{fractional}
+Dla dowolnego rozkładu na trójkąty niech $\beta$ będzie najmniejszą liczbą
+trójkątów bez trzech różnych kolorów po wszystkich kolorowaniach wierzchołków
+trzema kolorami, jak w \cite[stwierdzenie~8.27]{tomar}. W przypadku kubicznym
+$\beta=r$. Poniższy dowód nie korzysta z obliczeń dla dziewięciu gwiazd.
+
+\begin{thm}\label{res}
+Niech
+\[
+ H(t,m)=\min\left\{\frac{3t}{50},\frac{t+7m}{40},\frac{7m}{20}\right\}.
+\]
+Dla każdego rozkładu na trójkąty zachodzi $\gap(G)\ge H(t,9\beta/14)\ge
+27\beta/350$. Jeśli każdy trójkąt ma wierzchołek, który nie należy do żadnego
+innego trójkąta rozkładu (wierzchołek prywatny), można zastąpić $9\beta/14$
+przez $\beta$. Dla każdego niepustego prostego grafu kubicznego zachodzi
+\begin{equation}\label{resineq}
+ \frac{3r}{10}\le
+ \min\left\{\frac{t+7r}{40},\frac{7r}{20}\right\}
+ \le\gap(\LX)
+ \le\frac{3r}{4}-\frac{r^2}{4(t+r/3)}.
+\end{equation}
+\end{thm}
+
+\begin{proof}[Dowód dolnych ograniczeń]
+Dla pustego rozkładu $\gap=\beta=H(0,0)=0$. W przeciwnym razie wybieramy
+trójkąt odniesienia o najmniejszym deficycie $s$. Dla każdego trójkąta rozkładu
+wybieramy bijekcję do trójkąta odniesienia, która minimalizuje sumę trzech
+odległości między dopasowanymi punktami. Dopasowane indeksy są jego lokalnymi
+kolorami. Wierzchołkami grafu konfliktów $J$ są trójkąty. Dwa trójkąty są
+sąsiednie, jeśli ich kolory lokalne różnią się na wspólnym wierzchołku.
+Numerujemy trójkąt odniesienia jako $012$, a dopasowany trójkąt jako $345$
+w kolejności minimalizującej sumę. Dla $(a,b,q)=(5/2,1/4,7/40)$ oraz
+$(3/2,23/100,3/20)$ używamy nierówności
+\[
+ \dd_{345}+as+b(d_{13}-d_{03})+(d_{02}-d_{12})/16>q.
+\]
+Są to dwa wiersze z \cite[sekcja~6, równanie~(9)]{grenfell}. Suplement podaje
+dla obu osobne certyfikaty całkowitoliczbowe, przygotowane bez użycia plików
+certyfikatów Grenfella. Dla krawędzi $TU$ w $J$ ustawiamy w trójkącie
+odniesienia sporne indeksy $i,j$ jako pierwsze dla $T$, a następnie $j,i$
+dla $U$, odpowiednio przestawiając dopasowane pozycje. Obie poprawki się
+znoszą, jak w \cite[sekcja~2]{uniform}. Te same dopasowania minimalizujące
+obowiązują w obu wierszach. Zatem $\dd_T+\dd_U>\max\{7/20-5s,3/10-3s\}$.
+Po odjęciu dwóch deficytów bazowych dostajemy
+\begin{equation}\label{edge}
+ (\dd_T-s)+(\dd_U-s)>
+ \max\{3/10-5s,\ 7/20-7s\}.
+\end{equation}
+
+Niech $\fc$ będzie minimalną sumą wag ułamkowego pokrycia wierzchołkowego
+$J$. Każda waga należy do $[0,1]$, a suma dwóch wag na każdej krawędzi wynosi
+co najmniej jeden. Gdy prawa strona~\eqref{edge} jest dodatnia, dzielimy przez
+nią nieujemne nadwyżki $\dd_T-s$ i ograniczamy wyniki z góry przez jeden.
+Stąd dla $0\le m\le\fc$,
+\[
+ B(d)\ge ts+m\max\{0,3/10-5s,7/20-7s\}.
+\]
+Minimalizacja po $s\ge0$ daje $H(t,m)$. Wynik wynosi $3t/50$ dla $t\le5m$,
+$(t+7m)/40$ dla $5m\le t\le7m$ oraz $7m/20$ dla $t\ge7m$. Jest niemalejący
+względem $m$.
+
+Uzasadniamy użyte wartości $m$. Istnieje minimalne pokrycie, które przyjmuje
+tylko wartości $0,1/2,1$. Losujemy jednostajnie $\theta\in(0,1/2)$,
+zaokrąglamy wagi poniżej $\theta$ do zera, wagi powyżej $1-\theta$ do jedności,
+a pozostałe do $1/2$. Zachowuje to dopuszczalność i wartość oczekiwaną każdej
+wagi. Spośród rozwiązań optymalnych tego typu wybieramy rozwiązanie z najmniejszą
+liczbą połówek. Każda połówka ma za sąsiadów co najmniej dwie połówki.
+Izolowaną połówkę można by zastąpić zerem, a liść i jego jedynego sąsiada
+w podgrafie połówek można by zastąpić zerem i jedynką.
+
+Niech $p$ oznacza liczbę jedynek, a $h$ liczbę połówek. Zachowujemy lokalne
+kolory trójkątów o wadze zero. Są one zgodne na wspólnych wierzchołkach. Na
+każdym trójkącie o wadze $1/2$ ustalone już kolory są zgodne z kolorami
+lokalnymi. Kolorujemy wszystkie wolne wierzchołki niezależnie i jednostajnie.
+Każdy trójkąt o wadze $1/2$ ma trzy różne kolory z prawdopodobieństwem co
+najmniej $2/9$. Zatem
+\[
+ \beta\le p+7h/9\le (14/9)\fc.
+\]
+Jeśli każdy trójkąt ma wierzchołek prywatny, w każdym odkładamy jeden taki
+wierzchołek na koniec. Pozostałe dwa kolory w trójkącie o wadze $1/2$ różnią się
+z prawdopodobieństwem co najmniej $2/3$, co daje $\beta\le p+h/3\le\fc$.
+Oszacowanie ogólne korzysta również z $\beta\le7t/9$, co wynika z kolorowania losowego.
+
+Dla grafów liniowych grafów kubicznych $J$ jest podgrafem $X$. Każdy
+wierzchołek o wadze $1/2$ ma w $X$ co najmniej dwóch sąsiadów o tej wadze,
+więc co najwyżej jedną krawędź o kolorze ustalonym przez wierzchołek o wadze zero.
+Bierzemy maksymalne cięcie podgrafu indukowanego w $X$ przez połówki. Każdy
+wierzchołek ma po swojej stronie cięcia co najwyżej jednego sąsiada, ponieważ
+stopnie są nie większe niż trzy, a przeniesienie wierzchołka nie może powiększyć
+cięcia. Wybieramy stronę o większej liczności. Jej krawędzie tworzą skojarzenie.
+Każdej takiej krawędzi można nadać kolor inny niż co najwyżej dwa ustalone
+kolory przy jej końcach. Pozostałe wolne miejsca przy wybranych wierzchołkach
+wypełniamy niezależnie. W ten sposób co najmniej $h/2$ z tych wierzchołków jest
+dobrych, więc $r\le p+h/2=\fc$. Twierdzenie Albertsona i Haasa o $13/15$ dla
+prostych grafów kubicznych \cite{ah,bel} daje $r\le(2/15)|E(X)|=t/5$ po
+zastosowaniu do każdej składowej. Zatem $H(t,r)$ daje podane ograniczenie.
+Dla $t\ge7r$ daje $7r/20$. W przedziale $5r\le t<7r$ mniejszy składnik to
+$(t+7r)/40$.
+\end{proof}
+
+
+\begin{proof}[Górne ograniczenia w twierdzeniach~\ref{sharp} i~\ref{res}]
+Bierzemy podgraf o największej liczbie krawędzi, które da się poprawnie
+pokolorować trzema kolorami, i zostawiamy $r$ niepokolorowanych krawędzi.
+Tworzą one skojarzenie. Jeśli $uv,uw$ nie mają koloru, trzecia krawędź przy
+$u$ musi mieć kolor, powiedzmy $a$. Gdyby żadna krawędź przy $u$ nie miała
+koloru, można by jedną pokolorować. Z maksymalności przy $v,w$ występują
+oba pozostałe kolory $b,c$ i brakuje $a$. Ścieżka w kolorach $a,b$ od $u$
+może dotrzeć do co najwyżej jednego z wierzchołków $v,w$, bo oba mają
+stopień jeden w podgrafie tych kolorów. Zamieniamy $a,b$ w składowej drugiego
+końca. Możemy wtedy nadać kolor $b$ niepokolorowanej krawędzi przy $u$,
+co jest sprzecznością.
+
+Przy końcach każdej niepokolorowanej krawędzi brakuje różnych kolorów,
+powiedzmy $i,j$. Nadanie jej koloru $i$ albo $j$ pozostawia dokładnie jedną
+złą gwiazdę, w której jeden kolor występuje dwa razy, a drugi raz. Ten
+pojedynczy kolor to pozostały kolor $k$ i nie zależy od wyboru. Niech
+$B$ będzie najrzadszym kolorem pojedynczym, a $A,C$ pozostałymi kolorami.
+Dla $\ell\ge2r/3$ złych gwiazd pojedynczy kolor należy do $\{A,C\}$.
+Wybieramy kolor powtarzający się tak, by te $\ell$ gwiazd miały dokładnie
+kolory $A,C$. Pozostałe $r-\ell$ gwiazd mają kolor $B$ i jeden inny kolor.
+
+Korzystamy z trzech punktów z \cite{uniform,grenfell} o odległościach
+\[
+ d_{AC}=1-v^2,\qquad d_{AB}=d_{BC}=(1+v)/2,\qquad v=1/2-h,\quad 0\le h\le1/2.
+\]
+Nierówności trójkąta zachodzą, a w każdej czwórce jeden punkt się powtarza,
+co daje nierówność Ptolemeusza. W kolejności $A,B,C$ macierz $(1-2d_{ij})$
+ma postać $qq^\top+(1-v^2)pp^\top$ dla $q=(-v,1,-v)^\top$ i
+$p=(1,0,-1)^\top$, więc warunek na masy zachodzi. Przenosimy odległości przez
+kolorowanie. Każda z $t-r$ dobrych gwiazd ma deficyt $h^2$. Zła gwiazda
+w kolorach $A,C$ ma deficyt $3/4-2h+2h^2$, a każda inna zła gwiazda
+ma deficyt $3/4+h$. Stąd
+\begin{equation}\label{witness}
+ B(d)=\tfrac34r-(3\ell-r)h+(t-r+2\ell)h^2.
+\end{equation}
+Dla $h=(3\ell-r)/(2(t-r+2\ell))\in[0,1/2]$ poprawa względem $3r/4$ wynosi
+$(3\ell-r)^2/(4(t-r+2\ell))$. Rośnie ze wzrostem $\ell$ we wskazanym
+przedziale, co dla $\ell=2r/3$ daje~\eqref{resineq}. Gdy $r=2$, z parzystości
+wynika, że oba pojedyncze kolory są równe. Zatem $\ell=2$, a poprawa wynosi
+$4/(t+2)$. Przy $h=0$ każda dobra gwiazda jest doskonała, a deficyt wynosi
+$3/2$. Dowodzi to również ostrości w obecności trójki doskonałej.
+\end{proof}
+
+Wartość $3/2-4/(t+2)$ występuje też u Tomara \cite[po wniosku~8.28]{tomar}
+dla pewnych snarków. Tutaj obejmuje wszystkie grafy o oporze dwa, także
+grafy z mostami. Ponieważ takie grafy mogą mieć dowolnie duży rząd, nie można
+zmniejszyć współczynnika $3/4$ przy $r$ w uniwersalnym ograniczeniu górnym.
+
+\section{Jawna luka trudności obliczeniowej}\label{hard}
+Tomar \cite[wniosek~8.29]{tomar} użył tego samego twierdzenia o trudności
+Austrina, O'Donnella, Tana i Wrighta, by uzyskać lukę
+$10^{-6}(1/153-\epsilon)t$ dla $0<\epsilon<1/153$.
+Poprawiamy stałą i ograniczamy wynik redukcji do rozkładów z wierzchołkiem
+prywatnym w każdym trójkącie. Poniższa redukcja usuwa krawędzie równoległe,
+zachowując odsetek krawędzi jednobarwnych z dowolnie małym błędem addytywnym.
+Można wtedy bezpośrednio zastosować ograniczenie dla wierzchołków prywatnych.
+\begin{cor}\label{hardcor}
+Dla każdego ustalonego $0<\epsilon<1/17$ następujący problem jest NP-trudny.
+Dany jest graf prosty z rozkładem na $t$ trójkątów, każdy z wierzchołkiem
+prywatnym. Trzeba odróżnić przypadki
+\[
+ \kp(G)=9t/4
+ \quad\text{oraz}\quad
+ \kp(G)<9t/4-\tfrac7{20}(1/17-\epsilon)t .
+\]
+\end{cor}
+\begin{proof}
+Zaczynamy od twierdzenia o trudności z doskonałą zupełnością Austrina,
+O'Donnella, Tana i Wrighta \cite[twierdzenie~1.1]{aotw}. W wersji ważonej
+w przypadku pozytywnym istnieje poprawne kolorowanie trzema kolorami na
+krawędziach o dodatnich wagach. W przypadku negatywnym każde takie kolorowanie
+pozostawia krawędzie jednobarwne o łącznej wadze większej niż
+$1/17-\epsilon/3$ przy całkowitej wadze jeden. Dla $N$ krawędzi przyjmujemy
+$M=\lceil 3N/\epsilon\rceil$ i zastępujemy krawędź $e$ przez
+$\lfloor Mw_e\rfloor$ kopii. W przypadku negatywnym udział krawędzi
+jednobarwnych przekracza $1/17-2\epsilon/3$, bo licznik traci co najwyżej
+$N$ kopii, a mianownik nie przekracza $M$. Suma jest dodatnia.
+
+\paragraph{Usuwanie krawędzi równoległych.}
+Wybieramy liczbę pierwszą $q>\max\{M,(9/\epsilon)^2\}$ o wielkości
+wielomianowej. Umożliwiają to postulat Bertranda i dzielenie próbne.
+Każdy wierzchołek zastępujemy kopią $\mathbb F_q^2$. Każdej parze połączonych
+wierzchołków nadajemy jeden kierunek. Dla krotności $m$ wybieramy $m$
+różnych przesunięć $s\in\mathbb F_q$ i łączymy $(x,y)$ po pierwszej stronie
+z $(a,b)$ po drugiej, gdy
+\[
+ y=ax+b+s
+\]
+dla jednego z wybranych przesunięć. Otrzymujemy graf prosty. Każde
+przesunięcie daje $q^3$ krawędzi. Poprawne kolorowanie przenosi się na kopie.
+
+Dla ustalonego przesunięcia macierz incydencji $D$ o wymiarach $q^2$ na
+$q^2$ ma sumę $q$ w każdym wierszu i kolumnie. Dwa różne wiersze mają jednego
+wspólnego sąsiada, jeśli ich współrzędne $x$ są różne, a w przeciwnym razie
+nie mają wspólnych sąsiadów. Zatem $DD^\top=qI+J-I_q\otimes J_q$, gdzie
+$J$ to macierz samych jedynek rzędu $q^2$. Na wektorach prostopadłych do
+wektorów stałych norma operatorowa $D^\top$ wynosi co najwyżej $\sqrt q$.
+Dla dowolnych dwóch podzbiorów kopii odejmujemy średnie od ich wektorów
+wskaźnikowych. Każdy wycentrowany wektor ma normę co najwyżej $q$, więc udział
+krawędzi między podzbiorami różni się od iloczynu ich gęstości o co najwyżej
+$1/\sqrt q$. Sumujemy to ograniczenie po trzech kolorach i uśredniamy po
+kopiach. Niezależny jednostajny wybór reprezentanta w każdej kopii wyznacza
+kolorowanie wyjściowego multigrafu. Oczekiwany udział jego krawędzi
+jednobarwnych różni się od udziału w grafie kopii o co najwyżej $3/\sqrt q$.
+Zatem w przypadku negatywnym każde kolorowanie grafu prostego ma udział
+krawędzi jednobarwnych większy niż $1/17-\epsilon$.
+
+Na koniec zachowujemy każdą krawędź i uzupełniamy ją do trójkąta jednym
+nowym wierzchołkiem prywatnym. Najmniejsza liczba trójkątów bez trzech różnych
+kolorów jest równa najmniejszej liczbie starych krawędzi jednobarwnych.
+Poprawne kolorowanie daje równość, gdy użyjemy trzech punktów w równych
+odległościach przy $h=0$. W przypadku negatywnym stosujemy ograniczenie dla
+wierzchołków prywatnych z twierdzenia~\ref{res} przy $m=(1/17-\epsilon)t<t/7$.
+Nierówność jest ostra, bo $H(t,m)$ jest niemalejąca i ściśle rośnie do $t/7$.
+\end{proof}
+
+\section{Które wyniki przenoszą się na tensory?}
+Niech $\tau(G)$ będzie wykładnikiem tensora grafowego o krawędziach
+jednostkowych z \cite[sekcja~8]{tomar}. Przy założeniach (H1), (H3), (H5),
+(H6) i (H13) tej wersji stwierdzenia~8.2 i~8.4 dają
+$L(G)\le\tau(G)\le\kp(G)$, gdzie $L$ maksymalizuje cenę trójblokową.
+Nad ciałami nieskończonymi można pominąć (H3), jak wyjaśniono w tej pracy.
+Zatem każde dolne ograniczenie deficytu przenosi się na tensory. Sprawdzamy
+bezpośrednio, że przenoszą się także górne ograniczenia w przypadku kubicznym.
+
+Niech $x,y,z$ oznaczają liczbę par między kolorami $AB,BC,AC$ w kolorowaniu
+użytym w~\eqref{witness}. Wtedy $z=t-r+2\ell\ge t$, $x,y\le t$ oraz
+$t-r\le x,y,z\le t+r$. Ponieważ $r\le t/5$, odwrotności spełniają ostre
+nierówności trójkąta. W pierwszym przypadku z \cite[definicja~8.1]{tomar}
+\[
+ L(\LX)\ \ge\ \frac{(xy+yz+zx)^2}{4xyz}
+ \ \ge\ z+\frac{x+y}{2}+\frac{(x+y)^2}{16z}.
+\]
+Różnica stron drugiej nierówności wynosi
+$(x-y)^2(4z^2-xy)/(16xyz)\ge0$. Prawa strona to największa wartość
+$z(1-v^2)+(x+y)(1+v)/2$, osiągana dla $v=(x+y)/(4z)$.
+Zatem~\eqref{resineq}, oba przypadki oporu z twierdzenia~\ref{sharp}
+i~\eqref{limit} obowiązują dla deficytu tensorowego przy tych założeniach.
+W przypadku pozytywnym wniosku~\ref{hardcor} wagi trójblokowe to $(t,t,t)$,
+więc $L=9t/4$, a ta sama luka trudności obowiązuje dla $\tau$.
+
+\paragraph{Zakres wyników.}
+Stałe $3/10$ i $3/4$ zastępują $10^{-6}$ i $9/4$ w porównaniu oporu
+z \cite[wniosek~8.28]{tomar}. Dla $r=2$ dolne ograniczenie w~\eqref{resineq}
+odtwarza ograniczenie Grenfella dla grafów skończonych. W szczególności nie
+poprawia liczbowego górnego ograniczenia na $\kp$ dla grafu liniowego grafu
+Petersena. Dla $r\ge3$ daje ograniczenie co najmniej $9/10$ także bez analizy
+asymptotycznej. Stała $13/8$ jest dolnym ograniczeniem dla kolejnego zakresu
+oporu. Jej optymalność pozostaje otwarta.
+
+\section{Weryfikacja i zależności}\label{check}
+W katalogu suplementu uruchom \texttt{python3 verify.py} w Pythonie 3.10 lub
+nowszym. Skrypt używa arytmetyki całkowitej i biblioteki standardowej.
+W pliku \texttt{local.json} trzy kolejne bloki po trzy wagi odpowiadają parom
+punktów $01,02,12$ w tej kolejności. Każdy blok podaje wagi par współrzędnych
+$01,02,12$ podzielone przez ich sumę. Dwie permutacje po nazwie testu określają
+kolejność współrzędnych w drugim i trzecim punkcie. Testy \texttt{first}
+i \texttt{last} sprawdzają~\eqref{new}. Współrzędne mnożymy przez sześć,
+a zmienne $x$ przez cztery.
+
+Drugi plik wejściowy, \texttt{patches.json.gz}, zawiera fragmenty początkowe
+i ich drzewa. Dwie wartości znacznika odróżniają cele $6$ i $13/2$.
+Funkcja \texttt{polynomials} weryfikatora ustala kolejność i skalę różnic
+stron. Indeks $0$ na liście liniowej oznacza stałą jeden. W wierszu $(i,j,w)$
+indeks $i=-1$ oznacza składnik $wQ_j$. W przeciwnym razie składnik to
+$wL_iL_j$. Dodatni mianownik to $N$ w~\eqref{cert}. Każdy współczynnik stały,
+liniowy i kwadratowy musi się dokładnie wyzerować. W wyszukiwaniu użyto
+programowania liniowego w arytmetyce zmiennoprzecinkowej i odtworzono liczby
+wymierne. Dowód skończony korzysta wyłącznie z wynikowych tożsamości
+całkowitoliczbowych i wyliczeń przypadków.
+
+Konstrukcję współrzędnych podaje dodatek A części II. Dla dwóch nierówności
+z dopasowań z \cite[sekcja~6]{grenfell} skrypt \texttt{matching/verify\_matching.py}
+z suplementu sprawdza jedenaście liści bez korzystania z plików certyfikatów
+Grenfella. W każdym liściu dodatnia całkowitoliczbowa kombinacja nieujemnych
+testów kwadratowych i iloczynów nieujemnych form afinicznych ma macierz ujemnie
+określoną. Dołączone notatki podają porównania w gałęziach i użyte testy.
+Redukcje do tych sprawdzeń, zastosowania i wyniki asymptotyczne mają dowody
+pisemne. Ta wersja nie ma weryfikacji w Lean.
+
+\paragraph{Autorstwo.}
+Model OpenAI opracował dowody i kod weryfikujący oraz przygotował tekst.
+Ta wersja czeka na recenzję.
+
+\input{first-order-pl.tex}
+
+\begingroup\small\raggedright
+\begin{thebibliography}{10}
+\bibitem{ah} M.~O. Albertson and R. Haas.
+\href{https://doi.org/10.1016/0012-365X(94)00254-G}{Parsimonious edge coloring}. \emph{Discrete Mathematics} \textbf{148} (1996), 1--7.
+\bibitem{aotw} P. Austrin, R. O'Donnell, L.-Y. Tan and J. Wright.
+\href{https://www.cs.utexas.edu/~wright/papers/coloring.pdf}{New NP-hardness
+results for 3-Coloring and 2-to-1 Label Cover}. Twierdzenie 1.1, rękopis z 2013 r.
+\bibitem{bel} S.-M. Belcastro. \href{https://doi.org/10.5614/ejgta.2018.6.2.9}{Parsimonious edge-coloring on surfaces}.
+\emph{Electron. J. Graph Theory Appl.} \textbf{6} (2018), sekcja 1.
+\bibitem{fiol} M.~A. Fiol, G. Mazzuoccolo and E. Steffen.
+\href{https://doi.org/10.37236/6848}{Measures of edge-uncolorability of cubic graphs}.
+\emph{Electron. J. Combin.} \textbf{25} (2018), artykuł 4.54.
+\bibitem{grenfell} M. Grenfell. \emph{The limiting Ptolemaic gap for
+triangle decompositions}. \href{https://hexagonmath.org/2612.03155v1}{Hexagon 2612.03155v1}, 2026.
+\bibitem{uniform} P. Lepiarz. \emph{A uniform Ptolemaic gap of $3/10$ for
+graphs with a triangle decomposition}. \href{https://hexagonmath.org/2612.01641v2}{Hexagon 2612.01641v2}, 2026.
+\bibitem{cubic} P. Lepiarz. \emph{Ptolemaic gaps for line graphs of
+class-two cubic graphs}. \href{https://hexagonmath.org/2612.02049v1}{Hexagon 2612.02049v1}, 2026.
+\bibitem{tomar} T.~S. Tomar. \emph{Euclidean prices for tensors and graphs}.
+\href{https://hexagonmath.org/2612.00226v5}{Hexagon 2612.00226v5}, 2026.
+\end{thebibliography}
+\endgroup
+\end{document}

@@ -1,10 +1,87 @@
-# Minimalne liniowe układy trójkątów
+[English](#english) · [Polski](#polski)
+
+## English
+
+### Minimal linear triangle systems
+
+A system is linear if each triple has three distinct points and any two triples share at most one point. A three-colouring assigns colours to points so that all three colours appear in each triple.
+
+### Reduction for deficit bounds
+
+Start with a non-three-colourable linear system. Delete a triple or replace one occurrence of a shared point with a new private point whenever the system still has no three-colouring. Both operations preserve linearity. Each operation reduces the number of triples or the number of identifications between their positions. The process ends at a system minimal under both operations. Every remaining triple has at least two shared points. With at most one shared point, a colouring of the other triples could extend to its private points.
+
+After deleting a triple, keep the distances on the remaining points. After splitting a shared point, give the copy the same distances as the original and zero distance to it. This preserves the pseudometric conditions and Ptolemy’s inequality. For the mass inequality, add the weights of points with the same image. The result is an admissible pseudometric on the reduced system.
+
+The perimeters of the remaining triples stay the same. Each triple deficit from $9/4$ is nonnegative by the mass inequality with three equal weights. Thus the original system has at least the deficit of the representative. The [uniform paper](../uniform/uniform.pdf) proves the $11/20$ lower bound from seven triples onward using a short path to a colour conflict. This argument works without catalogue completeness.
+
+For the 1302 representatives with 7–10 triples, [verify_upper.py](verify_upper.py) finds a colouring with one monochromatic edge. This gives an admissible pseudometric on three points of deficit $3/4-1/(t+1)$. This is the minimum with at most five points after identifying points at zero distance. For unrestricted pseudometrics it gives an upper bound. The list for 11 triples is available for further study.
+
+A [second implementation by the same model](../independent/README.md) reconstructs the classes for 4–10 triples from the catalogue of connected graphs and compares the full sets of classes. The Python script below checks individual representatives. Completeness follows from the enumeration and the argument below.
+
+### Isomorphism classes
+
+| Triples | Candidates after labelling restrictions and pruning | Minimal classes |
+| ---: | ---: | ---: |
+| 3 | 1 | 0 |
+| 4 | 4 | 1 |
+| 5 | 25 | 1 |
+| 6 | 259 | 5 |
+| 7 | 2,161 | 10 |
+| 8 | 34,157 | 44 |
+| 9 | 653,719 | 175 |
+| 10 | 15,178,491 | 1,073 |
+| 11 | 412,887,873 | 6,588 |
+
+Each file `smallN.json` contains an array of representatives for `N` triples. Each representative lists its triples. Point labels are consecutive integers starting at zero. Private points complete each triple. Every system with at most two triples admits a three-colouring because two triples share at most one point.
+
+### Completeness of the enumeration
+
+A block represents a shared point by listing the triple numbers that use it. Any pair of blocks shares at most one triple number. Each triple number belongs to two or three blocks. The number of blocks using that triple determines how many private points it needs. It suffices to generate block families with these properties.
+
+The incidence graph of blocks and triples in a minimal system is connected. If it were disconnected, deleting a triple in a different component would preserve the non-colourability in one component.
+
+Every connected system admits a labelling the program considers. Start from a triple of minimum signature. The signature records the number of blocks containing the triple and the counts by block size. Label the triple zero. Sort its blocks by size and label the other triples in those blocks consecutively. These blocks are disjoint outside triple zero.
+
+Visit triples in label order. Process each block at the first triple that belongs to it. For the current triple, the sets of other triples in its blocks are disjoint. First process blocks containing previously discovered triples, in increasing order of their smallest such label. Then process the blocks containing only new triples, in any order. When a block introduces new triples, assign them the next available labels. Each block thus has a larger smallest label outside the current triple than the preceding block. If the traversal ran out of discovered triples, no block would connect them to the remaining triples. This would contradict connectivity.
+
+The program considers all allowed initial block sizes. It then considers every allowed set of previously discovered labels and each possible length of the next interval of new labels. It rejects candidates that violate the block conditions, connectivity or the minimum signature of triple zero. The labelling argument ensures every minimal isomorphism class occurs among the candidates.
+
+### Candidate checks
+
+The block intersection graph captures all colouring constraints. Each triple’s private points can be coloured separately to complete it. A vertex of degree at most two in this graph precludes minimality. If the graph has no three-colouring, deleting that vertex preserves non-colourability. Splitting any occurrence of its point would leave the same non-colourable subgraph.
+
+For systems with more than six triples, the program prunes a branch when four blocks form a clique in the intersection graph. At most six triples supply the six clique edges. Every extension preserves the clique, so deleting a triple outside this set preserves non-colourability.
+
+The program processes the initial block-size configurations in parallel. Each has a different signature. Two isomorphic systems have the same minimum triple signature, so they occur in the same configuration.
+
+The program checks colourability exactly and tests every split of a single occurrence of a shared point. In the intersection graph, a split deletes the edges from the point to the other shared points of that triple. Deleting the entire triple removes at least the same constraints. Thus testing all splits also proves minimality under triple deletion.
+
+The program groups results by triple signatures. Within each group it tries bijections on triple labels and checks that the transformed block set agrees. Triple signatures and the size of the block containing a pair of triples reject only bijections that violate the structure. Agreement of the full block families determines isomorphism including the private points.
+
+### Reproduce the results
+
+Copy `Program.cs` and `qnsmall.csproj` to a separate directory and run the enumerator there with .NET 8.
+
+~~~powershell
+dotnet run -c Release -- 3 4 5 6 7 8 9 10 11
+~~~
+
+The Python script checks colourability directly on the input triples. It tests every triple deletion and every split of a single occurrence of a shared point. Run it in this directory or copy it to a directory with your results. The Python standard library suffices.
+
+~~~powershell
+python verify_small.py 4 5 6 7 8 9 10 11
+python verify_upper.py
+~~~
+
+## Polski
+
+### Minimalne liniowe układy trójkątów
 
 Układ jest liniowy, gdy każda trójka zawiera trzy różne punkty, a dwie
 trójki mają najwyżej jeden punkt wspólny. Kolorowanie przypisuje punktom
 trzy kolory tak, aby w każdej trójce wystąpiły wszystkie trzy.
 
-## Redukcja oszacowania deficytu
+### Redukcja oszacowania deficytu
 
 Weź niekolorowalny układ liniowy. Usuwaj po jednej trójce lub zastępuj
 jedno wystąpienie punktu wspólnego nowym punktem prywatnym, jeśli po
@@ -36,12 +113,12 @@ minimum przy najwyżej pięciu punktach po utożsamieniu wierzchołków
 odległych o zero. Dla dowolnej liczby punktów znamy w ten sposób
 oszacowanie z góry. Listę dla 11 trójek zostawiamy do dalszych badań.
 
-[Drugi program](../independent/README.md) odtwarza klasy dla 4–10 trójek
+[Druga implementacja tego samego modelu](../independent/README.md) odtwarza klasy dla 4–10 trójek
 z katalogu grafów spójnych. Porównuje pełne zbiory klas.
 Poniższy skrypt w Pythonie sprawdza poprawność poszczególnych
-reprezentantów. Sam nie sprawdza kompletności listy.
+reprezentantów. Kompletność wynika z enumeracji i argumentu poniżej.
 
-## Klasy izomorfizmu
+### Klasy izomorfizmu
 
 | Liczba trójek | Kandydaci po ograniczeniu etykiet i odcięciach | Klasy minimalne |
 | ---: | ---: | ---: |
@@ -61,7 +138,7 @@ zera. Prywatne punkty uzupełniają każdą trójkę do trzech punktów.
 Układ z najwyżej dwiema trójkami zawsze można pokolorować, bo dwie
 trójki mają najwyżej jeden wspólny punkt.
 
-## Kompletność enumeracji
+### Kompletność enumeracji
 
 Blok opisuje wspólny punkt przez zbiór numerów trójek, które go używają.
 Dwa bloki mają najwyżej jeden wspólny numer. Każdy numer należy od
@@ -98,7 +175,7 @@ konfiguracje naruszające warunki bloków, spójność lub wybór najmniejszej
 sygnatury trójki zero. Opisana procedura etykietowania pokazuje, że
 żaden z tych warunków nie pomija klasy minimalnego układu.
 
-## Testy kandydatów
+### Testy kandydatów
 
 Graf przecięć bloków zawiera wszystkie ograniczenia kolorowania.
 W każdej trójce można uzupełnić kolory punktów prywatnych niezależnie.
@@ -132,7 +209,7 @@ zawierającego daną parę trójek pozwalają odrzucać tylko bijekcje,
 które już naruszają strukturę. Zgodność całych rodzin bloków
 rozstrzyga izomorfizm wraz z punktami prywatnymi.
 
-## Odtworzenie wyników
+### Odtworzenie wyników
 
 Skopiuj `Program.cs` i `qnsmall.csproj` do osobnego katalogu,
 a następnie uruchom w nim enumerator. Program wymaga .NET 8.
@@ -141,7 +218,7 @@ a następnie uruchom w nim enumerator. Program wymaga .NET 8.
 dotnet run -c Release -- 3 4 5 6 7 8 9 10 11
 ```
 
-Skrypt poniżej niezależnie sprawdza kolorowalność na wejściowych
+Skrypt poniżej sprawdza kolorowalność na wejściowych
 trójkach. Sprawdza wprost każde usunięcie trójki i każde
 rozszczepienie pojedynczego wystąpienia punktu wspólnego.
 Uruchom go w tym katalogu lub skopiuj razem z własnymi

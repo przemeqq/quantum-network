@@ -1,0 +1,112 @@
+\subsection{Ostre ograniczenie dla co najwyżej czterech punktów metrycznych}
+
+\emph{Rozszczepienie incydencji} polega na zastąpieniu wspólnego
+wierzchołka nowym wierzchołkiem w jednym trójkącie. Pozostałe
+wystąpienia wspólnego wierzchołka pozostają bez zmian. Rodzina trójkątów
+bez poprawnego kolorowania trzema kolorami jest \emph{minimalna
+względem rozszczepiania incydencji}, jeśli po każdym pojedynczym
+rozszczepieniu jej sumę można poprawnie pokolorować trzema kolorami.
+
+\begin{thm}\label{four-sites}
+Niech $\mathcal T$ będzie rodziną $t\ge4$ trójkątów z rozkładu
+krawędziowego, bez poprawnego kolorowania trzema kolorami.
+Jeśli dopuszczalna pseudometryka $d$ na jej wierzchołkach ma co najwyżej
+cztery punkty po utożsamieniu wierzchołków odległych o zero, to
+\[
+ B(d)\ge \frac34-\frac1{t+1}.
+\]
+Każda rodzina minimalna względem rozszczepiania incydencji osiąga
+równość dla pewnej dopuszczalnej pseudometryki na trzech punktach.
+\end{thm}
+
+\begin{proof}
+Niech $P(ABC)=d_{AB}+d_{AC}+d_{BC}$, z tą samą konwencją dla innych
+trójek. Przyjmij $v=(t-1)/(t+1)$. Zastosuj nierówność wagową
+z~\eqref{war} do pozycji $A,B,C,D$ z wagami $1,v,v,1-v$.
+Pomnóż uzyskane ograniczenie ważonej sumy odległości przez $t+1$.
+\begin{equation}\label{four-sites-mass}
+ (t-1)P(ABC)+2d_{AD}+2v(d_{BD}+d_{CD}-d_{BC})
+ \le \frac{(t+1)(2+v)^2}{4}
+ =\frac{9t}{4}-\frac34+\frac1{t+1}.
+\end{equation}
+Jeśli dwie pozycje się pokrywają, dodaj ich wagi. Nierówność trójkąta
+daje $d_{BD}+d_{CD}-d_{BC}\ge0$.
+
+Trójkąt o wszystkich trzech pozycjach równych wnosi deficyt $9/4$.
+Jeśli każdy obwód wynosi co najwyżej dwa, to $B(d)\ge t/4$.
+Obejmuje to pseudometryki na co najwyżej dwóch punktach.
+W pozostałych przypadkach trójkąt o największym obwodzie ma trzy
+różne punkty, ponieważ $d_{ij}\le1$.
+
+Załóżmy, że jeden z trójkątów używa dokładnie dwóch punktów.
+Co najmniej jeden z tych punktów należy do trójkąta o największym
+obwodzie, ponieważ iloraz ma co najwyżej cztery punkty. Oznacz wspólny
+punkt przez $A$, drugi punkt dwupunktowego trójkąta przez $D$,
+a trójkąt o największym obwodzie przez $ABC$. Punkt $D$ może pokrywać
+się z $B$ lub $C$. Suma obwodów wynosi co najwyżej
+$(t-1)P(ABC)+2d_{AD}$ i podlega ograniczeniu~\eqref{four-sites-mass}.
+
+Załóżmy teraz, że każdy trójkąt używa trzech różnych punktów.
+Wśród ich obrazów muszą wystąpić co najmniej trzy różne trójki punktów.
+Gdyby występowała jedna trójka, jej trzy punkty dawałyby poprawne
+kolorowanie. Gdyby występowały dokładnie dwie trójki, miałyby dwa
+wspólne punkty. Wystarczyłoby nadać wspólny kolor punktom poza częścią
+wspólną, a punktom wspólnym nadać po jednym z dwóch pozostałych
+kolorów. To również dałoby poprawne kolorowanie. Mamy zatem cztery
+punkty. Wybierz trójkąt o największym obwodzie oraz dwa trójkąty
+o obrazach różnych od jego obrazu i od siebie nawzajem. Te trzy
+obrazy mają wspólny punkt. Oznacz go przez $A$, obraz o największym
+obwodzie przez $ABC$, a dwa pozostałe przez $ABD$ i $ACD$.
+Ogranicz każdy z pozostałych obwodów przez $P(ABC)$. Otrzymasz
+\[
+ (t-2)P(ABC)+P(ABD)+P(ACD)
+ = (t-1)P(ABC)+2d_{AD}+d_{BD}+d_{CD}-d_{BC}.
+\]
+Ponieważ $2v\ge1$, wyrażenie spełnia ograniczenie~\eqref{four-sites-mass}.
+W obu przypadkach odjęcie ograniczenia sumy obwodów od $9t/4$
+daje dolne ograniczenie deficytu.
+
+Aby uzyskać równość, wybierz rodzinę minimalną względem
+rozszczepiania incydencji i rozszczep dowolne wystąpienie wspólnego
+wierzchołka. W poprawnym kolorowaniu rodziny po rozszczepieniu
+prywatna kopia i pierwotny wierzchołek mają różne kolory. Równe
+kolory dałyby poprawne kolorowanie po ich utożsamieniu.
+Nadaj połączonemu wierzchołkowi pierwotny kolor. Jednobarwna
+krawędź może powstać tylko w trójkącie, który zawierał prywatną kopię.
+Dwa pozostałe wierzchołki tego trójkąta mają różne kolory, więc
+dokładnie jedna krawędź jest jednobarwna. Zmień nazwy kolorów tak,
+aby ten trójkąt przeszedł na $AAC$, a pozostałe $t-1$ na $ABC$.
+
+Dla $w=v/2$ przyjmij
+\[
+ d_{AC}=1-w^2,\qquad d_{AB}=d_{BC}=(1+w)/2 .
+\]
+Nierówności trójkąta wynikają z $1-w^2\le1+w$ oraz $d_{AB}=d_{BC}$.
+Nierówność Ptolemeusza zachodzi, ponieważ w każdych czterech
+pozycjach powtarza się punkt. W nierówności wagowej macierz
+$(1-2d_{ij})$ w kolejności $A,B,C$ ma postać
+$qq^\top+(1-w^2)pp^\top$, gdzie $q=(-w,1,-w)^\top$ i
+$p=(1,0,-1)^\top$. Jej forma kwadratowa jest nieujemna.
+Zsumowanie wag według kolorów dowodzi dopuszczalności na
+wierzchołkach. Suma obwodów wynosi
+\[
+ (t-1)(2+w-w^2)+2(1-w^2)
+ =\frac{9t}{4}-\frac34+\frac1{t+1}.
+\]
+\end{proof}
+
+Dla rodziny minimalnej względem rozszczepiania incydencji konstrukcja,
+która daje równość, wyznacza górne ograniczenie luki $\Delta(G)$
+po wszystkich dopuszczalnych pseudometrykach. Te same ograniczenia
+obowiązują dla minimum po grafach bez poprawnego kolorowania trzema
+kolorami, z rozkładem na $t$ trójkątów. Aby uzyskać taki graf dla
+każdego $t\ge4$, zacznij od $012,034,135,236$. Ich suma zawiera klikę
+na czterech wierzchołkach. Nadaj kolor $A$ wierzchołkom $\{0,1,6\}$,
+kolor $B$ wierzchołkowi $3$, a kolor $C$ wierzchołkom $\{2,4,5\}$.
+Dołącz do wierzchołka $0$ jeszcze $t-4$ trójkątów, każdy z dwoma
+nowymi wierzchołkami o kolorach $B$ i $C$. Trójkąt $012$ ma
+typ $AAC$, a wszystkie pozostałe mają typ $ABC$.
+Dla $t=7,8,9,10$ otrzymujemy odpowiednio
+\[
+ \frac58,\qquad \frac{23}{36},\qquad \frac{13}{20},\qquad \frac{29}{44}.
+\]

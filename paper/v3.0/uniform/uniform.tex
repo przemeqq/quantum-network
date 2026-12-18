@@ -89,6 +89,13 @@ obtained $7/20$ for $t\ge7$ and reduced the search for the minimum
 to $t\le654$. We determine that minimum. Our proof does not require
 any local inequality from~\cite{grenfell}.
 
+
+Let $c_*$ be the infimum of $\Delta(G)$ over all triangle
+decompositions with $\chi(G)>3$. Theorem~\ref{glowne} gives $c_*=11/20$.
+For $t=7$ the coefficient of $s$ in \eqref{pointwise} is zero and
+the inequality remains strict. Both parts of~\cite{cubic} treat
+related bounds for cubic line graphs.
+
 \paragraph{The finite base.}
 We use the bound for $t\le6$ of~\cite[Sections~4--5]{uniform}.
 We include the finite check in the script \texttt{certificates.py} in the repository's \texttt{scripts} directory.
@@ -102,8 +109,48 @@ $63\,425$ are three-colourable and $21\,240$ contain a four-clique.
 The latter contain the four- or six-triangle certificate of~\cite{uniform},
 allowing repeated vertices. The other $4\,440$ families contain one of
 five certified templates. No template uses an isolated position.
-All discarded deficits are non-negative. Equality for $t=4$ is also
-exhibited in Section~\ref{sec:sites} below.
+All discarded deficits are non-negative. For $t=4$ the family $012,034,135,236$ from~\cite{uniform} attains
+$11/20$. Its union contains the clique $\{0,1,2,3\}$. Collapse
+$\{0,1,6\},\{3\},\{2,4,5\}$ to $A,B,C$ with
+$d_{AB}=d_{BC}=13/20$, $d_{AC}=91/100$. These distances form a
+metric. Ptolemy's inequality follows by repetition of a point.
+The matrix $(1-2d_{ij})$ equals $(xx^\top+91yy^\top)/100$ for
+$x=(-3,10,-3)^\top$ and $y=(1,0,-1)^\top$. Its non-negative
+quadratic form gives the weight inequality after aggregating
+weights at each point. The sum of edge distances is $169/20$,
+so $B=9-169/20=11/20$. The supplement extends the construction
+to every $t\ge4$.
+
+
+\paragraph{Proof and verification coverage.}
+For $t\le6$ we use~\cite[Sections~4--5]{uniform}.
+For $t\ge7$ we use the two local lemmas in Section~\ref{sec:short}
+and the bound in Appendix~\ref{app:eleven}. The written proof reduces
+the lemmas to certificates checked by exact integer arithmetic.
+The same AI model wrote both Python implementations. They share
+the certificate files but no verifier code. The certificates at
+revision \href{https://github.com/przemeqq/quantum-network/commit/2118f5b04c9484a63789f2bcaf58e642565cdff8}{\texttt{2118f5b04c9484a63789f2bcaf58e642565cdff8}} have $2780$
+conflict leaves, $23$ path leaves and $136$ leaves for the $t-11$ bound.
+The finite enumeration for $t\le6$ checks $89\,105$ labelled families.
+Lean proves the small cases, including \texttt{Sharp.clique\_bound},
+and uses distance layers in \texttt{Sharp.two\_neighbors} and
+\texttt{Sharp.path\_cost}. The local lemmas reduce to $9+4$ systems,
+with four more for the appendix. Lean verifies these reductions,
+the definiteness criterion and attainment of the optimum.
+\texttt{Sharp.cStar} has two finite inputs, the tree check and the
+six-row enumeration. The final theorems \texttt{Compiled.exactConstant},
+\texttt{Compiled.uniform} and \texttt{Compiled.refinement} discharge
+both by \texttt{native\_decide}. These two computations require trust
+in Lean's compiler and runtime. See \texttt{FORMALIZATION.md} for
+the separate axiom reports.
+
+\paragraph{Tensor consequence.}
+Under hypotheses (H1), (H3), (H5) and (H6) of
+\cite[Proposition~8.4]{tomar}, one has $\tau\le\kappa\le\kappa_P$.
+Thus for $\chi(G)>3$, Tomar's quantities satisfy $9t/4-\kappa\ge11/20$
+and $9t/4-\tau\ge11/20$, with strict inequalities for $t\ge7$.
+This improves the constant in \cite[Proposition~8.25]{tomar} and
+complements the bound depending on $r$ in \cite[Corollary~8.28]{tomar}.
 
 \section{From a colour conflict to a short path}\label{sec:short}
 Choose a reference triangle $R=(r_0,r_1,r_2)$ of minimum deficit $s$.
@@ -150,7 +197,7 @@ Then
 \end{lem}
 
 \begin{proof}[Proof of Theorem~\ref{glowne}]
-The independent three-triangle argument in
+The three-triangle argument in
 Appendix~\ref{app:eleven} gives $B>.55+(t-11)s$. It suffices to
 prove the other term in \eqref{pointwise}.
 First assume that $\T$ is minimal under deletion of triangles
@@ -166,7 +213,7 @@ intersection graph. Let $m$ count its internal triangles, with $m=0$
 also when $R$ itself is in the set. If $R$ lies outside the set, add
 a vertex adjacent precisely to $T,U,V$. No one vertex other than
 the endpoints separates $R$ from the new vertex. By the vertex form
-of Menger's theorem there are two internally disjoint paths. Stop
+of Menger's theorem~\cite[Corollary~3.3.5(i)]{diestel} there are two internally disjoint paths. Stop
 them on first reaching the set. Their internal triangles are disjoint
 and avoid $R,T,U,V$. Thus $2m\le t-4$. In all cases
 \[
@@ -264,8 +311,7 @@ Index & $A$ & $B_0$ & $C$ & Index & $A$ & $B_0$ & $C$\\
 \end{tabular}
 \end{center}
 
-Apply the second budget condition of Lemma~\ref{endpoint} to a
-triangle containing $z$. There are two possibilities.
+We use the second budget condition of Lemma~\ref{endpoint} only on the chosen triangle containing $z$. There are two possibilities.
 \begin{enumerate}
 \item If $z\in T$, the local estimates are
 \begin{align*}
@@ -306,7 +352,7 @@ Tree & Strict inequality verified & Leaves\\
 In a U test we may swap $1,2$ and independently $4,5$, so
 $d_{14}\le\min(d_{15},d_{24},d_{25})$. In a test with a path term,
 we can take $j=0$ or $1$ by renaming $1,2$. When that exchange remains
-free in a T or V test, impose $d_{13}\le d_{23}$.
+free in a T or V test, including \texttt{2T00}, impose $d_{13}\le d_{23}$.
 In case 1 we can exchange $x,y$, choosing $z=3$ if it is one of
 them, and requiring $d_{03}\le d_{04}$ if $z=5$.
 These symmetries include all ties.
@@ -339,281 +385,42 @@ strictly negative value of the combination on the distance vector
 whose first coordinate is $1$. This contradicts non-negativity.
 Run \texttt{verify\_transport.py} and \texttt{verify\_conflict.py}
 with Python 3.10 or later. The checks use no floating-point arithmetic.
-A separate verifier, \texttt{crosscheck\_sharp.py}, reconstructs the polynomials from rational coefficients and eliminates the variables in reverse order. It also checks the path certificates and the $t-11$ bound used from Appendix~\ref{app:eleven}.
+The script \texttt{crosscheck\_sharp.py} reconstructs the polynomials
+from rational coefficients
+and eliminates the variables in reverse order. It also checks the path
+certificates and the $t-11$ bound from Appendix~\ref{app:eleven}.
 The polynomial coefficients and the branching directions were found
 numerically. Only the displayed inequalities and the integer checks
 are used in the proof.
 
-\section{Extremal configurations on few points}\label{sec:sites}
-\input{four-sites.tex}
-\input{five-sites.tex}
 
-\section{A limitation of the three-triangle method}\label{limitation}
-Consider any rule that assigns a colour and a number $P(v)$
-from the side lengths of $R$ and the three distances from $v$
-to $R$. Suppose that every admissible distance array on six
-positions with $\dd_Q\ge s$ satisfies
-\[
- \dd_Q+\alpha s\ge P(x),\qquad
- \dd_Q+\beta s+P(x)+P(y)\ge 11/20,
-\]
-where the second inequality applies to distinct vertices of
-the same colour. To obtain $11/20$ by summing these three bounds and
-using only the minimum deficit on the remaining triangles,
-we need $2\alpha+\beta\le t-3$. We show that no such pair
-of inequalities exists for $t\le9$.
-
-Take two disjoint equilateral triples with side lengths
-$a=74/100$, $b=71/100$ and constant cross-distance
-$h=513/1000$. This is a variant of the example
-in~\cite[Section~6]{uniform}. The triangle inequalities hold,
-and the only nontrivial Ptolemy comparison is $ab\le2h^2$.
-For total masses $u,v$ on the two triples, the left side of the
-weight inequality is maximised when each total is distributed
-uniformly within its triple. Its maximum is
-$4au^2/3+4bv^2/3+4huv$. This is at most $(u+v)^2$ because
-$(2h-1)^2=676/10^6<4/5625=(1-4a/3)(1-4b/3)$.
-
-Here $s=3/100$ and $\dd_Q=12/100$. All three points of $Q$
-receive the same colour and potential. Adding two copies of
-the first inequality and one of the second would require
-\[
- 11/20\le3\dd_Q+(2\alpha+\beta)s\le54/100,
-\]
-a contradiction. This is a limitation of the proof method.
-The graph consisting of these two triples is three-colourable.
-
-
-\input{ranges.tex}
+\paragraph{Motivation and supplementary results.}
+Two disjoint equilateral triples with side lengths $74/100$ and
+$71/100$ and constant cross-distance $513/1000$ are admissible.
+Distances to the first triple cannot distinguish the vertices of the
+second. The supplement describes the resulting limitation of the
+three-triangle method, cross-distance ranges, and results for at most
+four or five metric points. In those cases the bound $3/4-1/(t+1)$ has
+the same first-order term as Grenfell's bound~\cite{grenfell}.
 
 \appendix
-\section{Three-triangle bounds with a free reference}\label{app:eleven}
-The proof of Theorem~\ref{glowne} uses the last of the following bounds, also when the reference triangle is outside the chosen obstruction. We include the intermediate potentials to make the changes of coefficients and the scope of the accompanying formalisation explicit. All inequalities in this appendix hold before minimising over $d$.
+\section{The three-triangle bound}\label{app:eleven}
 
-\subsection{Vertex colours and potentials}\label{sec:potential}
-Choose a reference triangle $R=(r_0,r_1,r_2)\in\T$ with minimum
-deficit $s$. For each $i\in\{0,1,2\}$ let $j,k$ be the other two
-indices. Assign each vertex $v$ a colour $i$ that minimises
-\[
- 2d(v,r_i)+d(r_i,r_j)+d(r_i,r_k).
-\]
-Choose one minimiser per vertex and keep that choice throughout.
-For the chosen colour, define a potential for the bound at $t\ge20$ by
-\[
- P(v)=\min\left\{\frac{13}{20}d(v,r_i)-\frac1{500},
-                         \frac{103}{500}\right\}.
-\]
-The potential can be negative.
-
-\begin{lem}\label{lok}
-For $Q\in\T$ and $x\in Q$,
-\begin{equation}\label{jedno}
- \dd_Q+5s>P(x).
-\end{equation}
-If $x,y$ are distinct vertices of $Q$ with the same colour, then
-\begin{equation}\label{dwa}
- \dd_Q+7s+P(x)+P(y)>\frac{11}{20}.
-\end{equation}
-\end{lem}
-
-\begin{proof}[Proof of the bound for $t\ge20$ from Lemma~\ref{lok}]
-Call a vertex shared if it belongs to at least two triangles
-of the decomposition. Some triangle $T$ has two shared vertices
-$x,y$ of the same colour. Otherwise each triangle would have
-distinct colours on its shared vertices. We could keep those
-colours and complete each triangle independently to a proper
-three-colouring. The isolated vertices could take any colour.
-This would contradict $\chi(G)>3$.
-
-Choose triangles $U,V$ distinct from $T$ containing $x,y$,
-respectively. Then $U\ne V$ because the edge $xy$ belongs only
-to $T$. Add \eqref{jedno} for $(U,x)$ and $(V,y)$ to
-\eqref{dwa} for $(T,x,y)$ to obtain
-\[
- \dd_T+\dd_U+\dd_V+17s>\frac{11}{20}.
-\]
-Each of the remaining $t-3$ triangles has deficit at least $s$.
-Thus $B(d)>11/20+(t-20)s\ge11/20$. The reference triangle $R$
-may be any of $T,U,V$. Taking an admissible pseudometric that
-minimises $B$ gives the bound.
-\end{proof}
-
-\subsection{Proof of the local lemma}\label{app:certs}
-Label the points of $R$ by $0,1,2$ and those of $Q$ by $3,4,5$.
-Different positions may represent the same point. In the weight
-inequality, add the weights of positions that coincide. Relabel
-so that $x=3$ has colour $0$. For \eqref{dwa}, also take $y=4$
-of colour $0$. Each point $u$ of that colour satisfies
-\[
- 2(d_{uj}-d_{u0})+d_{jk}-d_{0k}\ge0,\qquad
- (j,k)\in\{(1,2),(2,1)\}.
-\]
-For \eqref{jedno} we can exchange $1$ with $2$ and independently
-exchange $4$ with $5$. We may therefore assume
-$d_{14}\le\min(d_{15},d_{24},d_{25})$.
-
-Let $H_a=500(\dd_Q+a s)$. The certificates rule out the four
-systems in the table. Each system includes $s\le\dd_Q$ and the
-colour conditions above. Only row U uses the assumption on $d_{14}$.
-\begin{center}
-\begin{tabular}{cclc}
-\toprule
-Case & Positions of colour $0$ & Excluded conditions & Leaves\\
-\midrule
-U & $3$ & $H_5\le103$ and $H_5\le325d_{03}-1$ & 14\\
-A & $3,4$ & $H_7+325(d_{03}+d_{04})\le277$ & 3\\
-B & $3,4$ & $H_7+325d_{03}\le173$ & 5\\
-C & $3,4$ & $H_7\le69$ & 1\\
-\bottomrule
-\end{tabular}
-\end{center}
-Row U rules out the negation of \eqref{jedno}. Multiply
-\eqref{dwa} by $500$. Each rescaled potential is the minimum
-of $325d_{0u}-1$ and $103$. If the inequality fails, choosing
-both linear terms gives A, choosing one gives B after exchanging
-$3$ and $4$ if needed, and choosing both constants gives C.
-
-\paragraph{Certificate construction.}
-We use the quadratic certificate method of~\cite{uniform} and
-test matrix definiteness as in~\cite[Section~6]{grenfell}.
-Each internal node splits on $b d_{ij}-a\ge0$ and
-$b d_{ij}-a\le0$. A leaf uses affine forms that are non-negative
-along its branch. These include $1$, the distances and their
-complements to $1$, four times each deficit, and the slacks
-in the triangle, weight and case inequalities. A slack is the
-difference between the sides, with the sign chosen so that
-the inequality asserts non-negativity.
-
-The quadratic tests include the right side minus the left side
-of Ptolemy's inequality and, for $x=d_{ij}, y=d_{ik}, z=d_{jk}$,
-the expressions
-\[
- 4z\dd_{ijk}-(x-y)^2,\qquad 1-z-(x+y-1)^2.
-\]
-The first is non-negative when $z=0$, since then $x=y$.
-For $z>0$, apply \eqref{war} with weights $(1,1+u,1-u)$,
-where $u=(x-y)/(2z)$ and the triangle inequality gives
-$|u|\le1/2$. For the second expression, use weights
-$(2(x+y-1),1,1)$ when $x+y\ge1$. When $x+y<1$, the triangle
-inequality gives $(1-x-y)^2\le1-x-y\le1-z$.
-
-Order the pairs lexicographically and put $v=(1,d_{01},\ldots,d_{45})^\top$.
-In \texttt{potential20.json.gz}, each leaf specifies a sum $F$ of quadratic tests and products of two affine
-forms with positive integer coefficients. Then $2F=v^\top Mv$
-for a symmetric matrix $M$. The verifier checks that all sixteen
-leading principal minors of $-M$ are positive. By Sylvester's
-criterion, $F<0$ because $v\ne0$. Every summand of $F$ is non-negative.
-This contradiction proves Lemma~\ref{lok}.
-
-\paragraph{Verification.}
-Run \texttt{python3 verify\_uniform.py} in the supplement directory
-to check all 272 leaves using exact integer arithmetic. The
-verifier defines the ordering of the affine forms and quadratic
-tests. Each leaf is a JSON pair \texttt{[rows, masses]}. The
-\texttt{masses} list contains vectors of six non-negative integers
-in position order $0,\ldots,5$. For each vector $w$, the verifier
-appends the affine form
-$(\sum_i w_i)^2-4\sum_{i<j}w_iw_jd_{ij}$ after the branch
-conditions, in file order. The \texttt{rows} list gives the
-summands of $F$. A row \texttt{[k, w]} gives weight $w$ to
-quadratic test $k$. A row \texttt{[i, j, w]} gives weight $w$
-to the product of affine forms $i$ and $j$. All indices are
-zero-based. Semidefinite programming was used to find the
-certificates. Verification requires only the Python standard
-library. The proof for $t\ge7$ uses no numerical result from
-the cited papers.
-
-\subsection{The uniform bound and small decompositions}
-Keep the same colours and define
-\[
- P_7(v)=\frac1{500}\min\{230d(v,r_i)-1,60\}.
-\]
-Under the respective hypotheses of Lemma~\ref{lok},
-\[
- \dd_Q+s>P_7(x),\qquad \dd_Q+2s+P_7(x)+P_7(y)>\frac25.
-\]
-The proof follows the same steps as Lemma~\ref{lok}. The file
-\texttt{potential7.json.gz} rules out the following systems
-with the same assumptions for each case.
-\begin{center}
-\begin{tabular}{cclc}
-\toprule
-Case & Positions of colour $0$ & Excluded conditions & Leaves\\
-\midrule
-U & $3$ & $H_1\le60$ and $H_1\le230d_{03}-1$ & 16\\
-A & $3,4$ & $H_2+230(d_{03}+d_{04})\le202$ & 2\\
-B & $3,4$ & $H_2+230d_{03}\le141$ & 4\\
-C & $3,4$ & $H_2\le80$ & 11\\
-\bottomrule
-\end{tabular}
-\end{center}
-Add the bounds for $U,V,T$ as in the proof for $t\ge20$.
-The coefficient of $s$ is now $1+1+2=4$. Including the
-remaining $t-3$ triangles gives
-\[
- B(d)>\frac25+(t-7)s.
-\]
-For $t\ge7$ this yields $\Delta(G)>2/5$. For $t\le6$ the bound
-from~\cite{uniform} suffices.
-
-\subsection{A stronger bound for at least 12 triangles}
-The second term in the minimum defining $P$ is constant.
-We can increase that term when the chosen colour has a lower
-score than the other colours. For a point $v$ of colour $i$,
-let $g(v)$ be the sum of the differences between the scores
-of the other two colours and the minimum. Thus
-\[
- g(v)=2d(v,r_j)+2d(v,r_k)-4d(v,r_i)
-       +2d(r_j,r_k)-d(r_i,r_j)-d(r_i,r_k)\ge0.
-\]
-Define
-\[
- P_{12}(v)=\frac1{500}\min\{350d(v,r_i)-1,87+30g(v)\}.
-\]
-Under the respective hypotheses of Lemma~\ref{lok},
-\[
- \dd_Q+\frac52s>P_{12}(x),\qquad
- \dd_Q+4s+P_{12}(x)+P_{12}(y)>\frac{11}{20}.
-\]
-Write $g_u=g(u)$ for a position $u$ of colour $0$. The file
-\texttt{potential12.json.gz} rules out the systems below with
-the assumptions and notation used in the proof of Lemma~\ref{lok}.
-\begin{center}
-\begin{tabular}{cclc}
-\toprule
-Case & Positions of colour $0$ & Excluded conditions & Leaves\\
-\midrule
-U & $3$ & $H_{5/2}\le87+30g_3$ and $H_{5/2}\le350d_{03}-1$ & 70\\
-A & $3,4$ & $H_4+350(d_{03}+d_{04})\le277$ & 3\\
-B & $3,4$ & $H_4+350d_{03}+30g_4\le189$ & 4\\
-C & $3,4$ & $H_4+30(g_3+g_4)\le101$ & 3\\
-\bottomrule
-\end{tabular}
-\end{center}
-In row U, the verifier multiplies both inequalities by two
-to keep the coefficients integral. Exchanging $1$ and $2$
-preserves $g_3$. Adding the three inequalities as before gives
-\[
- \dd_T+\dd_U+\dd_V+9s>\frac{11}{20},\qquad
- B(d)>\frac{11}{20}+(t-12)s.
-\]
-
-\subsection{A potential depending on the reference triangle}
-To obtain the bound at $t=11$, reduce the coefficient of $s$
-in the sum of the three local inequalities by one. We do so
-by changing both terms in the minimum. For $v$ of colour $i$,
+Use the colours and triangles $R,T,U,V$ from Section~\ref{sec:short}.
+The indices $j,k$ denote the two colours other than $i$.
+For $v$ of colour $i$,
 define
 \begin{align*}
  p(v)&=1400d(v,r_i)-300d(r_j,r_k)+219,\\
  q(v)&=360+200\big(d(v,r_j)+d(v,r_k)-2d(v,r_i)\big)-800s,\\
  P_{11}(v)&=\frac1{2000}\min\{p(v),q(v)\}.
 \end{align*}
-Under the respective hypotheses of Lemma~\ref{lok},
+For a vertex $x$ of $Q$, the first inequality below holds. For two distinct vertices $x,y$ of $Q$ with the same colour, the second also holds.
 \[
  \dd_Q+2s>P_{11}(x),\qquad
  \dd_Q+4s+P_{11}(x)+P_{11}(y)>\frac{11}{20}.
 \]
-As before, the file \texttt{potential11.json.gz} rules out
+The file \texttt{potential11.json.gz} rules out
 the negations. Write $J_a=2000(\dd_Q+a s)$,
 $p_i=p(i)$ and $q_i=q(i)$ for positions $i$ of colour $0$.
 \begin{center}
@@ -629,161 +436,78 @@ C & $3,4$ & $J_4+q_3+q_4\le1100$ & 3\\
 \end{tabular}
 \end{center}
 Both functions are invariant under exchanging $1$ and $2$.
-In row U we can again assume
+In row U we can assume
 $d_{14}\le\min(d_{15},d_{24},d_{25})$. In row B, exchanging
 $3$ and $4$ covers the other order of the two terms.
-Using the three triangles from Appendix~\ref{sec:potential}
-now gives
+Add the first inequality for $(U,x)$ and $(V,y)$ and the second for $(T,x,y)$, using Section~\ref{sec:short}. The remaining $t-3$ deficits are each at least $s$. This gives
 \[
  \dd_T+\dd_U+\dd_V+8s>\frac{11}{20},\qquad
  B(d)>\frac{11}{20}+(t-11)s.
 \]
 In particular $B(d)>.55$ whenever $s=0$, even for a disconnected family.
 
-\section{A seven-position check for nearly constant cross-distances}
-This independent special case illustrates the cost of connecting two triples. The proof of Theorem~\ref{glowne} works for arbitrary cross-distances and does not use this appendix.
 
-A test on a disconnected subfamily can miss the cost of a path
-from the reference triangle to a colour conflict. Consider a
-non-three-colourable family of $t=7$ or $8$ triangles minimal under
-deletion. Test a proper subfamily containing $R$ and $T$ in different
-components, where adjacency means meeting at a vertex. There is an
-admissible table on this subfamily with $R$ of minimum deficit, all
-three vertices of $T$ indistinguishable by distances to $R$, and
-total deficit below $11/20$ even after charging $s$ for each omitted
-triangle.
+\subsection{Exact certificates}\label{app:certs}
+Label the positions of $R$ by $0,1,2$ and those of $Q$ by $3,4,5$ as in
+Section~\ref{sec:checks}. Add the weights at coincident positions.
+Every test assumes $\dd_Q\ge s$ and the colour conditions of that
+section. In row U both inequalities come from negating the first
+claim. Rows A, B and C negate the second claim with two $p$ values,
+one $p$ and one $q$, or two $q$ values, respectively.
 
-Indeed, three-colour the component of $R$ and map its colours to
-the first equilateral triple. Map the other components by proper
-three-colourings to the second triple. These colourings exist by
-minimality. Take the exact values
+\paragraph{Certificate construction.}
+We use the quadratic certificate method of~\cite{uniform} and
+test matrix definiteness as in~\cite[Section~6]{grenfell}.
+Each internal node splits on $b d_{ij}-a\ge0$ and
+$b d_{ij}-a\le0$. A leaf uses affine forms that are non-negative
+along its branch. These include $1$, the distances and their
+complements to $1$, four times each deficit, and the slacks
+in the triangle, weight and case inequalities. A slack is the
+difference between the sides, with the sign chosen so that
+the inequality asserts non-negativity.
+
+The $133$ base forms are $1$, the $15$ distances and their $15$
+complements to $1$, the $20$ quadrupled deficits, the $60$ triangle
+slacks and the $22$ weight slacks with weights one on a subset of
+size four to six and zero outside it.
+The quadratic tests include the right side minus the left side
+of Ptolemy's inequality and, for $x=d_{ij}, y=d_{ik}, z=d_{jk}$,
+the expressions
 \[
- a=0.7276,\qquad b=0.7275,\qquad h=0.5148.
+ 4z\dd_{ijk}-(x-y)^2,\qquad 1-z-(x+y-1)^2.
 \]
-The checks in Section~\ref{limitation} apply since $ab=0.529329<2h^2=0.53003808$
-and $(2h-1)^2=0.00087616<0.000896=(1-4a/3)(1-4b/3)$.
-Repeated sites are allowed by summing their masses. We have
-$s=0.0672$ and every deficit is at most $0.0675$, so the stated
-total is at most $8\cdot0.0675=0.54$.
+The first is non-negative when $z=0$, since then $x=y$.
+For $z>0$, apply \eqref{war} with weights $(1,1+u,1-u)$,
+where $u=(x-y)/(2z)$ and the triangle inequality gives
+$|u|\le1/2$. For the second expression, use weights
+$(2(x+y-1),1,1)$ when $x+y\ge1$. When $x+y<1$, the triangle
+inequality gives $(1-x-y)^2\le1-x-y\le1-z$.
 
-\begin{lem}
-Let $a=d(r_1,r_2)>0$, $l=d(x,r_0)$ and
-$h=\max_i d(y,r_i)\le a$. For $Q=(x,y,p)$ we have
-\[
- \dd_Q\ge5/4-h-(h/a)(1/2+\sqrt s)-2l .
-\]
-\end{lem}
-\begin{proof}
-Put $c=d(p,r_0)$ and $X=d(p,r_1)+d(p,r_2)$. The weight test on
-$R,p$ with weights $(1,1,1,w)$ gives
-$c+X\le3/2+s/w+w/4$ for $w>0$. Taking the infimum gives
-$c+X\le3/2+\sqrt s$. By Ptolemy, $d(y,p)\le hX/a$.
-The two remaining sides sum to at most $2l+h+c$.
-Use $c\le1$ and $1-h/a\ge0$ to obtain the bound.
-\end{proof}
+Order the pairs lexicographically and put $v=(1,d_{01},\ldots,d_{45})^\top$.
+In \texttt{potential11.json.gz}, each leaf specifies a sum $F$ of quadratic tests and products of two affine
+forms with positive integer coefficients. Then $2F=v^\top Mv$
+for a symmetric matrix $M$. The verifier checks that all sixteen
+leading principal minors of $-M$ are positive. By Sylvester's
+criterion, $F<0$ because $v\ne0$. Every summand of $F$ is non-negative.
+This contradiction excludes the system at that leaf.
 
-\begin{lem}[Two steps from the reference]\label{path}
-On seven positions take $R=012$, $A=034$, $D=356$.
-Assume $x=\dd_R\le\min(0.079,\dd_A,\dd_D)$.
-If $d_{05},d_{15},d_{25}$ belong to $[0.45,0.54]$ and their
-range is at most $0.004$, then
-\[
- \dd_A+\dd_D>1.5x+0.077 .
-\]
-\end{lem}
-\begin{proof}
-Use the same quadratic tests as in Appendix~\ref{app:certs} with seven positions.
-We can exchange $1,2$ to assume $d_{13}\ge d_{23}$.
-With $s'=4x$, $a'=4\dd_A$ and $b'=4\dd_D$, append the forms
-$a'-s'$, $b'-s'$ and $77-250(a'+b')+375s'$. The last form
-expresses the negation of the claim. For $0\le i\le2$ also append
-$54-100d_{i5}$, $100d_{i5}-45$ and
-$1+250(d_{i5}-d_{j5})$ for each other $0\le j\le2$.
-Finally append $d_{13}-d_{23}$ and $79-250s'$.
-The single leaf in \texttt{path.json} supplies 30 additional
-mass vectors and 168 positively weighted terms.
-The script \texttt{verify\_path.py} evaluates their sum $F$ at
-the 22 coordinate vectors and each pairwise sum. These values
-determine the matrix of $-2F$ by polarisation. All 22 leading
-principal minors are positive by exact integer elimination,
-contradicting $F\ge0$. This proof allows repeated positions.
-\end{proof}
 
-\begin{thm}\label{cross}
-Let $7\le t\le10$ and suppose $\mathcal T$ is minimal under
-deletion of triangles subject to non-three-colourability.
-Fix a minimum-deficit triangle $R$. Let $T,U,V$ be three distinct
-triangles, each disjoint from $R$, with $T$ meeting both $U$ and $V$.
-For each $Q\in\{T,U,V\}$ suppose the nine cross-distances between
-$Q$ and $R$ lie in an interval of length $0.004$. The interval can
-depend on $Q$. Then $B(d)>11/20$.
-\end{thm}
-\begin{proof}
-Suppose $B(d)\le0.55$. Write $x=\dd_R$, $Y=\min(\dd_T,\dd_U,\dd_V)$
-and $\epsilon=0.004$. Then $x\le Y$, $4x+3Y\le0.55$ and $x<0.079$.
-Take $Q$ attaining $Y$, write $h$ for its mean cross-distance
-to $R$ and put $a=3/4-x/3$, $b=3/4-Y/3$. These are the mean
-side lengths. Use equal weights within each triple and vary the
-ratio of their total weights. The quadratic inequality gives
-$h\le1/2+2\sqrt{xY}/9$ just as in Section~\ref{limitation}.
-Average the nine Ptolemy inequalities bounding the products of a side
-of $R$ and a side of $Q$. On the right write each cross-distance
-as $h+e$. Every entry occurs four times and $\sum e=0$, so all
-linear terms cancel. Since $|e|\le\epsilon$,
-\begin{equation}\label{mean}
- ab\le2h^2+2\epsilon^2,\qquad
- 1/16-2\epsilon^2\le(x+Y)/4+4\sqrt{xY}/9\le17(x+Y)/36 .
-\end{equation}
-Thus $x+Y>0.1322$. Also $a>0.723$ and $b>0.688$, so
-$h>0.49$. Since $2\sqrt{12xY}\le4x+3Y$, we have $h<0.518$.
-The intervals for intersecting triangles have a common value.
-As $T$ meets both other triangles, all 27 cross-distances
-differ from $h$ by at most $3\epsilon$. They all lie in
-$[0.45,0.54]$.
-
-The intersection graph of the family is connected, since separate
-components could be coloured independently by minimality. It has no
-cut vertex. Indeed, if deleting triangle $A$ disconnected it, we could
-colour each component together with $A$ by minimality.
-Permute the colours to agree on $A$ and glue the colourings.
-Add a new vertex adjacent to $T,U,V$. No single other vertex
-separates it from $R$. By the vertex form of Menger's theorem
-there are two internally disjoint paths from $R$ to this new vertex.
-Stop each path on first entering $\{T,U,V\}$ and shortcut any
-chords. The two paths use at most $t-4$ internal triangles in total
-and each uses at least one, since $R$ misses $T,U,V$.
-
-A path with one or two internal triangles gives an excess over their
-baseline deficits $x$ of more than $0.077-0.5x$. Indeed, on a path
-$R,A,D,Q'$ with $Q'\in\{T,U,V\}$ use the successive intersection
-points as positions $0,3,5$ of Lemma~\ref{path}. These are distinct
-because the path has no chord. On a path $R,D,Q'$ take $A=R$,
-use $3$ for the point in $R\cap D$, use $5$ for $D\cap Q'$, and
-assign $0,4$ to the other two points of $R$. Positions $1,2$ then
-repeat $3,4$ in either order. The lemma gives
-$\dd_D>0.5x+0.077$. Only the internal triangles pay the excess.
-
-For $t=7$ both paths have at most two internal triangles. Thus
-\[
- B>4x+3Y+2(0.077-0.5x)=3(x+Y)+0.154>0.55.
-\]
-For $t=8,9$ at least one path has at most two internal triangles.
-By $2\sqrt{xY}\le1.53x+Y/1.53$ the middle expression involving
-$x,Y$ in \eqref{mean} is at most $(4.5x+3Y)/7.59$. Hence
-\[
- B>4.5x+3Y+0.077\ge7.59(1/16-2\epsilon^2)+0.077>0.55.
-\]
-For $t=10$ the form $(6x+Y)/11-4\sqrt{xY}/9$ in $\sqrt{x},\sqrt{Y}$ has least
-eigenvalue at least its determinant divided by its trace,
-$2/6237>0.0003$. Its value is therefore greater than
-$0.0003\cdot0.1322>2\epsilon^2$. By \eqref{mean},
-$5(7x+3Y)/44>1/16$, giving $B\ge7x+3Y>11/20$.
-All cases contradict our assumption.
-\end{proof}
-
-This excludes a neighbourhood of both equilateral configurations
-as a model for the three conflict triangles of Section~\ref{sec:short} in a
-minimal counterexample, independently of the quadratic potentials.
+\paragraph{Verification.}
+Run \texttt{python verify\_uniform.py} or \texttt{python crosscheck\_sharp.py}
+from the preprint directory to check the $136$ leaves in exact
+integer arithmetic.
+Each leaf is a JSON pair \texttt{[rows, masses]}. The
+\texttt{masses} list contains vectors of six non-negative integers
+in position order $0,\ldots,5$. For each vector $w$, the verifier
+appends the affine form
+$(\sum_i w_i)^2-4\sum_{i<j}w_iw_jd_{ij}$ after the branch
+conditions, in file order. The \texttt{rows} list gives the
+summands of $F$. A row \texttt{[k, w]} gives weight $w$ to
+quadratic test $k$. A row \texttt{[i, j, w]} gives weight $w$
+to the product of affine forms $i$ and $j$. All indices are
+zero-based. Semidefinite programming was used to find the
+certificates. Verification requires only the Python standard
+library.
 
 \paragraph{Authorship and status.}
 An OpenAI model developed the argument, generated the certificates,
@@ -796,7 +520,15 @@ preprint is awaiting review.
 \href{https://hexagonmath.org/2612.00226v5}{Hexagon 2612.00226v5}, 2026.
 \bibitem{uniform} P. Lepiarz. \emph{A uniform Ptolemaic gap of $3/10$
 for graphs with a triangle decomposition}.
-\href{https://hexagonmath.org/2612.01641v2}{Hexagon 2612.01641v2}, 2026.
+\href{https://hexagonmath.org/2612.01641v2}{Hexagon 2612.01641v2}, 2026,
+Sections 4--5 (the finite base).
+\bibitem{cubic} P. Lepiarz.
+\emph{The sharp limiting Ptolemaic gap for cubic line graphs}
+and \emph{The first-order correction to the $3/2$ limit for cubic line graphs}.
+\href{https://github.com/przemeqq/quantum-network/blob/2118f5b04c9484a63789f2bcaf58e642565cdff8/paper/v3.0/cubic/CubicThreshold.pdf}{Preprint 3.0, Parts I and II}, 2026.
+\bibitem{diestel} R. Diestel. \emph{Graph Theory}. 5th ed.,
+Graduate Texts in Mathematics 173, Springer, 2017.
+\href{https://doi.org/10.1007/978-3-662-53622-3}{doi:10.1007/978-3-662-53622-3}.
 \bibitem{grenfell} M. Grenfell. \emph{The limiting Ptolemaic gap for
 triangle decompositions}.
 \href{https://hexagonmath.org/2612.03155v1}{Hexagon 2612.03155v1}, 2026.
