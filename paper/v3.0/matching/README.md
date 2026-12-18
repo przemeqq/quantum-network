@@ -14,11 +14,11 @@ python3 verify_matching.py
 
 ### Inequalities checked
 
-Let $d$ be a Ptolemaic pseudometric on six positions satisfying $4\sum_{i<j} w_i w_j d_{ij}\le(\sum_i w_i)^2$ for all $w_i\ge0$. The points may coincide. Let $\delta_{ijk}=9/4-d_{ij}-d_{ik}-d_{jk}$ and $s=\delta_{012}\le\delta_{345}$. Assume that $d_{03}+d_{14}+d_{25}$ is the least sum among the six matchings from positions $345$ to $012$. Ties are allowed. Each row gives a strict inequality
+Let $d$ be a Ptolemaic pseudometric on six positions satisfying $4\sum_{i \lt j} w_i w_j d_{ij}\le(\sum_i w_i)^2$ for all $w_i\ge0$. The points may coincide. Let $\delta_{ijk}=9/4-d_{ij}-d_{ik}-d_{jk}$ and $s=\delta_{012}\le\delta_{345}$. Assume that $d_{03}+d_{14}+d_{25}$ is the least sum among the six matchings from positions $345$ to $012$. Ties are allowed. Each row gives a strict inequality
 
-$$
+```math
 \delta_{345}+a s+b(d_{13}-d_{03})+\frac{d_{02}-d_{12}}{16}>q.
-$$
+```
 
 | Code | $a$ | $b$ | $q$ | Leaves |
 |---|---|---|---|---|
@@ -51,16 +51,16 @@ python3 verify_matching.py
 ### Sprawdzane nierówności
 
 Niech $d$ będzie pseudometryką ptolemejską na sześciu pozycjach
-spełniającą $4\sum_{i<j} w_i w_j d_{ij}\le(\sum_i w_i)^2$
+spełniającą $4\sum_{i \lt j} w_i w_j d_{ij}\le(\sum_i w_i)^2$
 dla wszystkich $w_i\ge0$. Punkty mogą się pokrywać.
 Niech $\delta_{ijk}=9/4-d_{ij}-d_{ik}-d_{jk}$, $s=\delta_{012}\le\delta_{345}$.
 Zakładamy, że $d_{03}+d_{14}+d_{25}$ jest najmniejszą sumą spośród
 sześciu dopasowań pozycji $345$ do $012$. Remisy są dozwolone.
 Dla każdego wiersza tabeli zachodzi
 
-$$
+```math
 \delta_{345}+a s+b(d_{13}-d_{03})+\frac{d_{02}-d_{12}}{16}>q.
-$$
+```
 
 | Kod | $a$ | $b$ | $q$ | Liczba liści |
 |---|---|---|---|---|
