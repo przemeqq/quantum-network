@@ -8,9 +8,9 @@
 
 | Repository version | Preprint | Files | Hexagon |
 | --- | --- | --- | --- |
-| **3.0** | **Uniform** · sharp bound $11/20$, strict for $t \ge 7$ | [PDF](v3.0/uniform/uniform.pdf) · [TeX](v3.0/uniform/uniform.tex) · [Polish PDF](v3.0/uniform/uniform-pl.pdf) · [Polish TeX](v3.0/uniform/uniform-pl.tex) · [English supplement](v3.0/uniform/supplement.tex) · [Polish supplement](v3.0/uniform/supplement-pl.tex) | Not submitted |
-| **3.0** | **Cubic** · the $3/2$ limit, the $-4/t$ correction and stability | [PDF](v3.0/cubic/CubicThreshold.pdf) · [TeX](v3.0/cubic/CubicThreshold.tex) · [Polish PDF](v3.0/cubic/CubicThreshold-pl.pdf) · [Polish TeX](v3.0/cubic/CubicThreshold-pl.tex) | Not submitted |
-| **3.0** | **Fractional packing** · sharp bound $11\nu/20$ and sharp first-order correction | [PDF](v3.0/packing/packing.pdf) · [TeX](v3.0/packing/packing.tex) · [Polish PDF](v3.0/packing/packing-pl.pdf) · [Polish TeX](v3.0/packing/packing-pl.tex) | Not submitted |
+| **3.0** | **Uniform** · sharp bound $11/20$, strict for $t \ge 7$ | [PDF](v3.0/uniform/uniform.pdf) · [TeX](v3.0/uniform/uniform.tex) · [Polish PDF](v3.0/uniform/uniform-pl.pdf) · [Polish TeX](v3.0/uniform/uniform-pl.tex) · [English supplement](v3.0/uniform/supplement.tex) · [Polish supplement](v3.0/uniform/supplement-pl.tex) | [2612.01641v3](https://hexagonmath.org/2612.01641v3) |
+| **3.0** | **Cubic** · the $3/2$ limit, the $-4/t$ correction and stability | [PDF](v3.0/cubic/CubicThreshold.pdf) · [TeX](v3.0/cubic/CubicThreshold.tex) · [Polish PDF](v3.0/cubic/CubicThreshold-pl.pdf) · [Polish TeX](v3.0/cubic/CubicThreshold-pl.tex) | [2612.02049v2](https://hexagonmath.org/2612.02049v2) |
+| **3.0** | **Fractional packing** · sharp bound $11\nu/20$ and sharp first-order correction | [PDF](v3.0/packing/packing.pdf) · [TeX](v3.0/packing/packing.tex) · [Polish PDF](v3.0/packing/packing-pl.pdf) · [Polish TeX](v3.0/packing/packing-pl.tex) | [2612.03802v1](https://hexagonmath.org/2612.03802v1) |
 | **2.0** | **Uniform** · gap of $3/10$ | [PDF](v2.0/uniform.pdf) · [TeX](v2.0/uniform.tex) | [2612.01641v2](https://hexagonmath.org/2612.01641v2) |
 | **2.0** | **Cubic** · all class-two cubic graphs, including Petersen | [PDF](v2.0/cubic.pdf) · [TeX](v2.0/cubic.tex) | [2612.02049v1](https://hexagonmath.org/2612.02049v1) |
 | **1.0** | **Uniform** · gap of $5/32$ | [PDF](uniform.pdf) · [TeX](uniform.tex) | [2612.01641v1](https://hexagonmath.org/2612.01641v1) |
@@ -20,9 +20,9 @@ The English versions are authoritative. [English supplement](v3.0/uniform/supple
 
 The original PDF and TeX paths contain the first edition. All four files are byte-for-byte identical to their copies in [v1.0](https://github.com/przemeqq/quantum-network/tree/v1.0/paper).
 
-Hexagon numbers each paper separately. Repository release 2.0 contains the second version of *Uniform* and the first version of *Cubic*.
+Hexagon numbers each paper separately. We submitted *Uniform* v3, *Cubic* v2 and *Fractional packing* v1 on 18 December 2026. Each version link becomes public after moderation.
 
-[Results and proof coverage](../README.md) · [Lean formalization](../FORMALIZATION.md) · [Version 2.0 on Zenodo](https://doi.org/10.5281/zenodo.25166748) · [Version 1.0 on Zenodo](https://doi.org/10.5281/zenodo.25150237)
+[Results and proof coverage](../README.md) · [Lean formalization](../FORMALIZATION.md) · [Version 3.0 on Zenodo](https://doi.org/10.5281/zenodo.25371984) · [Version 2.0 on Zenodo](https://doi.org/10.5281/zenodo.25166748) · [Version 1.0 on Zenodo](https://doi.org/10.5281/zenodo.25150237)
 
 ## Polski
 
@@ -32,9 +32,9 @@ Hexagon numbers each paper separately. Repository release 2.0 contains the secon
 
 | Wersja repozytorium | Preprint | Pliki | Hexagon |
 | --- | --- | --- | --- |
-| **3.0** | **Granica ogólna** · ostra granica $11/20$, ścisła dla $t \ge 7$ | [PDF](v3.0/uniform/uniform.pdf) · [TeX](v3.0/uniform/uniform.tex) · [PDF po polsku](v3.0/uniform/uniform-pl.pdf) · [TeX po polsku](v3.0/uniform/uniform-pl.tex) · [Suplement po angielsku](v3.0/uniform/supplement.tex) · [Suplement po polsku](v3.0/uniform/supplement-pl.tex) | Bez zgłoszenia |
-| **3.0** | **Grafy sześcienne** · granica $3/2$, poprawka $-4/t$ i stabilność | [PDF](v3.0/cubic/CubicThreshold.pdf) · [TeX](v3.0/cubic/CubicThreshold.tex) · [PDF po polsku](v3.0/cubic/CubicThreshold-pl.pdf) · [TeX po polsku](v3.0/cubic/CubicThreshold-pl.tex) | Bez zgłoszenia |
-| **3.0** | **Pakowanie ułamkowe** · ostra granica $11\nu/20$ i ostra poprawka pierwszego rzędu | [PDF](v3.0/packing/packing.pdf) · [TeX](v3.0/packing/packing.tex) · [PDF po polsku](v3.0/packing/packing-pl.pdf) · [TeX po polsku](v3.0/packing/packing-pl.tex) | Bez zgłoszenia |
+| **3.0** | **Granica ogólna** · ostra granica $11/20$, ścisła dla $t \ge 7$ | [PDF](v3.0/uniform/uniform.pdf) · [TeX](v3.0/uniform/uniform.tex) · [PDF po polsku](v3.0/uniform/uniform-pl.pdf) · [TeX po polsku](v3.0/uniform/uniform-pl.tex) · [Suplement po angielsku](v3.0/uniform/supplement.tex) · [Suplement po polsku](v3.0/uniform/supplement-pl.tex) | [2612.01641v3](https://hexagonmath.org/2612.01641v3) |
+| **3.0** | **Grafy sześcienne** · granica $3/2$, poprawka $-4/t$ i stabilność | [PDF](v3.0/cubic/CubicThreshold.pdf) · [TeX](v3.0/cubic/CubicThreshold.tex) · [PDF po polsku](v3.0/cubic/CubicThreshold-pl.pdf) · [TeX po polsku](v3.0/cubic/CubicThreshold-pl.tex) | [2612.02049v2](https://hexagonmath.org/2612.02049v2) |
+| **3.0** | **Pakowanie ułamkowe** · ostra granica $11\nu/20$ i ostra poprawka pierwszego rzędu | [PDF](v3.0/packing/packing.pdf) · [TeX](v3.0/packing/packing.tex) · [PDF po polsku](v3.0/packing/packing-pl.pdf) · [TeX po polsku](v3.0/packing/packing-pl.tex) | [2612.03802v1](https://hexagonmath.org/2612.03802v1) |
 | **2.0** | **Granica ogólna** · deficyt co najmniej $3/10$ | [PDF](v2.0/uniform.pdf) · [TeX](v2.0/uniform.tex) | [2612.01641v2](https://hexagonmath.org/2612.01641v2) |
 | **2.0** | **Grafy sześcienne** · wszystkie grafy sześcienne klasy II, w tym graf Petersena | [PDF](v2.0/cubic.pdf) · [TeX](v2.0/cubic.tex) | [2612.02049v1](https://hexagonmath.org/2612.02049v1) |
 | **1.0** | **Granica ogólna** · deficyt co najmniej $5/32$ | [PDF](uniform.pdf) · [TeX](uniform.tex) | [2612.01641v1](https://hexagonmath.org/2612.01641v1) |
@@ -44,6 +44,6 @@ W razie rozbieżności rozstrzyga wersja angielska. [Suplement po angielsku](v3.
 
 Pod pierwotnymi ścieżkami PDF i TeX znajdują się pliki pierwszego wydania. Wszystkie cztery pliki są identyczne bajt po bajcie z kopiami w [v1.0](https://github.com/przemeqq/quantum-network/tree/v1.0/paper).
 
-Hexagon numeruje każdą pracę osobno. Wydanie 2.0 repozytorium zawiera drugą wersję pracy o granicy ogólnej i pierwszą wersję pracy o grafach sześciennych.
+Hexagon numeruje każdą pracę osobno. 18 grudnia 2026 zgłosiliśmy trzecią wersję pracy o granicy ogólnej, drugą o grafach sześciennych i pierwszą o pakowaniu ułamkowym. Link do każdej wersji działa publicznie po jej zatwierdzeniu przez moderatora.
 
-[Wyniki i zakres dowodów](../README.md#polski) · [Formalizacja w Lean](../FORMALIZATION.md#polski) · [Wersja 2.0 w Zenodo](https://doi.org/10.5281/zenodo.25166748) · [Wersja 1.0 w Zenodo](https://doi.org/10.5281/zenodo.25150237)
+[Wyniki i zakres dowodów](../README.md#polski) · [Formalizacja w Lean](../FORMALIZATION.md#polski) · [Wersja 3.0 w Zenodo](https://doi.org/10.5281/zenodo.25371984) · [Wersja 2.0 w Zenodo](https://doi.org/10.5281/zenodo.25166748) · [Wersja 1.0 w Zenodo](https://doi.org/10.5281/zenodo.25150237)

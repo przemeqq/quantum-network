@@ -4,7 +4,7 @@
 
 ### Version 3.0
 
-Przemysław Lepiarz · 18 December 2026
+Przemysław Lepiarz · 18 December 2026 · [DOI 10.5281/zenodo.25371984](https://doi.org/10.5281/zenodo.25371984)
 
 **The sharp uniform constant is $c_* = \inf \Delta = 11/20$.** A graph with a triangle decomposition and no proper three-colouring has deficit $\Delta\ge11/20$. A four-triangle example attains equality. For $t\ge7$, the inequality is strict.
 
@@ -14,11 +14,11 @@ Here $t$ is the number of triangles in the decomposition. For the line graph of 
 
 The English preprints and supplement are authoritative. The Polish files are translations.
 
-| Preprint | English | Polish |
-| --- | --- | --- |
-| Sharp uniform bound | [PDF](uniform/uniform.pdf) · [TeX](uniform/uniform.tex) | [PDF](uniform/uniform-pl.pdf) · [TeX](uniform/uniform-pl.tex) |
-| The $3/2$ limit and the $-4/t$ correction | [PDF](cubic/CubicThreshold.pdf) · [TeX](cubic/CubicThreshold.tex) | [PDF](cubic/CubicThreshold-pl.pdf) · [TeX](cubic/CubicThreshold-pl.tex) |
-| Fractional packing of obstructions | [PDF](packing/packing.pdf) · [TeX](packing/packing.tex) | [PDF](packing/packing-pl.pdf) · [TeX](packing/packing-pl.tex) |
+| Preprint | English | Polish | Hexagon |
+| --- | --- | --- | --- |
+| Sharp uniform bound | [PDF](uniform/uniform.pdf) · [TeX](uniform/uniform.tex) | [PDF](uniform/uniform-pl.pdf) · [TeX](uniform/uniform-pl.tex) | [2612.01641v3](https://hexagonmath.org/2612.01641v3) |
+| The $3/2$ limit and the $-4/t$ correction | [PDF](cubic/CubicThreshold.pdf) · [TeX](cubic/CubicThreshold.tex) | [PDF](cubic/CubicThreshold-pl.pdf) · [TeX](cubic/CubicThreshold-pl.tex) | [2612.02049v2](https://hexagonmath.org/2612.02049v2) |
+| Fractional packing of obstructions | [PDF](packing/packing.pdf) · [TeX](packing/packing.tex) | [PDF](packing/packing-pl.pdf) · [TeX](packing/packing-pl.tex) | [2612.03802v1](https://hexagonmath.org/2612.03802v1) |
 
 1. **Uniform.** For $t\ge7$ the pointwise total deficit satisfies $B>11/20+\max\{\lceil t/2\rceil-4,t-11\}s$, where $s$ is the smallest triangle deficit.
 2. **Cubic.** Part I gives the asymptotic threshold $3/2$ for line graphs of class-two cubic graphs. For $r\ge3$ the bound is at least $13/8-O(1/t)$. [Part II](cubic/first-order.tex) gives the first correction $-4/t$ for $r=2$. In near-optimal arrays the minimum star deficit is asymptotic to $4/t^2$. Outside the eight largest deficits, the sum of deviations from $4/t^2$ is $o(1/t)$. For growing $r=o(t)$ the lower bound is $5r/12-O(r^2/t)$. The asymptotic lower bound is nonpositive at the Petersen order $t=10$. The proof of the first correction tracks the sampling probability and the total error over the two cycles. See the [verification guide](cubic/README.md).
@@ -67,7 +67,7 @@ The [original PDF, overview and ZIP](https://github.com/przemeqq/quantum-network
 
 ### Wersja 3.0
 
-Przemysław Lepiarz · 18 grudnia 2026
+Przemysław Lepiarz · 18 grudnia 2026 · [DOI 10.5281/zenodo.25371984](https://doi.org/10.5281/zenodo.25371984)
 
 **Ostra stała ogólna wynosi $c_* = \inf \Delta = 11/20$.** Graf z podziałem krawędzi na trójkąty, którego nie da się poprawnie pokolorować trzema kolorami, ma deficyt $\Delta\ge11/20$. Przykład z czterema trójkątami osiąga równość. Dla $t\ge7$ nierówność jest ścisła.
 
@@ -77,11 +77,11 @@ Liczba $t$ oznacza liczbę trójkątów w podziale. Dla grafu krawędziowego gra
 
 W razie rozbieżności rozstrzyga tekst angielski prac i suplementu. Polskie pliki są przekładami.
 
-| Preprint | Angielski | Polski |
-| --- | --- | --- |
-| Ostra granica ogólna | [PDF](uniform/uniform.pdf) · [TeX](uniform/uniform.tex) | [PDF](uniform/uniform-pl.pdf) · [TeX](uniform/uniform-pl.tex) |
-| Granica $3/2$ i poprawka $-4/t$ | [PDF](cubic/CubicThreshold.pdf) · [TeX](cubic/CubicThreshold.tex) | [PDF](cubic/CubicThreshold-pl.pdf) · [TeX](cubic/CubicThreshold-pl.tex) |
-| Ułamkowe pakowanie przeszkód | [PDF](packing/packing.pdf) · [TeX](packing/packing.tex) | [PDF](packing/packing-pl.pdf) · [TeX](packing/packing-pl.tex) |
+| Preprint | Angielski | Polski | Hexagon |
+| --- | --- | --- | --- |
+| Ostra granica ogólna | [PDF](uniform/uniform.pdf) · [TeX](uniform/uniform.tex) | [PDF](uniform/uniform-pl.pdf) · [TeX](uniform/uniform-pl.tex) | [2612.01641v3](https://hexagonmath.org/2612.01641v3) |
+| Granica $3/2$ i poprawka $-4/t$ | [PDF](cubic/CubicThreshold.pdf) · [TeX](cubic/CubicThreshold.tex) | [PDF](cubic/CubicThreshold-pl.pdf) · [TeX](cubic/CubicThreshold-pl.tex) | [2612.02049v2](https://hexagonmath.org/2612.02049v2) |
+| Ułamkowe pakowanie przeszkód | [PDF](packing/packing.pdf) · [TeX](packing/packing.tex) | [PDF](packing/packing-pl.pdf) · [TeX](packing/packing-pl.tex) | [2612.03802v1](https://hexagonmath.org/2612.03802v1) |
 
 1. **Granica ogólna.** Dla $t\ge7$ suma deficytów każdej dopuszczalnej pseudometryki spełnia $B>11/20+\max\{\lceil t/2\rceil-4,t-11\}s$, gdzie $s$ jest najmniejszym deficytem trójkąta.
 2. **Grafy sześcienne.** Część I wyznacza granicę asymptotyczną $3/2$ dla grafów krawędziowych grafów sześciennych klasy II. Przy $r\ge3$ dolna granica wynosi co najmniej $13/8-O(1/t)$. [Część II](cubic/first-order.tex) daje poprawkę pierwszego rzędu $-4/t$ przy $r=2$. W prawie optymalnych tablicach najmniejszy deficyt gwiazdy jest asymptotycznie równy $4/t^2$. Poza ośmioma największymi deficytami suma odchyleń od $4/t^2$ jest rzędu $o(1/t)$. Dla rosnącego $r=o(t)$ dolna granica wynosi $5r/12-O(r^2/t)$. Dla grafu Petersena przy $t=10$ dolne oszacowanie asymptotyczne jest niedodatnie. Dowód poprawki kontroluje prawdopodobieństwo losowania i sumę błędów na obu cyklach. Zobacz [opis weryfikacji](cubic/README.md#polski).

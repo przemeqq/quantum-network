@@ -4,7 +4,7 @@
 
 ### How much does a graph lose when three colours are not enough?
 
-Przemysław Lepiarz · Version 3.0 · 18 December 2026
+Przemysław Lepiarz · Version 3.0 · 18 December 2026 · [DOI 10.5281/zenodo.25371984](https://doi.org/10.5281/zenodo.25371984)
 
 **The smallest possible deficit is $11/20$.** Take a graph whose edges are partitioned into triangles. If its vertices cannot be properly coloured with three colours, the total perimeter of the triangles falls at least $11/20$ short of the sum of their individual maxima. One graph with four triangles attains equality. Every such graph with at least seven triangles has a strictly larger deficit. In symbols, the sharp uniform constant is $c_* = \inf_G \Delta(G) = 11/20$. [Version 3.0 results](paper/v3.0/README.md)
 
@@ -55,7 +55,7 @@ The papers give the mathematical reductions and limiting arguments. Python verif
 
 ### Ile traci graf, kiedy trzy kolory nie wystarczają?
 
-Przemysław Lepiarz · Wersja 3.0 · 18 grudnia 2026
+Przemysław Lepiarz · Wersja 3.0 · 18 grudnia 2026 · [DOI 10.5281/zenodo.25371984](https://doi.org/10.5281/zenodo.25371984)
 
 **Najmniejszy możliwy deficyt wynosi $11/20$.** Weźmy graf z podziałem krawędzi na trójkąty. Jeżeli jego wierzchołków nie da się poprawnie pokolorować trzema kolorami, suma obwodów trójkątów jest co najmniej o $11/20$ mniejsza od sumy ich indywidualnych maksimów. Jeden graf z czterema trójkątami osiąga równość. Każdy taki graf z co najmniej siedmioma trójkątami ma większy deficyt. Ostra stała ogólna wynosi więc $c_* = \inf_G \Delta(G) = 11/20$. [Wyniki wersji 3.0](paper/v3.0/README.md)
 

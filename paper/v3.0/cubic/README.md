@@ -1,4 +1,4 @@
-[English (canonical)](#english) · [Polski (tłumaczenie)](#polski) · [v3.0](../README.md)
+[English (canonical)](#english) · [Polski (tłumaczenie)](#polski) · [v3.0](../README.md) · [Hexagon 2612.02049v2](https://hexagonmath.org/2612.02049v2) · [DOI 10.5281/zenodo.25371984](https://doi.org/10.5281/zenodo.25371984)
 
 ## English
 
