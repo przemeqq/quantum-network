@@ -6,7 +6,7 @@
 
 Przemysław Lepiarz · 18 December 2026 · [DOI 10.5281/zenodo.25371984](https://doi.org/10.5281/zenodo.25371984)
 
-**The sharp uniform constant is $c_* = \inf \Delta = 11/20$.** A graph with a triangle decomposition and no proper three-colouring has deficit $\Delta\ge11/20$. A four-triangle example attains equality. For $t\ge7$, the inequality is strict.
+**The sharp uniform constant is $c_{\ast} = \inf \Delta = 11/20$.** A graph with a triangle decomposition and no proper three-colouring has deficit $\Delta\ge11/20$. A four-triangle example attains equality. For $t\ge7$, the inequality is strict.
 
 Here $t$ is the number of triangles in the decomposition. For the line graph of a cubic graph $X$, it is the number of vertices of $X$. The deficit $\Delta$ is $9t/4$ minus the maximum sum of edge lengths in an admissible Ptolemaic pseudometric. The resistance $r$ is the minimum number of edges to delete from $X$ to make it three-edge-colourable.
 
@@ -69,7 +69,7 @@ The [original PDF, overview and ZIP](https://github.com/przemeqq/quantum-network
 
 Przemysław Lepiarz · 18 grudnia 2026 · [DOI 10.5281/zenodo.25371984](https://doi.org/10.5281/zenodo.25371984)
 
-**Ostra stała ogólna wynosi $c_* = \inf \Delta = 11/20$.** Graf z podziałem krawędzi na trójkąty, którego nie da się poprawnie pokolorować trzema kolorami, ma deficyt $\Delta\ge11/20$. Przykład z czterema trójkątami osiąga równość. Dla $t\ge7$ nierówność jest ścisła.
+**Ostra stała ogólna wynosi $c_{\ast} = \inf \Delta = 11/20$.** Graf z podziałem krawędzi na trójkąty, którego nie da się poprawnie pokolorować trzema kolorami, ma deficyt $\Delta\ge11/20$. Przykład z czterema trójkątami osiąga równość. Dla $t\ge7$ nierówność jest ścisła.
 
 Liczba $t$ oznacza liczbę trójkątów w podziale. Dla grafu krawędziowego grafu sześciennego $X$ jest to liczba wierzchołków $X$. Deficyt $\Delta$ to $9t/4$ pomniejszone o największą sumę długości krawędzi w dopuszczalnej pseudometryce ptolemejskiej. Opór $r$ to najmniejsza liczba krawędzi, które trzeba usunąć z $X$, aby można było poprawnie pokolorować pozostałe krawędzie trzema kolorami.
 
