@@ -14,7 +14,7 @@ python -B crosscheck.py
 
 ### Results and scope
 
-For line graphs of simple cubic graphs of resistance two, the deficit is uniformly $3/2-4/t+o(1/t)$ as the number of vertices $t$ grows. For resistance at least three, Part I proves the asymptotic lower bound $13/8-O(1/t)$. The explicit asymptotic lower bound in Part I is nonpositive at $t=10$. The exact deficit of the Petersen line graph remains open.
+For line graphs of simple cubic graphs of resistance two, the deficit is uniformly $3/2-4/t+o(1/t)$ as the number of vertices $t$ grows. For resistance at least three, Part I proves the asymptotic lower bound $13/8-O(1/t)$. The general bound $F_{3/2}(t)$ in Part I first becomes positive at even order $532$. It is nonpositive at $t=10$. The exact deficit of the Petersen line graph remains open.
 
 The cubic asymptotics and the fractional packing results have written proofs and Python checks of finite computations or examples. Lean checks the separate sharp uniform $11/20$ bound and uses `native_decide` for two finite computations. [Uniform preprint](../uniform/uniform.pdf) · [Fractional packing preprint](../packing/packing.pdf) · [Scope of the Lean proof](../../../FORMALIZATION.md)
 
@@ -46,7 +46,7 @@ python -B crosscheck.py
 
 ### Wyniki i zakres
 
-Dla grafów krawędziowych prostych grafów sześciennych o oporze dwa deficyt ma postać $3/2-4/t+o(1/t)$. Wzór obowiązuje jednolicie dla tych grafów, gdy liczba wierzchołków $t$ rośnie. Dla oporu co najmniej trzy część I dowodzi asymptotycznej dolnej granicy $13/8-O(1/t)$. Jawna dolna granica asymptotyczna z części I jest niedodatnia dla $t=10$. Dokładny deficyt grafu krawędziowego grafu Petersena pozostaje otwarty.
+Dla grafów krawędziowych prostych grafów sześciennych o oporze dwa deficyt ma postać $3/2-4/t+o(1/t)$. Wzór obowiązuje jednolicie dla tych grafów, gdy liczba wierzchołków $t$ rośnie. Dla oporu co najmniej trzy część I dowodzi asymptotycznej dolnej granicy $13/8-O(1/t)$. Pierwszy parzysty rząd, dla którego ogólna granica $F_{3/2}(t)$ z części I jest dodatnia, to $532$. Dla $t=10$ granica jest niedodatnia. Dokładny deficyt grafu krawędziowego grafu Petersena pozostaje otwarty.
 
 Wyniki asymptotyczne i ułamkowe pakowanie mają dowody w preprintach oraz kontrole obliczeń skończonych lub przykładów w Pythonie. Lean sprawdza osobny dowód ostrej granicy ogólnej $11/20$ i wykonuje dwa skończone obliczenia przez `native_decide`. [Preprint o granicy ogólnej](../uniform/uniform-pl.pdf) · [Preprint o pakowaniu ułamkowym](../packing/packing-pl.pdf) · [Zakres dowodu w Lean](../../../FORMALIZATION.md#polski)
 

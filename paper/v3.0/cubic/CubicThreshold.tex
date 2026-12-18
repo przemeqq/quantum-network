@@ -1,5 +1,5 @@
 \documentclass[11pt,a4paper]{article}
-\usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage[margin=26mm,top=23mm,bottom=23mm,headheight=15pt]{geometry}
 \usepackage{iftex}
 \ifPDFTeX
 \usepackage[T1]{fontenc}
@@ -52,7 +52,7 @@ we prove that the minimum Ptolemaic deficit at order $t$ tends to $3/2$,
 with error of order $1/t$. The same limit holds uniformly over graphs of
 resistance two. Part II identifies the first correction $-4/t$
 and proves stability at this scale. Resistance at least three forces a deficit of at least
-$13/8-O(1/t)$. The explicit asymptotic lower bound is nonpositive
+$13/8-O(1/t)$. The general lower bound $F_{3/2}(t)$ is nonpositive
 at small orders, including $t=10$ for the Petersen graph.
 The proof uses Grenfell's reference coordinates and a
 computer-assisted inequality on at most nine stars. A separate fractional
@@ -110,7 +110,10 @@ with $r=2$.
 \end{thm}
 
 \noindent
-In particular, for $t\ge5400$ and $r>0$ the condition $\gap(\LX)<3/2$
+The first even order with $F_{3/2}(t)>0$ is $532$.
+Indeed, $3(t-9)(1-\sqrt{6/t})^2$ increases for $t>9$ and crosses
+$1250$ between $530$ and $532$.
+For $t\ge5400$ and $r>0$ the condition $\gap(\LX)<3/2$
 is equivalent to $r=2$. Indeed $2\sqrt{(13/8)/t}<1/28$ and
 $8(149/6)^2<5391(27/28)^2$. This cutoff is only sufficient.
 
@@ -154,7 +157,7 @@ The companion preprint \cite[Theorem~1]{uniformv3} proves that the sharp
 uniform lower bound for non-three-colourable graphs with a triangle
 partition is $11/20$, with strict inequality for $t\ge7$.
 
-For the star triangle partition of $\LX$, let $\nu$ be the maximum
+Assume $r>0$. For the star triangle partition of $\LX$, let $\nu$ be the maximum
 total weight of inclusion-minimal subfamilies whose unions are not
 three-colourable. The weights are nonnegative and sum to at most one
 through each triangle. The packing bound \cite[Theorem~1]{packingv3}
