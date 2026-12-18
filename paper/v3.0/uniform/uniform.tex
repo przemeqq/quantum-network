@@ -37,7 +37,7 @@ with a triangle decomposition\par}
 \vspace{7pt}
 {\large Przemysław Lepiarz\par}
 \vspace{4pt}
-{\small\color{teal}Preprint 3.0 \enspace$\cdot$\enspace 17 December 2026}
+{\small\color{teal}Preprint 3.0 \enspace$\cdot$\enspace 18 December 2026}
 \end{center}
 \begin{abstract}
 Let the edges of a finite simple graph partition into $t$ triangles.
@@ -123,26 +123,36 @@ to every $t\ge4$.
 
 
 \paragraph{Proof and verification coverage.}
-For $t\le6$ we use~\cite[Sections~4--5]{uniform}.
-For $t\ge7$ we use the two local lemmas in Section~\ref{sec:short}
-and the bound in Appendix~\ref{app:eleven}. The written proof reduces
-the lemmas to certificates checked by exact integer arithmetic.
-The same AI model wrote both Python implementations. They share
-the certificate files but no verifier code. The certificates at
-revision \href{https://github.com/przemeqq/quantum-network/commit/2118f5b04c9484a63789f2bcaf58e642565cdff8}{\texttt{2118f5b04c9484a63789f2bcaf58e642565cdff8}} have $2780$
-conflict leaves, $23$ path leaves and $136$ leaves for the $t-11$ bound.
-The finite enumeration for $t\le6$ checks $89\,105$ labelled families.
-Lean proves the small cases, including \texttt{Sharp.clique\_bound},
-and uses distance layers in \texttt{Sharp.two\_neighbors} and
-\texttt{Sharp.path\_cost}. The local lemmas reduce to $9+4$ systems,
-with four more for the appendix. Lean verifies these reductions,
-the definiteness criterion and attainment of the optimum.
-\texttt{Sharp.cStar} has two finite inputs, the tree check and the
-six-row enumeration. The final theorems \texttt{Compiled.exactConstant},
-\texttt{Compiled.uniform} and \texttt{Compiled.refinement} discharge
-both by \texttt{native\_decide}. These two computations require trust
-in Lean's compiler and runtime. See \texttt{FORMALIZATION.md} for
-the separate axiom reports.
+For $t\le6$ we use~\cite[Sections~4--5]{uniform}. For $t\ge7$ we use
+the two local lemmas in Section~\ref{sec:short} and the bound in
+Appendix~\ref{app:eleven}. We distinguish three levels of verification.
+
+\noindent\textit{Lean kernel.}
+The kernel checks \texttt{Sharp.cStar} under two explicit hypotheses.
+\texttt{Certified} requires witnesses for 17 fixed systems of inequalities.
+\texttt{scanPass = true} requires the six-row enumeration to succeed.
+Lean proves that the enumeration covers every small case and that
+the tree checker implies the local inequalities. The proof uses
+distance layers in \texttt{Sharp.path\_cost} and proves attainment
+of the optimum.
+
+\noindent\textit{Compiler-assisted Lean.}
+Lean verifies both inputs with \texttt{native\_decide}. In the namespace
+\texttt{Sharp.Compiled}, the results \texttt{exactConstant},
+\texttt{uniform} and \texttt{refinement} have no remaining computational
+hypotheses. The two evaluations trust Lean's compiler and runtime.
+See \texttt{FORMALIZATION.md} for the separate axiom audits.
+The \texttt{sharp-lean} job in
+\href{https://github.com/przemeqq/quantum-network/actions/runs/50243632814}{GitHub Actions run 50243632814}
+checks the proof at revision \texttt{78d3200} on Ubuntu.
+
+\noindent\textit{Python.}
+The finite enumeration checks $89\,105$ labelled families. The same
+AI model wrote both Python implementations of the tree checks.
+They share the certificate files but no verifier code. Both use exact
+arithmetic on the $2780$ conflict leaves, $23$ path leaves and
+$136$ leaves for the $t-11$ bound at revision
+\href{https://github.com/przemeqq/quantum-network/commit/2118f5b04c9484a63789f2bcaf58e642565cdff8}{\texttt{2118f5b04c9484a63789f2bcaf58e642565cdff8}}.
 
 \paragraph{Tensor consequence.}
 Under hypotheses (H1), (H3), (H5) and (H6) of

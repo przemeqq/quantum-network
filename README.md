@@ -1,10 +1,10 @@
 # The sharp Ptolemaic gap for triangle decompositions
 
-[English](#english) · [Polski](#polski) · [Papers and earlier editions](paper/README.md) · [Verification](FORMALIZATION.md)
+[English (canonical)](#english) · [Polski (tłumaczenie)](#polski) · [Papers and earlier editions](paper/README.md) · [Verification](FORMALIZATION.md)
 
 ## English
 
-**Version 3.0 for review · Przemysław Lepiarz · December 2026**
+**Version 3.0 · Przemysław Lepiarz · December 2026**
 
 The smallest Ptolemaic deficit of a finite simple graph whose edges partition into triangles and whose chromatic number exceeds three is
 
@@ -18,6 +18,8 @@ A graph with four triangles attains the minimum. Every such graph with $t\ge7$ t
 | Cubic line graphs, Parts I and II | Limit $3/2$, correction $-4/t$ at resistance two | [PDF](paper/v3.0/cubic/CubicThreshold.pdf) · [TeX](paper/v3.0/cubic/CubicThreshold.tex) | [PDF](paper/v3.0/cubic/CubicThreshold-pl.pdf) · [TeX](paper/v3.0/cubic/CubicThreshold-pl.tex) |
 | Fractional packing | $\Delta\ge 11\nu/20$, strict for $t>6\nu$ | [PDF](paper/v3.0/packing/packing.pdf) · [TeX](paper/v3.0/packing/packing.tex) | [PDF](paper/v3.0/packing/packing-pl.pdf) · [TeX](paper/v3.0/packing/packing-pl.tex) |
 | Uniform supplement | Four and five metric points, limits of earlier methods | [PDF](paper/v3.0/uniform/supplement.pdf) · [TeX](paper/v3.0/uniform/supplement.tex) | [PDF](paper/v3.0/uniform/supplement-pl.pdf) · [TeX](paper/v3.0/uniform/supplement-pl.tex) |
+
+The English texts, including the supplement, are authoritative. Polish translations follow them. In the packing paper, $\nu$ refers to a fixed triangle decomposition. Theorem 1 gives the sharp finite bound. A ten-triangle example gives $\nu=2$ and $\nu=4/3$ for different decompositions of the same graph.
 
 [How the quantum-network question led here](OMOWIENIE.md) · [Theorems and reproduction guide](paper/v3.0/README.md) · [Proof dependencies](FORMALIZATION.md)
 
@@ -38,17 +40,17 @@ python -B paper/v3.0/check.py
 python -B scripts/verify_sharp.py
 ~~~
 
-The [formalization guide](FORMALIZATION.md) separates kernel proofs, executable checks and the written arguments. Lean proves the minimum in two stages. The first exposes two finite premises. The final proof uses `native_decide` to verify both and thus relies on the Lean compiler and runtime. The supplement is optional for the main theorem. The exact unrestricted minima for each size from 7 to 10 and the Petersen optimum remain open.
+The [v3 workflow](.github/workflows/review-v3.yml) runs both commands in separate jobs. [Run 50243632814](https://github.com/przemeqq/quantum-network/actions/runs/50243632814) checks the Lean proof at `78d3200`. The [Lean audit](verification/sharp-axioms.txt) records the exact statements and their dependencies. The [formalization guide](FORMALIZATION.md) separates kernel proofs, executable checks and the written arguments. Lean proves the minimum in two stages. The first exposes two finite premises. The final proof uses `native_decide` to verify both and thus relies on the Lean compiler and runtime. The supplement is optional for the main theorem. The exact unrestricted minima for each size from 7 to 10 and the Petersen optimum remain open.
 
 An OpenAI model developed the arguments, generated the certificates, wrote the code and drafted the papers. A human checked and understood some parts. The two Python implementations have the same model author and separate verification code.
 
 ### Earlier versions and citation
 
-[Version 2.0](https://doi.org/10.5281/zenodo.25166748) proved $3/10$ in general and $11/20$ in special cases. [Version 1.0](https://doi.org/10.5281/zenodo.25150237) proved $5/32$. The [archive](paper/README.md) preserves the original files and Hexagon identifiers. The [v2 verification record](verification/build.txt) applies to that edition. For the v3 review draft, cite the specific Git revision used.
+[Version 2.0](https://doi.org/10.5281/zenodo.25166748) proved $3/10$ in general and $11/20$ in special cases. [Version 1.0](https://doi.org/10.5281/zenodo.25150237) proved $5/32$. The [archive](paper/README.md) preserves the original files and Hexagon identifiers. The [v2 verification record](verification/build.txt) applies to that edition. Cite v3 by its Git revision. The archived DOIs identify earlier editions.
 
 ## Polski
 
-**Wersja 3.0 do recenzji · Przemysław Lepiarz · grudzień 2026**
+**Wersja 3.0 · Przemysław Lepiarz · grudzień 2026**
 
 Najmniejszy deficyt ptolemejski skończonego grafu prostego, którego krawędzie można podzielić na trójkąty i którego nie da się poprawnie pokolorować trzema kolorami, wynosi
 
@@ -62,6 +64,8 @@ Minimum osiąga graf z czterema trójkątami. Dla każdego takiego grafu z $t\ge
 | Grafy krawędziowe grafów sześciennych, części I i II | Granica $3/2$, poprawka $-4/t$ dla oporu dwa | [PDF](paper/v3.0/cubic/CubicThreshold.pdf) · [TeX](paper/v3.0/cubic/CubicThreshold.tex) | [PDF](paper/v3.0/cubic/CubicThreshold-pl.pdf) · [TeX](paper/v3.0/cubic/CubicThreshold-pl.tex) |
 | Pakowanie ułamkowe | $\Delta\ge 11\nu/20$, a dla $t>6\nu$ zachodzi nierówność ścisła | [PDF](paper/v3.0/packing/packing.pdf) · [TeX](paper/v3.0/packing/packing.tex) | [PDF](paper/v3.0/packing/packing-pl.pdf) · [TeX](paper/v3.0/packing/packing-pl.tex) |
 | Suplement do pracy ogólnej | Cztery i pięć punktów, ograniczenia wcześniejszych metod | [PDF](paper/v3.0/uniform/supplement.pdf) · [TeX](paper/v3.0/uniform/supplement.tex) | [PDF](paper/v3.0/uniform/supplement-pl.pdf) · [TeX](paper/v3.0/uniform/supplement-pl.tex) |
+
+W razie rozbieżności rozstrzyga angielski tekst prac i suplementu. W pracy o pakowaniu $\nu$ dotyczy ustalonego podziału na trójkąty. Twierdzenie 1 podaje optymalną granicę dla skończonych grafów. W przykładzie z dziesięcioma trójkątami dwa podziały tego samego grafu dają $\nu=2$ i $\nu=4/3$.
 
 [Od sieci kwantowej do pytania o grafy](OMOWIENIE.md#polski) · [Twierdzenia i instrukcja sprawdzenia](paper/v3.0/README.md#polski) · [Zależności dowodu](FORMALIZATION.md#polski)
 
@@ -82,12 +86,12 @@ python -B paper/v3.0/check.py
 python -B scripts/verify_sharp.py
 ~~~
 
-[Opis formalizacji](FORMALIZATION.md#polski) rozdziela dowody sprawdzone przez jądro Lean, testy wykonywane przez programy i argumenty z prac. Dowód minimum w Lean ma dwa etapy. Pierwszy wskazuje dwie jawne przesłanki skończone. Drugi sprawdza obie przez `native_decide`, co wymaga zaufania do kompilatora i środowiska wykonawczego Lean. Suplement można pominąć przy sprawdzaniu głównego twierdzenia. Dokładne minima dla każdego rozmiaru od 7 do 10 przy dowolnej liczbie punktów oraz optimum dla grafu Petersena pozostają otwarte.
+[Workflow v3](.github/workflows/review-v3.yml) uruchamia oba polecenia w osobnych zadaniach. [Przebieg 50243632814](https://github.com/przemeqq/quantum-network/actions/runs/50243632814) sprawdza dowód Lean z rewizji `78d3200`. [Raport Lean](verification/sharp-axioms.txt) podaje dokładne tezy i ich zależności. [Opis formalizacji](FORMALIZATION.md#polski) rozdziela dowody sprawdzone przez jądro Lean, testy wykonywane przez programy i argumenty z prac. Dowód minimum w Lean ma dwa etapy. Pierwszy wskazuje dwie jawne przesłanki skończone. Drugi sprawdza obie przez `native_decide`, co wymaga zaufania do kompilatora i środowiska wykonawczego Lean. Suplement można pominąć przy sprawdzaniu głównego twierdzenia. Dokładne minima dla każdego rozmiaru od 7 do 10 przy dowolnej liczbie punktów oraz optimum dla grafu Petersena pozostają otwarte.
 
 Model OpenAI opracował argumenty, wygenerował certyfikaty, napisał kod i przygotował teksty prac. Człowiek sprawdził i zrozumiał część materiału. Obie implementacje w Pythonie pochodzą od tego samego modelu. Mają osobny kod weryfikujący.
 
 ### Historia i cytowanie
 
-[Wersja 2.0](https://doi.org/10.5281/zenodo.25166748) dała $3/10$ w ogólności i $11/20$ w przypadkach szczególnych. [Wersja 1.0](https://doi.org/10.5281/zenodo.25150237) dała $5/32$. [Archiwum](paper/README.md#polski) zawiera oryginalne pliki i identyfikatory Hexagon. [Protokół weryfikacji v2](verification/build.txt) dotyczy tamtego wydania. Przy cytowaniu materiałów v3 do recenzji podaj konkretną rewizję Git.
+[Wersja 2.0](https://doi.org/10.5281/zenodo.25166748) dała $3/10$ w ogólności i $11/20$ w przypadkach szczególnych. [Wersja 1.0](https://doi.org/10.5281/zenodo.25150237) dała $5/32$. [Archiwum](paper/README.md#polski) zawiera oryginalne pliki i identyfikatory Hexagon. [Protokół weryfikacji v2](verification/build.txt) dotyczy tamtego wydania. Cytując v3, podaj rewizję Git. Archiwalne DOI identyfikują wcześniejsze wydania.
 
 © 2026 Przemysław Lepiarz · [Apache 2.0](LICENSES/Apache-2.0.txt) — code and formal proofs / kod i dowody formalne · [CC BY 4.0](LICENSES/CC-BY-4.0.txt) — papers and documentation / prace i dokumentacja · [License / Licencja](LICENSE)

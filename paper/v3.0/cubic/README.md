@@ -1,4 +1,4 @@
-[English](#english) · [Polski](#polski)
+[English (canonical)](#english) · [Polski (tłumaczenie)](#polski) · [v3.0](../README.md)
 
 ## English
 
@@ -12,12 +12,16 @@ python -B rigidity.py
 python -B crosscheck.py
 ~~~
 
-### Steps for review
+### Results and scope
+
+For line graphs of simple cubic graphs of resistance two, the deficit is uniformly $3/2-4/t+o(1/t)$ as the number of vertices $t$ grows. For resistance at least three, Part I proves the asymptotic lower bound $13/8-O(1/t)$. The explicit asymptotic lower bound in Part I is nonpositive at $t=10$. The exact deficit of the Petersen line graph remains open.
+
+The cubic asymptotics and the fractional packing results have written proofs and Python checks of finite computations or examples. Lean checks the separate sharp uniform $11/20$ bound and uses `native_decide` for two finite computations. [Uniform preprint](../uniform/uniform.pdf) · [Fractional packing preprint](../packing/packing.pdf) · [Scope of the Lean proof](../../../FORMALIZATION.md)
 
 - Part I uses Grenfell’s coordinates. Appendix A of Part II derives them from the definitions without assuming the results of Part I.
-- In Part I, Section 3, the sum of two deficits exceeds $7/20-5s$ and $3/10-3s$. Subtracting the minimum $s$ from each deficit gives $7/20-7s$ and $3/10-5s$. See the [separately constructed certificates for both inequalities](../matching/README.md).
+- In Part I, Section 3, for two triangles whose minimum-distance matchings to the reference give different colours to a shared vertex, the sum of their deficits exceeds $7/20-5s$ and $3/10-3s$. Subtracting the minimum $s$ from each deficit gives $7/20-7s$ and $3/10-5s$. See the [separately constructed certificates for both inequalities](../matching/README.md).
 - Section 4 improves the constant in [Tomar v5, Corollary 8.29](https://hexagonmath.org/pdf/2612.00226v5#page=45). The tensor exponent implication in Section 5 is conditional.
-- In Part II, check the choice of a subsequence maximizing the number of bad stars, the randomized colouring that preserves the boundary, and the displacement bound for $\rho=O(1/t)$. The proofs of these steps are in the text. The [Lean formalization](../../../FORMALIZATION.md) page gives the current scope.
+- Part II proves the limit through a subsequence maximizing the number of bad stars, a randomized colouring that preserves the boundary, and a displacement bound for $\rho=O(1/t)$.
 
 ### Data and verification
 
@@ -40,12 +44,16 @@ python -B rigidity.py
 python -B crosscheck.py
 ~~~
 
-### Co sprawdzić
+### Wyniki i zakres
+
+Dla grafów krawędziowych prostych grafów sześciennych o oporze dwa deficyt ma postać $3/2-4/t+o(1/t)$. Wzór obowiązuje jednolicie dla tych grafów, gdy liczba wierzchołków $t$ rośnie. Dla oporu co najmniej trzy część I dowodzi asymptotycznej dolnej granicy $13/8-O(1/t)$. Jawna dolna granica asymptotyczna z części I jest niedodatnia dla $t=10$. Dokładny deficyt grafu krawędziowego grafu Petersena pozostaje otwarty.
+
+Wyniki asymptotyczne i ułamkowe pakowanie mają dowody w preprintach oraz kontrole obliczeń skończonych lub przykładów w Pythonie. Lean sprawdza osobny dowód ostrej granicy ogólnej $11/20$ i wykonuje dwa skończone obliczenia przez `native_decide`. [Preprint o granicy ogólnej](../uniform/uniform-pl.pdf) · [Preprint o pakowaniu ułamkowym](../packing/packing-pl.pdf) · [Zakres dowodu w Lean](../../../FORMALIZATION.md#polski)
 
 - Część I korzysta ze współrzędnych Grenfella. Dodatek A w części II wyprowadza je z definicji. Nie korzysta przy tym z żadnego wyniku części I.
-- W części I, w sekcji 3, suma dwóch deficytów przekracza $7/20-5s$ i $3/10-3s$. Kiedy odejmujemy minimum $s$ od każdego z dwóch deficytów, otrzymujemy $7/20-7s$ i $3/10-5s$. Zobacz [osobno skonstruowane certyfikaty obu nierówności](../matching/README.md).
+- W części I, w sekcji 3, jeśli dopasowania o najmniejszej sumie odległości do trójkąta odniesienia nadają wspólnemu wierzchołkowi różne kolory, suma ich deficytów przekracza $7/20-5s$ i $3/10-3s$. Kiedy odejmujemy minimum $s$ od każdego z dwóch deficytów, otrzymujemy $7/20-7s$ i $3/10-5s$. Zobacz [osobno skonstruowane certyfikaty obu nierówności](../matching/README.md).
 - W sekcji 4 podajemy poprawę stałej we wniosku 8.29 [Tomara v5](https://hexagonmath.org/pdf/2612.00226v5#page=45). Związek z wykładnikiem tensorowym w sekcji 5 pozostaje warunkowy.
-- W części II szczególnej uwagi wymagają wybór podciągu o największej liczbie złych gwiazd, losowe kolorowanie z zachowaniem brzegu i oszacowanie przemieszczeń przy $\rho=O(1/t)$. Dowody tych kroków znajdują się w tekście. Aktualny [zakres formalizacji w Lean](../../../FORMALIZATION.md) opisuje osobny dokument.
+- Dowód w części II korzysta z podciągu o największej liczbie złych gwiazd, losowego kolorowania z zachowaniem brzegu i oszacowania przemieszczeń dla $\rho=O(1/t)$.
 
 ### Dane i weryfikacja
 

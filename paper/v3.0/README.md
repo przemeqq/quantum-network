@@ -1,16 +1,18 @@
-[English](#english) · [Polski](#polski)
+[English (canonical)](#english) · [Polski (tłumaczenie)](#polski)
 
 ## English
 
-### Version 3.0 for review
+### Version 3.0
 
-Przemysław Lepiarz · 17 December 2026
+Przemysław Lepiarz · 18 December 2026
 
 **The sharp uniform constant is $c_* = \inf \Delta = 11/20$.** A graph with a triangle decomposition and no proper three-colouring has deficit $\Delta\ge11/20$. A four-triangle example attains equality. For $t\ge7$, the inequality is strict.
 
 Here $t$ is the number of triangles in the decomposition. For the line graph of a cubic graph $X$, it is the number of vertices of $X$. The deficit $\Delta$ is $9t/4$ minus the maximum sum of edge lengths in an admissible Ptolemaic pseudometric. The resistance $r$ is the minimum number of edges to delete from $X$ to make it three-edge-colourable.
 
 ### Three preprints
+
+The English preprints and supplement are authoritative. The Polish files are translations.
 
 | Preprint | English | Polish |
 | --- | --- | --- |
@@ -19,8 +21,8 @@ Here $t$ is the number of triangles in the decomposition. For the line graph of 
 | Fractional packing of obstructions | [PDF](packing/packing.pdf) · [TeX](packing/packing.tex) | [PDF](packing/packing-pl.pdf) · [TeX](packing/packing-pl.tex) |
 
 1. **Uniform.** For $t\ge7$ the pointwise total deficit satisfies $B>11/20+\max\{\lceil t/2\rceil-4,t-11\}s$, where $s$ is the smallest triangle deficit.
-2. **Cubic.** Part I gives the asymptotic threshold $3/2$ for line graphs of class-two cubic graphs. For $r\ge3$ the bound is at least $13/8-O(1/t)$. [Part II](cubic/first-order.tex) gives the first correction $-4/t$ for $r=2$. In near-optimal arrays the minimum star deficit is asymptotic to $4/t^2$. Outside the eight largest deficits, the sum of deviations from $4/t^2$ is $o(1/t)$. For growing $r=o(t)$ the lower bound is $5r/12-O(r^2/t)$. See the [verification guide](cubic/README.md).
-3. **Fractional packing.** Weight minimal non-three-colourable subfamilies so that the total weight through each triangle is at most one. For maximum total weight $\nu$, the deficit satisfies $\Delta\ge 11\nu/20$, strictly if $t>6\nu$. For integers $1\le m=o(t)$ the minimum among connected graphs with packing weight at least $m$ is $3m/4-(1+o(1))m^2/t$. At $m=1$ this recovers Grenfell’s result. The paper also treats growing $m$ and gives stability conditions. See the [example checks](packing/check_examples.py).
+2. **Cubic.** Part I gives the asymptotic threshold $3/2$ for line graphs of class-two cubic graphs. For $r\ge3$ the bound is at least $13/8-O(1/t)$. [Part II](cubic/first-order.tex) gives the first correction $-4/t$ for $r=2$. In near-optimal arrays the minimum star deficit is asymptotic to $4/t^2$. Outside the eight largest deficits, the sum of deviations from $4/t^2$ is $o(1/t)$. For growing $r=o(t)$ the lower bound is $5r/12-O(r^2/t)$. The asymptotic lower bound is nonpositive at the Petersen order $t=10$. The proof of the first correction tracks the sampling probability and the total error over the two cycles. See the [verification guide](cubic/README.md).
+3. **Fractional packing.** Weight minimal non-three-colourable subfamilies so that the total weight through each triangle is at most one. For maximum total weight $\nu$, the deficit satisfies $\Delta\ge 11\nu/20$, strictly if $t>6\nu$. For integers $1\le m=o(t)$ the minimum among connected graphs with packing weight at least $m$ is $3m/4-(1+o(1))m^2/t$. At $m=1$ this recovers Grenfell’s result. The paper also treats growing $m$ and gives stability conditions. Theorem 1 is the finite bound. The example after it gives $\nu=2$ and $\nu=4/3$ on the same graph, so one can optimise the bound over decompositions. The stability constant comes from compactness and has no numerical value in this proof. See the [example checks](packing/check_examples.py).
 
 ### What the uniform proof uses
 
@@ -40,13 +42,16 @@ The [upper-bound checker](small/verify_upper.py) finds a construction for every 
 
 ### Reproduce the checks
 
-Run from the repository root with Python 3.10 or later and assertions enabled. The standard library suffices.
+From the repository root, run the following commands with assertions enabled. The first uses the Python 3.10+ standard library. The second also requires the pinned Lean and Mathlib toolchain.
 
 ~~~sh
 python -B paper/v3.0/check.py
+python -B scripts/verify_sharp.py
 ~~~
 
 The Python suite checks finite certificates, enumerated cases and examples with exact arithmetic. The uniform certificates are pinned at [2118f5b04c9484a63789f2bcaf58e642565cdff8](https://github.com/przemeqq/quantum-network/tree/2118f5b04c9484a63789f2bcaf58e642565cdff8/paper/v3.0/uniform). [The second uniform verifier](uniform/crosscheck_sharp.py) reconstructs the polynomials and evaluates the principal minors in reverse order. The same OpenAI model produced both implementations. They share certificate inputs and use separate code for the path cost, the nine endpoint inequalities and the $t-11$ bound. The papers give the mathematical reductions, the limiting arguments and the conclusions. See [Lean formalization](../../FORMALIZATION.md) for what Lean proves and the assumptions it uses.
+
+The [v3 workflow](../../.github/workflows/review-v3.yml) runs the finite checks and the Lean proof in separate jobs. The latter audits 46 declarations, then checks the two finite inputs by `native_decide` and audits six final theorems. [Axiom reports](../../verification/sharp-axioms.txt)
 
 The TeX sources for this version were compiled with `tectonic -X compile` and the file name.
 
@@ -56,19 +61,21 @@ The TeX sources for this version were compiled with `tectonic -X compile` and th
 
 The starting point was [OpenAI’s geometry of the asymptotic spectrum of tensors](https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf). The geometric proofs are unconditional. Transferring the bounds to a tensor exponent requires the additional hypotheses in Part I, Section 5, following [Tomar v5](https://hexagonmath.org/2612.00226v5).
 
-The [original PDF, overview and ZIP](https://github.com/przemeqq/quantum-network/tree/a7a7850829119a9df818eceb370bdbaeaef29bb6/paper/iteration-3) are preserved in the first commit of the branch. The [Polish drafts](https://github.com/przemeqq/quantum-network/tree/7c99725191ada51629f355677efc4e934cb67244/paper/iteration-4) predate the merger of Parts I and II and the expansion of Section 8 of the uniform paper.
+The [original PDF, overview and ZIP](https://github.com/przemeqq/quantum-network/tree/a7a7850829119a9df818eceb370bdbaeaef29bb6/paper/iteration-3) are preserved in the first v3 commit. The [Polish drafts](https://github.com/przemeqq/quantum-network/tree/7c99725191ada51629f355677efc4e934cb67244/paper/iteration-4) predate the merger of Parts I and II and the path proof of the sharp constant.
 
 ## Polski
 
-### Wersja 3.0 do recenzji
+### Wersja 3.0
 
-Przemysław Lepiarz · 17 grudnia 2026
+Przemysław Lepiarz · 18 grudnia 2026
 
 **Ostra stała ogólna wynosi $c_* = \inf \Delta = 11/20$.** Graf z podziałem krawędzi na trójkąty, którego nie da się poprawnie pokolorować trzema kolorami, ma deficyt $\Delta\ge11/20$. Przykład z czterema trójkątami osiąga równość. Dla $t\ge7$ nierówność jest ścisła.
 
 Liczba $t$ oznacza liczbę trójkątów w podziale. Dla grafu krawędziowego grafu sześciennego $X$ jest to liczba wierzchołków $X$. Deficyt $\Delta$ to $9t/4$ pomniejszone o największą sumę długości krawędzi w dopuszczalnej pseudometryce ptolemejskiej. Opór $r$ to najmniejsza liczba krawędzi, które trzeba usunąć z $X$, aby można było poprawnie pokolorować pozostałe krawędzie trzema kolorami.
 
 ### Trzy preprinty
+
+W razie rozbieżności rozstrzyga tekst angielski prac i suplementu. Polskie pliki są przekładami.
 
 | Preprint | Angielski | Polski |
 | --- | --- | --- |
@@ -77,8 +84,8 @@ Liczba $t$ oznacza liczbę trójkątów w podziale. Dla grafu krawędziowego gra
 | Ułamkowe pakowanie przeszkód | [PDF](packing/packing.pdf) · [TeX](packing/packing.tex) | [PDF](packing/packing-pl.pdf) · [TeX](packing/packing-pl.tex) |
 
 1. **Granica ogólna.** Dla $t\ge7$ suma deficytów każdej dopuszczalnej pseudometryki spełnia $B>11/20+\max\{\lceil t/2\rceil-4,t-11\}s$, gdzie $s$ jest najmniejszym deficytem trójkąta.
-2. **Grafy sześcienne.** Część I wyznacza granicę asymptotyczną $3/2$ dla grafów krawędziowych grafów sześciennych klasy II. Przy $r\ge3$ dolna granica wynosi co najmniej $13/8-O(1/t)$. [Część II](cubic/first-order.tex) daje poprawkę pierwszego rzędu $-4/t$ przy $r=2$. W prawie optymalnych tablicach najmniejszy deficyt gwiazdy jest asymptotycznie równy $4/t^2$. Poza ośmioma największymi deficytami suma odchyleń od $4/t^2$ jest rzędu $o(1/t)$. Dla rosnącego $r=o(t)$ dolna granica wynosi $5r/12-O(r^2/t)$. Zobacz [opis weryfikacji](cubic/README.md).
-3. **Pakowanie ułamkowe.** Ważymy minimalne niekolorowalne podrodziny tak, aby łączna waga przez każdy trójkąt wynosiła co najwyżej jeden. Dla maksymalnej wagi $\nu$ zachodzi $\Delta\ge11\nu/20$, ze ścisłą nierównością dla $t>6\nu$. Dla całkowitego $1\le m=o(t)$ minimum wśród grafów spójnych z pakowaniem wagi co najmniej $m$ wynosi $3m/4-(1+o(1))m^2/t$. Dla $m=1$ odzyskujemy wynik Grenfella. Praca obejmuje rosnące $m$ i daje warunki stabilności. Zobacz [testy przykładów](packing/check_examples.py).
+2. **Grafy sześcienne.** Część I wyznacza granicę asymptotyczną $3/2$ dla grafów krawędziowych grafów sześciennych klasy II. Przy $r\ge3$ dolna granica wynosi co najmniej $13/8-O(1/t)$. [Część II](cubic/first-order.tex) daje poprawkę pierwszego rzędu $-4/t$ przy $r=2$. W prawie optymalnych tablicach najmniejszy deficyt gwiazdy jest asymptotycznie równy $4/t^2$. Poza ośmioma największymi deficytami suma odchyleń od $4/t^2$ jest rzędu $o(1/t)$. Dla rosnącego $r=o(t)$ dolna granica wynosi $5r/12-O(r^2/t)$. Dla grafu Petersena przy $t=10$ dolne oszacowanie asymptotyczne jest niedodatnie. Dowód poprawki kontroluje prawdopodobieństwo losowania i sumę błędów na obu cyklach. Zobacz [opis weryfikacji](cubic/README.md#polski).
+3. **Pakowanie ułamkowe.** Ważymy minimalne niekolorowalne podrodziny tak, aby łączna waga przez każdy trójkąt wynosiła co najwyżej jeden. Dla maksymalnej wagi $\nu$ zachodzi $\Delta\ge11\nu/20$, ze ścisłą nierównością dla $t>6\nu$. Dla całkowitego $1\le m=o(t)$ minimum wśród grafów spójnych z pakowaniem wagi co najmniej $m$ wynosi $3m/4-(1+o(1))m^2/t$. Dla $m=1$ odzyskujemy wynik Grenfella. Praca obejmuje rosnące $m$ i daje warunki stabilności. Twierdzenie 1 podaje granicę dla grafów skończonych. Przykład po nim daje $\nu=2$ i $\nu=4/3$ dla tego samego grafu, więc granicę można optymalizować po rozkładach. Stałą stabilności uzyskujemy ze zwartości. Dowód nie podaje jej wartości liczbowej. Zobacz [testy przykładów](packing/check_examples.py).
 
 ### Z czego korzysta dowód granicy ogólnej
 
@@ -98,13 +105,16 @@ Suplement zbiera wyniki dla obrazów na [czterech](uniform/four-sites.tex) i [pi
 
 ### Odtworzenie kontroli
 
-Uruchom w katalogu głównym repozytorium z Pythonem 3.10 lub nowszym i włączonymi asercjami. Wystarcza biblioteka standardowa.
+W katalogu głównym repozytorium uruchom poniższe polecenia z włączonymi asercjami. Do pierwszego wystarczy biblioteka standardowa Pythona 3.10 lub nowszego. Drugie wymaga też wskazanych w projekcie wersji Lean i Mathlib.
 
 ~~~sh
 python -B paper/v3.0/check.py
+python -B scripts/verify_sharp.py
 ~~~
 
 Testy w Pythonie sprawdzają certyfikaty skończone, enumeracje i przykłady w arytmetyce dokładnej. Stała rewizja certyfikatów granicy ogólnej to [2118f5b04c9484a63789f2bcaf58e642565cdff8](https://github.com/przemeqq/quantum-network/tree/2118f5b04c9484a63789f2bcaf58e642565cdff8/paper/v3.0/uniform). [Drugi weryfikator granicy ogólnej](uniform/crosscheck_sharp.py) odtwarza wielomiany i oblicza minory główne w odwrotnej kolejności. Obie implementacje przygotował ten sam model OpenAI. Używają tych samych certyfikatów i osobnego kodu dla kosztu ścieżki, dziewięciu nierówności dla jej końca i oszacowania z czynnikiem $t-11$. Preprinty podają redukcje matematyczne, przejścia graniczne i wnioski. [Opis formalizacji w Lean](../../FORMALIZATION.md) podaje zakres twierdzeń w Lean oraz ich założenia.
+
+[Workflow v3](../../.github/workflows/review-v3.yml) uruchamia testy skończone i dowód w Lean w osobnych zadaniach. Drugie zadanie sprawdza zależności 46 deklaracji, wykazuje dwie przesłanki przez `native_decide` i sprawdza zależności sześciu końcowych twierdzeń. [Raporty o aksjomatach](../../verification/sharp-axioms.txt)
 
 Pliki TeX w tej wersji kompilowano poleceniem `tectonic -X compile` z nazwą pliku.
 
@@ -114,4 +124,4 @@ Pliki TeX w tej wersji kompilowano poleceniem `tectonic -X compile` z nazwą pli
 
 Punktem wyjścia była [geometria asymptotycznego spektrum tensorów OpenAI](https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf). Dowody geometryczne są bezwarunkowe. Przeniesienie granic na wykładnik tensora wymaga dodatkowych założeń opisanych w sekcji 5 części I za [Tomarem v5](https://hexagonmath.org/2612.00226v5).
 
-[Oryginalny PDF, omówienie i ZIP](https://github.com/przemeqq/quantum-network/tree/a7a7850829119a9df818eceb370bdbaeaef29bb6/paper/iteration-3) zachowano w pierwszym commicie gałęzi. [Polskie szkice](https://github.com/przemeqq/quantum-network/tree/7c99725191ada51629f355677efc4e934cb67244/paper/iteration-4) poprzedzają scalenie części I i II oraz rozwinięcie sekcji 8 pracy o granicy ogólnej.
+[Oryginalny PDF, omówienie i ZIP](https://github.com/przemeqq/quantum-network/tree/a7a7850829119a9df818eceb370bdbaeaef29bb6/paper/iteration-3) zachowano w pierwszym commicie v3. [Polskie szkice](https://github.com/przemeqq/quantum-network/tree/7c99725191ada51629f355677efc4e934cb67244/paper/iteration-4) poprzedzają scalenie części I i II oraz dowód optymalnej stałej za pomocą ścieżki.

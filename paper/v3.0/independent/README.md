@@ -1,10 +1,10 @@
-[English](#english) · [Polski](#polski)
+[English (canonical)](#english) · [Polski (tłumaczenie)](#polski) · [v3.0](../README.md)
 
 ## English
 
 ### Second enumeration of minimal classes
 
-The same model wrote two separate implementations. This program reconstructs the classes by a different method and compares its result with the first enumeration.
+The same model wrote two separate implementations. This program reconstructs the classes by a different method and compares its result with the first enumeration. The formal proof of the sharp $11/20$ bound uses a separate Lean scan through six triples. [First enumeration](../small/README.md) · [Lean proof](../../../FORMALIZATION.md)
 
 The program uses Brendan McKay’s catalogue of connected simple graphs. A vertex represents a triple and an edge represents an intersection between two triples. Each shared point gives a clique. Linearity requires these cliques to partition the edge set. Each vertex belongs to two or three cliques. If it belongs to two, add one private point to the triple.
 
@@ -41,7 +41,7 @@ The two implementations gave identical sets of classes for every size. The JSON 
 ### Druga enumeracja klas minimalnych
 
 Ten sam model przygotował dwa osobne programy. Ten program
-odtwarza klasy inną metodą i porównuje wynik z pierwszą enumeracją.
+odtwarza klasy inną metodą i porównuje wynik z pierwszą enumeracją. Formalny dowód ostrej granicy $11/20$ korzysta z osobnego przeglądu układów do sześciu trójek w Lean. [Pierwsza enumeracja](../small/README.md#polski) · [Dowód w Lean](../../../FORMALIZATION.md#polski)
 
 Program używa katalogu spójnych grafów prostych Brendana McKaya. Każdy
 wierzchołek grafu oznacza trójkę, a krawędź oznacza, że dwie trójki

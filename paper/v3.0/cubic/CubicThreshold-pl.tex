@@ -1,5 +1,5 @@
 \documentclass[11pt,a4paper]{article}
-\usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage[margin=25mm,top=23mm,bottom=23mm,headheight=15pt]{geometry}
 \usepackage{iftex}
 \ifPDFTeX
 \usepackage[T1]{fontenc}
@@ -45,7 +45,8 @@
 \vspace{7pt}
 {\large Przemysław Lepiarz\par}
 \vspace{4pt}
-{\small\color{teal}Część I. Luka graniczna \enspace$\cdot$\enspace Preprint 3.0 \enspace$\cdot$\enspace 17 grudnia 2026}
+{\small\color{teal}Część I. Luka graniczna \enspace$\cdot$\enspace Preprint 3.0 \enspace$\cdot$\enspace 18 grudnia 2026}
+\par{\footnotesize Przekład polski. W razie rozbieżności rozstrzyga tekst angielski.}
 \end{center}
 \begin{abstract}
 Rozważamy grafy liniowe prostych grafów kubicznych bez poprawnego kolorowania
@@ -53,7 +54,9 @@ krawędzi trzema kolorami. Dowodzimy, że minimalny deficyt ptolemejski dla graf
 kubicznych rzędu $t$ dąży do $3/2$ z błędem rzędu $1/t$. Ta sama granica obowiązuje
 jednostajnie dla grafów o oporze dwa. W części II wyznaczamy poprawkę pierwszego
 rzędu $-4/t$ i dowodzimy stabilności w tej skali. Opór co najmniej trzy wymusza
-deficyt co najmniej $13/8-O(1/t)$. Dowód wykorzystuje współrzędne odniesienia
+deficyt co najmniej $13/8-O(1/t)$. Jawna asymptotyczna dolna granica jest
+niedodatnia dla małych rzędów, w tym dla grafu Petersena przy $t=10$.
+Dowód wykorzystuje współrzędne odniesienia
 Grenfella i nierówność wspomaganą komputerowo dla co najwyżej dziewięciu gwiazd.
 Osobny dowód z użyciem ułamkowego pokrycia wierzchołkowego daje przedział od
 $3r/10$ do $3r/4$ dla deficytu przy oporze $r$. Dla dowolnego rozkładu na trójkąty
@@ -152,8 +155,21 @@ Nasz dowód korzysta z jego współrzędnych. Każdy przypadek lokalny prowadzi
 do zmiany kolorowania lub do nierówności wielomianowej.
 W sekcji~\ref{fractional} korzystamy z wcześniejszej metody dopasowań.
 W części II wzmacniamy~\eqref{limit} do $b_t=3/2-4/t+o(1/t)$.
-Optymalna stała jednostajna dla dowolnych rozkładów na trójkąty bez poprawnego
-kolorowania trzema kolorami pozostaje problemem otwartym.
+Preprint \cite[twierdzenie~1]{uniformv3} podaje optymalną jednostajną
+dolną granicę $11/20$ dla grafów z rozkładem na trójkąty bez poprawnego
+kolorowania trzema kolorami. Dla $t\ge7$ nierówność jest ścisła.
+
+W rozkładzie $\LX$ na gwiazdy niech $\nu$ oznacza maksymalną
+sumę nieujemnych wag minimalnych podrodzin, których nie da się
+pokolorować trzema kolorami. Każda gwiazda ma pojemność jeden.
+Twierdzenie o pakowaniu \cite[twierdzenie~1]{packingv3} daje
+\[
+ \gap(\LX)\ge\frac{11\nu}{20},
+ \qquad \gap(\LX)>\frac{11\nu}{20}\quad\text{gdy }t>6\nu.
+\]
+W każdym kolorowaniu każda taka podrodzina zawiera gwiazdę z powtórzonym
+kolorem, więc $\nu\le r$. Ułamkowe pokrycie wierzchołkowe w sekcji~\ref{fractional}
+dotyczy grafu konfliktów kolorowań lokalnych.
 
 \section{Lokalna nierówność dla dziewięciu gwiazd}\label{coords}
 Używamy współrzędnych Grenfella \cite[lemat~2]{grenfell}. W dodatku~\ref{coordproof}
@@ -649,6 +665,10 @@ results for 3-Coloring and 2-to-1 Label Cover}. Twierdzenie 1.1, rękopis z 2013
 triangle decompositions}. \href{https://hexagonmath.org/2612.03155v1}{Hexagon 2612.03155v1}, 2026.
 \bibitem{uniform} P. Lepiarz. \emph{A uniform Ptolemaic gap of $3/10$ for
 graphs with a triangle decomposition}. \href{https://hexagonmath.org/2612.01641v2}{Hexagon 2612.01641v2}, 2026.
+\bibitem{uniformv3} P. Lepiarz. \emph{Optymalna luka ptolemejska dla grafów
+z rozkładem na trójkąty}. Preprint towarzyszący, \texttt{uniform/uniform-pl.tex}, 2026.
+\bibitem{packingv3} P. Lepiarz. \emph{Ułamkowe pakowanie przeszkód
+i luka ptolemejska}. Preprint towarzyszący, \texttt{packing/packing-pl.tex}, 2026.
 \bibitem{cubic} P. Lepiarz. \emph{Ptolemaic gaps for line graphs of
 class-two cubic graphs}. \href{https://hexagonmath.org/2612.02049v1}{Hexagon 2612.02049v1}, 2026.
 \bibitem{tomar} T.~S. Tomar. \emph{Euclidean prices for tensors and graphs}.

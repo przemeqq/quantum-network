@@ -37,22 +37,24 @@ i luka ptolemejska\par}
 \vspace{7pt}
 {\large Przemysław Lepiarz\par}
 \vspace{4pt}
-{\small\color{teal}17 grudnia 2026 \enspace$\cdot$\enspace Preprint 3.0}
+{\small\color{teal}18 grudnia 2026 \enspace$\cdot$\enspace Preprint 3.0}
+\par{\footnotesize Przekład polski. W razie rozbieżności rozstrzyga tekst angielski.}
 \end{center}
 \begin{abstract}
 Niech $\nu$ oznacza liczbę ułamkowego pakowania minimalnych przeszkód
-dla kolorowalności trzema kolorami w ustalonym rozkładzie na $t$ trójkątów.
-Gdy $\nu=o(t)$, luka ptolemejska wynosi co najmniej
-$3\nu/4-(1+o(1))\nu^2/t$. Współczynnik poprawki jest ostry także dla
-grafów spójnych z rosnącym $\nu$. Dolne ograniczenie zawiera również
-dodatnią stałą pomnożoną przez różnicę między najmniejszą liczbą
+dla kolorowalności trzema kolorami w ustalonym rozkładzie grafu na $t$
+trójkątów. Dowodzimy optymalnej granicy $\Delta(G)\ge11\nu/20$.
+Dla $t>6\nu$ nierówność jest ścisła. Dwa rozkłady tego samego grafu mogą
+dawać różne wartości $\nu$. Gdy $\nu=o(t)$, luka wynosi co najmniej
+$3\nu/4-(1+o(1))\nu^2/t$. Współczynnik poprawki jest optymalny także dla
+grafów spójnych z rosnącym $\nu$. Jeśli $\mu$ oznacza najmniejszą liczbę
 krawędzi, które trzeba usunąć, aby uzyskać graf kolorowalny trzema
-kolorami, a~$\nu$. Daje to kryterium stabilności i~ogranicza ciągi,
-które osiągają poprawkę pierwszego rzędu. Dla każdego $t$ otrzymujemy
-też ostre ograniczenie $11\nu/20$, z~nierównością ostrą, gdy $t>6\nu$.
+kolorami, dolną granicę można zwiększyć o $c(\mu-\nu)$. Ze zwartości
+wynika istnienie stałej bezwzględnej $c>0$. Dowód nie podaje jej wartości.
+Wyprowadzamy też kryterium stabilności.
 \end{abstract}
 
-\section{Definicje i główny wynik}
+\section{Optymalna granica dla grafów skończonych}
 Niech $\mathcal T$ będzie rozkładem zbioru krawędzi skończonego grafu
 prostego $G$ na $t$ trójkątów. Załóżmy, że $\chi(G)>3$. Pseudometryka
 $d$ na $V(G)$ jest dopuszczalna, jeśli spełnia nierówność Ptolemeusza
@@ -74,7 +76,7 @@ więc minimum istnieje.
 $\mathcal A\subseteq\mathcal T$, której suma nie jest kolorowalna trzema
 kolorami. Zdefiniujmy
 \[
- \nu=\max\left\{\sum_{\mathcal A}\lambda_{\mathcal A}:
+ \nu=\nu(\mathcal T)=\max\left\{\sum_{\mathcal A}\lambda_{\mathcal A}:
  \lambda_{\mathcal A}\ge0,\quad
  \sum_{\mathcal A\ni T}\lambda_{\mathcal A}\le1
  \quad(T\in\mathcal T)\right\}.
@@ -87,6 +89,104 @@ usunąć, aby $G$ był kolorowalny trzema kolorami. Każda przeszkoda zawiera
 trójkąt z~powtórzonym kolorem w~każdym takim kolorowaniu. Sumowanie po
 przeszkodach z~wagami pakowania pokazuje, że liczba takich trójkątów
 wynosi co najmniej $\nu$. W~szczególności $1\le\nu\le \mu$ i~$\nu\le t$.
+
+\begin{thm}\label{finite}
+Dla każdej liczby ułamkowego pakowania $\nu$ zachodzi
+\[
+ \boxed{\displaystyle\gap(G)\ge 11\nu/20.}
+\]
+Współczynnik jest ostry dla każdej dodatniej liczby całkowitej
+$\nu$, także wśród grafów spójnych. Nierówność jest ścisła,
+jeśli $t>6\nu$.
+\end{thm}
+\begin{proof}
+Weźmy optymalne pakowanie. Ograniczmy dopuszczalną pseudometrykę
+do każdej przeszkody. Z~\cite[twierdzenie 1]{v} wynika, że każda
+przeszkoda ma łączny deficyt co najmniej $11/20$, a~przeszkoda
+rozmiaru co najmniej siedem ma większy deficyt. Zsumowanie
+z~wagami pakowania daje $B\ge11\nu/20$. Istotnie, każdy trójkąt
+ma pojemność jeden i~nieujemny deficyt.
+
+Mamy dwa dalsze oszacowania. Niech $s$ będzie najmniejszym
+deficytem w~całym rozkładzie i~przyjmijmy $e_T=\dd_T-s$.
+Dla przeszkody $\mathcal A$ rozmiaru $n$ oszacowanie punktowe
+z~\cite[twierdzenie 1]{v} przy $n\ge7$ oraz podstawowe ograniczenie
+przy $n\le6$ dają
+\[
+ \sum_{T\in\mathcal A}e_T\ge
+ 11/20-(\lfloor n/2\rfloor+4)s.
+\]
+Najmniejszy deficyt w~$\mathcal A$ wynosi tu co najmniej $s$,
+a~$n\le\lfloor n/2\rfloor+4$ dla $n\le6$.
+Można też użyć jednego trójkąta o~najmniejszym deficycie w~całym
+rozkładzie jako trójkąta odniesienia dla każdej przeszkody.
+Argument z~trzema trójkątami z~\cite[dodatek A]{v} daje
+$\sum_{T\in\mathcal A}e_T>11/20-11s$, także gdy trójkąt odniesienia
+leży poza $\mathcal A$. Zatem
+\[
+ B\ge 11\nu/20+(t/2-4\nu)s,\qquad
+ B>11\nu/20+(t-11\nu)s .
+\]
+W~pierwszym oszacowaniu użyliśmy
+$\sum_{\mathcal A}\lambda_{\mathcal A}|\mathcal A|\le t$.
+
+Aby wykazać ścisłą nierówność przy $t>6\nu$, dla $s=0$ wystarczy
+drugie oszacowanie. Jeśli $s>0$ i~pewna przeszkoda o~dodatniej
+wadze w~pakowaniu ma rozmiar co najmniej siedem, pierwsze sumowanie
+daje ścisłą nierówność. W~przeciwnym razie łączna niewykorzystana
+pojemność trójkątów wynosi co najmniej $t-6\nu>0$ i~wnosi co
+najmniej $(t-6\nu)s$. Zastosujmy ten argument do pseudometryki
+osiągającej minimum.
+
+Na koniec weźmy $m$ kopii przykładu równości z~czterema trójkątami
+z~\cite[sekcja 4]{u} i~utożsamijmy po jednym wierzchołku tego
+samego koloru ze wszystkich kopii. Konstrukcja trzypunktowa
+działa jednocześnie we wszystkich kopiach i~ma całkowity deficyt
+$11m/20$. Każda kopia zawiera przeszkodę, więc $\nu\ge m$.
+Udowodnione dolne ograniczenie wymusza $\nu=m$ i~równość.
+\end{proof}
+
+\paragraph{Zależność od rozkładu.}
+Luka zależy tylko od zbioru krawędzi, gdyż $B=9t/4-\sum_{ij\in E(G)}d_{ij}$.
+W twierdzeniu~\ref{finite} można więc zastąpić $\nu$ przez maksimum
+po wszystkich rozkładach $G$ na trójkąty. Wybór rozkładu ma znaczenie.
+
+Weźmy $K_{2,2,2}$ o częściach $01,23,45$. Jego krawędzie mają dwa rozkłady
+\[
+ P=(024,035,125,134),\qquad Q=(025,034,124,135).
+\]
+Dodajmy dwa centra, po jednym dla każdej z trójek $024,035$.
+Dla każdego centrum $z$ i każdego wierzchołka $v$ przypisanej mu trójki
+dodajmy trójkąt $zvw$ z nowym wierzchołkiem $w$. W obu rozkładach
+używamy tych samych sześciu dodatkowych trójkątów.
+
+W rozkładzie $P$ każda z dwóch przypisanych trójek wraz z trzema
+dodanymi trójkątami zawiera czteroklikę. Te dwie rodziny nie mają
+wspólnych trójkątów, więc $\nu\ge2$. Pomińmy po jednym dodanym
+trójkącie przy każdym centrum. Kolorowanie według części można wtedy
+rozszerzyć na oba centra i wszystkie prywatne wierzchołki. Każda
+przeszkoda zawiera więc jeden z dwóch pominiętych trójkątów. Stąd $\nu=2$.
+
+W rozkładzie $Q$ dowolne dwa z jego trójkątów można pokolorować tak,
+aby rozszerzyć kolorowanie na sześć dodanych trójkątów. Dla par
+$12,13,14,23,24,34$ według podanej kolejności w $Q$ kolorujemy
+wierzchołki $0,\ldots,5$ odpowiednio ciągami
+\[
+ 001212,\quad120112,\quad122110,\quad121201,\quad121021,\quad101122.
+\]
+Każda przypisana trójka ma najwyżej dwa kolory, więc zostaje kolor dla
+centrum. Każda przeszkoda wymaga zatem co najmniej trzech trójkątów
+z $Q$. Ich pojemności dają $3\nu\le4$. Z drugiej strony dowolne trzy
+trójkąty z $Q$ wymuszają kolorowanie według części. Trzy wierzchołki
+spoza pominiętej trójki tworzą klikę, a każdy pominięty wierzchołek
+sąsiaduje z oboma zewnętrznymi wierzchołkami z pozostałych części.
+Dodanie trzech trójkątów przy dowolnym centrum wyklucza już poprawne
+kolorowanie. Dla każdego z czterech wyborów pominiętej trójki weźmy
+przeszkodę w tej rodzinie. Każde centrum wybierzmy dwa razy, a każdej
+przeszkodzie nadajmy wagę $1/3$. Obciążenie trójkąta z $Q$ wynosi
+najwyżej jeden, a dodanego trójkąta najwyżej $2/3$. Stąd $\nu=4/3$.
+
+\section{Granica asymptotyczna i stabilność}
 
 \begin{thm}\label{pack}
 Istnieje stała bezwzględna $c>0$ taka, że jednostajnie przy $\nu/t\to0$
@@ -568,63 +668,6 @@ Zatem odporność, czyli najmniejsza liczba krawędzi, które trzeba
 usunąć, aby uzyskać poprawne kolorowanie krawędzi trzema kolorami
 \cite[sekcja 1]{b}, wynosi $m$. Dla $m=o(n)$ oba ograniczenia dają
 $\gap(L(X))=3m/4-(1+o(1))m^2/t$.
-
-\section{Ostre ograniczenie dla skończonych grafów}
-\begin{thm}\label{finite}
-Dla każdej liczby ułamkowego pakowania $\nu$ zachodzi
-\[
- \gap(G)\ge 11\nu/20 .
-\]
-Współczynnik jest ostry dla każdej dodatniej liczby całkowitej
-$\nu$, także wśród grafów spójnych. Nierówność jest ostra,
-jeśli $t>6\nu$.
-\end{thm}
-\begin{proof}
-Weźmy optymalne pakowanie. Ograniczmy dopuszczalną pseudometrykę
-do każdej przeszkody. Z~\cite[twierdzenie 1]{v} wynika, że każda
-przeszkoda ma łączny deficyt co najmniej $11/20$, a~przeszkoda
-rozmiaru co najmniej siedem ma większy deficyt. Zsumowanie
-z~wagami pakowania daje $B\ge11\nu/20$. Istotnie, każdy trójkąt
-ma pojemność jeden i~nieujemny deficyt.
-
-Mamy dwa dalsze oszacowania. Niech $s$ będzie najmniejszym
-deficytem w~całym rozkładzie i~przyjmijmy $e_T=\dd_T-s$.
-Dla przeszkody $\mathcal A$ rozmiaru $n$ oszacowanie punktowe
-z~\cite[twierdzenie 1]{v} przy $n\ge7$ oraz podstawowe ograniczenie
-przy $n\le6$ dają
-\[
- \sum_{T\in\mathcal A}e_T\ge
- 11/20-(\lfloor n/2\rfloor+4)s.
-\]
-Najmniejszy deficyt w~$\mathcal A$ wynosi tu co najmniej $s$,
-a~$n\le\lfloor n/2\rfloor+4$ dla $n\le6$.
-Można też użyć jednego trójkąta o~najmniejszym deficycie w~całym
-rozkładzie jako trójkąta odniesienia dla każdej przeszkody.
-Argument z~trzema trójkątami z~\cite[dodatek A]{v} daje
-$\sum_{T\in\mathcal A}e_T>11/20-11s$, także gdy trójkąt odniesienia
-leży poza $\mathcal A$. Zatem
-\[
- B\ge 11\nu/20+(t/2-4\nu)s,\qquad
- B>11\nu/20+(t-11\nu)s .
-\]
-W~pierwszym oszacowaniu użyliśmy
-$\sum_{\mathcal A}\lambda_{\mathcal A}|\mathcal A|\le t$.
-
-Aby wykazać ostrą nierówność przy $t>6\nu$, dla $s=0$ wystarczy
-drugie oszacowanie. Jeśli $s>0$ i~pewna przeszkoda o~dodatniej
-wadze w~pakowaniu ma rozmiar co najmniej siedem, pierwsze sumowanie
-daje ostrą nierówność. W~przeciwnym razie łączna niewykorzystana
-pojemność trójkątów wynosi co najmniej $t-6\nu>0$ i~wnosi co
-najmniej $(t-6\nu)s$. Zastosujmy ten argument do pseudometryki
-osiągającej minimum.
-
-Na koniec weźmy $m$ kopii przykładu równości z~czterema trójkątami
-z~\cite[sekcja 4]{u} i~utożsamijmy po jednym wierzchołku tego
-samego koloru ze wszystkich kopii. Konstrukcja trzypunktowa
-działa jednocześnie we wszystkich kopiach i~ma całkowity deficyt
-$11m/20$. Każda kopia zawiera przeszkodę, więc $\nu\ge m$.
-Udowodnione dolne ograniczenie wymusza $\nu=m$ i~równość.
-\end{proof}
 
 \paragraph{Zakres dowodu i informacja o autorstwie.}
 Dowód wykazuje istnienie stałej $c$. Argument asymptotyczny używa

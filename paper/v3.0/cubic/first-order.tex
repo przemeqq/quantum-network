@@ -19,7 +19,7 @@ for cubic line graphs\par}
 {\large Przemysław Lepiarz\par}
 \vspace{4pt}
 {\small\color{teal}Part II \enspace$\cdot$\enspace Preprint 3.0
-\enspace$\cdot$\enspace 17 December 2026}
+\enspace$\cdot$\enspace 18 December 2026}
 \end{center}
 
 \begin{abstract}
@@ -125,10 +125,14 @@ For any sequence of such colour choices there are at most six bad
 stars eventually. Otherwise we could follow seven bad stars on a
 subsequence, each contributing at least one in the limit by
 \eqref{ii-tests}, contrary to \eqref{budget}. Resistance gives at least
-two bad stars. Among all subsequences and admissible choices of
-colours, take one with the largest constant number $k$ of bad stars.
-Further subsequences preserve this maximality. Until the end of
-Section~\ref{cycles}, equalities involving heights, coordinates,
+two bad stars. Fix any initial subsequence. Let $S\subseteq\{2,\ldots,6\}$
+consist of the counts realised eventually on a further subsequence
+by a choice with $\max_e(u_{c_e}(e)-h_e)\to0$. Exact minima and
+the pigeonhole principle give $S\ne\varnothing$. Fix a subsequence
+and colours realising $k=\max S$. Any admissible recolouring on
+a further subsequence with a larger constant count would contradict
+this same maximum.
+Until the end of Section~\ref{cycles}, equalities involving heights, coordinates,
 distances, or deficits refer to their limits.
 
 \begin{lem}\label{strict}
@@ -238,15 +242,18 @@ on the third side is $P_{k'}+Q_{k'}+P_iQ_j+P_jQ_i$.
 This is the local inequality used by Grenfell
 \cite[Proposition~8]{grenfell}.
 
-By linearity of expectation the expected number of bad stars is
-at most $\sum_{v\in F}Y_v/3=2$. Each outcome is a recolouring of
-the finite configuration that occurs in every graph on the
-subsequence. Its fixed exterior remains good, so resistance two
-forces at least two bad stars in every outcome. The original
-colouring has positive probability: each original colour maximizes
-its distribution and therefore has probability at least $1/3$,
-and there are finitely many internal edges. This outcome leaves
-$k\ge3$ bad stars, a contradiction.
+Let $N$ count the bad stars after sampling the $m$ internal edges.
+By linearity of expectation, $\mathbb E N\le\sum_{v\in F}Y_v/3=2$.
+The same assignment can be applied to every graph on the subsequence
+because the incidences and boundary colours are fixed. The exterior
+stays good, so resistance two gives $N\ge2$ in every outcome.
+Each original edge colour maximises its probability, which is at
+least $1/3$. By independence the original assignment has probability
+at least $3^{-m}$ and gives $N=k$. Hence
+\[
+  2\ge\mathbb E N\ge2+(k-2)3^{-m}>2 .
+\]
+This argument samples only a fixed finite set of edges.
 
 \paragraph{Finite verification.}
 We give the additional rules implemented in \texttt{rigidity.py}.
@@ -289,10 +296,11 @@ in the lemma remains.
 \end{proof}
 
 \section{Two disjoint cycles}\label{cycles}
-The single colour $H$ is the same at both bad stars since each
-colour has an even number of incidences over all stars. The
-edges of colour $H$ form a perfect matching. The other edges
-form disjoint cycles. A cycle with both bad stars would have
+Each colour has an even number of incidences. The $t-2$ good stars
+contribute an even number for each colour. At a bad star only the
+single colour has odd multiplicity, so it must be the same colour $H$
+at both bad stars. The edges of colour $H$ form a perfect matching.
+The other edges form disjoint cycles. A cycle with both bad stars would have
 even length, since its colour switches at all but two vertices,
 and could be recoloured alternately. This would repair both
 bad stars. The two bad stars therefore lie on distinct odd cycles.
@@ -435,7 +443,13 @@ factor. We can absorb all the products into an $o(1)$ multiple of
 $l_2+l_3$, giving $\dd\ge l_1-o(\rho)$. We can also absorb them
 into an $o(1)$ multiple of $l_1+l_2+l_3$, giving
 $\dd\ge(1-o(1))(l_1+l_2)-o(\rho)$.
-All these estimates are used on a bounded number of points.
+To track the errors on both cycles, let $\eta$ be the largest
+displacement among the finitely many points used below that approach
+their reference points. Then $\eta\to0$. Each split-mass error is at
+most $2\rho(\sqrt\eta+\rho)$, and $l|JH-IJ|=O(\rho\eta)$.
+Thus the additive errors just obtained sum to $o(\rho)$.
+The product terms are absorbed as above, without assuming
+$\eta=O(\rho)$.
 
 For $v$ approaching $H$ and arbitrary $p$, add the Ptolemy bounds
 using $HI$ and $HJ$. The split mass bound at $H$ and the first
@@ -473,8 +487,12 @@ $yJ-IJ\le o(\rho)$ and $xJ/IJ=1-a+o(1)$.
 Also, $yp+zq\le C+o(1)(l+k)+o(\rho)$ by the estimate for
 points approaching different reference points. Here the products
 $l\,pH$ and $k\,qH$ give the terms $o(1)(l+k)$.
-The outer endpoints of $y,z$ have limiting $D=0$, so their
-stars approach three different reference points. By \eqref{move}
+The outer endpoint of $y$ is $V$. The outer endpoint of $z$ is
+also $V$ on a triangle. On a longer cycle it is either the fourth
+star $Z$ or outside both selected sets. In the last case the maximum
+outside the sets tends to zero by Section~\ref{cycles}. In every case
+these outer stars have limiting $D=0$, so they approach three
+different reference points. By \eqref{move}
 these stars cover the displacement terms above, up to $o(\rho)$,
 whether the endpoints coincide or are distinct. Indeed, the
 two coefficients tend to $1-a$ and $a$, both less than one,
@@ -506,18 +524,24 @@ completing the square gives
  B\ge\frac32-\frac4{t-8}+(t-8)\left(\rho-\frac2{t-8}\right)^2
  +E-o(1/t).
 \]
-For any initial subsequence with $B<3/2$, the choices of colours
-and local limits above give a further subsequence with this
-bound. For minimizers, Part I supplies the uniform upper bound
-$3/2-4/(t+2)$. The lower bound therefore yields the claimed
-expansion. If $B=3/2-4/t+o(1/t)$, the nonnegative square term
-and $E$ are both $o(1/t)$ along the further subsequence.
-Thus $t\rho\to2$ and $E=o(1/t)$ there. The minimum deficit is
-$\rho^2$, and the sum of the absolute deviations in the theorem
-is at most $E+(t-8)|\rho^2-4/t^2|$. Any failure of these
-conclusions or of the uniform expansion would give a subsequence
-with a rescaled error bounded away from zero, contradicting
-the further subsequence just obtained.
+For minimisers, Part I gives $B\le3/2-4/(t+2)$. The same
+$B\le3/2-4/t+o(1/t)$ holds for the near-minimisers in the theorem.
+Since $4/(t-8)-4/t=O(t^{-2})$, multiplying the last display by $t$
+and comparing gives
+\[
+ t(t-8)\left(\rho-\frac2{t-8}\right)^2+tE=o(1).
+\]
+Thus $t\rho\to2$ and $tE\to0$, and the two bounds give
+$t(B-3/2)+4\to0$. Also
+\[
+ t\sum_{j=9}^t|\dd_{(j)}-4/t^2|
+ \le tE+(1-8/t)|(t\rho)^2-4|\to0 .
+\]
+These conclusions hold on a further subsequence of every initial
+subsequence. If uniformity failed, we could choose one graph and
+metric at each of a sequence of increasing orders with a fixed
+positive lower bound on one absolute rescaled error. The further
+subsequence just constructed rules this out.
 \hfill$\square$
 
 \section{Resistance growing with graph order}

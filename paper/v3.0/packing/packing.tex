@@ -1,5 +1,5 @@
 \documentclass[11pt,a4paper]{article}
-\usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage[margin=26mm,top=23mm,bottom=23mm,headheight=15pt]{geometry}
 \usepackage{iftex}
 \ifPDFTeX
 \usepackage[T1]{fontenc}
@@ -36,21 +36,22 @@ and the Ptolemaic gap\par}
 \vspace{7pt}
 {\large Przemysław Lepiarz\par}
 \vspace{4pt}
-{\small\color{teal}17 December 2026 \enspace$\cdot$\enspace Preprint 3.0}
+{\small\color{teal}18 December 2026 \enspace$\cdot$\enspace Preprint 3.0}
 \end{center}
 \begin{abstract}
 Let $\nu$ be the fractional packing number of minimal obstructions to
-three-colouring in a fixed decomposition into $t$ triangles. When $\nu=o(t)$,
-the Ptolemaic gap is at least $3\nu/4-(1+o(1))\nu^2/t$. The coefficient of
-the correction is sharp even for connected graphs with growing $\nu$.
-The lower bound also includes a positive constant times the difference
-between the minimum number of edge deletions needed for three-colourability
-and $\nu$. This gives a stability criterion and constrains sequences that
-attain the first-order correction. For every $t$ we also obtain the sharp
-finite bound $11\nu/20$, with strict inequality if $t>6\nu$.
+three-colouring in a fixed decomposition of a graph into $t$ triangles.
+We prove the sharp bound $\Delta(G)\ge11\nu/20$, strict for $t>6\nu$.
+Two decompositions of the same graph can give different values of $\nu$.
+When $\nu=o(t)$, the gap is at least $3\nu/4-(1+o(1))\nu^2/t$.
+The coefficient of the correction is sharp even for connected graphs
+with growing $\nu$. If $\mu$ is the minimum number of edge deletions
+needed for three-colourability, the lower bound gains a term
+$c(\mu-\nu)$. Compactness gives an absolute $c>0$ without a numerical
+value. We deduce a stability criterion.
 \end{abstract}
 
-\section{Definitions and main result}
+\section{The sharp finite bound}
 Let $\mathcal T$ be a decomposition of the edge set of a finite simple
 graph $G$ into $t$ triangles. Assume $\chi(G)>3$. A pseudometric $d$ on
 $V(G)$ is admissible if it satisfies the Ptolemy inequality and the mass
@@ -71,7 +72,7 @@ An \emph{obstruction} is an inclusion-minimal subfamily
 $\mathcal A\subseteq\mathcal T$ whose union is not three-colourable.
 Define
 \[
- \nu=\max\left\{\sum_{\mathcal A}\lambda_{\mathcal A}:
+ \nu=\nu(\mathcal T)=\max\left\{\sum_{\mathcal A}\lambda_{\mathcal A}:
  \lambda_{\mathcal A}\ge0,\quad
  \sum_{\mathcal A\ni T}\lambda_{\mathcal A}\le1
  \quad(T\in\mathcal T)\right\}.
@@ -84,6 +85,96 @@ triangle with a repeated colour in any three-colouring. Summing over the
 obstructions with the packing weights shows that the number of such
 triangles is at least $\nu$. In particular, $1\le\nu\le \mu$ and
 $\nu\le t$.
+
+\begin{thm}\label{finite}
+For every fractional packing number $\nu$,
+\[
+ \boxed{\displaystyle\gap(G)\ge 11\nu/20.}
+\]
+The coefficient is sharp for every positive integer $\nu$, including
+among connected graphs. The inequality is strict if $t>6\nu$.
+\end{thm}
+\begin{proof}
+Take an optimal packing. The admissible pseudometric restricts to
+each obstruction. By \cite[Theorem 1]{v}, every obstruction has total
+deficit at least $11/20$, strictly more for an obstruction of size
+at least seven. Summing with the packing weights gives $B\ge11\nu/20$.
+Indeed, each triangle has capacity one and non-negative deficit.
+
+There are two further useful estimates. Let $s$ be the smallest
+deficit in the full decomposition and put $e_T=\dd_T-s$.
+For an obstruction $\mathcal A$ of size $n$, the pointwise part of
+\cite[Theorem 1]{v} for $n\ge7$ and the basic bound for $n\le6$ give
+\[
+ \sum_{T\in\mathcal A}e_T\ge
+ 11/20-(\lfloor n/2\rfloor+4)s.
+\]
+Here the minimum deficit in $\mathcal A$ is at least $s$ and
+$n\le\lfloor n/2\rfloor+4$ for $n\le6$.
+Alternatively, use one global minimum-deficit triangle as the reference
+for every obstruction. The three-triangle argument of
+\cite[Appendix A]{v} gives $\sum_{T\in\mathcal A}e_T>11/20-11s$,
+even when the reference is outside $\mathcal A$. Thus
+\[
+ B\ge 11\nu/20+(t/2-4\nu)s,\qquad
+ B>11\nu/20+(t-11\nu)s .
+\]
+For the first estimate we used
+$\sum_{\mathcal A}\lambda_{\mathcal A}|\mathcal A|\le t$.
+
+For strictness when $t>6\nu$, the second estimate settles $s=0$.
+If $s>0$ and some obstruction of positive packing weight has size
+at least seven, the initial summation is strict. Otherwise the total
+unused triangle capacity is at least $t-6\nu>0$, contributing at
+least $(t-6\nu)s$. Evaluate at a minimiser.
+
+Finally, take $m$ copies of the four-triangle equality example of
+\cite[Section 4]{u} and identify a single vertex of the same colour
+across all copies. The three-point construction works simultaneously
+on all copies and has total deficit $11m/20$. Each copy contains an
+obstruction, giving $\nu\ge m$. The proved lower bound forces
+$\nu=m$ and equality.
+\end{proof}
+
+\paragraph{Dependence on the decomposition.}
+The gap depends only on the edge set, since $B=9t/4-\sum_{ij\in E(G)}d_{ij}$.
+We can therefore replace $\nu$ in Theorem~\ref{finite} by its maximum
+over all triangle decompositions of $G$. The choice can matter.
+
+Take $K_{2,2,2}$ with parts $01,23,45$. Its edges have two partitions
+\[
+ P=(024,035,125,134),\qquad Q=(025,034,124,135).
+\]
+Add two centres, one for each of $024,035$. For each centre $z$ and
+each vertex $v$ of its assigned triple add a triangle $zvw$ with a
+fresh vertex $w$. Use these same six triangles with either partition.
+
+With $P$, each assigned triple and its three added triangles contain
+a four-clique. These two families share no triangle, so $\nu\ge2$.
+Omit one added triangle per centre. Colouring by parts extends to
+both centres and all private vertices, so every obstruction meets
+one of the two omitted triangles. Hence $\nu=2$.
+
+With $Q$, any two of its triangles admit a colouring that extends
+to all six added triangles. For pairs $12,13,14,23,24,34$ in the
+displayed order of $Q$, use the following colour strings on vertices
+$0,\ldots,5$, respectively.
+\[
+ 001212,\quad120112,\quad122110,\quad121201,\quad121021,\quad101122.
+\]
+Each assigned triple uses at most two colours, leaving a colour for
+its centre. Thus each obstruction uses at least three triangles of
+$Q$, giving $3\nu\le4$ by capacity. Conversely, any three triangles
+of $Q$ force the colouring by parts. The three vertices outside the
+omitted triple form a clique, and each omitted vertex sees both
+outside vertices in the other parts. Adding the three triangles at
+either centre now prevents a proper colouring. For each of the four
+choices of omitted triple, take an obstruction inside this family.
+Use each centre twice and give each choice weight $1/3$. Every
+triangle of $Q$ has load at most one and every added triangle has
+load at most $2/3$. This proves $\nu=4/3$.
+
+\section{Asymptotic bound and stability}
 
 \begin{thm}\label{pack}
 There is an absolute constant $c>0$ such that, uniformly as $\nu/t\to0$,
@@ -540,57 +631,6 @@ $m$. Thus the resistance, equivalently the minimum number of
 edge deletions needed for a proper three-edge-colouring
 \cite[Section 1]{b}, is $m$. For $m=o(n)$ the two bounds give
 $\gap(L(X))=3m/4-(1+o(1))m^2/t$.
-
-\section{A sharp finite bound}
-\begin{thm}\label{finite}
-For every fractional packing number $\nu$,
-\[
- \gap(G)\ge 11\nu/20 .
-\]
-The coefficient is sharp for every positive integer $\nu$, including
-among connected graphs. The inequality is strict if $t>6\nu$.
-\end{thm}
-\begin{proof}
-Take an optimal packing. The admissible pseudometric restricts to
-each obstruction. By \cite[Theorem 1]{v}, every obstruction has total
-deficit at least $11/20$, strictly more for an obstruction of size
-at least seven. Summing with the packing weights gives $B\ge11\nu/20$.
-Indeed, each triangle has capacity one and non-negative deficit.
-
-There are two further useful estimates. Let $s$ be the smallest
-deficit in the full decomposition and put $e_T=\dd_T-s$.
-For an obstruction $\mathcal A$ of size $n$, the pointwise part of
-\cite[Theorem 1]{v} for $n\ge7$ and the basic bound for $n\le6$ give
-\[
- \sum_{T\in\mathcal A}e_T\ge
- 11/20-(\lfloor n/2\rfloor+4)s.
-\]
-Here the minimum deficit in $\mathcal A$ is at least $s$ and
-$n\le\lfloor n/2\rfloor+4$ for $n\le6$.
-Alternatively, use one global minimum-deficit triangle as the reference
-for every obstruction. The three-triangle argument of
-\cite[Appendix A]{v} gives $\sum_{T\in\mathcal A}e_T>11/20-11s$,
-even when the reference is outside $\mathcal A$. Thus
-\[
- B\ge 11\nu/20+(t/2-4\nu)s,\qquad
- B>11\nu/20+(t-11\nu)s .
-\]
-For the first estimate we used
-$\sum_{\mathcal A}\lambda_{\mathcal A}|\mathcal A|\le t$.
-
-For strictness when $t>6\nu$, the second estimate settles $s=0$.
-If $s>0$ and some obstruction of positive packing weight has size
-at least seven, the initial summation is strict. Otherwise the total
-unused triangle capacity is at least $t-6\nu>0$, contributing at
-least $(t-6\nu)s$. Evaluate at a minimiser.
-
-Finally, take $m$ copies of the four-triangle equality example of
-\cite[Section 4]{u} and identify a single vertex of the same colour
-across all copies. The three-point construction works simultaneously
-on all copies and has total deficit $11m/20$. Each copy contains an
-obstruction, giving $\nu\ge m$. The proved lower bound forces
-$\nu=m$ and equality.
-\end{proof}
 
 \paragraph{Scope and disclosure.}
 The proof gives existence of the constant $c$. The asymptotic

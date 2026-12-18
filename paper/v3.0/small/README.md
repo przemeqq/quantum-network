@@ -1,4 +1,4 @@
-[English](#english) · [Polski](#polski)
+[English (canonical)](#english) · [Polski (tłumaczenie)](#polski) · [v3.0](../README.md)
 
 ## English
 
@@ -12,7 +12,7 @@ Start with a non-three-colourable linear system. Delete a triple or replace one 
 
 After deleting a triple, keep the distances on the remaining points. After splitting a shared point, give the copy the same distances as the original and zero distance to it. This preserves the pseudometric conditions and Ptolemy’s inequality. For the mass inequality, add the weights of points with the same image. The result is an admissible pseudometric on the reduced system.
 
-The perimeters of the remaining triples stay the same. Each triple deficit from $9/4$ is nonnegative by the mass inequality with three equal weights. Thus the original system has at least the deficit of the representative. The [uniform paper](../uniform/uniform.pdf) proves the $11/20$ lower bound from seven triples onward using a short path to a colour conflict. This argument works without catalogue completeness.
+The perimeters of the remaining triples stay the same. Each triple deficit from $9/4$ is nonnegative by the mass inequality with three equal weights. Thus the original system has at least the deficit of the representative. The sharp lower bound is $11/20$ and is strict from seven triples onward. The proof uses a separate finite scan through six triples and a path to a colour conflict for larger minimal families. Lean checks the result, including both finite computations through `native_decide`. [Uniform preprint](../uniform/uniform.pdf) · [Lean proof](../../../FORMALIZATION.md)
 
 For the 1302 representatives with 7–10 triples, [verify_upper.py](verify_upper.py) finds a colouring with one monochromatic edge. This gives an admissible pseudometric on three points of deficit $3/4-1/(t+1)$. This is the minimum with at most five points after identifying points at zero distance. For unrestricted pseudometrics it gives an upper bound. The list for 11 triples is available for further study.
 
@@ -66,7 +66,7 @@ Copy `Program.cs` and `qnsmall.csproj` to a separate directory and run the enume
 dotnet run -c Release -- 3 4 5 6 7 8 9 10 11
 ~~~
 
-The Python script checks colourability directly on the input triples. It tests every triple deletion and every split of a single occurrence of a shared point. Run it in this directory or copy it to a directory with your results. The Python standard library suffices.
+The Python script checks colourability directly on the input triples. It tests every triple deletion and every split of a single occurrence of a shared point. Run the checks in this directory or copy the scripts to a directory with your results. Use Python 3.10 or later with assertions enabled. The standard library suffices.
 
 ~~~powershell
 python verify_small.py 4 5 6 7 8 9 10 11
@@ -102,9 +102,7 @@ dopuszczalną pseudometrykę na osłabionym układzie.
 Obwody zachowanych trójek pozostają takie same. Deficyt każdej trójki
 względem `9/4` jest nieujemny, co wynika z nierówności masy dla trzech
 jednakowych wag. Deficyt układu wyjściowego jest więc co najmniej tak
-duży jak deficyt uzyskanego reprezentanta. W [pracy ogólnej](../uniform/uniform.pdf) dowód dolnej granicy
-$11/20$ od siedmiu trójek korzysta z krótkiej ścieżki do konfliktu
-kolorów. Nie wymaga kompletności katalogu.
+duży jak deficyt uzyskanego reprezentanta. Ostra dolna granica wynosi $11/20$, a od siedmiu trójek nierówność jest ścisła. Dowód korzysta z osobnego przeglądu układów do sześciu trójek oraz ze ścieżki do konfliktu kolorów dla większych rodzin minimalnych. Lean sprawdza ten wynik, a dwa skończone obliczenia wykonuje przez `native_decide`. [Preprint o granicy ogólnej](../uniform/uniform-pl.pdf) · [Dowód w Lean](../../../FORMALIZATION.md#polski)
 
 Dla 1302 reprezentantów o 7–10 trójkach skrypt [verify_upper.py](verify_upper.py)
 znajduje kolorowanie z jednym jednobarwnym bokiem. Daje to dopuszczalną
@@ -221,8 +219,7 @@ dotnet run -c Release -- 3 4 5 6 7 8 9 10 11
 Skrypt poniżej sprawdza kolorowalność na wejściowych
 trójkach. Sprawdza wprost każde usunięcie trójki i każde
 rozszczepienie pojedynczego wystąpienia punktu wspólnego.
-Uruchom go w tym katalogu lub skopiuj razem z własnymi
-wynikami do jednego katalogu. Wystarczy standardowy Python.
+Uruchom oba skrypty w tym katalogu lub skopiuj je do katalogu z własnymi wynikami. Użyj Pythona 3.10 lub nowszego z włączonymi asercjami. Wystarcza biblioteka standardowa.
 
 ```powershell
 python verify_small.py 4 5 6 7 8 9 10 11

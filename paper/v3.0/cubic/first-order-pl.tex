@@ -19,7 +19,8 @@ dla grafów liniowych grafów kubicznych\par}
 {\large Przemysław Lepiarz\par}
 \vspace{4pt}
 {\small\color{teal}Część II \enspace$\cdot$\enspace Preprint 3.0
-\enspace$\cdot$\enspace 17 grudnia 2026}
+\enspace$\cdot$\enspace 18 grudnia 2026}
+\par{\footnotesize Przekład polski. W razie rozbieżności rozstrzyga tekst angielski.}
 \end{center}
 
 \begin{abstract}
@@ -121,9 +122,14 @@ dwóch wysokości $x,y$ w tej samej gwieździe, o kolorach $c_x,c_y$, dają
 Dla każdego ciągu takich wyborów kolorów od pewnego miejsca jest co najwyżej
 sześć złych gwiazd. W przeciwnym razie można by śledzić siedem złych gwiazd na
 podciągu. Każda wniosłaby w granicy co najmniej jeden na mocy~\eqref{ii-tests},
-wbrew~\eqref{budget}. Opór wymusza co najmniej dwie złe gwiazdy. Spośród wszystkich
-podciągów i dopuszczalnych wyborów kolorów bierzemy podciąg o największej
-stałej liczbie $k$ złych gwiazd. Dalsze podciągi zachowują tę maksymalność.
+wbrew~\eqref{budget}. Opór wymusza co najmniej dwie złe gwiazdy. Ustalmy dowolny podciąg początkowy.
+Niech $S\subseteq\{2,\ldots,6\}$ będzie zbiorem liczb złych gwiazd,
+które od pewnego miejsca są stałe na dalszym podciągu przy pewnym
+wyborze z $\max_e(u_{c_e}(e)-h_e)\to0$. Wybór dokładnych minimów
+i zasada szufladkowa dają $S\ne\varnothing$. Ustalmy podciąg
+i kolory realizujące $k=\max S$. Dopuszczalna zmiana kolorów
+na dalszym podciągu, która dałaby większą stałą liczbę złych gwiazd,
+przeczyłaby tej maksymalności.
 Do końca sekcji~\ref{cycles} równości dotyczące wysokości, współrzędnych,
 odległości i deficytów odnoszą się do ich granic.
 
@@ -230,14 +236,19 @@ ogranicza sumę dwóch boków od punktu czystego przez $2-P_{k'}-Q_{k'}$.
 Ograniczenie dla $i,j$ na trzeci bok wynosi $P_{k'}+Q_{k'}+P_iQ_j+P_jQ_i$.
 Z tej nierówności lokalnej korzysta Grenfell \cite[stwierdzenie~8]{grenfell}.
 
-Z liniowości wartości oczekiwanej wynika, że oczekiwana liczba złych
-gwiazd to co najwyżej $\sum_{v\in F}Y_v/3=2$. Każdy wynik losowania zmienia
-kolorowanie skończonej konfiguracji, która występuje w każdym grafie podciągu.
-Ustalone otoczenie pozostaje dobre, więc opór dwa wymusza co najmniej dwie
-złe gwiazdy w każdym wyniku. Pierwotne kolorowanie ma dodatnie
-prawdopodobieństwo. Każdy pierwotny kolor maksymalizuje swój rozkład i ma
-prawdopodobieństwo co najmniej $1/3$, a krawędzi wewnętrznych jest skończenie
-wiele. Ten wynik pozostawia $k\ge3$ złych gwiazd, co jest sprzecznością.
+Niech $N$ oznacza liczbę złych gwiazd po wylosowaniu kolorów $m$
+krawędzi wewnętrznych. Z liniowości wartości oczekiwanej mamy
+$\mathbb E N\le\sum_{v\in F}Y_v/3=2$. Każdy wynik losowania można
+zastosować do każdego grafu podciągu, bo incydencje i kolory na brzegu
+są ustalone. Na zewnątrz wszystkie gwiazdy pozostają dobre, więc opór
+dwa daje $N\ge2$ dla każdego wyniku. Pierwotny kolor każdej krawędzi
+ma największe prawdopodobieństwo, co najmniej $1/3$. Z niezależności
+wynika, że pierwotne kolorowanie ma prawdopodobieństwo co najmniej
+$3^{-m}$ i daje $N=k$. Otrzymujemy sprzeczność
+\[
+  2\ge\mathbb E N\ge2+(k-2)3^{-m}>2 .
+\]
+Losowanie dotyczy tylko ustalonego skończonego zbioru krawędzi.
 
 \paragraph{Weryfikacja skończona.}
 Podajemy dodatkowe reguły z \texttt{rigidity.py}. Wpis $(A,B')$ stwierdza
@@ -277,8 +288,10 @@ przypadek z lematu.
 \end{proof}
 
 \section{Dwa rozłączne cykle}\label{cycles}
-Pojedynczy kolor $H$ jest ten sam przy obu złych gwiazdach, bo każdy kolor
-występuje parzyście wiele razy przy wszystkich gwiazdach. Krawędzie koloru
+Każdy kolor ma parzystą liczbę incydencji. Dobre gwiazdy w liczbie
+$t-2$ wnoszą parzystą liczbę incydencji każdego koloru. Przy złej
+gwieździe tylko kolor pojedynczy ma nieparzystą krotność. Musi więc
+być to ten sam kolor $H$ przy obu złych gwiazdach. Krawędzie koloru
 $H$ tworzą skojarzenie doskonałe. Pozostałe krawędzie tworzą rozłączne cykle.
 Cykl zawierający obie złe gwiazdy miałby parzystą długość, ponieważ kolor
 zmienia się we wszystkich wierzchołkach poza dwoma. Można by go wtedy
@@ -416,7 +429,12 @@ Każdy iloczyn ogranicza z góry maksymalne przesunięcie pomnożone przez
 którykolwiek z czynników. Wszystkie iloczyny można ująć w składniku
 $o(1)(l_2+l_3)$, co daje $\dd\ge l_1-o(\rho)$. Można je też ująć w składniku
 $o(1)(l_1+l_2+l_3)$, co daje $\dd\ge(1-o(1))(l_1+l_2)-o(\rho)$.
-Wszystkich tych oszacowań używamy na ograniczonej liczbie punktów.
+Niech $\eta$ będzie największym przesunięciem wśród skończenie wielu
+punktów na obu cyklach, dla których poniżej korzystamy ze zbieżności
+do punktów odniesienia. Mamy $\eta\to0$. Każdy błąd podziału masy
+wynosi najwyżej $2\rho(\sqrt\eta+\rho)$, a $l|JH-IJ|=O(\rho\eta)$.
+Suma błędów addytywnych wynosi więc $o(\rho)$. Iloczyny wchłaniamy
+jak wyżej, bez założenia $\eta=O(\rho)$.
 
 Dla $v$ zbliżającego się do $H$ i dowolnego $p$ dodajemy ograniczenia
 Ptolemeusza z użyciem $HI$ i $HJ$. Ograniczenie z podziału masy przy
@@ -452,8 +470,12 @@ Na przykład $IJ\,xy\le xI\,yJ+xJ\,l$, gdzie $yJ-IJ\le o(\rho)$ oraz
 $xJ/IJ=1-a+o(1)$. Z oszacowania dla punktów zbliżających się do różnych
 punktów odniesienia mamy też $yp+zq\le C+o(1)(l+k)+o(\rho)$. Iloczyny
 $l\,pH$ i $k\,qH$ dają tu składniki $o(1)(l+k)$.
-Zewnętrzne końce $y,z$ mają graniczne $D=0$, więc punkty ich gwiazd
-zbliżają się do trzech różnych punktów odniesienia. Na mocy~\eqref{move}
+Zewnętrznym końcem $y$ jest $V$. Na trójkącie jest to też zewnętrzny
+koniec $z$. Na dłuższym cyklu zewnętrzny koniec $z$ to czwarta gwiazda
+$Z$ albo gwiazda spoza obu wybranych zbiorów. W ostatnim przypadku
+maksimum poza tymi zbiorami dąży do zera na mocy sekcji~\ref{cycles}.
+W każdym przypadku te zewnętrzne gwiazdy mają graniczne $D=0$, więc ich
+punkty zbliżają się do trzech różnych punktów odniesienia. Na mocy~\eqref{move}
 gwiazdy te pokrywają powyższe składniki przesunięć z dokładnością do
 $o(\rho)$, zarówno gdy końce są wspólne, jak i gdy są różne. Oba współczynniki
 dążą do $1-a$ i $a$, które są mniejsze od jedności. Nierówność~\eqref{move}
@@ -483,16 +505,24 @@ uzupełnienie do kwadratu daje
  B\ge\frac32-\frac4{t-8}+(t-8)\left(\rho-\frac2{t-8}\right)^2
  +E-o(1/t).
 \]
-Dla każdego początkowego podciągu z $B<3/2$ powyższe wybory kolorów i granic
-lokalnych dają dalszy podciąg z tym ograniczeniem. Dla minimizatorów część I
-daje jednostajne górne ograniczenie $3/2-4/(t+2)$. Dolne ograniczenie daje
-więc podane rozwinięcie. Jeśli $B=3/2-4/t+o(1/t)$, zarówno nieujemny składnik
-kwadratowy, jak i $E$ są rzędu $o(1/t)$ wzdłuż dalszego podciągu. Mamy
-tam więc $t\rho\to2$ i $E=o(1/t)$. Najmniejszy deficyt to $\rho^2$,
-a suma bezwzględnych odchyleń w twierdzeniu jest nie większa niż
-$E+(t-8)|\rho^2-4/t^2|$. Gdyby któryś wniosek lub jednostajne rozwinięcie
-nie zachodziły, istniałby podciąg, na którym przeskalowany błąd jest
-oddzielony od zera. Przeczy temu otrzymany właśnie dalszy podciąg.
+Dla minimizatorów część I daje $B\le3/2-4/(t+2)$. Zarówno dla nich,
+jak i dla ciągów z założenia twierdzenia mamy $B\le3/2-4/t+o(1/t)$.
+Ponieważ $4/(t-8)-4/t=O(t^{-2})$, mnożąc ostatnią nierówność dla
+dolnej granicy przez $t$ i porównując, otrzymujemy
+\[
+ t(t-8)\left(\rho-\frac2{t-8}\right)^2+tE=o(1).
+\]
+Stąd $t\rho\to2$ i $tE\to0$, a z obu ograniczeń wynika
+$t(B-3/2)+4\to0$. Ponadto
+\[
+ t\sum_{j=9}^t|\dd_{(j)}-4/t^2|
+ \le tE+(1-8/t)|(t\rho)^2-4|\to0 .
+\]
+Wnioski te zachodzą na dalszym podciągu każdego podciągu początkowego.
+Gdyby zbieżność nie była jednostajna, dla ciągu rosnących rzędów można
+by wybrać grafy i pseudometryki, dla których wartość bezwzględna jednego
+z przeskalowanych błędów byłaby oddzielona od zera stałą dodatnią.
+Skonstruowany dalszy podciąg wyklucza tę możliwość.
 \hfill$\square$
 
 \section{Opór rosnący z rzędem grafu}

@@ -38,7 +38,8 @@ z rozkładem na trójkąty\par}
 \vspace{7pt}
 {\large Przemysław Lepiarz\par}
 \vspace{4pt}
-{\small\color{teal}Preprint 3.0 \enspace$\cdot$\enspace 17 grudnia 2026}
+{\small\color{teal}Preprint 3.0 \enspace$\cdot$\enspace 18 grudnia 2026}
+\par{\footnotesize Przekład polski. W razie rozbieżności rozstrzyga tekst angielski.}
 \end{center}
 \begin{abstract}
 Niech krawędzie skończonego grafu prostego tworzą rozkład na $t$ trójkątów. Dowodzimy, że luka ptolemejska każdego takiego grafu o liczbie chromatycznej większej niż trzy wynosi co najmniej $11/20$. Równość zachodzi dla czterech trójkątów. Dla $t\ge7$ nierówność jest ostra. Podajemy dokładniejsze oszacowanie dla każdej pseudometryki, zależne od najmniejszego deficytu trójkąta. Śledzimy krótką ścieżkę przecinających się trójkątów od trójkąta odniesienia do konfliktu kolorów. Potencjał ogranicza koszt tej ścieżki. Dwa lokalne oszacowania uwzględniają konflikt zależnie od końca ścieżki. Wszystkie nierówności sprawdzane komputerowo weryfikujemy w dokładnej arytmetyce całkowitej.
@@ -91,28 +92,37 @@ Uzupełnienie rozszerza konstrukcję na każde $t\ge4$.
 
 
 \paragraph{Zakres dowodu i weryfikacji.}
-Wynik dla $t\le6$ korzysta z pracy~\cite[Sekcje~4--5]{uniform}.
-Dla $t\ge7$ używamy dwóch lematów lokalnych z Sekcji~\ref{sec:short}
-i oszacowania z Dodatku~\ref{app:eleven}. Argument w tekście sprowadza
-lematy do certyfikatów weryfikowanych w dokładnej arytmetyce całkowitej.
-Ten sam model AI napisał obie implementacje w Pythonie. Korzystają
-ze wspólnych plików certyfikatów i osobnego kodu weryfikacji.
-Certyfikaty z rewizji
-\href{https://github.com/przemeqq/quantum-network/commit/2118f5b04c9484a63789f2bcaf58e642565cdff8}{\texttt{2118f5b04c9484a63789f2bcaf58e642565cdff8}} obejmują $2780$ liści
-dla trójkątów konfliktu, $23$ dla ścieżki i $136$ dla oszacowania $t-11$.
-Skończona enumeracja dla $t\le6$ sprawdza $89\,105$ etykietowanych rodzin.
-Lean dowodzi małych przypadków, w tym \texttt{Sharp.clique\_bound}.
-W dowodach \texttt{Sharp.two\_neighbors} i \texttt{Sharp.path\_cost}
-zlicza warstwy odległości. Lematy lokalne sprowadzają się do $9+4$
-układów. Dodatek wymaga czterech dalszych układów. Lean sprawdza
-te redukcje, kryterium określoności macierzy i osiąganie ekstremum.
-\texttt{Sharp.cStar} zakłada dwa wyniki skończonych obliczeń,
-sprawdzenie drzew i przegląd układów o sześciu wierszach.
-Twierdzenia końcowe \texttt{Compiled.exactConstant},
-\texttt{Compiled.uniform} i \texttt{Compiled.refinement} korzystają
-z \texttt{native\_decide} do wykazania obu przesłanek. Te dwa obliczenia
-wymagają zaufania do kompilatora i środowiska wykonawczego Lean.
-Plik \texttt{FORMALIZATION.md} opisuje osobne raporty o aksjomatach.
+Dla $t\le6$ korzystamy z pracy~\cite[sekcje~4--5]{uniform}. Dla $t\ge7$
+używamy dwóch lematów lokalnych z sekcji~\ref{sec:short} i oszacowania
+z dodatku~\ref{app:eleven}. Rozróżniamy trzy poziomy weryfikacji.
+
+\noindent\textit{Jądro Lean.}
+Jądro sprawdza dowód \texttt{Sharp.cStar} przy dwóch jawnych założeniach.
+\texttt{Certified} wymaga certyfikatów dla 17 ustalonych układów
+nierówności. \texttt{scanPass = true} wymaga pomyślnego przeglądu
+układów o sześciu wierszach. Lean dowodzi, że przegląd obejmuje wszystkie
+małe przypadki, a ze sprawdzenia drzew wynikają nierówności lokalne.
+Dowód wykorzystuje warstwy odległości w \texttt{Sharp.path\_cost}
+i wykazuje osiąganie ekstremum.
+
+\noindent\textit{Lean z użyciem kompilatora.}
+\texttt{native\_decide} sprawdza obie skończone przesłanki.
+Twierdzenia \texttt{Compiled.exactConstant}, \texttt{Compiled.uniform}
+i \texttt{Compiled.refinement} nie mają już założeń o wynikach obliczeń.
+Te dwa obliczenia wymagają zaufania do kompilatora i środowiska
+wykonawczego Lean. Plik \texttt{FORMALIZATION.md} opisuje osobne audyty
+aksjomatów.
+Zadanie \texttt{sharp-lean} w
+\href{https://github.com/przemeqq/quantum-network/actions/runs/50243632814}{przebiegu GitHub Actions 50243632814}
+sprawdza dowód z rewizji \texttt{78d3200} w Ubuntu.
+
+\noindent\textit{Python.}
+Przegląd obejmuje $89\,105$ etykietowanych rodzin. Ten sam model AI
+napisał obie implementacje sprawdzania drzew w Pythonie. Korzystają ze
+wspólnych plików certyfikatów i osobnego kodu weryfikacji. Obie sprawdzają
+w dokładnej arytmetyce $2780$ liści dla konfliktu, $23$ dla
+ścieżki i $136$ dla oszacowania $t-11$ z rewizji
+\href{https://github.com/przemeqq/quantum-network/commit/2118f5b04c9484a63789f2bcaf58e642565cdff8}{\texttt{2118f5b04c9484a63789f2bcaf58e642565cdff8}}.
 
 \paragraph{Wniosek dla tensorów.}
 Przy założeniach (H1), (H3), (H5) i (H6) z Propozycji~8.4

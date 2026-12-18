@@ -1,11 +1,59 @@
-"""Exact checks for the two connected families in the packing paper.
+"""Exact checks for the decomposition example and two connected families.
 
 These tests exercise finite instances. The proof for all orders is in the text.
 """
 
 from collections import defaultdict
 from fractions import Fraction as F
-from itertools import combinations
+from itertools import combinations, product
+
+
+def decomposition_example():
+    """Equal edge sets, with matching primal and dual weights for each LP."""
+    P = [(0, 2, 4), (0, 3, 5), (1, 2, 5), (1, 3, 4)]
+    Q = [(0, 2, 5), (0, 3, 4), (1, 2, 4), (1, 3, 5)]
+    extra = [(6+i, v, 8+3*i+j) for i in range(2) for j, v in enumerate(P[i])]
+
+    def edges(rows):
+        result = {frozenset(pair) for row in rows for pair in combinations(row, 2)}
+        assert len(result) == 3*len(rows)
+        return result
+
+    assert edges(P+extra) == edges(Q+extra)
+    strings = ["001212", "120112", "122110", "121201", "121021", "101122"]
+    for colour, pair in zip(strings, combinations(Q, 2), strict=True):
+        assert all(len({colour[v] for v in tri}) == 3 for tri in pair)
+        assert all(len({colour[v] for v in tri}) < 3 for tri in P[:2])
+
+    def verify(base, packing, cover, optimum):
+        # The six private vertices can each take a remaining colour.
+        possible = set()
+        for c in product(range(3), repeat=8):
+            mask = sum(1 << i for i, tri in enumerate(base)
+                       if len({c[v] for v in tri}) == 3)
+            mask += sum(1 << i for i, (z, v, _) in enumerate(extra, 4) if c[z] != c[v])
+            possible.add(mask)
+        for i in range(10):
+            possible.update({m & ~(1 << i) for m in possible})
+        assert all(w >= 0 for w in cover)
+        for m in range(1 << 10):
+            if m not in possible:
+                assert sum(cover[i] for i in range(10) if m & (1 << i)) >= 1
+        load = [F(0)]*10
+        for support, weight in packing:
+            assert weight > 0 and support not in possible
+            for i in range(10):
+                if support & (1 << i):
+                    assert support ^ (1 << i) in possible  # minimality
+                    load[i] += weight
+        assert max(load) <= 1
+        assert sum(w for _, w in packing) == sum(cover) == optimum
+
+    left, right = 7 << 4, 7 << 7
+    verify(P, [(left | 1, 1), (right | 2, 1)], [int(i in (4, 7)) for i in range(10)], 2)
+    verify(Q, [((15 ^ (1 << i)) | (left if i < 2 else right), F(1, 3)) for i in range(4)],
+           [F(1, 3)]*4 + [0]*6, F(4, 3))
+    print("One graph, two decompositions: verified packing numbers 2 and 4/3.")
 
 
 def check_score(triples, colours, m):
@@ -91,6 +139,7 @@ def prism(n, m):
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Run without -O.")
+    decomposition_example()
     for m in range(1, 17):
         for extra in (0, 1, 7, 100):
             cliques(m, extra)

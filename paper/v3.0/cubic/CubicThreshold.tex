@@ -44,7 +44,7 @@
 \vspace{7pt}
 {\large Przemysław Lepiarz\par}
 \vspace{4pt}
-{\small\color{teal}Part I. The limiting gap \enspace$\cdot$\enspace Preprint 3.0 \enspace$\cdot$\enspace 17 December 2026}
+{\small\color{teal}Part I. The limiting gap \enspace$\cdot$\enspace Preprint 3.0 \enspace$\cdot$\enspace 18 December 2026}
 \end{center}
 \begin{abstract}
 For line graphs of simple cubic graphs with no proper three-edge-colouring,
@@ -52,7 +52,9 @@ we prove that the minimum Ptolemaic deficit at order $t$ tends to $3/2$,
 with error of order $1/t$. The same limit holds uniformly over graphs of
 resistance two. Part II identifies the first correction $-4/t$
 and proves stability at this scale. Resistance at least three forces a deficit of at least
-$13/8-O(1/t)$. The proof uses Grenfell's reference coordinates and a
+$13/8-O(1/t)$. The explicit asymptotic lower bound is nonpositive
+at small orders, including $t=10$ for the Petersen graph.
+The proof uses Grenfell's reference coordinates and a
 computer-assisted inequality on at most nine stars. A separate fractional
 vertex cover argument places the deficit between $3r/10$ and $3r/4$
 for resistance $r$. We also obtain a bound linear in the number of failed
@@ -147,9 +149,23 @@ $\min\{(t+14)/40,7/10\}$, hence at least $3/5$.
 The new argument uses his coordinates. It charges every possible local
 failure either to a recolouring or to a polynomial inequality.
 Section~\ref{fractional} instead works with the earlier matching method.
-Part II strengthens~\eqref{limit} to
-$b_t=3/2-4/t+o(1/t)$. The optimal uniform constant for unrestricted
-non-three-colourable triangle partitions remains open.
+Part II strengthens~\eqref{limit} to $b_t=3/2-4/t+o(1/t)$.
+The companion preprint \cite[Theorem~1]{uniformv3} proves that the sharp
+uniform lower bound for non-three-colourable graphs with a triangle
+partition is $11/20$, with strict inequality for $t\ge7$.
+
+For the star triangle partition of $\LX$, let $\nu$ be the maximum
+total weight of inclusion-minimal subfamilies whose unions are not
+three-colourable. The weights are nonnegative and sum to at most one
+through each triangle. The packing bound \cite[Theorem~1]{packingv3}
+gives
+\[
+ \gap(\LX)\ge\frac{11\nu}{20},
+ \qquad \gap(\LX)>\frac{11\nu}{20}\quad\text{if }t>6\nu.
+\]
+Every such subfamily contains a non-rainbow star in any colouring,
+so $\nu\le r$. The fractional vertex cover in
+Section~\ref{fractional} uses the conflict graph of local colourings.
 
 \section{A local inequality on nine stars}\label{coords}
 We use the coordinates of Grenfell \cite[Lemma~2]{grenfell}.
@@ -641,6 +657,10 @@ results for 3-Coloring and 2-to-1 Label Cover}. Theorem 1.1, 2013 manuscript.
 triangle decompositions}. \href{https://hexagonmath.org/2612.03155v1}{Hexagon 2612.03155v1}, 2026.
 \bibitem{uniform} P. Lepiarz. \emph{A uniform Ptolemaic gap of $3/10$ for
 graphs with a triangle decomposition}. \href{https://hexagonmath.org/2612.01641v2}{Hexagon 2612.01641v2}, 2026.
+\bibitem{uniformv3} P. Lepiarz. \emph{The sharp Ptolemaic gap for graphs
+with a triangle decomposition}. Companion preprint, \texttt{uniform/uniform.tex}, 2026.
+\bibitem{packingv3} P. Lepiarz. \emph{Fractional obstruction packing and
+the Ptolemaic gap}. Companion preprint, \texttt{packing/packing.tex}, 2026.
 \bibitem{cubic} P. Lepiarz. \emph{Ptolemaic gaps for line graphs of
 class-two cubic graphs}. \href{https://hexagonmath.org/2612.02049v1}{Hexagon 2612.02049v1}, 2026.
 \bibitem{tomar} T.~S. Tomar. \emph{Euclidean prices for tensors and graphs}.

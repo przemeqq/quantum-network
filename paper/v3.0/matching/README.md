@@ -1,10 +1,12 @@
-[English](#english) · [Polski](#polski)
+[English (canonical)](#english) · [Polski (tłumaczenie)](#polski) · [v3.0](../README.md)
 
 ## English
 
 ### Two certificates for triangle matching
 
-This supplement gives separately constructed certificates for both inequalities (9) in Section 6 of M. Grenfell’s [The limiting Ptolemaic gap for triangle decompositions](https://hexagonmath.org/2612.03155v1). An OpenAI model generated the coefficients from scratch by semidefinite programming. Verification uses the files in this directory and the Python 3 standard library.
+This supplement gives separately constructed certificates for both inequalities (9) in Section 6 of M. Grenfell’s [The limiting Ptolemaic gap for triangle decompositions](https://hexagonmath.org/2612.03155v1). An OpenAI model generated the coefficients from scratch by semidefinite programming. Part I of the cubic paper uses these inequalities in Section 3. The sharp uniform $11/20$ proof uses its own local inequalities. [Cubic preprint](../cubic/README.md) · [Lean proof of the uniform bound](../../../FORMALIZATION.md)
+
+Run the verifier from this directory with Python 3 and assertions enabled. The standard library suffices.
 
 ~~~sh
 python3 verify_matching.py
@@ -38,7 +40,9 @@ Twice the sum equals $v^\top Mv$, where $v$ starts with one and contains the fif
 Suplement daje osobno skonstruowane certyfikaty obu nierówności (9) z sekcji 6 pracy
 M. Grenfella [The limiting Ptolemaic gap for triangle decompositions](https://hexagonmath.org/2612.03155v1).
 Model OpenAI wygenerował współczynniki od początku metodą programowania półokreślonego.
-Do sprawdzenia wystarczą pliki z tego katalogu i biblioteka standardowa Pythona 3.
+Część I pracy o grafach sześciennych korzysta z tych nierówności w sekcji 3. Dowód ostrej granicy ogólnej $11/20$ korzysta z własnych nierówności lokalnych. [Preprint o grafach sześciennych](../cubic/README.md#polski) · [Dowód granicy ogólnej w Lean](../../../FORMALIZATION.md#polski)
+
+Uruchom weryfikator w tym katalogu z Pythonem 3 i włączonymi asercjami. Wystarcza biblioteka standardowa.
 
 ~~~sh
 python3 verify_matching.py

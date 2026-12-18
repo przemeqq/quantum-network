@@ -1,4 +1,4 @@
-[English](#english) · [Polski](#polski)
+[English (canonical)](#english) · [Polski (tłumaczenie)](#polski)
 
 ## English
 
@@ -25,6 +25,10 @@ The [uniform preprint](paper/v3.0/uniform/uniform.pdf) treats a finite simple gr
 2. **Local inequalities.** [Case reduction](QuantumNetwork/SharpCases.lean) treats relabelling, ties and the choices of nearest point. [The bridge](QuantumNetwork/SharpBridge.lean) connects the actual [polynomial lists](QuantumNetwork/SharpRoots.lean) to 9 endpoint, 4 path and 4 appendix cases. [CertificateTree.check_excludes](QuantumNetwork/SharpTree.lean) covers both signs at each split. The verifier checks the [polynomial expansion](QuantumNetwork/SharpExpansion.lean) and [positive definiteness](QuantumNetwork/SharpMatrix.lean) by Schur complements with exact integer division. The 16 coordinates are the constant and the 15 pair distances. The 2,780 + 23 + 136 leaves come from [revision 2118f5b04c9484a63789f2bcaf58e642565cdff8](https://github.com/przemeqq/quantum-network/commit/2118f5b04c9484a63789f2bcaf58e642565cdff8).
 3. **Global argument.** The paper uses Menger's theorem. Lean [glues colourings and proves a boundary bound](QuantumNetwork/SharpCut.lean). [path_cost](QuantumNetwork/SharpLayers.lean) counts distance layers and accumulates the transport inequalities. [pointwise](QuantumNetwork/Sharp.lean) handles minimal subfamilies and the zero minimum loss case. [Attainment](QuantumNetwork/Attainment.lean) allows the strict bound to pass to the optimum. No local estimate from Grenfell is a premise.
 4. **Scope.** `tensor` and `tensorStrict` assume $\tau\le\kappa_{\rm P}$. The comparison under (H1), (H3), (H5) and (H6) is external, from [Tomar v5, Proposition 8.4](https://hexagonmath.org/pdf/2612.00226v5#page=24). The cubic asymptotics, fractional packing and optional supplement retain their written proofs and accompanying computations. They are outside the formal proof of the minimum.
+
+### Continuous integration
+
+The [v3 workflow](.github/workflows/review-v3.yml) runs on pushes, pull requests and manual dispatches. Its `certificates` job runs the Python suite. The separate `sharp-lean` job runs [verify_sharp.py](scripts/verify_sharp.py) on Ubuntu with a 150-minute limit. [lean.yml](.github/workflows/lean.yml) retains the earlier proof suite. The checked-in report comes from the local Windows build. [Run 50243632814](https://github.com/przemeqq/quantum-network/actions/runs/50243632814) checks the [same Lean sources at 78d3200](https://github.com/przemeqq/quantum-network/tree/78d320098adaf397d4e5814082e609983fea89e5/QuantumNetwork) on Ubuntu. [Open the sharp-lean job](https://github.com/przemeqq/quantum-network/actions/runs/50243632814/job/154961894725).
 
 ### Reproduce
 
@@ -71,6 +75,10 @@ W [SharpConclusion](QuantumNetwork/SharpConclusion.lean) twierdzenie `QuantumNet
 2. **Lokalne nierówności.** [Podział na przypadki](QuantumNetwork/SharpCases.lean) uwzględnia zamiany etykiet, remisy i wybór najbliższego punktu. [SharpBridge](QuantumNetwork/SharpBridge.lean) łączy konkretne [listy wielomianów](QuantumNetwork/SharpRoots.lean) z 9 przypadkami końca ścieżki, 4 przypadkami jej kosztu i 4 z dodatku. [CertificateTree.check_excludes](QuantumNetwork/SharpTree.lean) obejmuje oba znaki w każdym rozgałęzieniu. Weryfikator sprawdza [rozwinięcie wielomianu](QuantumNetwork/SharpExpansion.lean) i [dodatnią określoność](QuantumNetwork/SharpMatrix.lean) przez dopełnienia Schura z dokładnym dzieleniem całkowitym. Na 16 współrzędnych składają się stała i 15 odległości między parami. Wszystkie 2780 + 23 + 136 liści pochodzą z [rewizji 2118f5b04c9484a63789f2bcaf58e642565cdff8](https://github.com/przemeqq/quantum-network/commit/2118f5b04c9484a63789f2bcaf58e642565cdff8).
 3. **Dowód ogólny.** W pracy stosujemy twierdzenie Mengera. W Lean [uzgadniamy kolorowania i szacujemy liczność brzegu](QuantumNetwork/SharpCut.lean). [path_cost](QuantumNetwork/SharpLayers.lean) zlicza warstwy odległości i sumuje nierówności wzdłuż ścieżki. [pointwise](QuantumNetwork/Sharp.lean) obejmuje przejście do minimalnej podrodziny i przypadek zerowego najmniejszego deficytu. [Osiąganie ekstremum](QuantumNetwork/Attainment.lean) pozwala przenieść ścisłą nierówność na optimum. Dowód nie zakłada lokalnych oszacowań Grenfella.
 4. **Zakres.** Twierdzenia `tensor` i `tensorStrict` zakładają $\tau\le\kappa_{\rm P}$. Porównanie przy (H1), (H3), (H5) i (H6) pochodzi z [Propozycji 8.4 Tomara, v5](https://hexagonmath.org/pdf/2612.00226v5#page=24). Asymptotyka dla grafów sześciennych, pakowanie ułamkowe i suplement mają dowody w tekstach oraz osobne obliczenia. Pozostają poza formalnym dowodem minimum.
+
+### Ciągła integracja
+
+[Workflow v3](.github/workflows/review-v3.yml) działa po wysłaniu zmian, przy pull requestach i po ręcznym uruchomieniu. Zadanie `certificates` uruchamia zestaw testów w Pythonie. Osobne zadanie `sharp-lean` uruchamia [verify_sharp.py](scripts/verify_sharp.py) w Ubuntu z limitem 150 minut. [lean.yml](.github/workflows/lean.yml) nadal sprawdza wcześniejsze dowody. Raport zapisany w repozytorium pochodzi z lokalnej kompilacji w Windows. [Przebieg 50243632814](https://github.com/przemeqq/quantum-network/actions/runs/50243632814) sprawdza [ten sam kod Lean w rewizji 78d3200](https://github.com/przemeqq/quantum-network/tree/78d320098adaf397d4e5814082e609983fea89e5/QuantumNetwork) w Ubuntu. [Zadanie sharp-lean](https://github.com/przemeqq/quantum-network/actions/runs/50243632814/job/154961894725).
 
 ### Jak powtórzyć weryfikację
 
