@@ -16,12 +16,12 @@ c_*=\inf_G\Delta(G)=\frac{11}{20}.
 
 A graph with four triangles attains the minimum. Every such graph with $t\ge7$ triangles has $\Delta(G)>11/20$. The new step tracks the cost of a path from a triangle with least deficit to a colour conflict. This covers the previously unresolved sizes 7 through 10 without restricting the range of cross-distances.
 
-| Version 3.0 | Main result | English | Polski |
-| --- | --- | --- | --- |
-| Uniform gap | Sharp constant $11/20$ | [PDF](paper/v3.0/uniform/uniform.pdf) · [TeX](paper/v3.0/uniform/uniform.tex) · [Hexagon](https://hexagonmath.org/2612.01641v3) | [PDF](paper/v3.0/uniform/uniform-pl.pdf) · [TeX](paper/v3.0/uniform/uniform-pl.tex) |
-| Cubic line graphs, Parts I and II | Limit $3/2$, correction $-4/t$ at resistance two | [PDF](paper/v3.0/cubic/CubicThreshold.pdf) · [TeX](paper/v3.0/cubic/CubicThreshold.tex) · [Hexagon](https://hexagonmath.org/2612.02049v2) | [PDF](paper/v3.0/cubic/CubicThreshold-pl.pdf) · [TeX](paper/v3.0/cubic/CubicThreshold-pl.tex) |
-| Fractional packing | $\Delta\ge 11\nu/20$, strict for $0 \lt 6\nu \lt t$ | [PDF](paper/v3.0/packing/packing.pdf) · [TeX](paper/v3.0/packing/packing.tex) · [Hexagon](https://hexagonmath.org/2612.03802v1) | [PDF](paper/v3.0/packing/packing-pl.pdf) · [TeX](paper/v3.0/packing/packing-pl.tex) |
-| Uniform supplement | Four and five metric points, limits of earlier methods | [PDF](paper/v3.0/uniform/supplement.pdf) · [TeX](paper/v3.0/uniform/supplement.tex) | [PDF](paper/v3.0/uniform/supplement-pl.pdf) · [TeX](paper/v3.0/uniform/supplement-pl.tex) |
+| Version 3.0 | Main result | English | Polski | Hexagon |
+| --- | --- | --- | --- | --- |
+| Uniform gap | Sharp constant $11/20$ | [PDF](paper/v3.0/uniform/uniform.pdf) · [TeX](paper/v3.0/uniform/uniform.tex) | [PDF](paper/v3.0/uniform/uniform-pl.pdf) · [TeX](paper/v3.0/uniform/uniform-pl.tex) | [2612.01641v3](https://hexagonmath.org/2612.01641v3) |
+| Cubic line graphs, Parts I and II | Limit $3/2$, correction $-4/t$ at resistance two | [PDF](paper/v3.0/cubic/CubicThreshold.pdf) · [TeX](paper/v3.0/cubic/CubicThreshold.tex) | [PDF](paper/v3.0/cubic/CubicThreshold-pl.pdf) · [TeX](paper/v3.0/cubic/CubicThreshold-pl.tex) | [2612.02049v2](https://hexagonmath.org/2612.02049v2) |
+| Fractional packing | $\Delta\ge 11\nu/20$, strict for $0 \lt 6\nu \lt t$ | [PDF](paper/v3.0/packing/packing.pdf) · [TeX](paper/v3.0/packing/packing.tex) | [PDF](paper/v3.0/packing/packing-pl.pdf) · [TeX](paper/v3.0/packing/packing-pl.tex) | [2612.03802v1](https://hexagonmath.org/2612.03802v1) |
+| Uniform supplement | Four and five metric points, limits of earlier methods | [PDF](paper/v3.0/uniform/supplement.pdf) · [TeX](paper/v3.0/uniform/supplement.tex) | [PDF](paper/v3.0/uniform/supplement-pl.pdf) · [TeX](paper/v3.0/uniform/supplement-pl.tex) | — |
 
 The English texts, including the supplement, are authoritative. Polish translations follow them. In the packing paper, $\nu$ refers to a fixed triangle decomposition. Theorem 1 gives the sharp finite bound. A ten-triangle example gives $\nu=2$ and $\nu=4/3$ for different decompositions of the same graph.
 
@@ -97,12 +97,12 @@ c_*=\inf_G\Delta(G)=\frac{11}{20}.
 
 Minimum osiąga graf z czterema trójkątami. Dla każdego takiego grafu z $t\ge7$ trójkątami mamy $\Delta(G)>11/20$. W nowym dowodzie śledzimy koszt ścieżki od trójkąta o najmniejszym deficycie do konfliktu kolorów. To rozstrzyga przypadki od 7 do 10 trójkątów bez ograniczania rozstępu odległości poprzecznych.
 
-| Wersja 3.0 | Główny wynik | English | Polski |
-| --- | --- | --- | --- |
-| Granica ogólna | Optymalna stała $11/20$ | [PDF](paper/v3.0/uniform/uniform.pdf) · [TeX](paper/v3.0/uniform/uniform.tex) · [Hexagon](https://hexagonmath.org/2612.01641v3) | [PDF](paper/v3.0/uniform/uniform-pl.pdf) · [TeX](paper/v3.0/uniform/uniform-pl.tex) |
-| Grafy krawędziowe grafów sześciennych, części I i II | Granica $3/2$, poprawka $-4/t$ dla oporu dwa | [PDF](paper/v3.0/cubic/CubicThreshold.pdf) · [TeX](paper/v3.0/cubic/CubicThreshold.tex) · [Hexagon](https://hexagonmath.org/2612.02049v2) | [PDF](paper/v3.0/cubic/CubicThreshold-pl.pdf) · [TeX](paper/v3.0/cubic/CubicThreshold-pl.tex) |
-| Pakowanie ułamkowe | $\Delta\ge 11\nu/20$, a dla $0 \lt 6\nu \lt t$ zachodzi nierówność ścisła | [PDF](paper/v3.0/packing/packing.pdf) · [TeX](paper/v3.0/packing/packing.tex) · [Hexagon](https://hexagonmath.org/2612.03802v1) | [PDF](paper/v3.0/packing/packing-pl.pdf) · [TeX](paper/v3.0/packing/packing-pl.tex) |
-| Suplement do pracy ogólnej | Cztery i pięć punktów, ograniczenia wcześniejszych metod | [PDF](paper/v3.0/uniform/supplement.pdf) · [TeX](paper/v3.0/uniform/supplement.tex) | [PDF](paper/v3.0/uniform/supplement-pl.pdf) · [TeX](paper/v3.0/uniform/supplement-pl.tex) |
+| Wersja 3.0 | Główny wynik | English | Polski | Hexagon |
+| --- | --- | --- | --- | --- |
+| Granica ogólna | Optymalna stała $11/20$ | [PDF](paper/v3.0/uniform/uniform.pdf) · [TeX](paper/v3.0/uniform/uniform.tex) | [PDF](paper/v3.0/uniform/uniform-pl.pdf) · [TeX](paper/v3.0/uniform/uniform-pl.tex) | [2612.01641v3](https://hexagonmath.org/2612.01641v3) |
+| Grafy krawędziowe grafów sześciennych, części I i II | Granica $3/2$, poprawka $-4/t$ dla oporu dwa | [PDF](paper/v3.0/cubic/CubicThreshold.pdf) · [TeX](paper/v3.0/cubic/CubicThreshold.tex) | [PDF](paper/v3.0/cubic/CubicThreshold-pl.pdf) · [TeX](paper/v3.0/cubic/CubicThreshold-pl.tex) | [2612.02049v2](https://hexagonmath.org/2612.02049v2) |
+| Pakowanie ułamkowe | $\Delta\ge 11\nu/20$, a dla $0 \lt 6\nu \lt t$ zachodzi nierówność ścisła | [PDF](paper/v3.0/packing/packing.pdf) · [TeX](paper/v3.0/packing/packing.tex) | [PDF](paper/v3.0/packing/packing-pl.pdf) · [TeX](paper/v3.0/packing/packing-pl.tex) | [2612.03802v1](https://hexagonmath.org/2612.03802v1) |
+| Suplement do pracy ogólnej | Cztery i pięć punktów, ograniczenia wcześniejszych metod | [PDF](paper/v3.0/uniform/supplement.pdf) · [TeX](paper/v3.0/uniform/supplement.tex) | [PDF](paper/v3.0/uniform/supplement-pl.pdf) · [TeX](paper/v3.0/uniform/supplement-pl.tex) | — |
 
 W razie rozbieżności rozstrzyga angielski tekst prac i suplementu. W pracy o pakowaniu $\nu$ dotyczy ustalonego podziału na trójkąty. Twierdzenie 1 podaje optymalną granicę dla skończonych grafów. W przykładzie z dziesięcioma trójkątami dwa podziały tego samego grafu dają $\nu=2$ i $\nu=4/3$.
 

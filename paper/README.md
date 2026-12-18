@@ -20,7 +20,7 @@ The English versions are authoritative. [English supplement](v3.0/uniform/supple
 
 The original PDF and TeX paths contain the first edition. All four files are byte-for-byte identical to their copies in [v1.0](https://github.com/przemeqq/quantum-network/tree/v1.0/paper).
 
-Hexagon numbers each paper separately. We submitted *Uniform* v3, *Cubic* v2 and *Fractional packing* v1 on 18 December 2026. Each version link becomes public after moderation.
+Hexagon has published all three preprints submitted on 18 December 2026. It numbers each paper separately, so release 3.0 includes *Uniform* v3, *Cubic* v2 and *Fractional packing* v1.
 
 [Results and proof coverage](../README.md) · [Lean formalization](../FORMALIZATION.md) · [Version 3.0 on Zenodo](https://doi.org/10.5281/zenodo.25371984) · [Version 2.0 on Zenodo](https://doi.org/10.5281/zenodo.25166748) · [Version 1.0 on Zenodo](https://doi.org/10.5281/zenodo.25150237)
 
@@ -44,6 +44,6 @@ W razie rozbieżności rozstrzyga wersja angielska. [Suplement po angielsku](v3.
 
 Pod pierwotnymi ścieżkami PDF i TeX znajdują się pliki pierwszego wydania. Wszystkie cztery pliki są identyczne bajt po bajcie z kopiami w [v1.0](https://github.com/przemeqq/quantum-network/tree/v1.0/paper).
 
-Hexagon numeruje każdą pracę osobno. 18 grudnia 2026 zgłosiliśmy trzecią wersję pracy o granicy ogólnej, drugą o grafach sześciennych i pierwszą o pakowaniu ułamkowym. Link do każdej wersji działa publicznie po jej zatwierdzeniu przez moderatora.
+Hexagon opublikował wszystkie trzy preprinty zgłoszone 18 grudnia 2026. Numeruje każdą pracę osobno, dlatego wydanie 3.0 obejmuje trzecią wersję pracy o granicy ogólnej, drugą o grafach sześciennych i pierwszą o pakowaniu ułamkowym.
 
 [Wyniki i zakres dowodów](../README.md#polski) · [Formalizacja w Lean](../FORMALIZATION.md#polski) · [Wersja 3.0 w Zenodo](https://doi.org/10.5281/zenodo.25371984) · [Wersja 2.0 w Zenodo](https://doi.org/10.5281/zenodo.25166748) · [Wersja 1.0 w Zenodo](https://doi.org/10.5281/zenodo.25150237)
