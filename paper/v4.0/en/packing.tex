@@ -1,0 +1,812 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=23mm,bottom=23mm,headheight=15pt]{geometry}
+\usepackage{fontspec}
+\setmainfont{lmroman10-regular.otf}[
+ BoldFont=lmroman10-bold.otf,
+ ItalicFont=lmroman10-italic.otf,
+ BoldItalicFont=lmroman10-bolditalic.otf]
+\usepackage[english]{babel}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\usepackage[expansion=false]{microtype}
+\usepackage{hyperref}
+\definecolor{navy}{HTML}{15334B}
+\definecolor{teal}{HTML}{006C70}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,filecolor=teal,
+ pdfauthor={Przemysław Lepiarz},pdftitle={Fractional packings of incompatible cycle subfamilies}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Cycle decompositions}
+\fancyhead[R]{\small\color{teal}Fractional packings}
+\fancyfoot[C]{\thepage}
+\newtheorem{thm}{Theorem}
+\newcommand{\kP}{\kappa_{\rm P}}
+\newcommand{\pos}[1]{\left[#1\right]_+}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\clubpenalty=10000 \widowpenalty=10000
+\raggedbottom
+\setcounter{tocdepth}{1}
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{navy}Fractional packings\\[4pt]
+of incompatible cycle subfamilies\par}
+\vspace{7pt}
+{\large Przemysław Lepiarz\par}
+\vspace{4pt}
+{\small\color{teal}Supplement D \enspace$\cdot$\enspace Review draft \enspace$\cdot$\enspace December 2026}
+\end{center}
+
+\begin{abstract}
+A fractional packing of incompatible subfamilies gives a sharp
+linear lower bound on the Ptolemaic loss. For even length $n$,
+the choice of decomposition of the same graph can change the
+packing weight by a factor of at most $n/2$. A connected example
+attains the bound for every even length. For odd lengths from
+seven onwards we give a stronger nonlinear bound. Connected
+graphs attain it for every integer packing weight in the allowed
+range. For pentagons we prove a bound for all weights and give
+an additional improvement at large packing weights.
+The exact maximum between pairs and triples is provided by~\cite{piatki}.
+We extend the results to cycles with real weights and allow
+shared edges across distinct subfamilies.
+The analogue for even lengths, together with the equality conditions,
+appears in a \href{even.pdf}{separate supplement}.
+\end{abstract}
+\tableofcontents
+
+\section{Pseudometrics, decompositions and the exact loss}
+
+Let $G=(V,E)$ be a finite simple graph. A pseudometric $d$ on $V$
+is admissible if it satisfies Ptolemy's inequality
+$d_{ij}d_{k\ell}\le d_{ik}d_{j\ell}+d_{i\ell}d_{jk}$ for every
+four sites and the mass bound
+\begin{equation}\label{eq:mass}
+ 4\sum_{i<j}a_i a_j d_{ij}\le\Bigl(\sum_i a_i\Bigr)^2
+ \qquad(a_i\ge0).
+\end{equation}
+For weights $w_e\ge0$ let $\kP(G,w)=\max_d\sum_e w_e d_e$, where
+the maximum is over admissible pseudometrics. For unit weights
+write $\kP(G)$. Two equal masses give $d_{ij}\le1$.
+Restriction to a subset and pullback along a map from vertices
+to sites in a table both preserve admissibility. In the latter
+case we sum the masses of all vertices mapped to the same site.
+
+Let $\mathcal C$ be a decomposition of $E$ into $t$ cycles of length
+$n\ge4$. The cycles are edge-disjoint and may share vertices.
+For even $n$, a subfamily is compatible if its union is bipartite.
+For odd $n$, a subfamily is compatible if and only if it admits
+a common colouring $A,B,S$ in which
+each cycle has exactly one vertex of colour $S$ and, after its removal,
+the colours $A,B$ alternate along the remaining path.
+
+Let $U_n$ denote the maximum perimeter of a single cycle.
+For even $n$ we have $U_n=n$, and for odd $n$ we have
+$U_n=n-1+1/[4(n-2)]$. For $m\ge2$ let $g_n(m)$ denote the least
+loss $mU_n-\kP$ over all graphs with a specified incompatible
+decomposition into $m$ cycles. By the exact gap theorem
+\cite[§3, §4 and §6]{cykle}, with $x=n-2$ we have
+\begin{equation}\label{eq:exact-gap}
+ g_n(m)=
+ \begin{cases}
+ 2-1/(nm-4),& n\text{ even},\\
+ 1/6,& (n,m)=(5,2),\\
+ m/(4x)-(m-1)^2/[4(mx+1)],&\text{all other odd }n.
+ \end{cases}
+\end{equation}
+A connected graph attains each of these values. For a compatible
+decomposition the maximum is $tU_n$.
+
+\section{Sharp linear packing bound}
+
+Let $\mathcal I$ consist of the incompatible subfamilies of $\mathcal C$.
+A fractional packing assigns them weights $a_I\ge0$ satisfying
+\begin{equation}\label{eq:capacities}
+ \sum_{I\ni C}a_I\le1\qquad(C\in\mathcal C).
+\end{equation}
+Let $\nu(\mathcal C)$ be the maximum of $\sum_{I\in\mathcal I}a_I$.
+Capacities apply to cycles. A shared vertex uses no capacity.
+For a compatible decomposition, $\nu(\mathcal C)=0$. For an
+incompatible one we can give the whole decomposition weight $1$,
+so $\nu(\mathcal C)\ge1$. Each incompatible subfamily has at least
+two cycles, so $2\sum_I a_I\le\sum_I |I|a_I\le t$ and
+$\nu(\mathcal C)\le t/2$.
+
+\begin{thm}\label{thm:linear}
+Every fractional packing satisfies
+\begin{equation}\label{eq:linear}
+ tU_n-\kP(G)\ge\sum_{I\in\mathcal I}a_Ig_n(|I|)
+ \ge c_n\sum_{I\in\mathcal I}a_I.
+\end{equation}
+The coefficient depends on the cycle length as follows.
+\[
+ c_n=\begin{cases}
+ 2-1/(2n-4),& n\text{ even},\\
+ 3/20,& n=5,\\
+ 1/[2(n-2)]-1/[4(2n-3)],& n\ge7\text{ odd}.
+ \end{cases}
+\]
+In particular, the loss is at least $c_n\nu(\mathcal C)$.
+For every $n$ and every positive integer value of $\nu(\mathcal C)$
+a connected graph attains equality in both inequalities.
+For squares, $c_4=7/4$.
+\end{thm}
+
+\begin{proof}
+For any admissible Ptolemaic pseudometric, put
+$\delta_C=U_n-\sum_{e\in E(C)}d_e\ge0$. The restriction to a subfamily
+$I$ remains admissible, so $\sum_{C\in I}\delta_C\ge g_n(|I|)$.
+Multiply by $a_I$ and sum. The coefficient of each $\delta_C$
+is at most $1$ by \eqref{eq:capacities}. Minimising the total loss
+gives the first inequality in \eqref{eq:linear}.
+
+The second follows from $c_n=\min_{m\ge2}g_n(m)$. For even lengths
+$g_n(m)$ increases with $m$. In the odd case, outside the exception,
+the formula equals $(2x+1)/(4x^2)-(x+1)^2/[4x^2(mx+1)]$, which
+also increases with $m$. For $n=5$, compare $1/6$ at $m=2$ with
+$3/20$ at $m=3$. In all other cases the minimum is at $m=2$.
+
+For any $m\ge2$ and $r\ge1$ take $r$ copies of the same connected
+example attaining $g_n(m)$. Identify the same chosen vertex in
+each copy. The graph remains simple and connected. Each copy
+enters the packing with weight $1$. Mapping the copies to the
+same optimal distance table gives loss $rg_n(m)$. When $m$
+minimises $g_n$, this gives equality in both parts of
+\eqref{eq:linear}. Then $\nu(\mathcal C)\ge r$ by packing the
+copies, and $\nu(\mathcal C)\le r$ by the linear bound, since $c_n>0$.
+\end{proof}
+
+\subsection{Blocks from different decompositions and edge weights}
+
+Allow blocks $I$ made up of cycles of one length $n$. Cycles
+within a block are edge-disjoint. Edges may occur in multiple
+blocks. Let the weights $a_I\ge0$ satisfy
+$\sum_{I:e\in E(I)}a_I=w_e$ on each edge. Single-cycle blocks
+can complete the cover. We have
+$\sum_e w_e=n\sum_I a_I|I|$ and
+$\sum_e w_e d_e=\sum_I a_I\sum_{e\in E(I)}d_e$.
+Apply \eqref{eq:exact-gap} block by block, with lower bound zero
+for compatible blocks. This gives \eqref{eq:linear} with $\kP(G,w)$,
+$t=\sum_e w_e/n$, and sums over incompatible blocks.
+
+If $\sum_{I:e\in E(I)}a_I\le w_e$, let $R$ be the sum of the
+uncovered weights. Each unit adds at most $1$ to the objective
+and adds $U_n/n$ to $tU_n$. Thus subtract $(1-U_n/n)R$
+from the right-hand side of the first inequality in
+\eqref{eq:linear}. For even $n$ this correction is zero. In
+this variant, capacities apply to edges regardless of the
+source of the cycles.
+
+\section{Effect of the choice of decomposition for even lengths}
+
+\begin{thm}\label{thm:comparison}
+Let $n\ge4$ be even, and let $\mathcal C,\mathcal D$ be two
+decompositions of the same graph into cycles of length $n$. Then
+\begin{equation}\label{eq:comparison}
+ \nu(\mathcal C)\le \frac n2\nu(\mathcal D).
+\end{equation}
+The constant $n/2$ is sharp for every even length $n$.
+A connected graph attains equality, and the bound \eqref{eq:linear}
+for $\mathcal C$ gives the exact value of $\kP(G)$ on that graph.
+\end{thm}
+
+\begin{proof}
+Let $\omega(G)$ denote the maximum total weight of a fractional
+packing of simple odd cycles with capacity $1$ on each edge.
+An incompatible block $I$ of $\mathcal C$ contains an odd cycle.
+After removing its edges, all degrees are still even and the
+number of remaining edges is odd. A decomposition of the remainder
+into cycles therefore contains a second odd cycle. Give both
+weight $a_I$. The two cycles are edge-disjoint. On a given edge,
+their total contribution across all blocks is at most $1$ by
+\eqref{eq:capacities}, since the edge belongs to one cycle of
+$\mathcal C$. Hence $2\nu(\mathcal C)\le\omega(G)$.
+This step also works for blocks from different decompositions
+with capacity $1$ per edge.
+
+Conversely, for each packed odd cycle $O$ of weight $b_O$, take
+all cycles of $\mathcal D$ that share an edge with it. Their
+union contains $O$, so they form an incompatible block. Give
+it weight $b_O/n$, adding weights if a block occurs more than
+once. For a fixed $C\in\mathcal D$ the load is at most
+\[
+ \frac1n\sum_{e\in E(C)}\sum_{O\ni e}b_O\le1.
+\]
+It follows that $\omega(G)\le n\nu(\mathcal D)$, giving
+\eqref{eq:comparison}. The example below proves sharpness.
+\end{proof}
+
+\subsection{A connected example and its exact value}
+
+Put $h=n/2$. Take indices $i,r,j$ modulo $h$. Use vertices $u_i$
+and paths $P_{i,r}=(u_i,v_{i,r},u_{i+1})$ with distinct interior
+vertices $v_{i,r}$. The cycle $A_r$ consists of the paths
+$P_{0,r},\ldots,P_{h-1,r}$ in order. When $h=2$, these are two
+distinct paths between $u_0,u_1$. For each $i$, add a cycle $B_i$
+consisting of two new paths of lengths $2,n-2$ between $u_i$
+and $v_{i,i}$. All interiors of the added paths are new and
+disjoint. The graph is simple and connected.
+
+The decomposition $\mathcal C$ consists of $A_r,B_i$. Each pair
+$A_i,B_i$ contains a triangle formed by the edge $u_i v_{i,i}$
+and the new path of length $2$. There are $h$ disjoint pairs
+of cycles and $2h$ cycles in total. Hence $\nu(\mathcal C)=h$.
+In the decomposition $\mathcal D$, keep the $B_i$ and replace
+the $A_r$ with
+\[
+ A'_j=P_{0,j}\,P_{1,1+j}\cdots P_{h-1,h-1+j}\qquad(0\le j<h).
+\]
+For each $i$ we permute the use of the $h$ paths. The edge set
+stays the same. Removing $A'_0$ leaves a bipartite graph.
+Put all $u_i$ on one side and all $v_{i,r}$ with $r\ne i$ on
+the other. Each $B_i$ meets this part only at $u_i$, so the
+colouring extends to each $B_i$. Every incompatible block of
+$\mathcal D$ therefore contains $A'_0$. The whole graph is
+nonbipartite, so $\nu(\mathcal D)=1$. This gives equality in
+\eqref{eq:comparison} and $\omega(G)=n$.
+
+Give colour $A$ to all $u_i$ and colour $B$ to all $v_{i,r}$.
+On each new path of $B_i$, give the first vertex after $u_i$
+colour $S$. On the rest of the path, alternate colours from
+the end of colour $B$ to the neighbour of $S$. Each pair $A_i,B_i$
+has profile $(2n-4,2,2)$ between the classes in the order $AB,AS,BS$.
+Use the three-site table
+\begin{equation}\label{eq:three}
+ d(A,B)=1-s^2,\qquad d(A,S)=d(B,S)=(1+s)/2
+ \qquad(0\le s\le1/2).
+\end{equation}
+This table is admissible. The triangle inequalities hold, every
+quadruple repeats a site, and the difference between the sides
+of \eqref{eq:mass} for masses $a,b,c$ is
+$(c-s(a+b))^2+(1-s^2)(a-b)^2$. At $s=1/(2n-4)$ the length
+sum of each pair is $2n-2+1/(2n-4)$. The value of the whole graph
+attains \eqref{eq:linear}. Any cut loses at least two edges per
+pair because the pair contains two edge-disjoint odd cycles.
+Recolouring all $S$ sites with $A$ loses two per pair, one on
+each new path. Thus
+\[
+ \operatorname{MaxCut}(G)=n^2-n,\qquad
+ \kP(G)=n^2-n+\frac{n}{4(n-2)}.
+\]
+For four squares the packing weights are $2$ and $1$, the maximum
+cut has $12$ edges, and $\kP(G)=25/2$.
+We may also glue $r$ copies of the whole example at $u_0$.
+In the first decomposition the pairs give weight $rh$, which
+is maximal by the cycle count. In the second, each copy gives an
+incompatible block, and removing one $A'_0$ from each copy
+restores bipartiteness. Every incompatible block uses at least
+one of those $r$ capacities, so $\nu(\mathcal D)=r$.
+
+\section{Nonlinear bound for odd lengths from nine onwards}
+
+\begin{thm}\label{thm:nonlinear}
+Let $\mathcal C$ be a decomposition into $t\ge1$ cycles of the
+same odd length $n\ge9$ and let $x=n-2$. Then for every fractional
+packing weight $\nu=\sum_I a_I$ we have
+\begin{equation}\label{eq:nonlinear}
+ \kP(G)\le t(n-1)+\frac{(t-\nu)^2}{4(tx+\nu)}.
+\end{equation}
+The strongest bound uses $\nu=\nu(\mathcal C)$.
+For every integer value $0\le \nu\le t/2$, a connected graph
+with $\nu(\mathcal C)=\nu$ attains equality.
+\end{thm}
+
+\paragraph{Comparison of bounds.}
+For $\nu>0$, the theorem gives the lower bound $\nu g_n(t/\nu)$
+on the loss. Extend the formula for $g_n(m)$ to real $m\ge2$.
+The function is strictly increasing and strictly concave, since
+\[
+ g_n(m)=\frac{2x+1}{4x^2}-\frac{(x+1)^2}{4x^2(mx+1)}.
+\]
+By Jensen's inequality and the cycle capacity constraints,
+\[
+ \sum_I a_I g_n(|I|)
+ \le\nu g_n\left(\frac{\sum_I a_I|I|}{\nu}\right)
+ \le\nu g_n(t/\nu).
+\]
+The improvement is strict if the positively weighted subfamilies
+have different sizes or if some cycle has total weight less than one.
+
+\subsection{Common parameter and choice of subfamily}
+
+For $\nu=0$, sum the single-cycle bounds. Suppose $\nu>0$ and
+that the sum of the perimeters $Y_C=\sum_{e\in E(C)}d_e$ of
+some admissible pseudometric exceeds the right-hand side of
+\eqref{eq:nonlinear}. Choose any diameter pair $P,Q$. Write
+\begin{gather*}
+ D=d(P,Q)>0,\quad p_{ij}=d_{ij}/D,\quad s=\sqrt{1-D},\\
+ L=\frac{tx+\nu}{t-\nu},\qquad
+ M=\frac{(L+1)s^2+1/(4L)}D,\qquad e_C=Y_C/D-(n-1).
+\end{gather*}
+We have $L\in[x,2x+1]$ by $0<\nu\le t/2$. The right-hand side
+of \eqref{eq:nonlinear} decreases in $\nu$ on this range
+because the numerator decreases and the denominator increases.
+The perimeter lemma with a common diameter \cite[§1]{cykle}
+gives, for $y\ge(x+1)/2$,
+\begin{equation}\label{eq:obwod}
+ Y_C\le n-1+\frac1{4y}-(x-y)s^2 .
+\end{equation}
+Taking $y=L$ gives $e_C\le M$. The identity
+$(t-\nu)(L+1)=t(x+1)$ shows that the right-hand side of
+\eqref{eq:nonlinear} is $t(n-1)D+(t-\nu)DM$. The assumed
+excess therefore means $\sum_C(M-e_C)<\nu M$. The packing
+constraints give
+\[
+ \sum_I a_I\sum_{C\in I}(M-e_C)\le\sum_C(M-e_C)<\nu M .
+\]
+Thus some incompatible subfamily $I$ of positive weight satisfies
+\begin{equation}\label{eq:budget}
+ \sum_{C\in I}(M-e_C)<M,\qquad 0<e_C\le M\quad(C\in I).
+\end{equation}
+The second condition follows from the nonnegativity of the
+individual terms in the first sum.
+
+The mean perimeter over the whole decomposition exceeds
+$n-1+(x+1)/[4L(L+1)]$. By \eqref{eq:obwod},
+\begin{equation}\label{eq:average}
+ \frac{x+1}{4L(L+1)}<\frac1{4y}-(x-y)s^2.
+\end{equation}
+For $y=(x+1)/2$ and $L\le2x+1$ this gives
+$s^2<(7x+3)/[4(2x+1)(x^2-1)]<1/x^2$.
+In the range $7\le L<10$ we also need
+\begin{equation}\label{eq:diam-sharp}
+ s\le\frac{1+\sqrt{1-56/[L(L+1)]}}{14}.
+\end{equation}
+For $x=7$, first take $y=4$ in \eqref{eq:average}.
+This gives $s^2<13/880<1/64$. For $s>0$ we may now substitute
+$y=1/(2s)$, giving $2/[L(L+1)]<s-7s^2$. The larger root
+of the corresponding quadratic gives \eqref{eq:diam-sharp}.
+For $s=0$ the bound is immediate. For $x\ge9$ we have $L\ge9$,
+and the right-hand side of \eqref{eq:diam-sharp} is greater
+than $1/9>s$.
+
+From now on use only the cycles of $I$. The nearer endpoint of
+the diameter pair determines the colour $A$ or $B$ of each site.
+Break all ties in favour of the same endpoint. Each cycle has
+exactly one monochromatic edge. Indeed, as in \cite[§1]{dodatek},
+for a monochromatic pair $i,j$, the mass test with masses
+$3/2,3/2,1/2,1/2$ at $P,Q,i,j$ gives
+\[
+ \bar h=\tfrac12(h_i+h_j)
+ \le\frac{4s^2/D+(1-p_{ij})/4}{3/2},\qquad
+ p_{ij}\le(1+\bar h)^2/2,
+\]
+where $h_i=p_{Pi}+p_{Qi}-1$. The second inequality follows
+from Ptolemy's inequality. If $p_{ij}\ge2/3$, then $s^2<1/49$
+would give $\bar h<1/9$ and $p_{ij}<50/81<2/3$. With three
+monochromatic edges the perimeter in scale $p$ would be less than
+$n-1$, contrary to $e_C>0$. An odd cycle has an odd number of
+monochromatic edges, so it has exactly one.
+
+The graph of monochromatic edges is bipartite. Apply the exclusion
+of odd rims in \cite[§3]{dodatek} for $L\ge7$. That calculation
+requires $e_C>0$, $s<1/x$, $L\ge7$ and that the sum of $M-e_C$
+in \eqref{eq:budget} be less than $M$. A rim lets us choose
+$2k+1$ of its cycles with $\sum_C e_C\le 2kM$. This violates
+\eqref{eq:budget}. A site in the graph of monochromatic edges
+is blocked if some cycle of $I$ contains it away from both
+endpoints of its monochromatic edge. If in every component all
+blocked sites lie on one side of the bipartition, give the
+other side colour $S$. In unblocked components choose either
+side. This removes one endpoint of each monochromatic edge
+and gives compatibility. Since $I$ is incompatible, there is
+a simple odd path between blocked endpoints.
+The argument in \cite[§4 and §5, Paths of length at least three]{dodatek}
+excludes lengths at least three. It uses the same conditions
+as the calculation for rims. It gives a set of $2k+1+b$
+path cycles and cycles outside the path that block its ends,
+on which $\sum_C e_C\le(2k+b)M$. This leaves a path of length one.
+
+\subsection{Assigning the two blocked endpoints}
+
+Let $fg$ be a monochromatic edge of cycle $B$ with both endpoints
+blocked. Assign each endpoint to one cycle that blocks it.
+For a cycle $C\ne B$, write $F$ for the set of sites assigned to it.
+
+We will fix a bound $s_0\ge s$, $s_0\le1/7$. Put
+$H=s_0/(1-s_0)$, $u=(1+H)/2$, $v=(1+H)^2/2$, $E=4s_0^2$.
+Let $l_i,w_i$ be the shorter and longer distances to $P,Q$
+in scale $p$. Write $h_i=l_i+w_i-1$ and $t_i=l_i-h_i=1-w_i$.
+The triangle inequality and the mass test on a site and the
+diameter pair \cite[§1]{dodatek} give
+\[
+ 0\le h_i\le\min(l_i,2s_0\sqrt{l_i},H),\qquad l_i\le u.
+\]
+For sites of the same colour, Ptolemy's inequality gives
+$p_{ij}\le l_i w_j+w_i l_j\le v$. Hence
+\[
+ R_{ij}=l_i+l_j-p_{ij}\ge l_j t_i+l_i t_j .
+\]
+The triangle inequality for three sites of the same colour also
+gives $R_{iJ}+R_{jJ}\le2l_J+R_{ij}$. For distinct colours use
+\begin{align}
+ K_{ij}&=w_i+w_j-1-p_{ij}\le\min(l_i l_j,h_i,h_j),\\
+ \xi_{ij}&=\pos{p_{ij}-w_i}\le\min(l_i h_j,\eta_i l_i),\qquad
+ \eta_i=\begin{cases}E&l_i\le1/3,\\H&l_i>1/3.\end{cases}
+ \label{eq:xi}
+\end{align}
+The bound by $l_i l_j$ follows from Ptolemy's inequality in
+the form $p_{ij}\ge w_i w_j-l_i l_j$. The bounds by $h_i,h_j$
+follow from the triangle inequality. Ptolemy's inequality also
+gives $p_{ij}-w_i\le l_i h_j-(1-2l_i+h_i)t_j$. For $l_i\le1/3$
+we have $1-2l_i+h_i\ge l_i$ and
+$h_j-t_j=2h_j-l_j\le4s_0\sqrt{l_j}-l_j\le E$.
+For a positive correction $\xi_{ij}$ we have the exact identity
+$K_{ij}=-t_j-\xi_{ij}$.
+
+If $cd$ is the only monochromatic edge of a cycle $C$, let $J_i$
+for $i=c,d$ be the neighbour along the path after removing $cd$,
+and let $\xi_i=\xi_{iJ_i}$. Write $R=R_{cd}$, $X=l_c$, $Y=l_d$.
+The edge bounds give
+\begin{equation}\label{eq:cycle-loss}
+ e_C\le h_c+h_d-R+\xi_c+\xi_d-\mathcal B,
+\end{equation}
+where $\mathcal B$ is the sum of selected losses $1-p_{ij}$ on
+the path excluding its two outer edges. Indeed, $cd$ has
+length $l_c+l_d-R$, the outer path edges have lengths at most
+$w_c+\xi_c,w_d+\xi_d$, and the others have lengths at most $1$.
+For each $i\in F$ assign a loss of at least $t_i-\eta_i l_i$
+on the edge directed out of $i$. To a chosen neighbour $J\notin F$
+we can also assign a loss $b_J$ satisfying
+\begin{equation}\label{eq:bJ}
+ b_J\ge\max(0,(1-H)l_J-h_J),\qquad
+ Lb_J-A l_J\ge-\frac A{1-H}h_J\quad(0\le A\le L(1-H)).
+\end{equation}
+The first bound follows from $p_{ij}\le w_i+l_i h_j$.
+For disjoint assignments, direct the path after removing
+its two outer edges towards an unassigned vertex and take
+the edges directed out of the assigned sites. The shorter
+path has $n-2\ge7$ vertices, so such a choice exists.
+
+On $B$ at each endpoint $i=f,g$ also use the loss $b_{J_i}$ on
+the next edge after the outer edge. Let
+$\eta_i^0=\min(\eta_i,E/(1-H))$. If $h_{J_i}\le E/(1-H)$,
+the bound $\xi_i\le l_i h_{J_i}$ suffices for
+$\xi_i-b_{J_i}\le\eta_i^0 l_i$. If $h_{J_i}>E/(1-H)$
+and $E>0$, then \eqref{eq:bJ} and $h_{J_i}\le\sqrt{E l_{J_i}}$
+give $b_{J_i}\ge (1-H)h_{J_i}^2/E-h_{J_i}\ge h_{J_i}-E/(1-H)$.
+Together with $l_i\le1$ and \eqref{eq:xi}, this gives the same bound.
+When $E=0$, all $h_i$ and all corrections vanish. Hence
+\begin{equation}\label{eq:B}
+ e_B\le\sum_{i=f,g}(h_i+\eta_i^0l_i)-R_{fg}.
+\end{equation}
+It suffices to prove, for each cycle with assigned sites,
+\begin{equation}\label{eq:goal}
+ L(M-e_C)\ge L\sum_{i\in F}(h_i+\eta_i^0l_i)-LR_F,\qquad
+ R_F=\begin{cases}R_{fg}&|F|=2,\\0&|F|=1.\end{cases}
+\end{equation}
+When both endpoints are assigned to one cycle, summation
+gives $M-e_C\ge e_B$ by \eqref{eq:B}. When they are assigned
+to different cycles, summation gives the stronger bound
+$\sum_C(M-e_C)\ge e_B+R_{fg}$. In both cases, adding $M-e_B$
+contradicts \eqref{eq:budget}.
+
+If $X,Y\le U$, $0\le\lambda\le1$ and $\lambda(U-H)\ge H$,
+then whenever there is a positive correction, choose the
+neighbour $J$ with largest $h_J$ among those with positive
+corrections. Then
+\begin{equation}\label{eq:J}
+ \xi_c+\xi_d\le U h_J+\lambda R.
+\end{equation}
+Since $\xi_c+\xi_d\le(X+Y)h_J$ and $h_J\le H$, it suffices to show
+$X+Y-\lambda R/H\le U$. For $H>0$, substitute
+$R\ge Y\pos{X-H}+X\pos{Y-H}$ and check
+$X,Y\in\{0,H,U\}$. This grid suffices because the function is
+affine on each segment for each variable with the other fixed.
+The pair $(H,H)$ requires $2H\le U$, which follows from the
+assumption. The pair $(H,U)$ gives $H+U-\lambda(U-H)\le U$,
+and $(U,U)$ gives $2U(1-\lambda(U-H)/H)\le0$. When $H=0$,
+all corrections vanish. With no positive corrections, omit $J$.
+
+Let $P$ denote the nearer endpoint of the diameter pair for $c,d$
+and let $Q$ denote the farther endpoint. In scale $p$, the mass
+energy is $\sum_{i<j}a_i a_j p_{ij}$. Subtract the initial
+energy $L(L+1)$ of masses $L+1,L$ at $P,Q$ from the
+maximum energy $(2L+1)^2/(4D)$. The available increase is $LM$.
+Transferring one unit each from $P$ to $c,d$ increases the
+energy by $L(h_c+h_d)-R$. Hence $h_c+h_d-R/L\le M$.
+From \eqref{eq:cycle-loss}, \eqref{eq:J} with $U=u$ and
+$\lambda=1-1/L$, and $e_C>0$, we get
+\[
+ (1-H)l_i-H\le t_i-Hl_i<M+uH\qquad(i\in F).
+\]
+In the certificate we use this to choose a common bound $l_i\le W\le u$.
+
+\subsection{Common mass test on a cycle with assigned sites}
+
+Let $r=9/5$, $R_*=23/10$, $a=8/5$ and $b=6/5$. If $F$ has
+one site, add an occurrence of its nearer diameter endpoint
+for the test, with $l=h=0$. Keep $R_F=0$, since $R$ between
+a site and its nearer endpoint is zero. Transferring mass to
+the added occurrence preserves the energy. Count occurrences
+separately and combine masses at distance zero in the mass test
+\eqref{eq:mass}.
+
+Transferring one unit each to $c,d$ uses the increase
+$L(h_c+h_d)-R$. To obtain \eqref{eq:goal} from
+\eqref{eq:cycle-loss}, it remains to cover
+\begin{equation}\label{eq:need}
+ L(\xi_c+\xi_d)-(L-1)R
+\end{equation}
+by the further energy increase and $L\mathcal B$ after
+subtracting $L\sum_{i\in F}(h_i+\eta_i^0 l_i)$. We may ignore
+costs up to $LR_F$ by \eqref{eq:goal}.
+
+Transfer $m_i$ to each $i\in F$ from its nearer diameter endpoint.
+For $z_i=h_i/l_i$, with value zero when $l_i=0$, write
+\[
+ V_i(m)=L(1-\eta_i-\eta_i^0+(m-2)z_i)-m(1+m).
+\]
+The energy increase from the transfer to $i$ alone on the $P$
+side is $m_i(Lh_i+l_i-R_{ci}-R_{di})-m_i^2 l_i$. The triangle
+inequality gives $R_{ci}+R_{di}\le2l_i+R$. For a site on the $Q$
+side, the increase is $m_i(Lh_i-t_i-K_{ci}-K_{di})-m_i^2 l_i$.
+These formulae follow by expanding the energy after replacing a
+unit of mass at the diameter endpoint by a unit at $i$. The
+quadratic coefficient $-l_i$ comes from the decrease in mass at
+the nearer endpoint. The cost of a pair of transfers from the
+same endpoint is $R_{ij}$ times the two masses. For distinct
+endpoints, use $K_{ij}$ in place of $R_{ij}$. After adding the
+assigned loss $L(t_i-\eta_i l_i)$ and subtracting
+$L(h_i+\eta_i^0 l_i)$, the contribution of the site before the
+mutual cost $m_fm_gR_F$ is at least
+\begin{equation}\label{eq:contribution}
+ \begin{cases}
+ V_i(m_i)l_i-m_i R,&i\text{ on the }P\text{ side},\\
+ V_i(m_i)l_i+m_i(h_i-K_{ci}-K_{di}),&i\text{ on the }Q\text{ side}.
+ \end{cases}
+\end{equation}
+Here $m_f,m_g$ denote the two masses, including the case with
+an added occurrence in $F$.
+
+When $J$ is the neighbour of $c$ with positive correction $\xi$
+and $J\notin F$, we can transfer another mass $m$ to $J$ from $Q$.
+The contribution before accounting for costs with $F$ is
+\begin{equation}\label{eq:gain}
+ m(Lh_J+\xi-K_{dJ})-m^2 l_J .
+\end{equation}
+This follows from $m(Lh_J-t_J-K_{cJ}-K_{dJ})-m^2l_J$
+and $K_{cJ}=-t_J-\xi$. If the chosen $J$ is the neighbour of
+$d$, interchange $c,d$ unless we fix the order by $X\ge Y$.
+
+\subsection{Both assigned sites on the \texorpdfstring{$P$}{P} side}
+
+The sites $f,g$ have the same colour, so they lie on the same
+side of the diameter pair in any cycle with assigned sites.
+This also holds for the added occurrence. On the $P$ side take
+$m_i=r$. The certificate gives $V_i(r)\ge0$. After the costs in
+\eqref{eq:contribution}, $(L-1-2r)R$ remains for corrections.
+In \eqref{eq:J} take $\lambda=1-(1+2r)/L$ and $U=u$. We need
+an additional $Lu h_J$ only when there is a positive correction.
+Then $J$ lies on the $Q$ side, so $J\notin F$. Transfer $a$ to it.
+The cost with both sites of $F$ is at most $2arW l_J$ by
+$K_{iJ}\le l_i l_J$. Since $K_{dJ}\le h_J$, \eqref{eq:gain}
+and \eqref{eq:bJ} give, after subtracting the cost, at least
+\[
+ a\left(L-1-\frac{a+2rW}{1-H}\right)h_J\ge Lu h_J.
+\]
+This covers \eqref{eq:need}. The coefficient of $R_F$ is $r^2\le L$.
+
+\subsection{Both assigned sites on the \texorpdfstring{$Q$}{Q} side}
+
+Use the threshold $q$ from the certificate. If there are no
+positive corrections, take $m_i=r$. We have
+$K_{ci}+K_{di}\le (X+Y)l_i\le(v+R)l_i$.
+In \eqref{eq:contribution}, use $V_i(r)+r(z_i-v)\ge0$.
+The cost in $R$ is at most $2rW R$, covered by $(L-1)R$.
+The coefficient of $R_F$ is $r^2\le L$.
+
+\paragraph{When $X,Y\le q$.}
+Choose $J$ by \eqref{eq:J} with $U=q$ and $\lambda=1-1/L$.
+It suffices to obtain $Lq h_J$. Give each site $i\in F$ other
+than $J$ mass $r$. The contribution in \eqref{eq:contribution}
+is nonnegative because $K_{ci}+K_{di}\le2q l_i$ and
+$V_i(r)+r(z_i-2q)\ge0$.
+
+If $J\in F$, give this site $R_*$ in place of $r$.
+Substitute $K_{cJ}=-t_J-\xi$ and $K_{dJ}\le q l_J$ into
+\eqref{eq:contribution}. The contribution is at least
+\[
+ [V_J(R_*)+R_*(1-q)]l_J\ge Lq h_J .
+\]
+The mutual cost in $R_F$ is at most $R_*r R_F\le LR_F$.
+
+If $J\notin F$, transfer $b$ to it. The triangle inequality
+gives $\sum_{i\in F}R_{iJ}\le2l_J+R_F$, so the cost is at most
+$rb(2l_J+R_F)$. The total cost in $R_F$ is at most
+$r(r+b)R_F\le LR_F$. By \eqref{eq:gain}, $K_{dJ}\le ql_J$
+and \eqref{eq:bJ}, we obtain at least
+\[
+ b\left(L-\frac{b+2r+q}{1-H}\right)h_J\ge Lq h_J .
+\]
+
+\paragraph{When $X\ge q$ with the order $X\ge Y$.}
+Here $J$ is the neighbour of $c$ and $\xi=\xi_c$. We have
+\begin{equation}\label{eq:large}
+ R\ge(q-H)Y+q\pos{Y-H},\qquad \xi_d\le HY,\qquad
+ \xi\le u h_J .
+\end{equation}
+If $\xi=0$, take $m_i=r$. The bound for the case with no
+corrections shows that $(L-1-2rW)R\ge LHY$ suffices.
+This follows from \eqref{eq:large} and the certificate.
+
+If $\xi>0$ and $J\notin F$, take $m_i=r$ and transfer one unit
+from $Q$ to $J$. By $p_{iJ}\ge p_{cJ}-p_{ci}$ we have
+$K_{ci}+R_{iJ}\le l_J+h_i-\xi$.
+Thus \eqref{eq:contribution}, after deducting the cost $r R_{iJ}$,
+gives at least the following for each $i\in F$.
+\[
+ [V_i(r)-rY]l_i-r(l_J-\xi)
+ \ge-rW\pos{Y-H}-r(l_J-\xi).
+\]
+We used $K_{di}\le Yl_i$ and $V_i(r)\ge rH$.
+Add both contributions, \eqref{eq:gain} and the loss $Lb_J$.
+After setting aside the cost $2rW\pos{Y-H}$, we have at least
+\[
+ \left(L-\frac{1+2r+u}{1-H}\right)h_J+(1+2r)\xi\ge L\xi .
+\]
+By \eqref{eq:large} and the certificate, $(L-1)R$ covers the
+cost $2rW\pos{Y-H}$ and $L\xi_d$. The cost in $R_F$ is $r^2R_F$.
+
+If $\xi>0$ and $J\in F$, give $J$ mass $R_*$ and the other
+site mass $r$. The contribution of the other site is at least
+$-rW R$, as in the case without corrections. The exact value of
+$K_{cJ}$ and $K_{dJ}\le Yl_J$ in \eqref{eq:contribution} give
+at least the following for $J$.
+\[
+ [V_J(R_*)+R_*(1-H)]l_J+R_*\xi-R_*W\pos{Y-H}
+ \ge L\xi-R_*W\pos{Y-H}.
+\]
+By \eqref{eq:large} and the certificate, $(L-1-rW)R$ covers the
+cost $R_*W\pos{Y-H}$ and $L\xi_d$. The cost in $R_F$ is $R_*rR_F$.
+
+\subsection{Inequality certificate and parameter range}
+
+Divide $[7,10]$ into 300 intervals of length $1/100$ with
+endpoints $L_0,L_1$. On each, take $s_0$ to be the right-hand
+side of \eqref{eq:diam-sharp} at $L_1$, rounding the square
+root up to a multiple of $10^{-5}$. It suffices to check
+$(14s_0-1)^2\ge1-56/[L_1(L_1+1)]$ and $14s_0-1\ge0$. Take
+\[
+ M_0=\frac{(L_1+1)s_0^2+1/(4L_0)}{1-s_0^2}\ge M,\qquad
+ W=\min\left(u,\frac{M_0+(1+u)H}{1-H}\right).
+\]
+For $L\ge10$ take $L_0=10$, $s_0=1/7$, $W=u$.
+Throughout, put $q=6/25+(3/50)(L_0-7)$.
+In particular, $H<q<u$ and $H\le1/6$.
+
+The program \texttt{047-wiele-nieparzyste/sprawdz.py} checks
+with rational arithmetic that both endpoints have sufficient mass,
+\[
+ 2+2r\le L+1,\qquad \max(2r+b,r+R_*,a)\le L.
+\]
+It also checks $\max(r(r+b),R_*r)\le L$ and verifies that
+\eqref{eq:bJ} applies for $A=a(a+2rW)$, $A=b(b+2r+q)$ and
+$A=1+2r+u$. Since $0\le z_i\le1$ when $l_i\le1/3$, test
+$z_i=0,1$ in this range. For $l_i>1/3$ we have
+$z_i\le2s_0/\sqrt{l_i}<1/2$, so test $0,1/2$.
+When $l_i=0$ all relevant contributions are zero. The
+expressions are affine in $z_i$, so it suffices to test
+the endpoints for
+\begin{align*}
+ V_i(r)&\ge rH,&
+ V_i(r)+r(z_i-\max(v,2q))&\ge0,\\
+ V_i(R_*)+R_*(1-H)&\ge (L-R_*)u z_i,&
+ V_i(R_*)+R_*(1-q)&\ge Lq z_i.
+\end{align*}
+The certificate also checks
+\begin{align*}
+ a\left(L-1-\frac{a+2rW}{1-H}\right)&\ge Lu,\\
+ b\left(L-\frac{b+2r+q}{1-H}\right)&\ge Lq,\\
+ L-\frac{1+2r+u}{1-H}&\ge(L-1-2r)u,
+\end{align*}
+and the four conditions
+\begin{align*}
+ (L-1-2r)(u-H)&\ge LH,& (L-1-2rW)(q-H)&\ge LH,\\
+ (L-1-rW)q&\ge R_*W,&(L-1)q&\ge2rW.
+\end{align*}
+The first row ensures the hypotheses of \eqref{eq:J} in all
+applications. The second row together with the first gives the
+required bounds on the costs in $R$ in \eqref{eq:large}. The
+last inequality and $q<1$ also give $L-1\ge2rW$.
+
+In each interval all constants other than $L$ are fixed.
+In the inequalities involving $V_i$, the differences between
+left- and right-hand sides increase with $L$. Indeed,
+$\eta_i,\eta_i^0\le1/6$, $q\le u\le7/12$ and $z_i\le1$.
+For $r$ the coefficient is bounded below by $2/3-1/5>0$.
+For $R_*$, including the contribution on the right, the
+lower bound is $2/3+(3/10-7/12)>0$.
+In the remaining tests the differences are constant or increase
+with $L$. For the first row of the four conditions, note that
+$u-H,q-H\ge H$ already holds at $L_0$. Thus the program checks
+only $L=L_0$, including on the interval $[10,\infty)$.
+We have proved \eqref{eq:goal}, which completes the proof of
+the upper bound after summation with \eqref{eq:B}. The parameter
+$L$ is common to the whole packing, and its relation to the
+diameter in \eqref{eq:diam-sharp} comes from the mean perimeter
+of the whole family.
+
+\subsection{Attainment for integer weights}
+
+Take two copies of a cycle sharing only the vertices $a,b,c,d$
+in that order. Their consecutive paths have lengths
+$(2,n-6,2,2)$ and $(1,n-4,1,2)$. All interiors are disjoint.
+The parities on $ab$ and $cd$ differ between the two cycles.
+If a shared vertex of colour $S$ lies in $\{a,b,c,d\}$, one
+of those two segments avoids it and forces conflicting colours
+at its ends. If both $S$ vertices are private, removing $S$
+on each cycle changes the parity constraint on the segment
+containing $S$. The remaining constraints are unchanged.
+To make both segments $ab,cd$ agree, one of them would need
+an interior vertex in the second cycle. Each is a single edge.
+Thus the pair is incompatible.
+
+Colour the first cycle with $S$ in the interior of $ab$ and
+alternate colours on the remaining vertices. On the second
+cycle, alternate $A,B$ except at the edge $cd$. The profile
+of the pair between the classes in the order $AB,AS,BS$ is
+$(2x+1,1,1)$, and one edge is monochromatic. Take $\nu$ copies
+of this pair and $t-2\nu$ additional cycles. Join all of them at
+one chosen vertex of colour $A$. Each additional cycle has its
+own $S$. Each pair gives an incompatible block of weight $1$.
+Removing the second cycle of each pair restores compatibility,
+so all incompatible blocks use at least one of these $\nu$
+capacities. Hence $\nu(\mathcal C)=\nu$. For $\nu=0$, take only
+compatible cycles joined at a vertex of colour $A$.
+
+The profile of the whole graph is $(tx+\nu,t-\nu,t-\nu)$.
+The table \eqref{eq:three} with $s=(t-\nu)/[2(tx+\nu)]$
+gives the right-hand side of \eqref{eq:nonlinear}. This completes
+the proof of the theorem.
+
+\input{packing-seven}
+
+\input{packing-five}
+
+\input{packing-reduction}
+
+\input{packing-weights}
+
+\clearpage
+\section{Reproducing the checks}
+
+From \texttt{paper/v4.0/data}, run
+\begin{verbatim}
+python 046-pakowanie/sprawdz.py
+python 047-wiele-nieparzyste/sprawdz.py
+python 049-wiele-siedem/sprawdz.py
+\end{verbatim}
+The first program reproduces both decompositions and the table
+values for 49 even lengths from 4 to 100. For squares it checks
+all cuts. It also compares 4900 loss values for odd lengths.
+The proof gives the general optimality of the construction.
+The second program checks 301 intervals for $L\ge7$.
+The third checks both types of obstruction for heptagons
+on 600 intervals in $5\le L\le11$. The checks that exclude
+rims and longer paths are described in \cite[§8]{dodatek}.
+To run the full suite, including tests for all pentagon packing
+weights and examples from the final mathematical section,
+run the following command from the project root.
+\begin{verbatim}
+python -B -X utf8 paper/v4.0/check.py
+\end{verbatim}
+
+\begin{thebibliography}{9}
+\bibitem{cykle}
+\emph{The Ptolemaic gap for cycle decompositions}.
+\href{decompositions.pdf}{Supplement on a single obstruction}.
+\bibitem{dodatek}
+\emph{Cycle decompositions. Proof of the upper bound}.
+\href{long-cycles.pdf}{Technical supplement}.
+\bibitem{pieciokaty}
+\emph{The exact gap for pentagon decompositions}.
+\href{pentagons.pdf}{Proof for pentagons}.
+\bibitem{parzyste}
+\emph{The sharp packing bound for even cycles}.
+\href{even.pdf}{Proof for even lengths}.
+\bibitem{piatki}
+\emph{The sharp bound for pentagon packings}.
+\href{pairs.pdf}{Proof for large packing weights}.
+\end{thebibliography}
+\end{document}

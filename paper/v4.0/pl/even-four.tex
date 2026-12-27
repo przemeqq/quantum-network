@@ -1,0 +1,522 @@
+\section{Oszacowania obwodu dla pozostałych średnic}\label{len:small-diameter}
+
+Przy $1/4<s<1/2$ i $k\ge2$ potrzebujemy ścisłej granicy
+\begin{equation}\label{len:Ek}
+  e<E_k(s),\qquad E_k(s)=H+(k-1)\frac{(2s-1/2)^2}{D},
+  \qquad H=\frac{s}{1-s}.
+\end{equation}
+Przy $k=1$ test~\eqref{dia:cycle-mass} z parametrem $a=1/(2s)$
+daje $e\le H$. Przy $k=2$ ten sam test z parametrem $2$ daje
+\[
+  e\le M_2(s)=H+\frac{(2s-1/2)^2}{2D}<E_2(s).
+\]
+W dalszej części wszystkie końce przedziałów zapisane dziesiętnie są dokładne.
+
+\subsection{Zakres do \texorpdfstring{$s=0{,}327$}{s = 0,327}}
+
+Dla $k\ge3$ wystarczy $e<E_3(s)$. W poniższej tabeli każdy wiersz
+daje $e\le M_v(s)$ dla dowolnej długości cyklu.
+\[
+\begin{array}{c|c|c@{\qquad}c|c|c}
+ s_- & s_+ & v & s_- & s_+ & v\\ \hline
+ 0{,}250 & 0{,}277  & 2     & 0{,}300 & 0{,}310 & 2{,}396\\
+ 0{,}277 & 0{,}2831 & 2{,}05& 0{,}310 & 0{,}320 & 2{,}473\\
+ 0{,}2831& 0{,}287  & 2{,}10& 0{,}320 & 0{,}325 & 2{,}550\\
+ 0{,}287 & 0{,}300  & 2{,}294&0{,}325 & 0{,}326 & 2{,}588\\
+ &&&                           0{,}326 & 0{,}327 & 2{,}596
+\end{array}
+\]
+Pierwsze trzy przedziały obejmuje twierdzenie~\ref{dia:ranges}.
+Dla kolejnych sześciu stosujemy dowód twierdzenia~\ref{len:ranges},
+podstawiając $v$ w miejsce jego parametru $z$. Używamy pierwszych
+dwóch granic na $w_i-x$ z \eqref{dia:xi} i \eqref{len:h-bound} oraz
+$\gamma=0$ w~\eqref{len:G2}. Testy $v_{\rm kol}<1$ i
+$f_\kappa(v_{\rm kol})<v_{\rm kol}$ dla $v_{\rm kol}=(2+M_v(s))/3$
+wykonujemy na obu końcach każdego przedziału w $\kappa=s^2/D$.
+Wypukłość daje te nierówności w środku przedziału. Reszta sprawdzenia
+dotyczy warunków na masy i nieujemności współczynników
+w~\eqref{len:cert}. Współczynniki wyznacza wzór~\eqref{dia:coeff}
+z jednorodnieniem do stopnia piątego i znakiem $(-1)^{5-\sum_j b_j}$.
+
+Certyfikat \path{065-dodatkowe-przedzialy/sprawdz.py} zawiera wiersze
+\texttt{ROWS} i zestawy parametrów \texttt{PARAMS}. Każdy wiersz podaje
+$v,s_+,s_-$ oraz zapis drzew dla trójkątów w obszarze
+$0\le Y\le X\le U$. Początkowe trójkąty wyznaczamy przez cięcia
+$X=1/2$, $Y=1/2$ i $X+Y=M_v(s_+)$. Znak \texttt{-} dzieli trójkąt
+na cztery przez połączenie środków boków. Znak \texttt{.} sprawdza,
+czy w każdym wierzchołku $X+Y\le M_v(s_-)$, co wyklucza
+\eqref{len:local}. Litera wybiera wariant dolnej granicy na $R$,
+wariant dolnej granicy na $w_i-x$ i parametry przeniesienia mas.
+Na każdym liściu sprawdzamy warunki na masy w wierzchołkach
+trójkąta. Dla każdej strony używamy wierzchołków wielościanów
+\eqref{dia:poly-ranges} z przedziałami z funkcji \texttt{layers}.
+Rozwiązujemy wszystkie układy trzech niezależnych równań ścian
+i zachowujemy te wierzchołki, które spełniają wszystkie nierówności.
+Dla każdego z $21$ współczynników wybieramy największy wkład ze
+strony $b$. Po stronie $a$ certyfikat sprawdza, czy na każdy przedział
+istnieje jedno $\alpha$ spełniające warunek podany przed~\eqref{len:G1}
+i dające \eqref{len:cert} dla wszystkich wierzchołków i współczynników.
+Sprawdzamy też nieujemność współczynników $T_i$, która pozwala
+zastosować dolną granicę na $w_i-x$. Przechodzimy wszystkie gałęzie
+i sprawdzamy, czy zużyliśmy cały zapis. Rachunek na ułamkach
+wykonuje funkcja \texttt{check} z~\path{058-srednica-ogolna/sprawdz.py}.
+W sześciu dodatkowych przedziałach sprawdzamy kolejno
+$15$, $18$, $62$, $50$, $29$ i $32$ trójkąty końcowe.
+
+Przez \eqref{dia:Mz} mamy $M_v(s)-H=s^2(v-a)^2/(vD)$.
+W pierwszym przedziale $M_2(s)<E_3(s)$ dla $s>1/4$.
+W każdym następnym przedziale przy $s=s_-$ bezpośrednio
+sprawdzamy $(v-a)^2<2v(2-a)^2$. Dla $v>2$ iloraz
+$(v-a)/(2-a)=1+(v-2)/(2-a)$ maleje z $s$. Stąd
+$e\le M_v(s)<E_3(s)\le E_k(s)$ aż do $s=0{,}327$.
+
+\subsection{Siedmiokąt, dziewięciokąt i ścieżka długości pięć}
+
+\begin{lem}\label{len:short}
+Zachodzi $e<E_k(s)$ w następujących przypadkach.
+\[
+\begin{array}{c|c|c}
+  m & k & s\\ \hline
+  7 & 3 & [0{,}327,1)\\
+  9 & 4 & [0{,}327,1)\\
+  \text{dowolne nieparzyste }m\ge5 & 5 & [0{,}360,1)
+\end{array}
+\]
+\end{lem}
+
+\begin{proof}
+Dla $m=2k+1$ nierówność $e<E_k(s)$ jest równoważna
+\[
+  Y_C<T_k(s)=2k+(k-1)/4-(2k-3)s(1-s).
+\]
+Dla $k=3,4$ ograniczamy tabelę do wierzchołków cyklu. Jej średnica
+$D'=1-(s')^2$ jest co najwyżej $D$, więc $s'\ge s$.
+Gdy $s'\ge1/2$, mamy $Y_C\le3m/4<T_k(1/2)\le T_k(s)$.
+Gdy $s'<1/2$, mamy $T_k(s')\le T_k(s)$, bo $T_k$ maleje do $1/2$.
+Wystarczy zatem udowodnić granicę dla średnicy cyklu.
+Przy $k=3$ i $s\ge0{,}382$ test \eqref{dia:cycle-mass} daje
+$e\le M_3(s)<E_3(s)$, bo $(3s-1/2)^2<6(2s-1/2)^2$. Różnica
+prawej i lewej strony tej nierówności jest dodatnia dla $s=0{,}382$
+i rośnie dalej. Przy $k=4$ od $s=0{,}402$ wystarcza $e\le1<E_4(s)$.
+Przy $k=5$ zachowujemy średnicę całej tabeli i od $s=0{,}389$
+stosujemy $e\le1<E_5(s)$. W obu przypadkach $E_k$ rośnie dla $s>1/4$.
+
+\paragraph{Krawędzie jednobarwne.}
+Pozostają przedziały $[s_0,s_1]$ równe
+$[0{,}327,0{,}382]$, $[0{,}327,0{,}402]$ i $[0{,}360,0{,}389]$.
+Załóżmy $e\ge E_k(s)$. W skali $p=d/D$ wybieramy parę średnicową
+$P,Q$ i stosujemy oznaczenia oraz barwy z dowodu twierdzenia
+\ref{dia:high}. Na krawędzi jednobarwnej mamy $p_{ij}\le f_\kappa(p_{ij})$
+z dowodu twierdzenia~\ref{len:ranges}. Jeśli taka krawędź dotyka $P$
+lub $Q$, jej długość jest mniejszą z odległości do $P,Q$, więc
+jest co najwyżej $1/[2(1-s)]$ z \eqref{dia:tri-test}.
+
+Każdy przedział dzielimy na części $[a,b]$ długości $1/1000$.
+Przy $E_k(a)>1$ wystarcza $e\le1$. Przy $E_k(a)=1$ ta sama granica
+wystarcza dla $s>a$. Sam lewy koniec należy do poprzedniego
+przedziału z $E_k$ na lewym końcu mniejszym od $1$.
+Gdy $E=E_k(a)<1$, kładziemy
+\[
+ v=\begin{cases}
+ \min\bigl((4+E)/5,\ (2+E-1/[2(1-b)])/2\bigr),&k=3,\\
+ (2+E)/3,&k=4,5.
+ \end{cases}
+\]
+Sprawdzian \path{066-krotkie/sprawdz.py} potwierdza $0<v<1$ i
+$f_{\kappa(b)}(v)<v$ na tych przedziałach. Funkcja $f_\kappa$
+maleje na $[0,1]$ i rośnie względem $\kappa$, zatem każda krawędź
+jednobarwna ma $p_{ij}<v$.
+Liczba takich krawędzi na nieparzystym cyklu jest nieparzysta.
+Suma strat $\sum_{ij\in C}(1-p_{ij})=1-e$ wynosi co najwyżej $1-E$.
+Przy $k=4,5$ trzy krawędzie jednobarwne przekroczyłyby tę sumę,
+więc istnieje jedna. Przy $k=3$ pięć krawędzi jednobarwnych
+przekroczyłoby tę sumę. Przy trzech jednobarwnych krawędziach
+żadna nie może dotykać $P$ ani $Q$. W przeciwnym razie te
+trzy krawędzie przyniosłyby stratę większą niż
+$3-1/[2(1-b)]-2v\ge1-E$.
+
+\paragraph{Rozmieszczenie barw.}
+Przy $k=3,4$ numerujemy cykl od $P=0$. Po ustaleniu kierunku
+$Q$ ma indeks $d_0\in\{1,\ldots,k\}$. Barwy $P,Q$ to $0,1$.
+Sprawdzamy ciągi barw spełniające warunki na krawędzie jednobarwne.
+Odbicie i zamiana nazw końców średnicy dają ten sam przypadek
+w nowych indeksach. Z pary ciągów $c_i$ oraz $1-c_{(d_0-i)\bmod m}$
+wystarczy więc wziąć leksykograficznie mniejszy. Otrzymujemy
+osiem przypadków dla siedmiokąta i dziesięć dla dziewięciokąta.
+
+Przy $k=5$ zostawiamy parę średnicową pod indeksami $0,1$
+i pięć kolejnych krawędzi z jedyną jednobarwną krawędzią w środku.
+Po zamianie nazw końców średnicy sześć kolejnych pozycji
+o indeksach $2,\ldots,7$ ma barwy $0,1,0,0,1,0$.
+Przy $m=5$ pierwsza i ostatnia pozycja tych krawędzi wskazują
+ten sam punkt. Końce średnicy też mogą występować między tymi
+pozycjami. Każde wystąpienie ma osobny indeks. Odległość między
+powtórzeniami wynosi zero, a ich masy się sumują.
+
+\paragraph{Warunki liniowe.}
+Zbiór $B$ zawiera wszystkie krawędzie cyklu dla $k=3,4$ oraz
+pięć wyróżnionych krawędzi dla $k=5$. Ponieważ pozostałe
+krawędzie mają $p_{ij}\le1$,
+\[
+  \sum_{ij\in B}p_{ij}-(|B|-1)\ge e\ge E_k(s).
+\]
+Zmienne to $p_{ij}\in[0,1]$ dla $i<j$ oraz
+$\kappa\in[\kappa(s_0),\kappa(s_1)]$. Funkcja $E_k$ jako funkcja
+$\kappa$ ma postać
+\[
+ \frac{k-1}{4}+\frac{17k-13}{4}\kappa
+ -(2k-3)\sqrt{\kappa(1+\kappa)}.
+\]
+Jest wypukła, ponieważ pierwiastek w tym wzorze jest wklęsły.
+Zastępujemy $E_k$ każdą z pięciu stycznych w punktach $\kappa(t)$
+dla $t=s_0+j(s_1-s_0)/4$, $j=0,\ldots,4$. Styczna ma postać
+\[
+ \frac{k-1}{4}-\frac{(2k-3)t}{2}
+ +\left(\frac{17k-13}{4}-\frac{2k-3}{2}(t+1/t)\right)\kappa .
+\]
+Po tych pięciu wierszach sprawdzian zapisuje $p_{0d_0}\ge1$
+oraz trzy nierówności trójkąta dla każdej trójki indeksów.
+Następnie dla każdego $i$ różnego od końców średnicy zapisuje
+porównanie odległości do $0,d_0$ wynikające z jego barwy oraz
+\[
+ h_i\le \frac{s_1}{1-s_1},
+ \qquad
+ h_i\le (v+1)\kappa+\frac{1+\kappa}{4v}
+ \quad\text{dla }v=1/(2t),\quad t=s_0,\ (s_0+s_1)/2,\ s_1.
+\]
+Wynikają stąd nierówności liniowe, bo
+$h_i=p_{i0}+p_{id_0}-1$, a \eqref{dia:tri-test} i \eqref{dia:Mz}
+dają $h_i\le H\le M_v(s)$. Dla $k=5$ w tych wierszach $d_0=1$.
+Kolejne wiersze to testy mas
+\[
+ 4\sum_{i<j}u_i u_j p_{ij}\le(1+\kappa)\left(\sum_i u_i\right)^2
+\]
+dla wektorów złożonych z zer i co najmniej trzech jedynek.
+Certyfikat może też wskazać wprost inny nieujemny całkowity
+wektor mas. Sprawdzian tworzy wtedy odpowiadający mu wiersz.
+
+\paragraph{Ptolemeusz i certyfikat.}
+Na każdym prostopadłościanie dla czynników $x,y$ i końców $u,v$
+ich przedziałów używamy tożsamości
+\[
+  xy=uy+vx-uv+(x-u)(y-v).
+\]
+Po lewej stronie nierówności Ptolemeusza bierzemy dwa dolne lub
+dwa górne końce i otrzymujemy dolną granicę na iloczyn.
+Po prawej stronie każdy iloczyn ograniczamy od góry przez wybór
+dolnego i górnego końca. Każda z ośmiu kombinacji daje nowy
+wiersz liniowy. Dla każdej czwórki indeksów sprawdzian uwzględnia
+trzy wybory iloczynu po lewej. Numer wiersza według kolejności
+w funkcji \texttt{verify} wskazuje czwórkę, iloczyn oraz
+trzy bity wybierające końce przedziałów.
+
+Plik \path{066-krotkie/certyfikat.json} podaje drzewo dla każdej
+pary $(d_0,c)$ oraz drzewo \texttt{path} dla $k=5$.
+Węzeł $[j,L,R]$ dzieli przedział odległości o indeksie $j$
+na pół i przekazuje obie części do odpowiednich gałęzi.
+Liść podaje listę par z numerem wiersza lub wektorem mas
+i dodatnim mnożnikiem całkowitym. Każdy wiersz ma zero po prawej
+i znak $\le$. Sumujemy lewe strony z tymi mnożnikami.
+Minimum otrzymanej funkcji afinicznej na prostopadłościanie
+liczymy, wybierając dla każdej zmiennej koniec przedziału
+według znaku współczynnika. Sprawdzian wymaga minimum
+ściśle dodatniego, co wyklucza cały liść.
+Sprawdza kolejno $64$, $200$ i $105$ liści oraz zgodność
+listy drzew z listą wszystkich wzorców barw. Całe sprawdzenie
+używa wyłącznie liczb całkowitych i ułamków.
+\end{proof}
+
+\paragraph{Domknięcie zakresów.}
+Lemat~\ref{len:short} daje \eqref{len:Ek} od $s=0{,}327$
+dla $k=3,4$ oraz od $s=0{,}360$ dla $k\ge5$, gdyż $E_5(s)\le E_k(s)$.
+Dla $k\ge5$ między tymi dwoma wartościami stosujemy
+twierdzenie~\ref{len:ranges}.
+\[
+\begin{array}{c|c|c}
+s_-&s_+&v\\\hline
+0{,}327&0{,}335&2{,}93\\
+0{,}335&0{,}345&3{,}25\\
+0{,}345&0{,}360&3{,}48
+\end{array}
+\]
+Na lewym końcu każdego przedziału sprawdzamy
+$(v-a)^2<4v(2-a)^2$. Monotoniczność $(v-a)/(2-a)$ daje
+$e\le M_v(s)<E_5(s)\le E_k(s)$ na całym przedziale.
+W ten sposób otrzymujemy \eqref{len:Ek} dla wszystkich $k\ge2$.
+
+\section{Trzy punkty i warunki równości}\label{len:three-section}
+
+Niech $p=d/D$, gdzie $D=1-s^2>0$. Ustalamy końce średnicy
+$P,Q$ i piszemy $u_i=p_{iP}$, $v_i=p_{iQ}$, $h_i=u_i+v_i-1$.
+Dla cyklu nieparzystego $C$ oznaczamy $J=\sum_{i\in C}h_i$.
+Z nierówności użytej w \eqref{dia:cycle-mass} mamy
+$g/D=J-e\ge0$. Przy $J<1$ przyda się dokładniejsze oszacowanie.
+
+\begin{lem}\label{len:colour-slack}
+Załóżmy $J<1$. Losujemy niezależnie barwy wierzchołków cyklu.
+Prawdopodobieństwa dwóch barw w punkcie $i$ to
+$(1-u_i)/(1-h_i)$ i $(1-v_i)/(1-h_i)$.
+Niech $c_{ij}$ oznacza prawdopodobieństwo jednakowych barw na
+krawędzi $ij$ oraz $L=\sum_{ij\in C}c_{ij}-1$. Wtedy
+\begin{equation}\label{len:colour-ineq}
+  J-e\ge (1-J)\left(L+\sum_{ij\in C}(J-h_i-h_j)c_{ij}\right).
+\end{equation}
+\end{lem}
+
+\begin{proof}
+Prawdopodobieństwa są poprawne, bo $0\le h_i\le J<1$ i $u_i,v_i\le1$.
+Parzystość liczby krawędzi o różnych barwach daje $L\ge0$.
+Ptolemeusz dla średnicy i krawędzi $ij$ daje
+\[
+ p_{ij}\le u_iv_j+v_iu_j
+        =1+h_i h_j-(1-h_i)(1-h_j)c_{ij}.
+\]
+Sumujemy po krawędziach. Po odjęciu $(1-J)L$ od otrzymanej
+dolnej granicy na $J-e$ pozostaje
+\[
+ \sum_{ij\in C}(J-h_i-h_j)c_{ij}
+ -\sum_{ij\in C}h_i h_j(1-c_{ij}).
+\]
+W każdym wyniku losowania wybieramy jedną krawędź jednobarwną
+$ab$. Suma wag $J-h_i-h_j$ po krawędziach jednobarwnych wynosi
+co najmniej $J-h_a-h_b$. Każda krawędź różnobarwna ma co najmniej
+jeden koniec poza $\{a,b\}$. Przypisujemy iloczyn $h_i h_j$
+do jednego takiego końca $i$. Punkt $i$ otrzymuje sumę najwyżej
+$h_iJ$. Łącznie suma iloczynów jest co najwyżej $J(J-h_a-h_b)$,
+czyli co najwyżej $J$ razy suma wag po krawędziach jednobarwnych.
+Uśrednienie po wynikach losowania daje \eqref{len:colour-ineq}.
+\end{proof}
+
+\begin{lem}\label{len:three}
+Załóżmy $0<s<1/2$. Jeżeli istnieją punkty $P,Q,S$ o odległościach
+w skali $p$ równych $p_{PQ}=1$ i $p_{PS}=p_{QS}=(1+H)/2$,
+to każda para średnicowa pokrywa się z $P,Q$ po utożsamieniu
+odległości zerowych. Na każdym nieparzystym cyklu mamy $e\le H$.
+Przy równości jeden wierzchołek pokrywa się z $S$, a pozostałe
+leżą naprzemiennie w pozycjach $P,Q$.
+\end{lem}
+
+\begin{proof}
+Piszemy $U=(1+H)/2$ oraz $a=1/(2s)=U/H$.
+Masy $a,a,1$ na $P,Q,S$ nasycają test \eqref{dia:mass}
+na mocy tożsamości z dowodu twierdzenia~\ref{dia:high}.
+Dodanie małej masy w punkcie $i$ daje
+\[
+   a(d_{iP}+d_{iQ})+d_{iS}\le a+1/2.
+\]
+Istotnie, pochodna różnicy prawej i lewej strony testu
+w kierunku tej masy jest nieujemna. Dzielimy przez $D$ i
+korzystamy z $(a+1/2)/D-a=U$. Dostajemy
+\[
+   0\le h_i\le H,\qquad p_{iS}\le U(1-h_i/H).
+\]
+Dodanie nierówności Ptolemeusza dla krawędzi $ij$ z parami
+$PS$ i $QS$ daje po podstawieniu tej granicy
+\begin{equation}\label{len:three-pt}
+  2p_{ij}\le (1+h_i)(1-h_j/H)+(1+h_j)(1-h_i/H).
+\end{equation}
+Ponieważ $0<H<1$, prawa strona ma postać
+$2-(1-H)(h_i+h_j)/H-2h_i h_j/H$. Dla pary średnicowej
+musi zachodzić $h_i=h_j=0$. Wtedy Ptolemeusz z $P,Q$ daje
+\[
+  1=p_{ij}\le u_i(1-u_j)+(1-u_i)u_j\le1.
+\]
+Ostatnia równość wymusza $(u_i,u_j)=(0,1)$ albo $(1,0)$,
+czyli dana para pokrywa się z $P,Q$.
+
+Sumujemy \eqref{len:three-pt} po cyklu i łączymy wynik z $g\ge0$.
+\[
+ e\le J,\qquad e\le 1-\frac{1-H}{H}J-\frac1H\sum_{ij\in C}h_i h_j .
+\]
+Dla $J\le H$ wystarcza pierwsza nierówność, a dla $J\ge H$ druga.
+Przy $e=H$ mamy $J=H$, $g=0$ i $h_i h_j=0$ na każdej krawędzi.
+Z lematu~\ref{len:colour-slack} wynika, że $L=0$ i każdy
+dodatni $h_i$ leży na końcu każdej krawędzi z $c_{ij}>0$.
+Co najmniej jedna taka krawędź istnieje, więc dodatnie $h_i$
+mogą wystąpić najwyżej na jej dwóch końcach. Sąsiednie
+$h_i,h_j$ mają iloczyn zero, a $J=H>0$. Istnieje więc dokładnie
+jeden dodatni $h_i$ i wynosi $H$. W oszacowaniu odległości do $S$
+otrzymujemy $p_{iS}=0$.
+
+Przy $e=H$ suma nierówności \eqref{len:three-pt} po krawędziach
+jest równością. Każda krawędź na ścieżce pozostałej po usunięciu
+$i$ ma dwa zerowe $h_j$ i osiąga $p_{jk}=1$. Z wykazanej
+jednoznaczności pary średnicowej wynika naprzemienność pozostałych
+wierzchołków między $P$ i $Q$.
+\end{proof}
+
+\begin{lem}\label{len:short-equality}
+Załóżmy $z=1/(2s)\ge2$. Jeżeli pewien cykl nieparzysty
+spełnia $k<z$ i $e=H$, istnieją punkty $P,Q,S$
+spełniające założenia lematu~\ref{len:three}.
+\end{lem}
+
+\begin{proof}
+Ustalmy dowolną parę średnicową $P,Q$. Ponieważ $H=M_z(s)$,
+nierówność \eqref{dia:cycle-mass} dla tego cyklu wymusza $g=0$,
+$\Phi=0$ i nasycenie testu mas dla każdej pary średnicowej.
+W szczególności $J=e=H<1$. Z~\eqref{len:colour-ineq} wynika
+$L=0$, więc każdy wynik losowania o dodatnim prawdopodobieństwie
+ma dokładnie jedną krawędź jednobarwną.
+Co najwyżej jeden wierzchołek ma obie barwy możliwe. Zmiana
+barwy w takim wierzchołku przenosi jedyną krawędź jednobarwną
+z jednej z jego krawędzi na drugą. Gdyby dwie pozycje pozwalały
+na zmianę, obie musiałyby być końcami tej samej krawędzi jednobarwnej.
+Po pierwszej zmianie drugi koniec nie leży już na nowej krawędzi
+jednobarwnej. Niezależność pozwalałaby zmienić również jego barwę,
+co dałoby więcej niż jedną krawędź jednobarwną.
+
+Wierzchołek $i$ o ustalonej barwie ma $d_{iP}=D$ lub $d_{iQ}=D$.
+W drugim przypadku porównujemy nasycone testy mas z dodatkowymi
+masami $z-k$ na parach $(P,Q)$ oraz $(i,Q)$. Dla testu nasyconego
+każdy punkt o dodatniej masie ma ważoną sumę odległości równą
+połowie łącznej masy. Wynika to po dodaniu i odjęciu małej masy
+w tym punkcie. Punkt $i$ ma dodatnią masę w obu testach. Różnica
+jego ważonych sum odległości wynosi $(z-k)d_{iP}=0$.
+Ponieważ $k<z$, mamy $d_{iP}=0$. Tak samo w pierwszym przypadku
+punkt pokrywa się z $Q$.
+
+Wszystkie wierzchołki o ustalonej barwie leżą więc w pozycjach
+$P,Q$. Pozostaje jeden wierzchołek $S$ o obu możliwych barwach,
+gdyż w przeciwnym razie obwód byłby co najwyżej $(m-1)D$.
+Zmiana barwy $S$ przenosi jedyną krawędź jednobarwną między dwiema
+krawędziami przy $S$. Pozostała ścieżka jest naprzemienna i ma
+po $k$ wierzchołków w $P$ i $Q$. Łączne masy w nasyconym teście
+to więc $z,z,1$ na $P,Q,S$. Ważone sumy odległości w $P$ i $Q$
+dają $d_{PS}=d_{QS}=z+1/2-zD=(1+s)/2$.
+Po podzieleniu przez $D$ otrzymujemy $(1+H)/2$.
+\end{proof}
+
+\section{Pakowanie bez ograniczenia długości cyklu}\label{len:packing}
+
+Niech $G$ będzie skończonym grafem prostym, a $w_e\ge0$ wagą krawędzi
+o łącznej sumie $W=\sum_e w_e$. Przez $\kP(G,w)$ oznaczamy maksimum
+$\sum_{ij\in E(G)}w_{ij}d_{ij}$ po dopuszczalnych pseudometrykach.
+Niech $C_j$ będą prostymi cyklami nieparzystymi długości
+$m_j=2k_j+1$ z $k_j\ge1$. Ich wagi $\lambda_j>0$
+spełniają $\sum_{j:e\in C_j}\lambda_j\le w_e$ na każdej krawędzi.
+Piszemy $b=\sum_j\lambda_j>0$.
+
+\begin{thm}\label{len:main}
+Jeżeli $W/b\ge4$, to
+\begin{equation}\label{len:bound}
+  \kP(G,w)\le W-b+\frac{b^2}{4(W-2b)}.
+\end{equation}
+Równość zachodzi wtedy i tylko wtedy, gdy istnieje trójpodział $A,B,S$
+o łącznych wagach między klasami
+\begin{equation}\label{len:profile}
+  (W_{AB},W_{AS},W_{BS})=(W-2b,b,b).
+\end{equation}
+Wtedy $\operatorname{MaxCut}(G,w)=W-b$.
+Przy równości w~\eqref{len:bound} każda optymalna pseudometryka po pominięciu wierzchołków
+bez krawędzi o dodatnich wagach i utożsamieniu odległości zerowych
+ma dokładnie trzy punkty o odległościach
+\[
+  d_{AB}=1-u^2,\qquad d_{AS}=d_{BS}=(1+u)/2,\qquad
+  u=\frac{b}{2(W-2b)} .
+\]
+\end{thm}
+
+Wang, Cao, Li i Gao uzyskali \eqref{len:bound} przy $m_j\le2W/b-3$
+dla każdego $j$ w \href{https://arxiv.org/html/2611.37796v1\#Thmtheorem23}{twierdzeniu 23}.
+Przy $3<W/b<4$ twierdzenie bez ograniczenia długości
+wraz z charakterystyką równości dowodzimy
+w~\href{odd.pdf}{artykule o wagach}, korzystając z wyników
+poprzednich sekcji.
+
+\begin{proof}
+Piszemy $z=W/b-2\ge2$. Ustalamy dopuszczalną tabelę o średnicy
+$D=1-s^2$. Dla $D=0$ nierówność jest ścisła, więc zakładamy $D>0$.
+Liczymy średnie po cyklach z wagami $\lambda_j/b$.
+Pojemności krawędzi dają $\sum_j\lambda_j(2k_j+1)\le W$.
+Rozdzielamy sumę ważonych odległości na obwody pakowanych cykli
+i sumę po niewykorzystanej wadze. Każdą odległość w tej reszcie
+ograniczamy przez $D$. Otrzymujemy
+\begin{equation}\label{len:avg}
+  2\mathbb E k+1\le W/b=z+2,\qquad
+  \sum_{ij\in E(G)}w_{ij}d_{ij}\le bD(z+1+\mathbb E e).
+\end{equation}
+Wystarczy $\mathbb E e\le M_z(s)$, bo
+$bD(z+1+M_z(s))=W-b+b/(4z)$.
+
+Gdy $s\le1/4$, twierdzenie~\ref{dia:high} daje $e\le H$,
+a \eqref{dia:Mz} daje $H\le M_z(s)$. Gdy $s\ge1/2$,
+mamy $e\le1<M_z(1/2)\le M_z(s)$, bo
+$M_z(1/2)=(z+1+1/z)/3>1$.
+
+Przy $1/4<s<1/2$ piszemy $a=1/(2s)\in(1,2)$.
+Z oszacowania dla $k=1$ oraz z \eqref{len:Ek} dla $k\ge2$
+wraz z $\mathbb E(k-1)\le(z-1)/2$ wynika
+\begin{equation}\label{len:avg-sharp}
+ \mathbb E e<H+\frac{s^2}{D}\frac{z-1}{2}(2-a)^2
+ \le H+\frac{s^2}{D}\frac{(z-a)^2}{z}=M_z(s).
+\end{equation}
+Gdy pewien cykl dodatniej wagi ma $k\ge2$, ścisłość wynika
+z~\eqref{len:Ek}. Przy samych $k=1$ wystarcza $a<2$ i $z>1$.
+Drugą nierówność daje monotoniczność funkcji
+$F(v)=(v-a)^2/(v(v-1))$ na przedziale $[2,z]$.
+Jej pochodna ma znak iloczynu $(v-a)((2a-1)v-a)>0$.
+
+\paragraph{Równość.}
+Z~\eqref{len:avg-sharp} i oszacowania przy $s\ge1/2$ wynika,
+że równość może zajść przy $s\le1/4$. Z~\eqref{dia:Mz}
+i~\eqref{len:avg} mamy wtedy $s=1/(2z)$, każdy pakowany cykl
+spełnia $e=H$, a reszta krawędzi o dodatniej niewykorzystanej
+wadze ma długość $D$. Istnieje cykl o $k<z$, bo
+$\mathbb E k\le(z+1)/2<z$. Lemat~\ref{len:short-equality}
+daje trzy punkty $P,Q,S$. Z lematu~\ref{len:three} wynika,
+że każdy pakowany cykl wnosi po jednej krawędzi $AS$ i $BS$,
+gdzie $A,B$ to klasy odpowiadające $P,Q$, a pozostałe krawędzie
+cyklu łączą $A$ z $B$. Jedyna para średnicowa w ilorazie
+wymusza, by cała niewykorzystana waga też łączyła $A$ z $B$.
+Każdy wierzchołek incydentny z dodatnią wagą należy w ten sposób
+do jednej z trzech klas. Wierzchołki bez takiej wagi można
+przydzielić dowolnie. Otrzymujemy \eqref{len:profile}.
+
+Odwrotnie, dla takiego profilu tabela z dowodu
+twierdzenia~\ref{dia:high} przy $s=u$ daje wartość
+$(W-2b)(1-u^2)+b(1+u)=W-b+b^2/[4(W-2b)]$.
+Każde cięcie traci co najmniej $b$, ponieważ pozostawia
+po co najmniej jednej krawędzi z każdego pakowanego cyklu,
+a ich wagi respektują pojemności. Cięcie $B$ przeciwko $A\cup S$
+traci dokładnie $b$.
+\end{proof}
+
+\paragraph{Ostrość przy dwóch długościach.}
+Ustalmy $h\ge4$, $b>0$ oraz nieparzyste $m>2h-3$.
+Bierzemy trójkąt i cykl długości $m$ z jednym wspólnym wierzchołkiem.
+Trójkątowi i każdej jego krawędzi przypisujemy wagę $b(m-h)/(m-3)$,
+a drugiemu cyklowi i każdej jego krawędzi wagę $b(h-3)/(m-3)$.
+Obie wagi są dodatnie, ich suma wynosi $b$, a łączna waga wszystkich
+krawędzi wynosi $W=bh$. Wspólny wierzchołek umieszczamy w $S$,
+a na każdym cyklu pozostałe wierzchołki naprzemiennie w $A,B$.
+Profil spełnia \eqref{len:profile}, więc zachodzi równość.
+Oba cykle są potrzebne do uzyskania wagi pakowania $b$,
+bo są jedynymi cyklami prostymi grafu i pojemność każdego
+z nich jest mniejsza od $b$.
+
+\begin{cor}\label{len:omega}
+Jeżeli $\omega$ jest największą wagą ułamkowego pakowania cykli
+nieparzystych i $W>0$, w~\eqref{len:bound} można wziąć
+$b=\min(\omega,W/4)$. To najlepszy wybór w zakresie tego twierdzenia.
+\end{cor}
+
+\begin{proof}
+W razie potrzeby skalujemy wagi cykli z pakowania maksymalnego.
+Dla $b=0$ granicę $W$ daje $d_{ij}\le1$.
+Przy $0<b\le W/4$ pochodna prawej strony \eqref{len:bound}
+względem $b$ wynosi $-1+u+2u^2<0$, bo $u\le1/4$.
+\end{proof}
+
+\paragraph{Sprawdzenia.}
+Z katalogu głównego repozytorium uruchamiamy polecenia
+\begin{verbatim}
+python -B -X utf8 paper/v4.0/data/051-srednica/sprawdz.py
+python -B -X utf8 paper/v4.0/data/054-dalsza-srednica/sprawdz.py
+python -B -X utf8 paper/v4.0/data/065-dodatkowe-przedzialy/sprawdz.py
+python -B -X utf8 paper/v4.0/data/066-krotkie/sprawdz.py
+python -B -X utf8 paper/v4.0/data/067-cztery/sprawdz.py
+\end{verbatim}
+Sprawdzian 065 uruchamia też certyfikat 058. Sprawdzian 067
+kontroluje przejścia między zakresami, tożsamości użyte w
+lemacie~\ref{len:three} oraz profile dla różnych długości parzystych.

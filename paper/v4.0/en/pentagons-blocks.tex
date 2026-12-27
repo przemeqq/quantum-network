@@ -1,0 +1,436 @@
+\section{Rational certificates}\label{sec:cert}
+
+In this part write \(B\) for the graph of monochromatic edges.
+Each edge of the path or rim under study comes from a distinct cycle
+of the decomposition. A rim is an odd cycle in \(B\).
+
+In the description of a case we identify only the occurrences
+specified by the path, the rim and the selected blocking witnesses.
+Other occurrences may remain separate at distance zero. Pulling back
+the distances from the original sites to the copies preserves the
+triangle and Ptolemy inequalities. In the mass test we add the masses
+of the copies at the original site.
+
+\subsection{Constraint rows}
+
+For \(z\ge2\) we have \(e_C\le M_z\) and \(e_C\le J_C\) by
+\(g_C=J_C-e_C\ge0\). The thresholds satisfy
+\(T(t)/D=4t+(t-1)M\) and \(T(t)/t=4+1/[L(L+1)]\).
+Exceeding the threshold and \(e_C\le M-\delta\) therefore give
+\begin{equation}\label{blk:budget}
+ \sum_C e_C>(t-1)M,\qquad
+ 0\le t\delta<M,\qquad (t-1)\delta<e_C\le M-\delta .
+\end{equation}
+We also have \(\delta\ge M-M_z\). From \(e_C\le M_2\) we obtain
+\(D(4+e_C)\le4+1/8-s^2\), so
+\(s^2<1/8-1/[L(L+1)]\). For \(t\ge3\) this gives
+\(s^2<11/120\), \(\kappa<11/109<0.101\) and
+\(h_i\le s/(1-s)<0.436\). For \(t\ge4\) we have
+\(s^2<17/208\), \(h_i<0.401\) and \(\delta<2\).
+The last bound follows from \(L\le13/3\), \(\kappa<0.101\) and
+\(M=(L+1+1/(4L))\kappa+1/(4L)\).
+
+When \(t\ge12\), we have \(L\le37/11\) and \(s<1/4\).
+The inequality \(e_C\le M_z\) with \(z=1/(2s)\) bounds each
+perimeter by \(4+s-3s^2\). At \(s=0\) the same bound follows
+by letting \(z\) tend to infinity. Comparison with the mean
+perimeter gives \(s-3s^2>1/[L(L+1)]\), hence \(s<0.238\).
+Indeed, \(s-3s^2\) decreases for \(s\ge0.238\), and its value at
+\(0.238\) is less than \(1/[(37/11)(48/11)]\). Consequently
+\(h_i<0.313\).
+For \(5\le t\le8\) we have \(L\le4\), \(s^2<3/40\)
+and \(h_i<0.379\). For \(t\ge9\) we have \(L\le7/2\),
+\(s^2<1/16\) and \(h_i<0.338\). All decimal constants in the
+certificates are exact rationals.
+
+Every row has the form \(f\le0\), with \(f\) affine in the distances,
+\(\kappa\) and, for \(t\ge4\), \(\delta\). Row
+\texttt{m} is the mass test \(4\sum_{i<j}a_i a_j p_{ij}
+\le(1+\kappa)(\sum_i a_i)^2\) with non-negative integer masses.
+The codes \texttt{d,n,t,c} denote \(p_{ij}\le1\), \(p_{ij}\ge0\),
+the triangle inequality and \(x_i\le1\), respectively.
+The codes \texttt{r,s} denote orders justified by the symmetry of the
+case, and \texttt{b} denotes a bound from the current branch of the tree.
+Rows \texttt{w,e,dd,tm,cmin} are \eqref{blk:chords},
+\(e_C\le J_C\), \(e_C+\delta\le M\), \(t\delta\le M\) and
+\((t-1)\delta\le e_C\), respectively. Row \texttt{g} uses
+\(2e_C+(z-2)J_C\le(z+1/2)^2\kappa+1/4\)
+for half-integer \(z\ge2\). The codes \texttt{q,k,dn,du} denote
+\(0\le\kappa\le0.101\) and \(0\le\delta\le2\).
+
+The geometric rows follow from Ptolemy's inequality on \(i,j,P,Q\).
+For different and equal colours, respectively, we have
+\begin{align}
+ p_{ij}&\le 1-t_i+\ell_i h_j-(1-x_i)t_j,\label{blk:opp}\\
+ p_{ij}&\le\ell_i+\ell_j-x_i t_j-t_i h_j.\label{blk:same}
+\end{align}
+If \(h_i\le H\), then \(\ell_i\le(1+H)/2\). In \eqref{blk:opp},
+bound \(\ell_i h_j-(1-x_i)t_j\) by \((1+H)h_j/2\) in row
+\texttt{o} and by \(H\ell_i\) in \texttt{p}.
+When \(x_i\le B\), row \texttt{a} uses the bound
+\(\min(B,(B+H)/2)h_j-(1-B)t_j\). When \(x_i\ge A\), row
+\texttt{l} in \eqref{blk:same} uses \(x_i\ge A\) and
+\(t_i\ge\max(0,(A-H)/2)\). For \(t=3\) use \(H=0.436\).
+For \(t\ge4\), rows \texttt{a,l} keep this value, and
+\texttt{o,p,H} use \(H=0.401\) for \(t\le11\) and
+\(H=0.313\) for \(t\ge12\). The variants \texttt{o3,p3,a3,l3,H3}
+use \(H=0.379\) for \(5\le t\le8\) and \(H=0.338\) for
+\(t\ge9\). Rows \texttt{H,H3} express \(h_i\le H\) directly.
+
+If \(P_j,Q_j\) are the nearer and farther endpoints for \(j\),
+Ptolemy's inequality gives
+\[
+ p_{iP_j}-p_{ij}\le p_{iP_j}t_j+p_{iQ_j}\ell_j.
+\]
+In \texttt{rev}, for \(x_i\ge A\), bound the nearer distance from
+\(i\) by \(0.701\) and the farther one by \(\min(1,1-(A-0.401)/2)\).
+In \texttt{rv1}, for \(A\le x_i\le B\), use
+\(U=\min(B,(B+H)/2)\) and \(V=\min(1,1-(A-H)/2)\) for these
+distances, with the bound \texttt{H3}. For different colours,
+\texttt{rv2} also uses \(p_{ij}\ge w_i w_j-\ell_i\ell_j\), which gives
+\[
+ w_i-p_{ij}\le(1+h_i)t_j+\ell_i h_j
+ \le(1+\min(B,H))t_j+U h_j .
+\]
+
+Row \texttt{gamma} means \(\delta\ge M-M_z\) for
+\(z=y/20\ge2\). Lemma~\ref{tr:main} gives the rows
+\begin{equation}\label{blk:transfer}
+ \delta\ge M-M_z+r\left(h_i-\frac{1+r}{z}\ell_i\right),
+ \qquad 0<r\le b(z-2).
+\end{equation}
+In \texttt{delta} take \(z=L\) and \(r=y/20>0\), or
+\(r=b(z-2)\) if \(y=0\). In \texttt{sup} take \(z=y/20\)
+and \(r=b(z-2)\). Use \(b=2/5\) for \(4\le t\le11\)
+and \(b=1/2\) for \(t\ge12\). Set 039 also uses \(b=1/2\)
+for \(t=8,9\).
+
+\subsection{Trees and the linear remainder}
+
+Each case specifies cycles, colours, orders, distinguished sites
+and a target \(U_0\) that must be shown to be non-positive. A tree
+node with indices \(i,z\) splits \(x_i\le z/10\,000\) from
+\(x_i\ge z/10\,000\). Both branches include equality.
+In the checkers from 031 onwards, \(x_a\ge x_b\) lets us pass
+an upper bound from \(x_a\) to \(x_b\) and a lower bound in the
+reverse direction. Checker 027 omits this step. At a leaf the
+checker starts with a positive multiple of the target and subtracts
+specified non-negative multiples of allowed rows \(f\le0\).
+The target scale is \(10^{14}\) for 027 and \(10^{17}\cdot20\,000\)
+for the common checker from 031 onwards. The row scale is
+\(20\,000\), except for the mass rows in 027, which are unscaled.
+It suffices to show that the resulting remainder is non-positive.
+All operations of the checker are exact.
+
+The first remainder test replaces distances other than \(p_{PQ}=1\)
+by the interval \([0,1]\), and \(\kappa,\delta\) by \([0,0.101]\),
+\([0,2]\), respectively. The second test uses a map \(\pi\) to \(P,Q,S\).
+The first distinguished site is \(S\). The other distinguished sites
+map to \(S\), and all other sites to their nearer endpoint of the
+diameter pair. For \(a_i=p_{i,\pi(i)}\), the triangle inequality gives
+\[
+ v p_{ij}\le v p_{\pi(i),\pi(j)}+|v|(a_i+a_j).
+\]
+Terms already of the form \(v a_i\) keep their sign.
+If \(S'\) has the opposite colour to \(S\), then
+\(|p_{SP}-p_{SQ}|\le2p_{SS'}\). This follows from the order of the
+distances from \(S,S'\) to the diameter pair and two triangle
+inequalities. The coefficients \(\alpha,\beta\) of \(p_{SP},p_{SQ}\)
+can then be replaced with their mean at a cost of
+\(|\alpha-\beta|p_{SS'}\) in the error. After accounting for the error,
+the checker requires non-positive coefficients of \(a_i,\delta\).
+The remaining part is a non-negative multiple of
+\[
+ h_S-M=p_{SP}+p_{SQ}-1-M\le0 .
+\]
+This inequality follows from the mass test with \(L,L,1\) at \(P,Q,S\).
+For 027 we omit averaging, and \(L=5\), so the tested form is
+\(p_{SP}+p_{SQ}-(21+121\kappa)/20\).
+
+If both tests fail in the checker from 031 onwards, we can increase
+the remainder by \(F/5000\) in the target scale, where for the set
+of distinguished sites \(\mathcal S\),
+\[
+ F=M-h_S+\delta+
+   \sum_{u\in\mathcal S\setminus\{S\}}p_{Su}
+   +\sum_{u\notin\mathcal S}\ell_u\ge0 .
+\]
+The last sum runs over the recorded positions other than \(P,Q\).
+The first test then suffices.
+
+\section{Short paths and their blocking witnesses}\label{sec:block}
+
+For a family \(\mathcal U\) of \(m\) cycles, \eqref{blk:budget} requires
+\begin{equation}\label{blk:plain}
+ U(\mathcal U)=\sum_{C\in\mathcal U} e_C
+ -(m-1)M-(t-m)\delta>0 .
+\end{equation}
+Indeed, every omitted cycle contributes at most \(M-\delta\).
+
+\subsection{Three pentagons and blocking on one edge}
+
+For \(t=3\), the threshold is \(121/10\). An odd rim in \(B\) must
+be a triangle. We can order its vertices so that \(x_0\ge x_1\ge x_2\)
+and distinguish 0. An odd path has length 1 or 3. For the path
+\(0,1,2,3\) call the successive cycles \(C_0,C_1,C_2\). The whole
+path has one colour, so the blocking witnesses on its cycles
+occupy positions \(y\). Cycle \(C_0\) can block only 3, \(C_2\) can
+block only 0, and \(C_1\) can block at most one endpoint.
+If both end cycles block, reverse the path to get \(x_1\ge x_2\).
+Otherwise reverse it if needed so that \(C_0\) blocks 3 and \(C_1\)
+blocks 0, and allow both orders on 12. Distinguish the earlier
+endpoint of edge 12.
+
+For a path of length 1, write its endpoints as \(0,1\) and its cycle
+as \(C_0\). If both blocking witnesses lie in one \(C_1\), their
+common colour forces positions \(j,j'\). A third cycle \(C_2\) has
+a monochromatic edge of the opposite colour (\texttt{jj1}) or the
+same colour (\texttt{jj2}). If the witnesses lie on different cycles,
+order the cycles and endpoints to obtain \texttt{jj0}, \texttt{jy0}
+or \texttt{yy0}. Put a position of type \(j\) second in the cycle
+notation. The two digits \(0,1\) denote the orders \(x_c\ge x_d\),
+\(x_d\ge x_c\) on \(C_1,C_2\), respectively. A cycle with a witness
+at \(y\), or with no witness, can be reversed. In \texttt{jj1}
+and \texttt{jj2} we can reverse \(C_1\) and exchange \(0,1\).
+In \texttt{jj0} we can exchange \(C_1,C_2\) along with \(0,1\).
+Eight cases remain.
+\[
+\begin{gathered}
+ \texttt{jj0\_00},\ \texttt{jj0\_01},\ \texttt{jj0\_11},
+ \ \texttt{jy0\_00},\ \texttt{jy0\_10},\\
+ \texttt{yy0\_00},\ \texttt{jj1\_00},\ \texttt{jj2\_00}.
+\end{gathered}
+\]
+In \texttt{jj0\_00}, \texttt{jj0\_11} and \texttt{yy0\_00}
+the exchange also allows \(x_0\ge x_1\). Distinguish the earlier
+endpoints in \(C_1,C_2\), in that order.
+
+Set 027 checks that the form
+\(\sum_C(4+e_C)-(121/10)(1+\kappa)\) is non-positive for the
+triangle, the three long-path cases and the eight single-edge
+cases. This rules out exceeding the threshold with an incompatible
+decomposition into three pentagons.
+For \(4\le t\le26\), set 031 checks \(U(\{C_0,C_1,C_2\})\le0\)
+in the eight single-edge cases. By \eqref{blk:plain}, a
+monochromatic edge cannot have both endpoints blocked.
+
+\subsection{The charge for one blocking witness}
+
+For \(6\le t\le26\), introduce
+\[
+ Z_t(v)=\frac12t_v+\beta_t h_v,\qquad
+ \beta_t=\begin{cases}7/20& t=6,7,\\1/4& t\ge8.\end{cases}
+\]
+Set 037 checks
+\begin{equation}\label{blk:onefee}
+ e_C+Z_t(v)-M\le0\qquad (v\in\{j,y,j'\}).
+\end{equation}
+For \(v=y\), reverse the cycle to get \(x_c\ge x_d\).
+For \(v\in\{j,j'\}\), reverse the cycle if needed to get \(v=j\)
+and check both orders on \(cd\). Distinguish the earlier endpoint
+of \(cd\). This gives \(3\cdot21=63\) trees.
+
+If each site \(v\in V\) is blocked in a distinct omitted cycle,
+use \eqref{blk:onefee} for these cycles and the bound \(M-\delta\)
+for the other omitted cycles. Exceeding the threshold then requires
+\begin{equation}\label{blk:charged}
+ U(\mathcal U,V)=\sum_{C\in\mathcal U}e_C-(m-1)M
+ -(t-m-|V|)\delta-\sum_{v\in V} Z_t(v)>0 .
+\end{equation}
+
+\subsection{Path of length three}\label{blk:three}
+
+Let \(C_0,C_1,C_2\) correspond to the edges \(01,12,23\).
+Choose one witness for each endpoint. In the path cycles only
+position \(y\) is possible. Reverse the path so that a lone external
+witness is for 3. With two internal witnesses and a witness on
+\(C_1\), take that witness to be for 0. The possibilities and the
+numbers of orders counting all cycles with witnesses are as follows.
+\[
+\begin{array}{llll}
+\toprule
+ \text{Code}&\text{Witness for 0}&\text{Witness for 3}&\text{Orders}\\
+\midrule
+ \texttt{inner}& C_2& C_0&1\\
+ \texttt{head}& C_1& C_0&2\\
+ \texttt{joint}& C_3 \text{ at } j& C_3 \text{ at } j'&2\\
+ \texttt{middle}& C_1& C_3 \text{ at } j\text{ or }y&6\\
+ \texttt{far}& C_2& C_3 \text{ at } j\text{ or }y&6\\
+ \texttt{outer}& C_3 \text{ at } j\text{ or }y&
+                 C_4 \text{ at } j\text{ or }y&9\\
+\bottomrule
+\end{array}
+\]
+Compare \(x_1,x_2\), and on an external cycle compare \(x_c,x_d\).
+In \texttt{inner} and \texttt{joint} we can reverse the path to
+get \(x_1\ge x_2\). In \texttt{joint} both orders are on \(C_3\)
+with 0 at \(j\) and 3 at \(j'\). For a single witness at \(y\)
+we can reverse its cycle to get \(x_c\ge x_d\). For a witness at
+\(j\) both orders remain. In \texttt{outer} with two witnesses of
+the same type we can take \(x_1\ge x_2\). This gives four cases
+for \(j,j\) and one for \(y,y\). For the mixed pair take \(j\) for
+0 and \(y\) for 3. Both orders on 12 and on \(cd\) in \(C_3\)
+give four cases.
+
+For \(t=4,5\), test \eqref{blk:plain} for all cycles included in
+the case. Row \texttt{outer} requires \(t\ge5\).
+For \(6\le t\le9\), retain \eqref{blk:plain} in
+\texttt{inner,head,joint}. In the remaining cases, use
+\(\mathcal U=\{C_0,C_1,C_2\}\) in \eqref{blk:charged}, with
+\(V=\{3\}\) in \texttt{middle,far} and \(V=\{0,3\}\)
+in \texttt{outer}. The first two cases have two orders each,
+and the last has one after reversing the path.
+Distinguish the earlier endpoint on 12 first, then the earlier
+endpoints of the included external cycles. Set 034 checks that
+the corresponding \(U\) is non-positive in each case.
+This rules out a path of length three between blocked endpoints
+for \(4\le t\le9\).
+
+\subsection{Path of length five}
+
+Number the path vertices from 0 to 5 and write \(C_k\) for the
+cycle corresponding to edge \(k,k+1\), \(0\le k\le4\).
+Write the orders as \((a,b)\in\{0,1\}^2\), with
+\(x_{1+a}\ge x_{2-a}\) and \(x_{3+b}\ge x_{4-b}\).
+Distinguish \(1+a\) and \(3+b\), in that order.
+
+For \(t=5\) both witnesses are internal. Let \(y_i=0\) and
+\(y_j=5\) denote the selected occurrences in \(C_i,C_j\).
+We have \(1\le i\le4\), \(0\le j\le3\) and \(i\ne j\).
+Reversing the path sends \((i,j,a,b)\) to
+\((4-j,4-i,1-b,1-a)\). Of the \(13\cdot4\) quadruples, six are
+fixed, since \(i+j=4\), \(i\ne j\) and \(a+b=1\).
+There are \(6+46/2=29\) cases. The first set 041 checks
+\(\sum_{k=0}^4 e_{C_k}-4M\le0\) in these cases.
+
+For \(6\le t\le9\), consider the case with at least one external
+witness. If only one is external, reverse the path so that it
+is for 5. This leaves four values of \(i\) with \(y_i=0\)
+and four orders \((a,b)\).
+If both witnesses lie on the same external cycle, then
+\(C_5=(c,0,y,5,d)\). We can reverse the path and \(C_5\)
+together to get \(x_c\ge x_d\). Also distinguish \(c\) and
+check the four orders \((a,b)\).
+If the witnesses lie on different external cycles, we have \(t\ge7\).
+Reversing the path allows \(a+b\le1\), which gives three orders.
+For a shared external cycle, use \eqref{blk:plain} with six cycles.
+In the other cases use \eqref{blk:charged} with the five path
+cycles and \(V=\{5\}\) or \(V=\{0,5\}\). The second set 041
+checks that these targets are non-positive. Equations
+\eqref{blk:plain} and \eqref{blk:charged} give a contradiction
+for \(t=5\), and for \(6\le t\le9\) with at least one external
+blocking witness.
+
+\subsection{Path of length seven with external blocking}
+
+Let \(t=8,9\) and suppose that at least one selected witness
+lies outside the path. An odd path of length at least seven then
+has exactly seven edges. Call the successive cycles
+\(B_0,A_1,B_1,A_2,B_2,A_3,B_3\). The endpoints \(f,g\) of the
+path belong to \(B_0,B_3\). For \(B=(u,j,y,j',v)\), put
+\(\phi(u,j,y)=p_{uj}+p_{jy}+\ell_u-2\). The triangle inequality
+with the nearer endpoint of the diameter pair for \(u,v\) gives
+\[
+ e_B
+ =\phi(u,j,y)+\phi(v,j',y)-(\ell_u+\ell_v-p_{uv})
+ \le\phi(u,j,y)+\phi(v,j',y).
+\]
+Split only \(B_1,B_2\) into two such terms. Group \(G_i\) contains
+\(e_{A_i}\) and the term from each adjacent \(B\) at the common
+endpoint. For \(B_0,B_3\), put the full \(e_B\) into the adjacent
+end group. The sum of the three groups bounds the total excess on
+the path from above.
+
+Use two functions
+\[
+ W(v)=\frac7{10}t_v+\frac14 h_v,\qquad
+ W'(v)=t_v+\frac1{10}h_v .
+\]
+By default assign \(W\) to both endpoints. When both witnesses
+are on the same external cycle, they occupy \(j,j'\).
+Reverse that cycle to get \(x_c\ge x_d\), and assign \(W\)
+to the endpoint at \(j\) and \(W'\) to the endpoint at \(j'\).
+Subtract the corresponding function from each end group and
+add it at the witness. A witness at \(y\) in a split cycle
+\(B_1,B_2\) passes half to each adjacent group. A witness on
+an unsplit cycle passes the entire function to that cycle.
+The adjustments cancel in the sum of those groups and external cycles.
+
+Let \(K\) be the value of \(G_i\) or \(e_C\) after these adjustments.
+Set 039 checks non-positivity of
+\begin{equation}\label{blk:seven}
+ K-bM+a\delta/10\le0
+\end{equation}
+for the following objects.
+\[
+\begin{array}{llrr}
+\toprule
+ \text{Object and witness}&\text{Code}&b&a\\
+\midrule
+ \text{External cycle, one at }j\text{ or }y&\texttt{j,y}&1&-1\\
+ \text{External cycle, both at }j,j'&\texttt{jj}&1&-5\\
+ \text{Middle group, no witness}&\texttt{plain}&2&5\\
+ \text{Middle group, whole }A\text{ or half }B&\texttt{A,B}&2&3\\
+ \text{End group, no witness, }-W\text{ or }-W'&\texttt{l,lr}&2&0\\
+ \text{End group, whole }A\text{ or whole }B&\texttt{lA,lB}&2&-4\\
+ \text{End group, half }B&\texttt{lC}&2&-2\\
+\bottomrule
+\end{array}
+\]
+In an end group with a witness, subtract \(W\). The witness can
+be for its own endpoint or the opposite endpoint of the path.
+Its position can be copied by the convention in \S\ref{sec:cert}.
+Within a group compare the \(x\) values at the endpoints of the monochromatic
+edge of \(A\), and on an external cycle compare \(x\) on its edge
+\(cd\). For \texttt{plain,A,y,jj}, one order suffices after
+reversal. Check both orders for the other codes. For a single
+external witness, reversal takes its position \(j'\) to \(j\).
+In the middle group with half of \(B\), name the endpoints of
+\(A\) so that the witness lies on the first side. In each case
+distinguish the earlier endpoint of the edge being compared.
+There are 18 trees each for \(t=8,9\).
+
+If both witnesses are external, the sum of \(a\) is \(5-5\) for
+a shared cycle or \(5-2\) for two cycles. If one is external,
+it gives \(-1\). The other witness gives \(-4\) on an unsplit
+cycle in an end group and leaves \(5\) in the middle group.
+On an unsplit cycle in the middle group it gives \(3\) and
+leaves zeros in the end groups. On a split \(B\) it gives \(3\)
+in the middle group and \(-2\) in the adjacent end group.
+In every case the sum of \(a\) is non-negative. With \(u\)
+external cycles carrying witnesses, the sum of \(b\) is \(6+u\).
+Summing \eqref{blk:seven} bounds the excess on \(7+u\) cycles
+by \((6+u)M\). Each omitted cycle contributes at most \(M\),
+contrary to \eqref{blk:budget}.
+
+\subsection{Reproducing the checks}
+
+In each proof directory for 027, 031, 034, 037, 039 and 041,
+the script \texttt{sprawdz.py} reconstructs the targets and the list
+of cases independently of the data. It verifies exact agreement of
+the tree list, checks the branch bounds and the conditions for each
+row, and finally checks the sign of the remainder. Python 3.10 or
+later with the standard library suffices. Run it without \texttt{-O}.
+In the directory for each set, run
+\texttt{python -B -X utf8 sprawdz.py}.
+The totals below refer to complete sets, including when the paper
+uses a smaller range of \(t\).
+The last column counts leaves closed by the three-site test.
+A tree may have several such leaves.
+\[
+\begin{array}{lrrr}
+\toprule
+ \text{Set}&\text{Trees}&\text{Leaves}&\text{Via three sites}\\
+\midrule
+ 027&12&108&12\\
+ 031&184&2241&184\\
+ 034\ (t=4)&17&218&17\\
+ 034\ (t=5)&26&1251&26\\
+ 034\ (6\le t\le26)&210&1702&211\\
+ 037&63&255&63\\
+ 039&36&1302&36\\
+ 041\ (t=5)&29&337&21\\
+ 041\ (6\le t\le9)&89&1203&66\\
+\bottomrule
+\end{array}
+\]

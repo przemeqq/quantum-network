@@ -1,0 +1,103 @@
+\section{Real weights and shared edges}\label{packw:section}
+
+\begin{thm}\label{packw:main}
+Let $C_i$ be a finite list of cycles of the same length $n\ge4$
+in a simple graph $G$. Give cycle $C_i$ weight $c_i\ge0$. Let
+\[
+  T=\sum_i c_i>0,\qquad w_e=\sum_{i:e\in C_i}c_i .
+\]
+We allow repeated cycles and shared edges. A packing consists of
+incompatible subfamilies $I$ whose cycles are edge-disjoint within
+each $I$. The weights $a_I\ge0$ satisfy
+$\sum_{I\ni i}a_I\le c_i$. For $\nu=\sum_I a_I$ we have
+\begin{equation}\label{packw:bound}
+ \kP(G,w)\le
+ \begin{cases}
+ nT-2\nu+\dfrac{\nu^2}{nT-4\nu},&n\ \text{even},\\[4pt]
+ (n-1)T+\dfrac{(T-\nu)^2}{4((n-2)T+\nu)},&n\ \text{odd}.
+ \end{cases}
+\end{equation}
+For $n=5$ and $2\nu\le T\le3\nu$ we also have $\kP(G,w)\le4T+(T-2\nu)/10$.
+\end{thm}
+
+\begin{proof}
+For decompositions with unit weights we use~\cite{parzyste}
+when $n$ is even and Theorems~\ref{thm:nonlinear}, \ref{hep:main}
+and~\ref{packnew:all} when $n$ is odd.
+For rational $a_I$ and unused capacities
+$q_i=c_i-\sum_{I\ni i}a_I$, choose a common denominator $N$.
+Take the disjoint union of $Na_I$ copies of each subfamily $I$
+and $Nq_i$ copies of each individual cycle $C_i$. In each copy of $I$
+we keep all the vertex identifications. This gives a simple graph
+with $NT$ cycles and a packing of weight $N\nu$.
+
+Pull back any admissible distance table on $G$ to the copies by
+mapping each vertex to its original. The triangle and Ptolemy
+inequalities still hold, and for the mass test we add masses at
+the same original vertex. The length sum on the copies is $N\sum_e w_ed_e$.
+Apply the result for unit weights and divide by $N$.
+
+In general, approximate the nonnegative $a_I,q_i$ separately by
+nonnegative rationals and reconstruct $c_i$ from them. For a fixed
+table both sides depend continuously on these numbers. The proof of
+\eqref{packnew:tight} gives the inequality beyond the range in which
+we use it. Taking the limit therefore also works at the boundary
+$T=3\nu$. Finally, maximise over all tables.
+\end{proof}
+
+Both right-hand sides in \eqref{packw:bound} are strictly decreasing
+in $\nu$ on $[0,T/2]$. For even lengths the derivative is $-2+2v+4v^2$
+with $v=\nu/(nT-4\nu)\le1/4$. For odd lengths the numerator of the
+fraction decreases and the denominator increases. For fixed $n,w$ we
+have $T=\sum_e w_e/n$, so we may also maximise the packing weight
+over the choice of decomposition.
+
+\subsection{Examples attaining the bound}
+For even $n\ge4$ and odd $n\ge7$, we attain
+\eqref{packw:bound} for every $T\ge2\nu$.
+For $n=5$ we attain it for $T\ge3\nu$, and at $T=2\nu$
+we attain $4T$ from \eqref{packnew:tight}.
+Use the pairs from~\cite{parzyste,cykle} when $n\ne5$.
+For $n=5$ take the triple
+\[
+ (0,1,2,3,4),\qquad (0,3,5,1,6),\qquad (1,4,6,3,7)
+\]
+or, for $T=2\nu$, the pair with four shared vertices
+from~\cite{cykle}. Let $h$ be the size of the chosen group.
+Give each of its cycles weight $\nu$. If $T>h\nu$, attach
+one cycle of weight $T-h\nu$. For $\nu=0$, one cycle suffices.
+Join the components at a single vertex of class A.
+For integer $T,\nu$ we may take $\nu$ groups and $T-h\nu$
+individual cycles, all with unit weights.
+
+The weights between A, B and S are
+\[
+ (nT-4\nu,2\nu,2\nu),\qquad
+ ((n-2)T+\nu,T-\nu,T-\nu),\qquad (4T,0,0)
+\]
+for the even lengths, the odd-length examples for
+\eqref{packw:bound}, and the pentagon pairs at $T=2\nu$,
+respectively. For the profile $(A_0,B_0,B_0)$ the three sites
+from~\cite{cykle} with parameter $B_0/(2A_0)$ give
+$A_0+B_0+B_0^2/(4A_0)$. This is precisely the claimed value.
+Strict monotonicity of \eqref{packw:bound}, or the capacity
+bound when $T=2\nu$, rules out a larger packing weight.
+
+\subsection{Between pairs and triples of pentagons}
+For $2\nu<T<3\nu$, let $p=3\nu-T$ and $r=T-2\nu$.
+Join a pair of weight $p$ and a triple of weight $r$ at a site A.
+This gives the profile $(8p+10r,2r,2r)$, hence an example of value at least
+\begin{equation}\label{packw:open}
+ 4T+\frac{r^2}{8p+10r}=4T+\frac{(T-2\nu)^2}{2T+4\nu}.
+\end{equation}
+In the triple, join at $0$ and remove the second cycle. Give
+vertex $4$ colour S, then colour the paths $0,1,2,3$ and $6,3,7,1$
+in order A, B, A, B. Keep one cycle of the pair and give the
+join vertex colour A. Every incompatible subfamily must contain
+one of the removed cycles, whose total capacity is $\nu$.
+This is therefore the optimal packing weight of this decomposition.
+
+The difference between the linear bound $4T+r/10$ in Theorem~\ref{packw:main}
+and \eqref{packw:open} is $4pr/[5(8p+10r)]<T/100$, since
+$16p^2-36pr+30r^2>0$. Theorem~1 of~\cite{piatki} proves
+that \eqref{packw:open} is the exact maximum throughout the interval.

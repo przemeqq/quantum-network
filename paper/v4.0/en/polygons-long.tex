@@ -1,0 +1,306 @@
+\section{Two sufficiently long lists}\label{wd:section}
+
+Use the notation of Section~\ref{wp:section}. All distances are at
+most $1$. Position indices are cyclic.
+
+\begin{thm}\label{wd:main}
+If $k\ge10$ and $l\ge50$, then $F(A,B)\ge0$. The lists may be
+exchanged. On the scale with diameter $D$, the conclusion
+takes the form~\eqref{wp:diameter}.
+\end{thm}
+
+\begin{cor}\label{wd:ranges}
+If there is a counterexample to~\eqref{wp:diameter}, there is one
+with $k\le l$ satisfying one of the conditions
+\[
+ k=1,\qquad k=2\ \text{and}\ l\le18,\qquad
+ k=3\ \text{and}\ l\le7,\qquad 4\le k\le l\le5.
+\]
+For a fixed first list with $k\ge2$, it suffices to search for
+counterexamples with $l\le18$.
+\end{cor}
+
+\subsection{Cost of a pair relative to a list}
+
+For a list $A$ and a pair $P,Q$, set $r_i=d(a_i,a_{i+1})$,
+$\tau=1-d(P,Q)$, $f_i=d(a_i,P)$ and $h_i=d(a_i,Q)$. Let
+\[
+ s_i=\frac{f_i+h_i+f_{i+1}+h_{i+1}}2-r_i,\qquad
+ S=\sum_i s_i,\qquad g_A(P,Q)=S-1+2k\tau .
+\]
+By Theorem~\ref{wr:main}, $S\ge1-2\tau$. Therefore
+\begin{equation}\label{wd:tau}
+ g_A(P,Q)\ge2(k-1)\tau .
+\end{equation}
+
+Let $\gamma_A$ denote the minimum of $g_A(P,Q)$, with $P,Q$ chosen
+from the points in at least one of the original lists. The set of
+candidates stays fixed under each shortening of a list.
+
+\begin{lem}\label{wd:nearest}
+If $h=\min_i f_i$, then
+\begin{equation}\label{wd:nearest-cost}
+ g_A(P,Q)\ge(k-1)h+(k-2)\tau .
+\end{equation}
+\end{lem}
+
+\begin{proof}
+Index the positions so that $f_0=h$. Set $\alpha_i=f_i-h$ and
+$\beta_i=1-h_i$. For a side $ij$ of length $r$, let
+\[
+ D_{ij}=f_i+f_j-h(\beta_i+\beta_j)-r+\tau,\qquad
+ E_{ij}=(1-h)(h_i+h_j)+h-r .
+\]
+Ptolemy's inequality $(1-\tau)r\le f_i h_j+f_j h_i$ and $r\le1$ give
+$D_{ij}\ge\alpha_i\beta_j+\alpha_j\beta_i\ge0$.
+The inequalities $h_i+h_j\ge r$ and $r\le1$ give
+$E_{ij}\ge\max(0,(1-h)(1-\beta_i-\beta_j))$.
+
+Sum $D$ over sides starting at even positions $0,2,\ldots,2k$ and
+$E$ over the others. Two even sides meet at position $0$.
+Collecting terms gives the sum
+\[
+ Z=g_A(P,Q)-(k-1)(h+\tau)+(1-2h)\beta_0 .
+\]
+It suffices to prove $Z\ge(1-2h)\beta_0-\tau$.
+The triangle inequality gives $\beta_i\le f_i+\tau$. If $h\ge1/2$,
+then $Z\ge0$ suffices. For $h<1/2\le h+\tau$ we have
+$(1-2h)\beta_0\le (1-2h)(h+\tau)\le\tau$,
+so $Z\ge0$ again suffices.
+
+It remains to consider $c=1-2h-2\tau>0$. Let
+$t_i=\min(c,(\beta_i-h-\tau)_+)\le\alpha_i$.
+On both sides $0j$, we have $D_{0j}\ge\beta_0t_j$.
+On the other sides with an even start, we have
+$D_{ij}\ge\beta_0(t_i+t_j-c)$. If the right-hand side is positive,
+both $t$ terms are positive and both $\beta$ terms exceed
+$h+\tau\ge\beta_0$. On every side with an odd start, we have
+$E_{ij}\ge\beta_0(c-t_i-t_j)$. If the right-hand side is positive,
+neither $t$ term reaches $c$, so
+$\beta_i+\beta_j\le2(h+\tau)+t_i+t_j$ and $1-h\ge\beta_0$.
+The terms in $t_i$ cancel in the sum. There are $k-1$ even sides
+without position $0$ and $k$ odd ones, so
+$Z\ge\beta_0c\ge(1-2h)\beta_0-\tau$, since $2\beta_0\le1$.
+\end{proof}
+
+\subsection{Decomposing a list into a triangle and pairs}
+
+\begin{lem}\label{wd:split}
+If $k\ge2$, we can choose three consecutive positions $T$ of $A$ and
+group the other positions into disjoint consecutive pairs $M$ so that
+\begin{equation}\label{wd:loss}
+ E_A=X-X_T-2\sum_{uv\in M}d(u,v)\le C_k\gamma_A,\qquad
+ C_k=\frac{11}{2}\left(\frac{k}{k-1}\right)^2 ,
+\end{equation}
+where $X_T$ is the perimeter of triangle $T$.
+\end{lem}
+
+\begin{proof}
+If $C_k\gamma_A\ge1$, average $E_A$ over the $m$ choices of the
+starting position of the triple. Each side of $A$ occurs twice in the
+triples and $k-1$ times in the pairs. The average is
+$(X-\sum_i d(a_i,a_{i+2}))/m\le1$.
+
+Now let $P,Q$ attain $g=\gamma_A$ with $C_kg<1$.
+Choose position $0$ to be the position nearest to either endpoint of
+this pair, at distance $h$. Exchange the endpoints if necessary to
+get $f_0\ge h_0$. Let $c_0=1-|f_0-h_0|$.
+The triangle inequality gives $c_0\le2h+\tau$.
+
+For even integer indices set $(u_i,v_i)=(f_i,h_i)$, and for odd indices
+set $(u_i,v_i)=(h_i,f_i)$. We have $(u_{i+m},v_{i+m})=(v_i,u_i)$.
+Let $e_i=v_i+u_{i+1}-r_i\ge0$ and $w_i=e_i+\tau$.
+Since $u_m-u_0=-(1-c_0)$,
+\[
+ W=\sum_{i=0}^{m-1}w_i=S-1+c_0+m\tau=g+c_0+\tau
+ \le g+2h+2\tau\le g\left(\frac{k}{k-1}\right)^2 .
+\]
+The last inequality follows from \eqref{wd:nearest-cost} and \eqref{wd:tau}.
+In particular, $c_0\le W<2/11$.
+Ptolemy's inequality gives $(1-\tau)r_i\le u_i u_{i+1}+v_i v_{i+1}$.
+Subtracting from $v_i+u_{i+1}$ and using $r_i\le1$ gives
+\begin{equation}\label{wd:transition}
+ (1-u_i)u_{i+1}+v_i(1-v_{i+1})\le w_i .
+\end{equation}
+Let $p$ be the first positive index for which $u_p\le1/2$.
+It exists because $u_0\ge1-c_0>1/2$ and $u_m=v_0\le c_0<1/2$.
+If $p\le j<m$ and $u_j\le1/2$, then \eqref{wd:transition}
+gives $u_{j+1}\le2w_j\le2W<1/2$. Therefore
+\begin{align}
+ u_j&\le2w_{j-1} &&(p+1\le j\le m),\label{wd:after}\\
+ 1-u_j&\le2w_j &&(0\le j\le p-2),\label{wd:before}\\
+ v_j&\le1-u_{j+1}+e_j\le2w_{j+1}+w_j &&(0\le j\le p-3).
+ \label{wd:before-v}
+\end{align}
+
+Choose $T=(a_{p-2},a_{p-1},a_p)$ and write $D'=d(a_{p-2},a_p)$.
+The remaining positions have indices $N=\{p+1,\ldots,m+p-3\}$ in that
+order. For each pair in $M$, we have $r_j\ge1-\tau-u_j-u_{j+1}$
+by the triangle inequality along the path from $P$ to $Q$ through
+both positions. After the two sides of the triple and the $k-1$ sides
+of the pairs, there are $k$ sides of the list left. On one use
+$r_p\le v_p+u_{p+1}$ and on the rest use $r_j\le1$. This gives
+\begin{equation}\label{wd:loss-sum}
+ E_A\le v_p-D'+u_{p+1}+\sum_{j\in N}u_j+(k-1)\tau .
+\end{equation}
+Ptolemy's inequality gives $u_{p-2}v_p\le (1-\tau)D'+v_{p-2}u_p$.
+For $p\ge2$, use $u_p\le1-v_{p-1}+e_{p-1}$, \eqref{wd:transition}
+and \eqref{wd:before}. Then
+\[
+ v_p-D'\le 1-u_{p-2}+v_{p-2}u_p
+ \le 3w_{p-2}+w_{p-1}.
+\]
+For $p=1$, we have $(u_{-1},v_{-1})=(v_{m-1},u_{m-1})$.
+The inequality $1-v_{m-1}\le \tau+u_{m-1}$ and \eqref{wd:after}
+give $v_p-D'\le4w_{m-2}+\tau$.
+
+After substitution in \eqref{wd:loss-sum}, each $w_j$ has coefficient
+at most $5$. Indeed, for $2\le p<m$, the positions in $N$ before $m$
+give $2w_{j-1}$ each, starting at $w_p$. The positions from $m$ onward
+give $2w_{j-m+1}+w_{j-m}$ from \eqref{wd:before-v}, up to $2w_{p-2}$.
+The extra $u_{p+1}$ gives $2w_p$.
+For $p=m$, only the group from $m$ onward occurs, and the extra
+$u_{p+1}$ gives $2w_2+w_1$, which do not overlap with
+$w_{m-2},w_{m-1}$ in the bound on $v_p-D'$.
+For $p=1$, the terms are $2w_j$ from $w_1$ to $w_{m-3}$ and the
+extra $2w_1$. Since $w_j=e_j+\tau\ge\tau$, we have $W\ge(2k+1)\tau$.
+Thus $E_A\le5W+k\tau\le(11/2)W\le C_kg$.
+\end{proof}
+
+\subsection{Lower bound before shortening}
+
+For two triangles $T,U$, we have $F(T,U)=R-X-Y\ge0$.
+We use Tomar's proof of Theorem~3.1(2)~\cite[p.~8]{tomar}.
+A Ptolemaic pseudometric suffices here. Put a matching of minimum
+total distance on the diagonal of the distance matrix between the
+triples. For a pair of indices $j,k$, let $q$ be the sum of the two
+diagonal entries of the submatrix on those indices, and let $b$ be
+the sum of its other diagonal. We have $q\le b$, because exchanging
+$j,k$ cannot reduce the matching sum. Let $u,v$ be the lengths of
+the corresponding sides in the two triangles. Averaging the two
+bounds via intermediate points gives $u,v\le C=(q+b)/2$, and
+Ptolemy's inequality gives $uv\le(q^2+b^2)/4$.
+If $C=0$, both sides are zero. For $C>0$, from $(C-u)(C-v)\ge0$ we get
+\[
+ u+v\le C+\frac{q^2+b^2}{4C}
+       =b+\frac{q^2}{q+b}\le b+\frac q2 .
+\]
+Summing over the three pairs of indices uses each off-diagonal entry
+once and each diagonal entry twice with coefficient $1/2$.
+Thus $X+Y\le R$.
+
+For a decomposition of $A$ into $T$ and $M$, the definitions give
+\begin{equation}\label{wd:split-cost}
+ F(A,B)=F(T,B)+\sum_{uv\in M}g_B(u,v)-l E_A .
+\end{equation}
+If $l\ge2$, decompose $B$ in the same way. In the comparison with $T$,
+the coefficient of the loss $E_B$ is $1$. The costs of pairs relative
+to $T$ are non-negative, so the case of two triangles and
+Lemma~\ref{wd:split} give $F(T,B)\ge-C_l\gamma_B$.
+In \eqref{wd:split-cost} there are $k-1$ pairs, each with cost at least
+$\gamma_B$. For $k,l\ge2$, we get
+\begin{equation}\label{wd:weak}
+ F(A,B)\ge(k-1-C_l)\gamma_B-lC_k\gamma_A .
+\end{equation}
+
+\subsection{Removing two positions}
+
+For consecutive sides of $B$, write $d_j=d(b_j,b_{j+1})=1-\tau_j$,
+$g_j=g_A(b_j,b_{j+1})$ and $L_j=d(b_{j-1},b_{j+1})$.
+Apply the proof of Lemma~\ref{wd:nearest} with $Q=b_j$. Replace the
+distances to $P$ by the mean distances to $b_{j-1}$ and $b_{j+1}$,
+and replace $\tau$ by the mean defect of the two sides.
+The triangle and Ptolemy inequalities used in the proof are linear
+in the replaced quantities and therefore hold for those means.
+By the triangle inequality, the minimum $h$ of the mean distances
+from positions in $A$ is at least $L_j/2$. Thus \eqref{wd:nearest-cost}
+gives
+\begin{equation}\label{wd:average}
+ (k-1)L_j+(k-2)(\tau_{j-1}+\tau_j)\le g_{j-1}+g_j .
+\end{equation}
+
+If $l\ge2$, remove positions $j,j+1$ and insert a side of length
+$D'=d(b_{j-1},b_{j+2})$. The perimeter decreases by $2d_j+e_j$,
+where $e_j=d_{j-1}+d_{j+1}-d_j-D'$. For the shorter list $B'$,
+we have $F(A,B)-F(A,B')=g_j-ke_j$. Ptolemy's inequality gives
+\[
+ (1-\tau_j)e_j\le L_jL_{j+1}
+                   -(\tau_j-\tau_{j-1})(\tau_j-\tau_{j+1}) .
+\]
+The triangle inequality gives $d_{j+1}\le L_j+D'$, so
+$e_j\le L_j+\tau_j-\tau_{j-1}$.
+Add $\tau_j e_j$ and use $\tau_j-\tau_{j-1}\le L_j$. This gives
+\[
+ e_j\le L_jL_{j+1}+\tau_jL_j+\tau_{j+1}(\tau_j-\tau_{j-1})
+     \le L_jL_{j+1}+L_j(\tau_j+\tau_{j+1}) .
+\]
+Averaging with the bound in reverse order and adding
+$(\tau_{j-1}+\tau_j)(\tau_j+\tau_{j+1})/4$ gives
+$e_j\le M_jM_{j+1}$, where $M_j=L_j+(\tau_{j-1}+\tau_j)/2$.
+Write $p_j=g_{j-1}+g_j$. Then $M_j\le a_kp_j$, where
+\[
+ a_2=5/4,\qquad a_k=1/(k-1)\quad(k\ge3).
+\]
+For $k\ge3$, this follows from \eqref{wd:average} and
+$(k-2)/(k-1)\ge1/2$. For $k=2$, use $L_j\le p_j$ from
+\eqref{wd:average} and $\tau_{j-1}+\tau_j\le p_j/2$ from \eqref{wd:tau}.
+
+If some $j$ satisfies $p_j=0$, then $e_j\le0$ and $g_j=\gamma_A=0$.
+Otherwise all $p_j>0$, and
+\[
+ \sum_jg_j(1/p_j+1/p_{j+1})=n,\qquad
+ \sum_jp_jp_{j+1}(1/p_j+1/p_{j+1})=4\sum_jg_j .
+\]
+From $e_j\le a_k^2p_jp_{j+1}$ and these identities, some $j$ satisfies
+$ke_j\le(4ka_k^2\sum_i g_i/n)g_j$. If the strict reverse inequality
+held for every $j$, its sum with weights $1/p_j+1/p_{j+1}$ would
+contradict the upper bound on the sum of $ke_j$.
+
+If $F<0$ and $k,l\ge2$, we have $\sum_jg_j=2F+2k-2+x<2k-2+x$.
+Corollary~\ref{wp:defect} in both orientations gives
+$x<1+y/(2(l-1))$ and $y<1+x/(2(k-1))$.
+Substituting the second bound into the first gives
+\[
+ x<X_0(k,l)=1+\frac{2k-1}{4(k-1)(l-1)-1}.
+\]
+Let $\rho(k,l)=4ka_k^2(2k-2+X_0(k,l))$. If $n\ge\rho(k,l)$,
+the chosen pair gives
+\begin{equation}\label{wd:deletion}
+ F(A,B)-F(A,B')\ge
+             \left(1-\frac{\rho(k,l)}{2l+1}\right)\gamma_A .
+\end{equation}
+If $p_j=0$, the right-hand side is zero and the same inequality
+follows from $g_j=0$ and $e_j\le0$.
+
+\begin{proof}[Proof of Corollary~\ref{wd:ranges}]
+For $k\ge3$, the number $\rho(k,l)$ decreases in both arguments.
+This follows from the form
+\[
+ \rho(k,l)=4\frac{k}{k-1}\left(2+\frac{X_0(k,l)}{k-1}\right),
+ \qquad X_0(k,l)=1+\frac{2+1/(k-1)}{4(l-1)-1/(k-1)} .
+\]
+For $k=2$, it decreases with $l$. Direct substitution gives
+$\rho(2,19)<39$, $\rho(3,8)<17$ and $\rho(4,6)<13$. Every shortening
+in \eqref{wd:deletion} preserves $F<0$. For fixed $k$, we therefore
+shorten the second list until $l\le18$ for $k=2$, $l\le7$ for $k=3$,
+or $l\le5$ for $k\ge4$. In an arbitrary counterexample, order the lists
+so that $k\le l$. When shortening is necessary, replace the pair by
+the shortened pair and reorder the lists. The process terminates,
+since the sum of the lengths decreases. This gives one of the ranges
+stated in the corollary.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{wd:main}]
+Suppose $F(A,B)<0$ with $k\ge10$ and $l\ge50$. For $j\ge6$, we have
+$\rho(k,j)\le\rho(10,6)<9.5$. Apply \eqref{wd:deletion} until
+$l'=5$. At this length, $k-1\ge9>C_5$, so \eqref{wd:weak} gives
+$F(A,B')\ge-5C_k\gamma_A$. The sum of the coefficients from these
+shortenings exceeds $5C_k$, since
+\[
+ \sum_{j=6}^{50}\left(1-\frac{9.5}{2j+1}\right)>34>5C_{10}\ge5C_k .
+\]
+Grouping the indices in threes gives
+$\sum_{j=6}^{50}1/(2j+1)\le3\sum_{t=0}^{14}1/(13+6t)<22/19$,
+which yields the first inequality. Adding \eqref{wd:deletion} and the
+bound for $F(A,B')$ gives $F(A,B)\ge0$, a contradiction.
+\end{proof}

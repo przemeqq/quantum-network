@@ -1,0 +1,271 @@
+\section{Porównanie trójkąta z cyklem nieparzystym}\label{wc:section}
+
+\begin{lem}\label{wc:steps}
+Niech $n=2l+1\ge3$, a $E_r$ niech oznacza pary pozycji
+$\{u,u+r\}$ modulo $n$. Dla $q_u\in[0,1]$ i $s_+=\max(s,0)$ zachodzi
+\begin{equation}\label{wc:step-bound}
+ \sum_{\{u,v\}\in E_2}(q_u+q_v-1)_+
+ -\sum_{\{u,v\}\in E_1}(q_u+q_v-1)_+\le l-1.
+\end{equation}
+\end{lem}
+
+\begin{proof}
+Połóżmy $h_u=q_u-1/2$. W rozwinięciu
+$(h_u+h_v)_+=(h_u+h_v+|h_u+h_v|)/2$ składniki liniowe
+znoszą się w różnicy sum, bo oba grafy mają stopnie 2.
+W rozwinięciu $|h_u+h_v|$ wyrazy $|h_u|+|h_v|$ też się znoszą.
+Dla pary o przeciwnych znakach pozostaje odjąć
+$2\min(|h_u|,|h_v|)$. Dla $0<t\le1/2$ nadajmy pozycjom z
+$|h_u|\ge t$ znak $h_u$, a pozostałe zostawmy bez znaku.
+Niech $N_r(t)$ liczy pary z $E_r$ o przeciwnych znakach.
+Lewa strona \eqref{wc:step-bound} to
+$\int_0^{1/2}(N_1(t)-N_2(t))\,dt$.
+
+Dla każdego $t$ mamy $N_1-N_2\le n-3$. Wystarczy rozpatrzyć
+$N_1>n-3$. Przy pełnym oznaczeniu liczba zmian znaku na cyklu
+jest parzysta, więc $N_1=n$ jest niemożliwe. Jeżeli $N_1=n-1$,
+wszystkie pozycje mają znaki, a jedna krawędź ma zgodne znaki.
+Dwie ścieżki długości 2 zawierające tę krawędź mają końce
+o przeciwnych znakach. Stąd $N_2\ge2$. Jeżeli $N_1=n-2$,
+dokładnie jedna pozycja jest bez znaku. Przy pełnym oznaczeniu
+$N_1$ byłoby parzyste, a dwie pozycje bez znaku wyłączają co najmniej
+trzy krawędzie. Pozostałe pozycje tworzą ścieżkę o naprzemiennych
+znakach. Ma ona parzystą liczbę pozycji, a jej końce tworzą parę z $E_2$,
+więc $N_2\ge1$. Całkowanie daje $(n-3)/2=l-1$.
+\end{proof}
+
+Po przeskalowaniu pseudometryki $d$ o średnicy $D>0$
+piszemy $p=d/D$. Poniższy lemat obowiązuje także dla średnicy mniejszej od 1.
+
+\begin{lem}\label{weights:cross}
+Niech $p$ będzie pseudometryką ptolemejską o średnicy co najwyżej 1.
+Trójkąt $T$ ma pozycje $a_0,a_1,a_2$ i boki
+$p_{a_ja_k}=1-\eta_i$ dla $\{i,j,k\}=\{0,1,2\}$.
+Cykl $C$ ma $n=2l+1\ge3$ pozycji $b_u$. Pozycje mogą reprezentować
+ten sam punkt. Przez $X,Y$ oznaczmy obwody $T,C$ w skali $p$.
+Jeżeli
+\[
+ x=3-X,\qquad y=n-Y,\qquad
+ 0\le y\le x\le\tfrac23,\qquad \eta_i\le\tfrac25\quad(i=0,1,2),
+\]
+to
+\begin{equation}\label{wc:goal}
+ F=\sum_{i,u}p_{a_ib_u}-lX-Y+l-1\ge0.
+\end{equation}
+\end{lem}
+
+\begin{proof}
+Zaczynamy od sumy nierówności Ptolemeusza.
+Niech $E=E_1$ oznacza krawędzie cyklu $C$. Wszystkie indeksy pozycji
+liczymy cyklicznie. Dla $\{u,v\}\in E$ piszemy
+\[
+ \tau_{uv}=1-p_{b_ub_v},\qquad
+ c_i(u)=1-p_{a_ib_u},\qquad U=\sum_{i,u}c_i(u).
+\]
+Dla dowolnej kolumny $f=(f_0,f_1,f_2)$ odległości od trójkąta definiujemy
+\[
+ w_i(f)=1-f_j-f_k,\qquad z_i(f)=(-w_i(f)-\eta_i)_+,
+ \qquad \{i,j,k\}=\{0,1,2\}.
+\]
+Piszemy $w_i(u)$ i $z_i(u)$, gdy kolumna ma współrzędne $p_{a_ib_u}$.
+Z nierówności trójkąta $w_i(u)\le\eta_i$.
+
+Na ustalonej krawędzi oznaczmy $f_i=p_{a_ib_u}$, $g_i=p_{a_ib_v}$,
+$\tau=\tau_{uv}$ i $d'=1-\tau$. Zapas z trzech nierówności Ptolemeusza
+dla boków trójkąta i tej krawędzi to
+\[
+ S_{uv}=\sum_{i\ne j} f_i g_j-Xd'\ge0.
+\]
+Niech $C_* = \sum_i(c_i(u)+c_i(v))$ i
+$Q_{uv}=\sum_{i\ne j}c_i(u)c_j(v)$. Rozwinięcie
+iloczynów daje $Xd'+S_{uv}=6-2C_*+Q_{uv}$. Po zsumowaniu
+po $E$, przy $Q=\sum_{\{u,v\}\in E}Q_{uv}$, mamy
+\[
+ XY+\sum_{\{u,v\}\in E} S_{uv}=6n-4U+Q.
+\]
+Grupujemy składniki $Q$ przy każdym z dwóch czynników. To daje
+\[
+ \begin{aligned}
+ 2Q
+ &=\sum_{i,u} c_i(u)
+     \sum_{v\in\{u-1,u+1\}}\sum_{j\ne i}c_j(v)\\
+ &=2U+2\sum_i B_i,\qquad
+ B_i=\frac12\sum_u c_i(u)\bigl(w_i(u-1)+w_i(u+1)\bigr).
+ \end{aligned}
+\]
+Ponieważ $F=n+lx+y-U$, podstawienie
+$XY=(3-x)(n-y)$ i $Q=U+\sum_i B_i$ daje
+\begin{equation}\label{wc:identity}
+ 3F=(l-1)x+xy+\sum_{\{u,v\}\in E}S_{uv}-\sum_i B_i.
+\end{equation}
+
+\paragraph{Obcięcie z zachowaniem wyrazów odejmowanych.}
+Dla $\eta_i>0$ połóżmy $q_u=(\eta_i+w_i(u))_+/(2\eta_i)$.
+Wtedy $0\le q_u\le1$ i $w_i(u)=2\eta_i q_u-\eta_i-z_i(u)$.
+Ponadto dla każdej pary pozycji
+\[
+ 2\eta_i(q_u+q_v-1)_+=(w_i(u)+w_i(v))_+.
+\]
+Gdy oba $w_i$ są co najmniej $-\eta_i$, wynika to z podstawienia.
+W przeciwnym razie obcięcie do $-\eta_i$ nadal daje sumę niedodatnią,
+bo drugi składnik wynosi co najwyżej $\eta_i$.
+Podstawiamy wyrażenie na $w_i$ do $2B_i$. Używamy $0\le c_i(u)\le1$,
+aby oszacować od góry składnik
+$2\eta_i c_i(u)(q_{u-1}+q_{u+1}-1)$ przez
+$2\eta_i(q_{u-1}+q_{u+1}-1)_+$. Pary $\{u-1,u+1\}$
+przebiegają $E_2$. Z lematu~\ref{wc:steps} dostajemy
+\begin{equation}\label{wc:cut}
+ \begin{aligned}
+ 2B_i\le {}&2(l-1)\eta_i+\sum_{\{u,v\}\in E}
+ \bigl[(w_i(u)+w_i(v))_+\\
+ &\hspace{35mm}{}-c_i(u)z_i(v)-c_i(v)z_i(u)\bigr].
+ \end{aligned}
+\end{equation}
+Przy $\eta_i=0$ zachodzi tu równość, bo $w_i(u)\le0$
+i $z_i(u)=-w_i(u)$.
+
+\paragraph{Ograniczenia na krawędzi i jej sąsiadach.}
+Dla każdej krawędzi wprowadzamy
+\[
+ P_i=f_i+g_i-d',\qquad P_{uv}=\sum_i P_i,\qquad
+ G_{uv}=P_{uv}-1+x-\tau.
+\]
+Z nierówności trójkąta $P_i\ge0$ oraz $c_i(u)+c_i(v)\le1+\tau$.
+Grupując $Q_{uv}$ według obu czynników i korzystając z
+$\sum_{j\ne i}c_j(u)\le1+\eta_i$, dostajemy
+\[
+ 2Q_{uv}\le C_*+\sum_i\eta_i(c_i(u)+c_i(v))
+ \le C_*+x(1+\tau).
+\]
+Stąd $Xd'+S_{uv}\le6-\tfrac32 C_*+\tfrac12x(1+\tau)$.
+Ponieważ $G_{uv}=2+x+2\tau-C_*$ i $X=3-x$, mamy
+\begin{equation}\label{wc:edge-bound}
+ 3G_{uv}\ge x\tau+2S_{uv}\ge x\tau.
+\end{equation}
+Każda pozycja należy do dwóch krawędzi. Zatem suma $C_*$
+po $E$ wynosi $2U$, a z definicji obwodu suma $\tau_{uv}$ wynosi $y$.
+To daje $\sum_{\{u,v\}\in E}G_{uv}=2F+x$.
+Załóżmy $F<0$. Mamy więc $0\le G_{uv}<x$ i $0\le\tau\le x$.
+Na trzech kolejnych krawędziach suma $P_{uv}$ jest mniejsza od
+$x+3(1-x)+y\le3-x=X$.
+
+Dla kolumny $f$ połóżmy $W(f)=\sum_i f_i(w_i(f))_+$.
+Na krawędzi sąsiedniej przy $b_u$ oznaczmy drugą kolumnę
+przez $(h_i)$, a defekt krawędzi przez $\rho$. Niech $q_i=1-h_i$.
+Z nierówności trójkąta $0\le q_i\le f_i+\rho$. Suma trzech
+nierówności Ptolemeusza dla tej krawędzi ma postać
+\[
+ \sum_i (1-w_i(f))q_i\le2\sum_i f_i-X+X\rho.
+\]
+Dla każdego $i$ mamy $w_i(f)q_i\le(w_i(f))_+(f_i+\rho)$, a suma
+$(w_i(f))_+$ nie przekracza $x=\sum_i\eta_i$. Zatem
+\[
+ \sum_i q_i\le2\sum_i f_i-X+3\rho+W(f).
+\]
+Wartość $P$ na tej krawędzi to $\sum_i f_i-\sum_i q_i+3\rho$,
+co daje dolną granicę $X-\sum_i f_i-W(f)$.
+Po drugiej stronie otrzymujemy $X-\sum_i g_i-W(g)$.
+Dodajemy do obu granic $P_{uv}=\sum_i(f_i+g_i)-3+3\tau$
+i korzystamy z górnej granicy $X$ na sumę po trzech krawędziach.
+Wynika stąd
+\begin{equation}\label{wc:neighbours}
+ 3\tau<x+W(f)+W(g).
+\end{equation}
+
+\paragraph{Nierówność lokalna.}
+Niech $L_i=w_i(f)+w_i(g)=2\tau-P_j-P_k$, gdzie
+$\{i,j,k\}=\{0,1,2\}$. Pokażemy, że
+\begin{equation}\label{wc:local}
+ \begin{aligned}
+ \sum_i (L_i)_+\le {}&2x\tau+2S_{uv}\\
+ &{}+\sum_i\bigl[(1-g_i)z_i(f)+(1-f_i)z_i(g)\bigr].
+ \end{aligned}
+\end{equation}
+Jeżeli wszystkie $L_i\le0$, teza wynika z nieujemności prawej strony.
+W pozostałych przypadkach korzystamy z certyfikatu całkowitoliczbowego
+opisanego poniżej. Ma on postać tożsamości wielomianowych dla
+216 przypadków pokrywających wszystkie dane spełniające dotychczasowe
+ograniczenia.
+
+\emph{Pokrycie.}
+Porządkujemy pozycje trójkąta tak, by $P_0\ge P_1\ge P_2$, a wtedy
+$L_0\ge L_1\ge L_2$. Niech $m\in\{1,2,3\}$ liczy dodatnie $L_i$.
+Dla $i<m$ wymagamy $L_i\ge0$ i wybieramy znaki pary
+$(w_i(f),w_i(g))$ spośród $(++),(+-),(-+)$. Dla $i\ge m$
+wymagamy $L_i\le0$ i wybieramy znaki spośród $(--),(+-),(-+)$.
+Każdy znak dopuszcza zero. Po ewentualnej zamianie końców krawędzi
+przy $m=1$ mamy $V=3(f_2-f_1+g_1-g_2)\ge0$, a przy $m=2,3$
+mamy $g_0\ge f_0$. Ponieważ $V\le6$, przy $m=1$ dodajemy ograniczenie
+$h\le V\le h+1$ dla $h=0,\ldots,5$. Zamiana zachowuje wszystkie $P_i$.
+Łącznie daje to $162+27+27=216$ przypadków.
+
+\emph{Formy liniowe.}
+Pierwsza lista zawiera formy nieujemne w danym przypadku.
+Po stałej 1 następują pary $e,1-e$ dla dziesięciu odległości $e$
+na pięciu pozycjach $a_0,a_1,a_2,b_u,b_v$. Najpierw bierzemy
+boki trójkąta w porządku leksykograficznym par, potem kolejno
+$f_0,g_0,f_1,g_1,f_2,g_2,d'$.
+Dla każdej trójki pozycji, również w porządku leksykograficznym,
+dopisujemy $a+b-c$, $a+c-b$, $b+c-a$, gdzie $a,b,c$ to
+odległości odpowiednio dla pierwszej i drugiej, drugiej i trzeciej
+oraz pierwszej i trzeciej pozycji. Następne formy to
+\[
+ G_{uv},\quad x-G_{uv},\quad 2-3x,\quad x-\tau,\quad
+ 2-5\eta_0,\quad 2-5\eta_1,\quad 2-5\eta_2.
+\]
+Po nich wpisujemy $P_0-P_1,P_1-P_2$ oraz $V-h,h+1-V$
+przy $m=1$ albo $g_0-f_0$ przy $m=2,3$.
+Dla kolejnych $i=0,1,2$ dopisujemy $w_i(f),w_i(g),L_i$,
+każde ze znakiem ustalonym w danym przypadku.
+Każdy iloczyn dwóch form z pierwszej listy jest nieujemny.
+
+\emph{Formy stopnia co najwyżej dwa.}
+Dla każdej czwórki pozycji w porządku leksykograficznym
+mnożymy odległości na trzech parach rozłącznych krawędzi.
+Pisząc $a,b,c$ dla tych iloczynów w kolejności par
+$(12,34),(13,24),(14,23)$ w obrębie czwórki, wpisujemy na drugą
+listę $a+b-c$, $a+c-b$, $b+c-a$. To daje 15 zapasów Ptolemeusza.
+Potem wpisujemy $3G_{uv}-x\tau$, nieujemne dzięki \eqref{wc:edge-bound}.
+Dla kolejnych $i=0,1,2$ i najpierw dla strony $f$, a potem $g$,
+wprowadzamy symbole
+\[
+ Z_i^f=(1-g_i)z_i(f),\qquad Z_i^g=(1-f_i)z_i(g).
+\]
+Na liście umieszczamy po dwa wiersze dla każdej strony.
+Dla $f$ są to $Z_i^f$ oraz $Z_i^f+(1-g_i)(w_i(f)+\eta_i)$.
+Dla $g$ zamieniamy $f$ z $g$. Nieujemność wynika z definicji
+dodatniej części i ograniczeń odległości. Ostatni wiersz to
+$x+W(f)+W(g)-3\tau$ z \eqref{wc:neighbours}. W każdej sumie $W$
+pozostają tylko składniki $f_i w_i(f)$ lub $g_i w_i(g)$
+ze znakiem dodatnim w danym przypadku.
+
+\emph{Tożsamości.}
+Niech $\Phi$ oznacza prawą stronę \eqref{wc:local} minus lewą,
+z sumą $\sum_{i<m}L_i$ w miejsce $\sum_i(L_i)_+$. Plik z danymi to
+\path{paper/v4.0/data/072-dowolne-wagi/certyfikat.json}.
+Przypadki ułożono w kolejności rosnącego $m$, potem według list
+znaków podanych wyżej, przy czym znaki dla $i=2$ zmieniają się
+najszybciej, a dla $i=0$ najwolniej. Dla każdej trójki znaków
+przy $m=1$ wartości $h$ rosną od 0 do 5.
+Każdy przypadek ma dodatni mianownik całkowity $d_0$ i listę
+trójek $(i,j,k)$ o $k>0$. Przy $i=-1$ trójka wybiera $k$ razy
+wiersz $j$ drugiej listy. Przy $i\ge0$ wybiera $k$ razy iloczyn
+wierszy $i,j$ pierwszej listy. Wiersze numerujemy od zera.
+Suma wybranych składników jest identycznie równa $d_0\Phi$.
+Skrypt \texttt{sprawdz.py} z tego samego katalogu sprawdza każdą
+tożsamość w liczbach całkowitych. Porównuje współczynniki stałe,
+współczynniki jednomianów stopnia 1 i 2 w zmiennych
+$\eta_0,\eta_1,\eta_2,\tau,f_0,f_1,f_2,g_0,g_1,g_2$ oraz
+współczynniki sześciu niezależnych w rachunku symboli $Z$.
+Wszystkie 14\,796 składników mają nieujemny znak w swoim przypadku.
+Po podstawieniu wartości $Z$ dowodzi to \eqref{wc:local}.
+
+\paragraph{Zakończenie.}
+Sumujemy \eqref{wc:cut} po $i$ i stosujemy \eqref{wc:local}
+na każdej krawędzi. Ponieważ $\sum_i\eta_i=x$
+i $\sum_{\{u,v\}\in E}\tau_{uv}=y$, dostajemy
+\[
+ \sum_i B_i\le(l-1)x+xy+\sum_{\{u,v\}\in E}S_{uv}.
+\]
+To wraz z \eqref{wc:identity} daje $F\ge0$, wbrew założeniu.
+\end{proof}

@@ -1,0 +1,662 @@
+\section{Pakowania pięciokątów}\label{pack5:section}
+
+Niech \(\mathcal C\) będzie rozkładem grafu prostego na \(t\)
+pięciokątów. Niech \(a_B\) będą wagami ułamkowego pakowania
+niezgodnych podrodzin, zgodnie z~\eqref{eq:capacities}.
+Piszemy \(\nu=\sum_B a_B>0\), \(\tau=t/\nu\) oraz
+\[
+ F(x)=\frac{(x-1)^2}{4(3x+1)}.
+\]
+W ustalonej dopuszczalnej pseudometryce \(d\) obwód cyklu \(C\)
+oznaczamy przez \(Y_C\). Wybieramy \(C_*\in\mathcal C\) o największym
+obwodzie i piszemy \(u=Y_{C_*}-4\), \(b_C=4+u-Y_C\).
+
+\begin{thm}\label{pack5:main}
+Jeżeli \(\tau\ge9\), to
+\[
+ \kP(G)\le4t+\nu F(\tau)=4t+\frac{(t-\nu)^2}{4(3t+\nu)}.
+\]
+\end{thm}
+
+\begin{thm}\label{pack5:tangent}
+Jeżeli \(u\ge115/1444\), to dla każdej niezgodnej podrodziny \(B\)
+i \(a_*=1/12-u\) zachodzi
+\begin{equation}\label{pack5:support}
+ \sum_{C\in B} b_C\ge \sup_{x\ge2}\{xu-F(x)\}
+ =\frac7{36}+\frac{a_*}{3}-\frac43\sqrt{\frac{a_*}{3}} .
+\end{equation}
+W tej pseudometryce dla każdego pakowania o dodatniej wadze,
+przy \(\tau\ge2\), mamy
+\[
+ \sum_{C\in\mathcal C}Y_C
+ \le 4t+tu-\nu\left(\frac7{36}+\frac{a_*}{3}
+                   -\frac43\sqrt{\frac{a_*}{3}}\right)
+ \le4t+\nu F(\tau).
+\]
+\end{thm}
+
+Do twierdzenia~\ref{pack5:main} wystarczy wykazać dla każdej takiej
+podrodziny \(B\), że
+\begin{equation}\label{pack5:deficit}
+ \sum_{C\in B}b_C\ge xu-F(x)\qquad(x\ge9).
+\end{equation}
+Istotnie, przy \(x=\tau\), z nieujemności \(b_C\) i
+\eqref{eq:capacities} mamy
+\[
+ \sum_{C\in\mathcal C} b_C\ge\sum_B a_B\sum_{C\in B}b_C
+ \ge tu-\nu F(\tau).
+\]
+Ta sama pierwsza nierówność zastosowana do \eqref{pack5:support}
+daje oszacowania w twierdzeniu~\ref{pack5:tangent}.
+
+\subsection{Skala odległości i wybór świadków}\label{pack5:geometry}
+
+Jeżeli \(d\) ma zerową średnicę, to \eqref{pack5:deficit} zachodzi,
+a warunek twierdzenia~\ref{pack5:tangent} odpada. W pozostałych
+przypadkach wybieramy parę średnicową \(P,Q\) całej tabeli i kładziemy
+\[
+ \begin{gathered}
+ D=d(P,Q),\quad p=d/D,\quad s=\sqrt{1-D},\quad k=1/D-1,\\
+ M_z=(z+1)k+\frac{1+k}{4z},\qquad e_C=Y_C/D-4 .
+ \end{gathered}
+\]
+Barwę punktu daje jego bliższy koniec średnicy. Przy remisie
+wybieramy \(P\). Mniejszą i większą odległość od \(P,Q\)
+w skali \(p\) zapisujemy jako \(\ell_i,w_i\). Niech
+\(t_i=1-w_i\), \(h_i=\ell_i-t_i\) i \(m_i=\ell_i-h_i/2\).
+Mamy \(0\le t_i\le\ell_i\), \(2m_i\le1\) oraz
+\[
+ h_i\le \min\{M_z,\ell_i,2s\sqrt{\ell_i},s/(1-s)\}\qquad(z\ge2)
+\]
+z testów mas opisanych w \cite[§1, wzór (1.4)]{pieciokaty}.
+W oznaczeniach tego dodatku \(k\) odpowiada \(\kappa\).
+Jeżeli \(J_C=\sum_{i\in C}h_i\) i \(g_C=J_C-e_C\), to
+\cite[§1, wzór (1.2)]{pieciokaty} daje \(g_C\ge0\), \(e_C\le M_z\)
+i
+\begin{equation}\label{pack5:energy}
+ (z-2)g_C\le z(M_z-e_C)\qquad(z\ge2).
+\end{equation}
+Tożsamość w tym wzorze wynika z testu mas jednostkowych na cyklu
+i dodatkowej masy \(z-2\) na każdym końcu średnicy.
+Jeżeli punkt występuje kilka razy, sumujemy jego masy.
+W szczególności rachunek działa dla cyklu w większej tabeli,
+także gdy \(P\) lub \(Q\) leży poza cyklem.
+
+Z \(e_C\le M_z\) mamy \(Y_C\le4+1/(4z)-(3-z)s^2\).
+Dla \(0<s\le1/4\) wybieramy \(z=1/(2s)\), dla \(s\ge1/4\)
+bierzemy \(z=2\), a przy \(s=0\) przechodzimy do granicy \(z\to\infty\).
+Daje to
+\begin{equation}\label{pack5:single}
+ u\le\begin{cases}s-3s^2,&s\le1/4,\\1/8-s^2,&s\ge1/4.\end{cases}
+ \qquad\text{W szczególności }u\le1/12 .
+\end{equation}
+
+Załóżmy, że wszystkie cykle w \(B\) mają dokładnie jedną
+krawędź jednobarwną. Cykl zapisujemy jako \((c,j,y,j',d)\),
+gdzie krawędź jednobarwna to \(cd\). Budujemy graf tych krawędzi.
+Zabraniamy wyboru punktu do \(S\), gdy w dowolnym cyklu \(B\)
+występuje na pozycji \(j,y,j'\). Rozpatrujemy wierzchołki w
+kolejności nierosnących \(h_i\), przy remisie według jednej
+ustalonej kolejności. Wybieramy każdy dozwolony punkt, który nie
+ma wcześniej wybranego sąsiada w tym grafie. Gdyby wybór pokrył
+wszystkie krawędzie, każda miałaby dokładnie jeden wybrany koniec.
+Zmiana barwy wybranych punktów na \(S\) dałaby zgodność. Skoro
+\(B\) jest niezgodna, istnieje niepokryta krawędź \(12\) cyklu \(C_1\).
+
+Każdemu końcowi \(12\) przypisujemy jeden cykl świadczący.
+Dla końca dozwolonego to cykl z krawędzią jednobarwną do
+wcześniej wybranego sąsiada, czyli świadek typu D. Dla końca
+zablokowanego to cykl, w którym koniec zajmuje pozycję \(j\) lub
+\(j'\) (typ J) albo \(y\) (typ Y). Żaden świadek nie jest \(C_1\).
+Przy różnych świadkach \(C_0,C_2\) i ewentualnej zamianie końców
+otrzymujemy DD, DJ, DY, JJ, JY, YY. W DD wybieramy stronę tak,
+by \(h_1\ge h_2\). Wcześniejsi sąsiedzi \(0,3\) spełniają
+\(h_0\ge h_1\), \(h_3\ge h_2\). Mogą mieć wspólny wierzchołek.
+Przy wspólnym świadku zostaje DY1, w którym \(2=y\) na cyklu
+krawędzi \(01\), albo JJ, w którym oba końce są na pozycjach
+\(j,j'\) tego samego cyklu. Istotnie, oba końce \(12\) mają
+tę samą barwę. Wspólny cykl z jedną krawędzią jednobarwną nie
+może świadczyć dla dwóch różnych końców typu D. Jego pozycje
+wewnętrzne o tej samej barwie to wyłącznie para \(j,j'\).
+Jeśli jeden koniec ma pozycję \(d\) lub \(c\), to z wewnętrznych
+tylko \(y\) ma tę samą barwę.
+
+\subsection{Nierówność dla parametru \(9\)}\label{pack5:nine}
+
+Przypuśćmy, że \(\sum_{C\in B}b_C<9u-F(9)\). Wybieramy dowolne
+\(r\le9\) różnych cykli z \(B\) i dołączamy \(9-r\) kopii \(C_*\).
+Każda kopia ma pięć nowych wierzchołków odwzorowanych na \(C_*\).
+Zachowujemy wspólne wierzchołki oryginalnych cykli oraz punkty \(P,Q\),
+w razie potrzeby jako wierzchołki izolowane. Powstaje graf prosty,
+a przeniesienie odległości zachowuje dopuszczalność przez
+\eqref{eq:mass} i nierówność Ptolemeusza. Średnica i reguła
+rozstrzygania remisów pozostają te same. Z \(b_C\ge0\) wynika,
+że suma obwodów na każdej takiej liście przekracza
+\[
+ T(9)=36+F(9)=36+4/7.
+\]
+Najpierw bierzemy \(r=1\) kolejno dla każdego cyklu \(B\).
+Dowód w \cite[§1.2]{pieciokaty} wymaga jedynie przekroczenia
+\(T(9)\). Daje dokładnie jedną krawędź jednobarwną na każdym
+cyklu \(B\). Stosujemy wybór ze strony~\pageref{pack5:geometry}
+i bierzemy listę zawierającą \(C_1\) oraz różnych świadków.
+Mamy \(r=2\) albo \(3\). Wszystkie pozycje i porządki na
+wybranych cyklach pochodzą z wyboru na całej podrodzinie.
+
+Kładziemy \(L=7/2\), \(M=M_L\), \(\delta=M-e_{C_*}\).
+Z \(T(9)/D=36+8M\), \eqref{pack5:energy} i przekroczenia
+progu mamy
+\begin{equation}\label{pack5:list}
+ 0\le\delta<M/9,\qquad
+ \sum_{C\in\text{lista}}(M-e_C)<M,\qquad
+ \sum_{C\in\text{wybrane}} e_C>(r-1)M+(9-r)\delta .
+\end{equation}
+Cykle na liście mają \(e_C>0\). Najlepszy obwód na liście
+osiąga kopia \(C_*\), więc test masy na najlepszym cyklu ma
+dokładnie zapas użyty w dodatku.
+
+Jeżeli oba końce \(12\) mają blokady, stosujemy
+\cite[§4.1, wzór (4.1), przypadek jednej krawędzi]{pieciokaty}.
+Przy wspólnym świadku (pozycje \(j,j'\)) bierzemy za trzeci cykl
+jedną kopię \(C_*\). Jego \(e_C=M-\delta\) po dodaniu do
+\eqref{pack5:list} daje tę samą formę celu z trzema cyklami
+co przy dwóch różnych świadkach. Osiem drzew zestawu 031 dla
+parametru \(9\) ma \(150\) liści i daje niedodatniość tej formy.
+
+Jeżeli co najmniej jeden koniec jest dozwolony, mamy DD, DJ,
+DY lub DY1. Po podstawieniu \(e_{C_2}=M-\delta\) w DY1
+nierówność \eqref{pack5:list} daje cel (7.3) z
+\cite[§7]{pieciokaty} z \(t=9\). W tym zakresie bierzemy
+\(k<0.066\), \(M<0.372\) i \(h_i<0.330\). Z testu dla \(z=2\)
+mamy \(s^2<1/8-4/63\), co daje te granice po podstawieniu do
+\(k\), \(M\), \(s/(1-s)\). Bierzemy \(H=0.226\) dla
+\(M\le0.226\) i \(H=0.330\) dla \(M\ge0.226\).
+W (7.13) z dodatku wolno wziąć \(H_0=11H/9\) w pierwszej
+gałęzi i \(H_0=0.455\) w drugiej, bo \(M+2\delta<11M/9\).
+Stosujemy wiersze z \cite[§7, wzory (7.4)--(7.26)]{pieciokaty}
+w wariancie dla małej liczby cykli i dodatkowy test z pliku
+\href{../data/043-wybor/dziewiec.md}{\nolinkurl{043-wybor/dziewiec.md}}.
+Ten dodatkowy test stosujemy tylko w DJ i DY1.
+Przenosi jednocześnie masę \(r\) z \(P\) do \(2\)
+i masę \(s'\) z \(Q\) do sąsiada \(j\) pary \(01\).
+Jeśli \(G\) jest zapasem z (7.18), a \(d'\) drugim końcem
+pary względem sąsiada \(j\), to przy
+\(\ell_i\in[l_i,u_i]\) daje
+\begin{equation}\label{pack5:two-gain}
+ \begin{aligned}
+ G\ge{}&r\big((z+w)h_2-(1+2w+r)\ell_2-R_{12}\big)\\
+ &+s'\big((z-w-u_{d'}+H)h_j+x_j+(2w-s'-H)\ell_j\big)
+          -rs'u_2\ell_j .
+ \end{aligned}
+\end{equation}
+Tu \(R_{iv}=\ell_i+\ell_v-p_{iv}\) dla tej samej barwy.
+Zapis \(x_j\) oznacza poprawkę używaną w teście par, czyli
+\(\chi_j\) w dodatku. Dla rzeczywistego sąsiada spełnia
+\(x_j\le p_{ij}-w_i\), gdzie \(i\) to koniec pary przy \(j\).
+Pierwszy przyrost energii pochodzi z \(p_{02}\ge\ell_0-\ell_2\)
+i \(p_{12}=\ell_1+\ell_2-R_{12}\). Drugi daje (7.20).
+Koszt mieszany to \(rs'(w_2+w_j-1-p_{2j})\le rs'\ell_2\ell_j\)
+z Ptolemeusza. Dla wyzerowanego sąsiada drugie przeniesienie
+pomijamy. W DY1 bierzemy również sąsiada punktu \(1\) z pary
+\(12\). Używamy \(z=3,L\), \(w=0.1,0.15,0.2\),
+\(r=0.65,1.05\), \(s'=1.5\). Masy pozostają nieujemne.
+Zestaw 043 dla \(t=9\) dzieli zakres \(A\) na przedziały
+\([0,0.300]\), \([0.300,0.340]\), \([0.340,0.500]\).
+Weryfikuje \(9614\) liści w \(24\) drzewach i daje
+niedodatniość celu (7.3).
+W tych wykluczeniach wystarczają zachowane pozycje, porządki
+wysokości i przekroczenie progu na liście. Te dane pochodzą
+z wyboru na całej podrodzinie. Sprzeczność dowodzi \eqref{pack5:deficit}
+przy \(x=9\).
+
+\subsection{Parametr wyznaczony przez obwód}\label{pack5:parameter}
+
+Mamy
+\[
+ F(x)=x/12-7/36+\frac4{9(3x+1)},\qquad
+ F'(x)=\frac1{12}-\frac4{3(3x+1)^2}.
+\]
+Pochodna \(F'\) rośnie. Jeżeli \(u\le F'(9)=4/49\), maksimum
+\(xu-F(x)\) po \(x\ge9\) wypada w \(9\), więc wystarcza
+poprzedni dowód. Jeżeli \(u<1/12\) i \(u>F'(9)\), maksimum
+jest w jedynym \(x>9\) z \(u=F'(x)\). W twierdzeniu
+\ref{pack5:tangent} mamy \(u\ge F'(6)\). Gdy \(u<1/12\),
+maksimum po \(x\ge2\) także wyznacza \(u=F'(x)\), tym razem
+z \(x\ge6\). Podstawienie \(3x+1=2/\sqrt{3a_*}\) daje prawą
+stronę \eqref{pack5:support}. Przy \(u=1/12\) obie nierówności
+dowodzimy najpierw dla \(\alpha d\), z \(\alpha<1\) dostatecznie
+bliskim \(1\). Skalowanie zachowuje dopuszczalność, a w
+twierdzeniu~\ref{pack5:tangent} zachowuje warunek \(u\ge F'(6)\).
+Przechodzimy do granicy przy każdym ustalonym \(x\). W supremum
+dla \(x\ge2\) wartość \(7/36\) otrzymujemy przy \(x\to\infty\).
+
+Odtąd \(x\ge6\) i \(u=F'(x)\). Definiujemy
+\[
+ L=3+\frac4{x-1},\quad s_0=\frac1{2L},\quad
+ M=M_L,\quad \delta_z=M_z-e_{C_*},\quad \delta=\delta_L .
+\]
+Mamy \(u=s_0-3s_0^2\). Z \eqref{pack5:single} i \(u>1/16\)
+wynika \(s<1/4\). Po rozwiązaniu nierówności
+\(s-3s^2\ge s_0-3s_0^2\) dostajemy
+\begin{equation}\label{pack5:diam}
+ s_0\le s\le1/3-s_0,\qquad
+ e_{C_*}=4k+(1+k)u,\qquad
+ \delta=(L-3)\left(k-\frac{1+k}{4L^2}\right) .
+\end{equation}
+Bezpośrednie podstawienie, z \(F(x)=(x-1)/(4L)\), daje
+\[
+ xu-F(x)=D(M-x\delta),\qquad b_C=D(M-\delta-e_C).
+\]
+Przy ścisłym naruszeniu szukanej nierówności mamy \(x\delta<M\).
+Dla dowolnego zbioru \(r\) cykli z \(B\) nieujemność pozostałych
+\(b_C\) daje
+\begin{equation}\label{pack5:r}
+ \sum_{\text{wybrane }C}e_C>(r-1)M+(x-r)\delta .
+\end{equation}
+W szczególności \(e_C>(x-1)\delta\) na \(B\) i na \(C_*\).
+Ponieważ \((x-1)\delta D=4(s^2-s_0^2)\), z \eqref{pack5:diam}
+mamy
+\[
+ e_C D>\frac83\pos{s-1/6}.
+\]
+Przy \(s>1/6\) używamy \(s_0\le1/3-s\) i tożsamości
+\(4(s^2-(1/3-s)^2)=(8/3)(s-1/6)\). Tak jak w
+\cite[§1.2]{pieciokaty}, podstawienie \(z=4\) do (1.2) daje
+\[
+ J_C D-\tfrac89(e_C D+D/2)
+ \le\tfrac{94}{9}s^2-\tfrac{23}{72}
+       -\tfrac{17}{9}\tfrac83\pos{s-1/6}<0.
+\]
+Ostatnia funkcja jest wypukła na \([0,1/6]\) oraz \([1/6,1/4]\).
+Na końcach tych przedziałów ma wartości
+\(-23/72,-19/648,-7/81\). Poniższe granice dają \(e_C\le M<1/2\).
+Wobec tego \(J_C<1\), a argument z (1.2) i Ptolemeusza w
+\cite[§1.2]{pieciokaty} wyklucza co najmniej trzy krawędzie
+jednobarwne. Dokładniej, dawałyby
+\(e_C\le J_C-1/2+J_C^2/8<e_C\), gdzie w ostatnim kroku
+używamy \(J_C<8(e_C+1/2)/9\). Liczba krawędzi jednobarwnych
+jest nieparzysta, więc wynosi jeden.
+
+Stosujemy opisany wybór do \(B\). Dla ustalonej liczby \(n\le x\)
+z \eqref{pack5:r} przy \(r=2,3\) wynika
+\begin{equation}\label{pack5:objective}
+ \mathcal C=e_{C_0}+e_{C_1}+e_{C_2}-2M-(n-3)\delta>0 .
+\end{equation}
+Przy wspólnym świadku za brakujący składnik \(e_{C_2}\)
+podstawiamy \(M-\delta\). Dalej wykluczymy \eqref{pack5:objective}
+w każdym z ośmiu układów.
+
+\subsection{Stałe i test najlepszego cyklu}\label{pack5:constants}
+
+Przedziały \([a,b]\) dla \(L\) i odpowiadające im parametry
+sprawdzianów są następujące. W każdej gałęzi z \(M\le0.2\)
+bierzemy \(H=0.2\). Ostatnia kolumna podaje \(H\) w gałęzi z
+\(M\ge0.2\). Kładziemy \(U=(1+H)/2\).
+\[
+ \begin{array}{c@{\quad}rccr}
+ \toprule
+ \text{Zestaw} & n & a & b & H\ (M\ge0.2)\\
+ \midrule
+ 060 &9&17/5&7/2&0.236\\
+ 060 &11&13/4&17/5&0.236\\
+ 060 &17&3&13/4&0.236\\
+ 064 &6&11/3&19/5&0.253\\
+ 064 &7&7/2&11/3&0.246\\
+ \bottomrule
+ \end{array}
+\]
+Ponieważ \(b=3+4/(n-1)\), mamy \(n\le x\).
+Niech \(k_b=1/(4b^2-1)\) i \(v(z)=1/(2z)-3/(4z^2)\).
+W każdym wierszu \(k\ge k_b\), \(v(b)\le u\le v(a)\), a ponadto
+\begin{align}
+ \frac1{2b-1}+\left(a+1+\frac1{4a}\right)(k-k_b)
+ &\le M\le M_b,\label{pack5:mbounds}\\
+ (a-3)\left(k-\frac{1+k}{4a^2}\right)
+ &\le\delta\le(b-3)\left(k-\frac{1+k}{4b^2}\right).
+ \label{pack5:dbounds}
+\end{align}
+Z \(s\ge1/(2L)\) mamy \(k\ge k_b\), a \(M_z\) rośnie dla
+\(z\ge L\ge1/(2s)\). Przy \(k=k_b\) minimum funkcji \(M_z\)
+jest w \(z=b\) i wynosi \(1/(2b-1)\). Jej współczynnik przy
+\(k\) rośnie dla \(z\ge a\), co daje lewą stronę
+\eqref{pack5:mbounds}. W \eqref{pack5:dbounds} oba czynniki
+w \eqref{pack5:diam} rosną z \(L\) i są nieujemne w aktualnym
+\(L\). Jeżeli lewy nawias w \eqref{pack5:dbounds} jest ujemny,
+wystarcza \(\delta\ge0\). Funkcja \(v\) maleje dla \(z\ge3\).
+Oba zestawy używają też \(n\delta<M\).
+
+Dla 060 wystarczy \(4/49\le u\le1/12\).
+Mamy \(1/7\le s\le4/21\), więc \(k\le16/425<0.038\),
+\(0.165<M<0.245\) oraz \(\delta\le7/850<0.0083\).
+Dolna granica na \(M\) wynika z minimum \(M_z\), które dla
+\(z=1/(2s)\) wynosi \(s/(1-s)\ge1/6\). Dla górnej granicy
+wstawiamy maksymalne \(s\) i \(L=7/2\). Tak samo ograniczamy
+\(\delta\) przy \(L=7/2\), korzystając z
+\eqref{pack5:diam}. Mamy też \(s/(1-s)\le4/17<0.236\).
+Dla 064 podstawiamy w każdym wierszu
+\(s\le1/3-1/(2b)\). Daje to \(k\le0.045\), \(M\le0.300\)
+i \(\delta\le0.030\), a także \(s/(1-s)\) poniżej wartości
+\(H\) z ostatniej kolumny. Z \(h_i\le M\) i
+\(h_i\le s/(1-s)\) wynika \(h_i\le H\) w obu gałęziach.
+Ponieważ \(2\ell_i\le1+h_i\), mamy \(\ell_i\le U\).
+
+Na \(C_*=(a_1,j,y,j',b_1)\) ustawiamy \(A=m_{a_1}\ge
+B'=m_{b_1}\). Wykażemy \(A\ge A_0=0.330\). Dla 060 bierzemy
+\(z=L\). Dla 064 bierzemy \(z=3\), wtedy
+\(\delta_3=(1+k)(1/12-u)\). Niech \(f=\sqrt{z\delta_z}\).
+W obu przypadkach \(z\ge3\), a \eqref{pack5:energy} daje
+\(J_{C_*}\le M_z+2\delta_z\).
+Test przesunięcia mas między końcami średnicy z
+\cite[§7, wzory (7.11) i (7.12)]{pieciokaty} daje
+\[
+ f^2\ge\pos{1/2-A-B'-m_y}^2+(z-2)(R_{a_1b_1}+(1-H)m_y).
+\]
+Jeżeli \((z-2)(1-H)>2f\), można w tej nierówności usunąć \(m_y\).
+Przy \(f=0\) dodatni współczynnik wymusza \(m_y=0\).
+Przy \(f>0\) piszemy \(v=\pos{1/2-A-B'-m_y}\le f\).
+Mamy \(\pos{1/2-A-B'}\le v+m_y\). Jeśli suma po lewej
+przekracza \(f\), sam koszt \(v^2+2fm_y\) przekracza \(f^2\).
+W przeciwnym razie wzrost kwadratu po usunięciu \(m_y\)
+jest co najwyżej \(2fm_y\). W obu przypadkach dostajemy
+\begin{equation}\label{pack5:anchor}
+ \begin{aligned}
+ f^2&\ge\pos{1/2-A-B'}^2+(z-2)R_{a_1b_1},\\
+ R_{a_1b_1}&\ge
+ \max\{2AB'-(M_z+2\delta_z)^2/8,\ (2A-H)B'\}.
+ \end{aligned}
+\end{equation}
+Drugi wiersz wynika z \(R_{a_1b_1}\ge2AB'-h_{a_1}h_{b_1}/2\),
+z \(h_{b_1}\le 2B'\) i z granicy na \(J_{C_*}\).
+
+W 060 mamy \(f<0.170\), a w 064 \(f<0.110\). W każdym
+wierszu podstawienie powyższych granic sprawdza
+\[
+ (z-2)(1-H)>2f,\qquad
+ f^2+(M_z+2\delta_z)^2/8<0.2^2,\qquad 0.6-H>2f .
+\]
+Dla 060 używamy \(z\le7/2\) i granic na \(M,\delta\)
+przy \(s=4/21\), \(L=7/2\). Dla 064 bierzemy \(z=3\),
+\(k\) z \(s=1/3-1/(2b)\) i \(u=v(b)\).
+Jeżeli \(B'\le A\le0.3\), minimum
+\(\pos{1/2-A-B'}^2+2AB'\) wynosi \(0.2^2\).
+Przy ustalonym \(A\) minimum przypada w
+\(B'=\min(A,\pos{1/2-2A})\). Na trzech przedziałach
+o końcach \(0,1/6,1/4,0.3\) otrzymane funkcje są
+nierosnące. Z \eqref{pack5:anchor}, \(z-2\ge1\) i
+\(R_{a_1b_1}\ge0\) wynika sprzeczność, więc \(A>0.3\).
+Wobec tego \((z-2)R_{a_1b_1}\ge2fB'\).
+Przy \(f>0\) mamy
+\[
+ \tfrac12-A\le B'+\sqrt{f^2-2fB'}\le f.
+\]
+Przy \(f=0\) pierwszy wiersz \eqref{pack5:anchor} daje
+\(R_{a_1b_1}=0\), drugi daje \(B'=0\), więc \(A=1/2\).
+W każdym przypadku \(A\ge A_0\).
+
+Test połowy masy z \cite[§2, lemat~2, wzór (2.5)]{pieciokaty}
+stosujemy lokalnie do \(C_*\). W dowodzie zakresu dla
+pięciu i więcej cykli liczba cykli służy wyłącznie do
+uzyskania \(k<3/37\) i \(e_{C_*}\ge(1+81k)/20\).
+Tutaj mamy te granice wprost z \(k\le0.045\),
+\(e_{C_*}=4k+(1+k)u\) i \(u\ge115/1444>1/20\).
+Z tych dwóch przesłanek pozostają prawdziwe wszystkie
+granice tabeli w dowodzie lematu. Dodatkowo z
+\eqref{pack5:energy} mamy \(g_*\le L\delta/(L-2)<0.0289\)
+dla 060 i \(g_*\le3\delta_3<0.0121\) dla 064.
+Stąd \(e_{C_*}+2g_*<1/2\) w obu zakresach.
+W (2.13) z dodatku dostajemy \(h_{a_1}+h_{b_1}+V<1/2\)
+dla \(V=\ell_j+\ell_{j'}\). W rachunku dla \(S=\ell_{a_1}+\ell_{b_1}>1/2\)
+wystarcza więc pierwszy podprzypadek, który daje
+\(R_{a_1b_1}\ge\min(\ell_{a_1},\ell_{b_1})V\).
+To uzasadnia również użycie lokalnej granicy zmiany wiersza
+w teście podwójnego przeniesienia (7.21). Wynika ona z tego
+samego dowodu dla tego samego \(C_*\). Rachunki dotyczą
+tylko tego cyklu, końców średnicy i punktów docelowych.
+
+\subsection{Wiersze nierówności dla parametru rzeczywistego}\label{pack5:rows}
+
+Używamy testów z \cite[§7, wzory (7.4)--(7.26)]{pieciokaty}.
+W parach \(01,12\) i przy DD również \(23\) dawny zapis
+\(R\) dotyczy straty \(R_{id}\) pary \(i,d\).
+Do górnej granicy na \(e_C\) bierzemy
+\(x_j=\pos{\xi_j-b_j}\) dla sąsiada \(j\) końca \(i\),
+gdzie \(\xi_j=p_{ij}-w_i\) i \(b_j=1-p_{jy}\).
+Gdy \(x_j=0\), wolno wyzerować współrzędne tego sąsiada.
+Poza DY1 sąsiad wspólnego końca dwóch par może być wybrany
+z dowolnej z tych par. Bierzemy większe \(x_j\), z jego
+\(h_j,\ell_j\) z tego samego cyklu. Zwiększa to górną
+granicę na \(e_C\). Testy mas na parze używają przy tym tylko
+odległości wybranego sąsiada od wspólnego końca i od \(P,Q\),
+a wiersze z poprawką \(b_j\) obowiązują dla cyklu, z którego
+pochodzi. W DY1 dla pary \(01\) zachowujemy oba jej rzeczywiste
+punkty i zapisujemy ze znakiem \(x_j=\xi_j\), a straty \(b_j\)
+traktujemy osobno. Sąsiada punktu \(1\) z pary \(12\) używamy
+w dodatkowych przeniesieniach na parze \(01\), tak jak w
+\eqref{pack5:two-gain}.
+
+\paragraph{Ustalone wartości \(z\).}
+Podstawiamy siatkę
+\[
+ \mathcal Z=(2.6,2.9,3.1,3.3,3.5,4,4.5,5,6,7,9)
+\]
+do testów punktu (7.2), porównania odległości od \(a_1\)
+(7.14)--(7.16) i przeniesienia na oba końce (7.21).
+W pierwszym teście używamy mas \(r/(z-2)=1/8,1/4,3/8,1/2\).
+W porównaniu odległości wstawiamy \(A_0=0.330\).
+W teście przeniesienia na oba końce stosujemy
+\(r+s'=(z-2)/2\) oraz \(r/(r+s')=1/4,1/2,3/4\).
+W (7.18) używamy pierwszych dziewięciu wartości \(\mathcal Z\)
+i wartości \(w\) z dodatku. W (7.19) bierzemy \(z=a\).
+W (7.20) i \eqref{pack5:two-gain} bierzemy \(z=3,a\).
+Masy \(r,w,s'\) w tych trzech testach są takie jak w dodatku
+dla małej liczby cykli. W (7.22) i DD (7.23) pozostają
+siatki z dodatku. W testach dla ustalonego \(z\) używamy
+\(\delta_z=\delta+M_z-M\). Ta równość w szczególności pozwala
+stosować test z \(z=a\) przy \(M_a\ne M\).
+
+\paragraph{Zmienna wartość \(z=L\).}
+Wiersze z parametrem \(L\) osłabiamy przy pomocy \(a\le L\le b\).
+\begin{itemize}
+\item Dla testu punktu (7.2) wybieramy \(r/(a-2)=1/8,1/4,3/8,1/2\).
+  Każda masa spełnia \(r\le(L-2)/2\). Otrzymujemy
+  \(\delta\ge r(h_i-(1+r)\ell_i/a)\).
+  Drugi wiersz (7.17) korzysta z
+  \(t_i\ge\ell_i/2-2\delta/(a-2)\).
+\item W (7.14) bierzemy \(r=3(a-2)(2A_0-H)/8\).
+  Mamy \(3(2A_0-H)/8\le(1-H)/4\) dla wszystkich wartości
+  \(H\) z tabeli, więc ta masa mieści się w obu granicach
+  dla \(L\). Dowód (7.14) działa dla każdego mniejszego
+  dodatniego \(r\). Używamy zatem
+  \[
+   E=\left(\frac b r+\frac8{3(a-2)}\right)\delta,\qquad
+   \overline T_i=(1+r)\ell_i-ah_i+E .
+  \]
+  Tę granicę stosujemy też w (7.15) oraz w (7.16),
+  gdzie po podstawieniu przed oszacowaniem iloczynów
+  współczynnik \(L-r\) zmniejszamy do \(a-r\).
+\item W (7.21) ustawiamy \(r+s'=(a-2)/2\) z udziałami jak
+  dla ustalonych \(z\). Koszt \(c_z(r)\) z (7.21) rośnie dla
+  \(z\ge2(1+r)\), a \(a\ge2(1+r)\). Tak samo dla \(s'\).
+  Po podzieleniu przez \(L\) zwiększamy oba koszty do ich
+  wartości przy \(b\) i zastępujemy mianownik przez \(a\).
+  Koszt \(rs'R/L\) zastępujemy przez \(rs'R/a\).
+\item W (7.19) przy \(w=0\) zapisujemy \(S=h_i+h_d\) dla
+  pary \(i,d\). Zapas po podzieleniu przez \(L\) wynosi
+  \(M-S+R/L\le M-S+R/a\). Przy \(r=0.6,1.1,1.6\)
+  dolna granica przyrostu po tym samym podzieleniu wynosi
+  \[
+   r\big((1-1/a)h_j+x_j/b-(1/a-1/b)\ell_j-r\ell_j/a\big).
+  \]
+  Używamy \(x_j\ge-\ell_j\), co przy zachowaniu rzeczywistego
+  sąsiada wynika z trójkąta.
+\item W \eqref{pack5:two-gain} stosujemy ponadto \(z=L,w=0\)
+  oraz \(s'=1.5\), \(r=0.4,0.65,0.85,1.05,1.3\).
+  Po podzieleniu przez \(L\) i ponownym użyciu
+  \(x_j/L\ge x_j/b-(1/a-1/b)\ell_j\) mamy
+  \[
+  \begin{aligned}
+   M-h_0-h_1+R_{01}/a\ge{}&
+   r\left(h_2-\frac{(1+r)\ell_2+R_{12}}a\right)
+       -rs'u_2\ell_j/a\\
+   &+s'\left(h_j-\frac{u_{d'}h_j+H t_j+s'\ell_j}a
+                  +\frac{x_j}{b}-(1/a-1/b)\ell_j\right).
+  \end{aligned}
+  \]
+  Wszystkie pozostałe zmiany w mianownikach dotyczą
+  nieujemnych kosztów.
+\end{itemize}
+
+\paragraph{Cykl z blokadą.}
+Do \eqref{pack5:energy} wstawiamy trzy dolne granice na \(g_C\)
+z (7.4), (7.9) i (7.10) po pominięciu \(R_{cd}\).
+Współczynnik \((L-2)/L\) zmniejszamy do \((a-2)/a\).
+Stosujemy też (7.7), (7.8) oraz
+\(\rho=R_{jj'}\le2\min(\ell_j,\ell_{j'})\).
+W (7.25) wybieramy trójki mas \((r_j,r_{j'},w)\) z
+\cite[§7, „Parametry sprawdzianu”]{pieciokaty}.
+Dla składnika \(cX/L\) z \(X\ge0\) wstawiamy \(a\) w
+mianowniku przy \(c<0\), a \(b\) przy \(c\ge0\).
+W szczególności licznik przy \(h_i/L\) wynosi
+\(r_i(U-1-w)h_i\le0\). W (7.26) wolno wybrać dowolne
+\(\beta_i\) między zerem a granicą z dodatku.
+Wybieramy \(\beta_i=\min\{r_i,U(a-1-w),a-r_i\}\)
+i dodajemy \(\beta_i(h_i/b-Ht_i/a)\).
+Warunek \(r_i+(L-1-w)U\le L\) wystarczy sprawdzić w \(a\),
+bo \(U<1\). Z nieujemności mas wymagamy
+\(r_j+r_{j'}\le a\), \(w\le a-1\).
+
+Dla \(n=6\) w 064 przy blokadzie typu J dodajemy testy
+z \(w=0\), \(r_j=r\), \(r_{j'}=s'\) na siatce
+\[
+ r\in\{0.6,0.9,1.2,1.5,1.7,1.9\},\qquad
+ s'\in\{0,0.2,0.4,0.6,0.8\}.
+\]
+Zostawiamy pary z \(r+s'\le a\) i \(r+(a-1)U\le a\).
+W jedynym przypadku \(s'>r\), czyli \(r=0.6,s'=0.8\),
+zachodzi też \(s'+(a-1)U\le a\).
+Niech \(\beta_i=\min\{r_i,U(a-1),a-r_i\}\) i
+\(c_i=\beta_i-r_i(1-U+r_i)\). Przed zmianą mianowników
+wstawiamy \(w=0\) do (7.25) i (7.26), po czym piszemy
+\(\ell_i=t_i+h_i\) i grupujemy składniki przy \(h_i/L\).
+Daje to
+\begin{equation}\label{pack5:moreJ}
+ M-e_C\ge -\frac{rs'}a\rho+
+ \sum_{i=j,j'}\left[(r_i-U)h_i+b_i+\frac{c_i}{z_i}h_i
+                      -\frac{r_i^2+\beta_i H}{a}t_i\right],
+ \qquad
+ z_i=\begin{cases}a,&c_i<0,\\ b,&c_i\ge0.\end{cases}
+\end{equation}
+
+\subsection{Ułamkowe certyfikaty i złożenie dowodu}\label{pack5:cert}
+
+Sprawdziany 060 i 064 korzystają z arytmetyki form z
+\cite[§3.2 i §7, „Certyfikaty”]{pieciokaty}. Zachowujemy
+zapis współrzędnych z §7, dodając \(M\) pod indeksem \(35\).
+Indeksy \(0\)--\(7\) odpowiadają wysokościom i długościom na
+czterech pozycjach \(0,1,2,3\). Kolejne bloki mają dane par,
+łącznie z poprawkami i długościami ich sąsiadów. W zapisie ze
+znakiem w DY1 dodajemy do \(\xi_j\) wielkość \(\ell_j\),
+tak aby współrzędna była nieujemna przez trójkąt.
+Współrzędne \(29\)--\(34\) przechowują odpowiednio
+\(e_{C_2},e_{C_1},e_{C_0},\delta,k,1\), gdy dane pole
+jest używane. Nieujemność \(e_C\) wynika z \eqref{pack5:r}.
+Pozostałe wielkości to nieujemne straty, odległości, wysokości
+i obcięte poprawki z poprzednich testów.
+
+Dla blokady typu J albo Y na końcu pary \(12\) bierzemy
+zwykły układ DJ albo DY i usuwamy wiersze z dowolnym z
+indeksów \(0,4,8,9,11,12,31\). W szczególności znika warunek
+\(h_1\le h_0\). Zachowane wiersze opisują pojedyncze punkty,
+parę \(12\) i cykl blokujący. Sąsiada przy punkcie \(1\)
+bierzemy wtedy z cyklu pary \(12\). Przy dwóch różnych
+świadkach drugi układ odwracamy przez zamianę punktów
+\(1,2\) razem z sąsiadami. Współrzędne jego odrębnych
+danych trafiają na wolne pozycje według mapy \texttt{order}
+w sprawdzianie. Przy wspólnym świadku blokującym oba końce
+na \(j,j'\) utożsamiamy jego \(j'\) z punktem \(1\),
+a jego współrzędną \(\rho/2\) z \(R_{12}/2\).
+Przy wszelkich dalszych zbieżnościach punktów każdy wiersz
+nadal wynika z testu mas lub z nierówności dla pseudometryki.
+
+Każde drzewo zaczyna od czterech przedziałów \([0,U]\)
+dla \(\ell_0,\ell_1,\ell_2,\ell_3\). Węzeł wewnętrzny
+przecina jeden z nich w połowie. W liściu sprawdzian buduje
+formy \(B_i\le0\), w tym granice przedziałowe i wiersze
+zależne od końców przedziałów. Kod \(-1\) oznacza liść.
+Za nim występują trójki z indeksem wiersza, licznikiem
+i mianownikiem dodatniego mnożnika wymiernego \(w_i\).
+Sprawdzian kontroluje indeksy, dodatniość mnożników i
+współczynniki formy
+\[
+ \mathcal C-\sum_i w_iB_i.
+\]
+Wszystkie współczynniki, łącznie z tym przy stałej
+reprezentowanej jako współrzędna \(1\), są niedodatnie.
+Z nieujemności współrzędnych dostajemy \(\mathcal C\le0\).
+Weryfikacja przebiega na ułamkach i obejmuje wszystkie
+podprzedziały. Wagi można odtworzyć z aktywnych równań
+programowania liniowego. Sam sprawdzian potrzebuje
+wyłącznie standardowej biblioteki Pythona i danych wejściowych.
+
+Zestaw 060 sprawdza \(608\) liści w \(48\) drzewach.
+Drzewa odpowiadają trzem przedziałom \(L\), dwóm
+gałęziom \(H\) i ośmiu układom świadków.
+Zestaw 064 podmienia granice na \(k,M,\delta,u,H\) zgodnie
+z tabelą i, w gałęzi \(n=6\) z blokadą typu J, dodaje
+\eqref{pack5:moreJ} przed złożeniem modeli blokad.
+Sprawdza \(1490\) liści w \(32\) drzewach dla dwóch
+przedziałów \(L\), dwóch gałęzi \(H\) i ośmiu układów.
+W obu zestawach uzyskujemy sprzeczność z
+\eqref{pack5:objective}. Pierwszy zestaw, wraz z dowodem
+dla parametru \(9\), daje \eqref{pack5:deficit}.
+Oba zestawy pokrywają \(x\ge6\) pod warunkiem \(u=F'(x)\),
+co daje \eqref{pack5:support}. Przy \(u=1/12\) działa
+przejście graniczne opisane wcześniej. Sumowanie z wagami
+kończy dowody twierdzeń~\ref{pack5:main} i~\ref{pack5:tangent}.
+
+\subsection{Zakres wyniku i odtworzenie sprawdzeń}
+
+Parametr \(x\) z warunku \(u=F'(x)\) wynika z największego
+obwodu. Iloraz \(\tau\) zależy od wagi pakowania.
+Przy \(u<F'(6)\) maksimum \(xu-F(x)\) po \(x\ge6\)
+wypada przy \(x=6\), lecz \(u\) może nie osiągać \(v(19/5)\).
+Wtedy między innymi odpada użyta granica na \(\delta_3\).
+W sekcji~\ref{packnew:section} rozstrzygamy wszystkie przypadki
+\(u<F'(6)\) przez wybór parametru zależnego od średnicy.
+
+Dwa przykłady z
+\href{../data/064-piec-styczna/README.md}{\nolinkurl{064-piec-styczna/README.md}}
+pokazują ograniczenia wybranych układów nierówności.
+Pierwszy spełnia \(1763\) wiersze modelu DD przy stałym
+\(x=n=7\), \(L=11/3\), \(H=0.2\), \(A\in[0.330,0.331]\)
+i \(\ell_0=\ell_1=\ell_2=\ell_3=0.21\).
+Używa \(1/[L(L+1)]\le u\le F'(7)\) bez założenia styczności
+oraz dodatkowych wierszy z (7.13) z \(H_0=9H/7\).
+Cel ma wartość \(3589/3300000>0\). Drugi spełnia
+\(1826\) wierszy modelu JJ z różnymi świadkami przy
+\(x=n=5\), \(L=4\), \(u=F'(5)=5/64\), \(H=0.2\),
+łącznie z \eqref{pack5:moreJ}. Cel ma wartość
+\(281/3200000>0\). Są to punkty wielościanów określonych
+przez użyte wiersze. Pierwszy pokazuje, że wybrane wiersze
+nie wystarczą do argumentu przy stałym \(7\). Drugi pokazuje
+ograniczenie tych wierszy przy przesunięciu warunku
+styczności do \(5\). Przykłady nie dają dopuszczalnych
+pseudometryk ani kontrprzykładów do granicy pakowania.
+Dla \(x=5\) zestaw 031 używa dodatkowych zależności między
+punktami i wyklucza rzeczywistą konfigurację JJ przy
+przekroczeniu progu na liście pięciu cykli.
+
+Z katalogu głównego projektu uruchamiamy
+\begin{verbatim}
+python -B -X utf8 paper/v4.0/data/057-piec-listy/sprawdz.py
+python -B -X utf8 paper/v4.0/data/031-blokady/sprawdz.py
+python -B -X utf8 paper/v4.0/data/043-wybor/sprawdz_dziewiec.py
+python -B -X utf8 paper/v4.0/data/060-piec-ciagle/sprawdz.py
+python -B -X utf8 paper/v4.0/data/064-piec-styczna/sprawdz.py
+python -B -X utf8 paper/v4.0/data/064-piec-styczna/ograniczenie.py
+\end{verbatim}
+Pierwsze trzy polecenia sprawdzają rachunek listy i
+wykluczenia potrzebne dla \(x=9\). Zestaw 031 obejmuje
+też inne liczby cykli. Dane dla parametru ciągłego są
+w plikach \texttt{wagi.json.gz} w katalogach 060 i 064.
+Ostatni program sprawdza oba przykłady ograniczeń wierszy.

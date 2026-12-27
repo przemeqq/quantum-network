@@ -1,0 +1,345 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=23mm,bottom=23mm,headheight=15pt]{geometry}
+\usepackage{fontspec}
+\setmainfont{lmroman10-regular.otf}[
+ BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf,
+ BoldItalicFont=lmroman10-bolditalic.otf]
+\usepackage[english]{babel}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\usepackage[expansion=false]{microtype}
+\usepackage{hyperref}
+\definecolor{navy}{HTML}{15334B}
+\definecolor{teal}{HTML}{006C70}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,filecolor=teal,
+ pdfauthor={Przemysław Lepiarz},pdftitle={The exact gap for pentagon decompositions}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Pentagon decompositions}
+\fancyhead[R]{\small\color{teal}Proof of the upper bound}
+\fancyfoot[C]{\thepage}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\kP}{\kappa_{\rm P}}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\clubpenalty=10000 \widowpenalty=10000
+\raggedbottom
+\numberwithin{equation}{section}
+\setcounter{tocdepth}{1}
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{navy}The exact gap for pentagon\\[4pt]
+decompositions\par}
+\vspace{7pt}
+{\large Przemysław Lepiarz\par}
+\vspace{4pt}
+{\small\color{teal}Supplement C \enspace$\cdot$\enspace Review draft \enspace$\cdot$\enspace December 2026}
+\end{center}
+\begin{abstract}
+We study the sum of the perimeters of \(t\) pentagons in a single
+Ptolemaic pseudometric subject to a mass bound. When there is no
+common colouring that makes every cycle optimal, the maximum over
+graphs is exactly $4t+(t-1)^2/(4(3t+1))$ for $t\ge3$.
+Connected examples attain the bound. The proof reduces the problem
+to choosing endpoints of monochromatic edges. For small $t$ we
+classify the obstructions as cycles and paths. For larger $t$ a
+greedy choice suffices. We verify some inequalities by computer
+using exact arithmetic.
+\end{abstract}
+\tableofcontents
+
+\section{The theorem and common estimates}
+
+Let $G$ be a finite simple graph with a fixed edge decomposition
+into $t$ pentagons. Shared vertices are allowed. The decomposition
+is compatible if the vertices can be assigned colours A, B and S so
+that every pentagon has exactly one S and the colours A and B alternate
+after its removal. A pseudometric $d$ is admissible if for every
+four points and all masses $a_i\ge0$ we have
+\[
+d_{ij}d_{uv}\le d_{iu}d_{jv}+d_{iv}d_{ju},\qquad
+4\sum_{i<j}a_i a_j d_{ij}\le\left(\sum_i a_i\right)^2.
+\]
+We write $\kP(G)$ for the maximum edge length sum.
+Compactness gives existence of the maximum. In particular, two unit
+masses give $d_{ij}\le1$. If a site occurs more than once in a
+test, we add the masses at that site. The distance between two
+occurrences is zero.
+
+\begin{thm}\label{intro:result}
+For $t\ge3$, the maximum value of $\kP(G)$ over graphs with an
+incompatible decomposition into $t$ pentagons is
+\[
+T(t)=4t+\frac{(t-1)^2}{4(3t+1)}.
+\]
+The same holds when we restrict to connected graphs.
+\end{thm}
+
+\paragraph{Attainment.}
+With indices modulo 3, take the cycles
+$(v_i,v_{i+1},b_0,z_i,b_1)$ for $i=0,1,2$ on eight distinct
+vertices. All their edges are distinct. The three sites $v_i$
+and $b_0$ form a clique, so a proper three-colouring is impossible.
+Compatibility requires such a colouring. Attach each of the
+remaining $t-3$ pentagons at $b_0$ alone, with four new vertices
+each time. Put $b_0,b_1$ in B, all $z_i$ in A, and assign
+$v_0,v_1,v_2$ to A, S, A in that order. Use the compatible pattern
+on the attached cycles. Between the classes AB, AS, BS there are
+$3t+1,t-1,t-1$ edges, respectively. With $u=(t-1)/(2(3t+1))$, take
+\[
+d_{\rm AB}=1-u^2,\qquad d_{\rm AS}=d_{\rm BS}=(1+u)/2.
+\]
+This is a metric on three sites. Ptolemy's inequality holds since
+every quadruple has a repeated site. For masses $a,b,c$, the slack
+in the mass test is $(c-u(a+b))^2+(1-u^2)(a-b)^2$.
+The length sum is $T(t)$.
+
+\subsection{Scale and energy}
+
+Suppose hereafter that the decomposition is incompatible and the
+sum of the perimeters exceeds $T(t)$. Set
+\[
+D=d(P,Q)=\max d>0,\quad p=d/D,\quad s=\sqrt{1-D},\quad
+\kappa=1/D-1,\quad L=\frac{3t+1}{t-1}.
+\]
+In this supplement $\kappa$ is a scale parameter. We use $\kP(G)$
+for the optimum. In the scale $p$, the slack in the mass test
+and the function $M_z$ are
+\[
+\mathcal F(a)=\frac{1+\kappa}4\left(\sum a_i\right)^2-
+   \sum_{i<j} a_i a_j p_{ij},\quad
+M_z=\left(z+1+\frac1{4z}\right)\kappa+\frac1{4z},\quad M=M_L .
+\]
+At site $i$ we write $\ell_i,w_i$ for the smaller and larger
+distances to $P,Q$ in the scale $p$. Let
+\[
+t_i=1-w_i,\quad h_i=\ell_i-t_i,\quad
+m_i=\ell_i-h_i/2,\quad x_i=2m_i=\ell_i+t_i.
+\]
+The triangle inequality and the choice of diameter give
+$0\le t_i\le\ell_i$ and $0\le x_i\le1$.
+For a cycle $C$ of perimeter $Y_C$ in the scale $d$, write
+\[
+e_C=Y_C/D-4,\quad J_C=\sum_{i\in C}h_i,\quad g_C=J_C-e_C,\quad
+\Phi_C=\sum_{\{i,j\}\subset C}p_{ij}-2Y_C/D+2.
+\]
+The last sum runs over pairs of distinct vertices. Lemma 10 and
+Theorem 11 of Wang et al.~\cite{wang} give $g_C\ge0$ and $\Phi_C\ge0$.
+We include both calculations for completeness.
+
+When $J_C\ge1$, the first inequality follows from $Y_C/D\le5$.
+When $J=J_C<1$, put $u_i=p_{Pi},v_i=p_{Qi}$.
+Choose one of two colours independently at each vertex with
+probabilities $(1-u_i)/(1-h_i)$ and $(1-v_i)/(1-h_i)$.
+With probability $c_{ij}$ that the colours agree on an edge, we have
+\[
+p_{ij}\le u_iv_j+v_iu_j=1+h_i h_j-(1-h_i)(1-h_j)c_{ij}.
+\]
+Write $E=\sum_{ij}c_{ij}-1$ and $V=\sum_{ij}(J-h_i-h_j)c_{ij}$,
+where the sums run over the edges of $C$. Every outcome has a
+monochromatic edge $ab$. Assign each edge with different colours to
+an endpoint outside $\{a,b\}$. The sum of products $h_i h_j$ assigned
+to site $i$ is at most $h_iJ$, so their total is at most $J(J-h_a-h_b)$.
+Taking expectations gives $\sum_{ij}h_i h_j(1-c_{ij})\le JV$.
+Summing the preceding bound on $p_{ij}$ gives
+$g_C\ge(1-J)(E+V)\ge0$.
+
+The second inequality reads
+\begin{equation}\label{blk:chords}
+ 2\sum_{ij\in E(C)}p_{ij}\le 2+\sum_{\{i,j\}\subset V(C)}p_{ij}.
+\end{equation}
+Relabel the sites in diagonal order as $v_i$ modulo 5.
+Let $a_i=p_{v_i v_{i+1}}$, $y_i=p_{v_i v_{i+2}}$,
+$A=\sum_i a_i$, $Y=\sum_i y_i$, $X=\sum_i a_i(a_{i+2}+y_{i+2})$.
+Apply Ptolemy's inequality to $y_i y_{i+1}$ and sum, using
+$(1-y_i)(1-y_{i+1})\ge0$, to obtain $5-2Y+X\ge0$.
+Also
+\[
+ 5A-Y-2X=\sum_i(1-a_{i-2})(a_i+a_{i+1}-y_i)+3\sum_i a_{i-2}(1-y_i)\ge0 .
+\]
+The first sum is non-negative by the triangle inequality and the
+second by the diameter bound. Adding twice the first inequality
+to the second gives $5(A-Y+2)\ge0$, which is \eqref{blk:chords}.
+For $z\ge2$ set $a=\mathbf1_C+(z-2)(\mathbf1_P+\mathbf1_Q)$.
+Expanding the mass test gives
+\begin{equation}\label{intro:main}
+\mathcal F(a)+\Phi_C+(z-2)g_C=z(M_z-e_C).
+\end{equation}
+Hence $2e_C+(z-2)J_C\le(z+1/2)^2\kappa+1/4$.
+Set $\delta_z=M_z-\max_C e_C$ and $\delta=\delta_L$.
+Since $T(t)/D=4t+(t-1)M$, we have
+\begin{equation}\label{intro:sum}
+0<e_C\le M-\delta,\qquad
+\sum_C(M-e_C)<M,\qquad 0\le\delta<M/t .
+\end{equation}
+Indeed, a single term $e_C\le0$ would exhaust the slack allowed
+in the sum. For $z\ge2$, the mass test with $z,z,1$ at $P,Q,i$
+gives $h_i\le M_z$. Furthermore
+\begin{equation}\label{intro:h}
+h_i\le \min\{\ell_i,2s\sqrt{\ell_i},s/(1-s)\}.
+\end{equation}
+For $a=p_{Pi}, b=p_{Qi}$ with $ab>0$, use masses
+$b(1+a-b),a(1+b-a),h_i$ at these three sites. Expanding yields
+$4Dab\le4ab-h_i^2$. We use $ab\le\ell_i$ and $2\sqrt{ab}\le1+h_i$.
+If $ab=0$, then $h_i=0$.
+
+\subsection{One monochromatic edge}
+
+Colour each site by its nearer endpoint of the diameter pair,
+choosing $P$ in a tie. We give the details since this step applies
+throughout the range of $t$. Write $q=s^2$. By~\eqref{intro:main},
+for every $z\ge2$,
+\[
+Y_C\le4+1/(4z)-(3-z)q .
+\]
+Comparison with $T(t)/t=4+1/[L(L+1)]$ at $z=2$ gives
+$q<1/8-1/[L(L+1)]\le3/28$ and $e_C\le(1/8+3q)/D\le1/2$.
+Choosing $z=1/(2s)$ for $0<s\le1/4$ and $z=2$ for $s\ge1/4$ gives
+\[
+Y_C\le4+u(q),\qquad
+u(q)=\begin{cases}s-3q & s\le1/4,\\1/8-q & s\ge1/4.\end{cases}
+\]
+At $s=0$ take the limit $z\to\infty$.
+Bounding the other $j=t-1$ perimeters gives
+\[
+e_CD\ge4q+j(1/(4L)-u(q))\ge
+E(q)=\begin{cases}
+0 & 0\le s\le1/6,\\
+\frac83(s-1/6)&1/6\le s\le1/4,\\
+5q-13/144 &s\ge1/4.
+\end{cases}
+\]
+Indeed, for $s\le1/4$ set $c=3(s-1/6)^2$.
+The middle expression becomes
+$4q-1/9-4c/3+(j+4/3)c+4/(27(j+4/3))$.
+The final two terms sum to at least $2\sqrt{4c/27}$.
+For $s\ge1/4$ the slope in $q$ is $4+j\ge5$.
+Now take $z=4$ in~\eqref{intro:main}. We have
+\[
+J_C D-\tfrac89(e_C D+D/2)
+\le \tfrac{94}9 q-\tfrac{23}{72}-\tfrac{17}9 E(q)<0 .
+\]
+The right-hand side is convex in $s$ on each of the first two
+intervals. Its endpoint values are $-23/72,-19/648,-7/81$.
+On the third interval it increases by at most $3/28-1/16$.
+
+Write $\rho_i=w_i-\ell_i$. Ptolemy's inequality gives
+\[
+2p_{ij}\le(1+h_i)(1+h_j)+\sigma_{ij}\rho_i\rho_j ,
+\]
+where $\sigma_{ij}$ is $1$ for different colours and $-1$ for
+equal colours. If at least three edges were monochromatic, the
+signed terms would sum to at most 2. We have
+$\sum_{ij\in E(C)}h_i h_j\le J_C^2/4$. To see this, move the
+combined mass of two non-adjacent sites with positive $h_i$ to
+the site whose neighbours have the greater total mass. In a tie,
+use either site. After finitely many steps the support is
+contained in an adjacent pair. The sum of products never decreases.
+Since $J_C<8(e_C+1/2)/9<1$, we obtain a contradiction
+\[
+e_C\le J_C-\tfrac12+J_C^2/8\le9J_C/8-\tfrac12<e_C.
+\]
+The number of monochromatic edges is odd, so it equals one.
+
+\subsection{Two selection methods}
+
+Write $C=(c,j,y,j',d)$ with monochromatic edge $cd$.
+If needed, exchange the names of the sides after breaking ties.
+Then $c,d,y$ are on the same side. For sites $i,v$ on one side,
+set $R_{iv}=\ell_i+\ell_v-p_{iv}$. For $i=j,j'$ write
+$a(j)=c$, $a(j')=d$, $\xi_i=p_{ia(i)}-w_{a(i)}$ and
+$b_i=1-p_{iy}$. We retain the sign of $\xi_i$.
+Applying Ptolemy's inequality with $P,Q$ gives
+\begin{equation}\label{intro:pt}
+\begin{aligned}
+R_{iv}&\ge\ell_i t_v+\ell_v t_i=2m_i m_v-h_i h_v/2,\\
+\xi_i&\le \ell_{a(i)}h_i-(1-2m_{a(i)})t_i,\\
+b_i&\ge\max\{0,t_i-h_y\ell_i,t_y-h_i\ell_y\}.
+\end{aligned}
+\end{equation}
+In the second and third inequalities we use
+$p_{iv}\le\ell_i\ell_v+w_iw_v$ for opposite sides.
+We also have
+\[
+e_C=h_c+h_d-R_{cd}+\sum_{i=j,j'}(\xi_i-b_i),\quad
+g_C=R_{cd}+h_y+\sum_{i=j,j'}(h_i-\xi_i+b_i).
+\]
+If $i$ occurs more than once, $\xi_i,b_i$ refer to the
+specified cycle.
+
+Let $H$ be the graph of monochromatic edges. The choice S is
+forbidden at a site that occurs in position $j,y,j'$ in any cycle.
+We call such a site blocked. If a single set of allowed vertices
+contains exactly one endpoint of every edge of $H$, recolouring
+its elements S makes the decomposition compatible. Incompatibility
+therefore gives the following obstructions.
+
+\begin{enumerate}
+\item If $H$ is bipartite and all blocked sites in each component
+lie on one side, choose the other side. In a component with no
+blocked sites, choose either side. Thus $H$ contains an odd cycle
+or an odd simple path between two blocked endpoints.
+\item Process the sites in non-increasing order of $h_i$.
+Choose each allowed site with no previously chosen neighbour in $H$.
+This gives an independent set. Some edge must have neither endpoint
+chosen. Each allowed endpoint of that edge has a previously chosen
+neighbour.
+\end{enumerate}
+We use the first method for $3\le t\le9$ and the second for $t\ge10$.
+
+\input{pentagons-transfer}
+\input{pentagons-blocks}
+\input{pentagons-rim}
+\input{pentagons-selection}
+\input{pentagons-large}
+
+\section{Completing the proof and reproducing the computations}
+
+For $t=3$, Section~\ref{sec:block} excludes every configuration.
+For $4\le t\le9$, Section~\ref{sec:rim} excludes every odd cycle.
+An odd path of length $m$ requires $m$ distinct pentagons, so
+$m\le t$. Choose one blocking occurrence at each endpoint.
+The blocking is internal if it occurs in a pentagon assigned to
+a path edge. Otherwise $t\ge m+1$. The following cases suffice.
+
+\begin{center}
+\begin{tabular}{cll}
+\toprule
+$m$ & Both internal & At least one external\\
+\midrule
+1 & impossible & Section~\ref{sec:block}\\
+3 & Section~\ref{sec:block} & Section~\ref{sec:block}\\
+5 & $t=5$ in~\ref{sec:block}, $t\ge6$ in~\ref{sec:internal}
+  & $t\ge6$ in~\ref{sec:block}\\
+7 & $t\ge7$ in~\ref{sec:internal} & $t=8,9$ in~\ref{sec:block}\\
+9 & $t=9$ in~\ref{sec:internal} & requires $t\ge10$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $10\le t\le26$, Section~\ref{sec:medium} rules out an edge
+with neither endpoint chosen. For $t\ge27$, Section~\ref{sec:large}
+does the same. In every range the assumption that the length sum
+exceeds $T(t)$ leads to a contradiction. This proves
+Theorem~\ref{intro:result}.
+
+The scripts supplied with the supplement require standard Python
+3.10 or later. Run the following command from the project root.
+\begin{center}
+\texttt{python -B -X utf8 paper/v4.0/check.py}
+\end{center}
+The program also runs the tests for the other papers in this
+directory. The multiplier sets and partitions are inputs.
+The checker can run independently of the programs that found
+them. The Lean files in the project cover selected separate
+calculations. The proof of this supplement combines a written
+argument with computer certificates.
+
+\begin{thebibliography}{9}
+\bibitem{wang} Z.~Wang, Y.~Cao, H.~Li and X.-S.~Gao.
+\emph{Three-Block Bounds for the Asymptotic Rank of Weighted Graph Tensors}.
+\href{https://arxiv.org/abs/2611.37796v1}{arXiv:2611.37796v1}, 2026,
+Lemma 10 and Theorem 11.
+\end{thebibliography}
+\end{document}

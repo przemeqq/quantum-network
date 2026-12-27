@@ -1,0 +1,806 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=23mm,bottom=23mm,headheight=15pt]{geometry}
+\usepackage{fontspec}
+\setmainfont{lmroman10-regular.otf}[
+ BoldFont=lmroman10-bold.otf,
+ ItalicFont=lmroman10-italic.otf,
+ BoldItalicFont=lmroman10-bolditalic.otf]
+\usepackage[polish]{babel}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\usepackage[expansion=false]{microtype}
+\usepackage{hyperref}
+\definecolor{navy}{HTML}{15334B}
+\definecolor{teal}{HTML}{006C70}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,filecolor=teal,
+ pdfauthor={Przemysław Lepiarz},pdftitle={Ułamkowe pakowania niezgodnych podrodzin cykli}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Rozkłady na cykle}
+\fancyhead[R]{\small\color{teal}Pakowania ułamkowe}
+\fancyfoot[C]{\thepage}
+\newtheorem{thm}{Twierdzenie}
+\newcommand{\kP}{\kappa_{\rm P}}
+\newcommand{\pos}[1]{\left[#1\right]_+}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\clubpenalty=10000 \widowpenalty=10000
+\raggedbottom
+\setcounter{tocdepth}{1}
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{navy}Ułamkowe pakowania\\[4pt]
+niezgodnych podrodzin cykli\par}
+\vspace{7pt}
+{\large Przemysław Lepiarz\par}
+\vspace{4pt}
+{\small\color{teal}Dodatek D \enspace$\cdot$\enspace Do recenzji \enspace$\cdot$\enspace Grudzień 2026}
+\par{\footnotesize Przekład polski. W razie rozbieżności rozstrzyga tekst angielski.}
+\end{center}
+
+\begin{abstract}
+Ułamkowe pakowanie niezgodnych podrodzin daje ostrą liniową dolną
+granicę straty ptolemejskiej. Dla parzystej długości $n$ wybór
+rozkładu tego samego grafu może zmienić wagę pakowania o czynnik
+co najwyżej $n/2$. Granicę osiąga spójny przykład dla każdej
+parzystej długości. Dla nieparzystych długości od siedmiu
+podajemy mocniejszą, nieliniową granicę. Osiągają ją grafy spójne
+dla wszystkich całkowitych wag pakowania w dopuszczalnym zakresie.
+Dla pięciokątów dowodzimy granicy dla wszystkich wag i podajemy
+dodatkowe wzmocnienie przy dużej wadze pakowania. Dokładne maksimum
+w zakresie między parami i trójkami uzupełnia praca~\cite{piatki}. Uogólniamy
+wyniki na cykle o wagach rzeczywistych, dopuszczając wspólne
+krawędzie pomiędzy różnymi podrodzinami.
+Odpowiednik dla długości parzystych wraz z warunkami równości
+podajemy w \href{even.pdf}{osobnym dodatku}.
+\end{abstract}
+\tableofcontents
+
+\section{Pseudometryki, rozkłady i dokładna strata}
+
+Niech $G=(V,E)$ będzie skończonym grafem prostym. Pseudometryka
+$d$ na $V$ jest dopuszczalna, jeśli spełnia nierówność Ptolemeusza
+$d_{ij}d_{k\ell}\le d_{ik}d_{j\ell}+d_{i\ell}d_{jk}$ dla każdych
+czterech punktów oraz warunek masy
+\begin{equation}\label{eq:mass}
+ 4\sum_{i<j}a_i a_j d_{ij}\le\Bigl(\sum_i a_i\Bigr)^2
+ \qquad(a_i\ge0).
+\end{equation}
+Dla wag $w_e\ge0$ niech $\kP(G,w)=\max_d\sum_e w_e d_e$, gdzie
+maksimum przebiega dopuszczalne pseudometryki. Dla wag jednostkowych
+piszemy $\kP(G)$. Dwie równe masy dają $d_{ij}\le1$. Dopuszczalność
+zachowuje ograniczenie do podzbioru oraz składanie z odwzorowaniem
+wierzchołków do punktów tabeli. W drugim przypadku sumujemy masy
+wszystkich wierzchołków trafiających do tego samego punktu.
+
+Niech $\mathcal C$ będzie rozkładem $E$ na $t$ cykli długości
+$n\ge4$. Cykle są rozłączne krawędziowo. Ich wierzchołki mogą
+się powtarzać między cyklami. Podrodzina jest zgodna przy parzystym
+$n$, gdy jej suma jest dwudzielna. Przy nieparzystym $n$ wymaga
+jednego wspólnego kolorowania $A,B,S$, w którym każdy cykl ma
+dokładnie jeden wierzchołek $S$, a po jego usunięciu barwy $A,B$
+na pozostałej ścieżce zmieniają się naprzemiennie.
+
+Oznaczmy przez $U_n$ największy obwód pojedynczego cyklu. Przy
+parzystym $n$ mamy $U_n=n$, przy nieparzystym $n$ mamy
+$U_n=n-1+1/[4(n-2)]$. Dla $m\ge2$ niech $g_n(m)$ oznacza najmniejszą
+stratę $mU_n-\kP$ po wszystkich grafach z ustalonym niezgodnym
+rozkładem na $m$ cykli. Z dokładnego twierdzenia o luce
+\cite[§3, §4 i §6]{cykle} mamy, przy $x=n-2$,
+\begin{equation}\label{eq:exact-gap}
+ g_n(m)=
+ \begin{cases}
+ 2-1/(nm-4),& n\text{ parzyste},\\
+ 1/6,& (n,m)=(5,2),\\
+ m/(4x)-(m-1)^2/[4(mx+1)],&\text{pozostałe nieparzyste }n.
+ \end{cases}
+\end{equation}
+Każda z tych wartości jest osiągalna na grafie spójnym. Dla
+zgodnego rozkładu maksymalny wynik to $tU_n$.
+
+\section{Ostra liniowa granica pakowania}
+
+Niech $\mathcal I$ składa się z niezgodnych podrodzin $\mathcal C$.
+Ułamkowe pakowanie nadaje im wagi $a_I\ge0$ spełniające
+\begin{equation}\label{eq:capacities}
+ \sum_{I\ni C}a_I\le1\qquad(C\in\mathcal C).
+\end{equation}
+Niech $\nu(\mathcal C)$ będzie największą sumą $\sum_{I\in\mathcal I}a_I$.
+Pojemności dotyczą cykli. Wspólny wierzchołek nie zużywa pojemności.
+Dla zgodnego rozkładu $\nu(\mathcal C)=0$. Dla niezgodnego można nadać
+całemu rozkładowi wagę $1$, więc $\nu(\mathcal C)\ge1$. Każda
+niezgodna podrodzina ma co najmniej dwa cykle, zatem
+$2\sum_I a_I\le\sum_I |I|a_I\le t$ i $\nu(\mathcal C)\le t/2$.
+
+\begin{thm}\label{thm:linear}
+Dla każdego ułamkowego pakowania zachodzi
+\begin{equation}\label{eq:linear}
+ tU_n-\kP(G)\ge\sum_{I\in\mathcal I}a_Ig_n(|I|)
+ \ge c_n\sum_{I\in\mathcal I}a_I.
+\end{equation}
+Współczynnik zależy od długości cyklu według wzoru
+\[
+ c_n=\begin{cases}
+ 2-1/(2n-4),& n\text{ parzyste},\\
+ 3/20,& n=5,\\
+ 1/[2(n-2)]-1/[4(2n-3)],& n\ge7\text{ nieparzyste}.
+ \end{cases}
+\]
+W szczególności strata wynosi co najmniej $c_n\nu(\mathcal C)$.
+Dla każdego $n$ i każdej dodatniej całkowitej wartości
+$\nu(\mathcal C)$ obie nierówności osiągają równość na grafie
+spójnym. Dla kwadratów $c_4=7/4$.
+\end{thm}
+
+\begin{proof}
+Dla dowolnej dopuszczalnej pseudometryki połóżmy
+$\delta_C=U_n-\sum_{e\in E(C)}d_e\ge0$. Na podrodzinie $I$
+ograniczenie pseudometryki pozostaje dopuszczalne, więc
+$\sum_{C\in I}\delta_C\ge g_n(|I|)$. Mnożymy przez $a_I$
+i sumujemy. Przy każdym $\delta_C$ współczynnik wynosi co najwyżej
+$1$ na mocy \eqref{eq:capacities}. Minimalizujemy całkowitą stratę.
+To daje pierwszą nierówność \eqref{eq:linear}.
+
+Druga wynika z $c_n=\min_{m\ge2}g_n(m)$. Dla parzystych długości
+$g_n(m)$ rośnie z $m$. W przypadku nieparzystym wzór poza wyjątkiem
+jest równy $(2x+1)/(4x^2)-(x+1)^2/[4x^2(mx+1)]$, co także rośnie
+z $m$. Przy $n=5$ porównujemy $1/6$ dla $m=2$ z $3/20$ dla $m=3$.
+We wszystkich pozostałych przypadkach minimum jest przy $m=2$.
+
+Dla dowolnych $m\ge2$ i $r\ge1$ bierzemy $r$ kopii tego samego
+spójnego przykładu osiągającego $g_n(m)$. Utożsamiamy w każdej
+kopii ten sam wybrany wierzchołek. Graf pozostaje prosty i spójny.
+Każda kopia wchodzi do pakowania z wagą $1$. Odwzorowanie kopii
+do tej samej optymalnej tabeli daje stratę $rg_n(m)$. Dla $m$
+minimalizującego $g_n$ oznacza to równość w obu częściach
+\eqref{eq:linear}. Mamy wtedy $\nu(\mathcal C)\ge r$ z pakowania
+kopii i $\nu(\mathcal C)\le r$ z granicy liniowej, ponieważ $c_n>0$.
+\end{proof}
+
+\subsection{Bloki z różnych rozkładów i wagi krawędzi}
+
+Dopuszczamy bloki $I$ złożone z cykli jednej długości $n$. Cykle
+w bloku są rozłączne krawędziowo. Między blokami krawędzie mogą
+się powtarzać. Niech wagi $a_I\ge0$ spełniają
+$\sum_{I:e\in E(I)}a_I=w_e$ na każdej krawędzi. Bloki jednocykliczne
+mogą uzupełniać pokrycie. Mamy
+$\sum_e w_e=n\sum_I a_I|I|$ i
+$\sum_e w_e d_e=\sum_I a_I\sum_{e\in E(I)}d_e$.
+Stosujemy \eqref{eq:exact-gap} blok po bloku, z dolną granicą zero
+dla bloków zgodnych. Otrzymujemy \eqref{eq:linear} z $\kP(G,w)$,
+$t=\sum_e w_e/n$ i z sumami po blokach niezgodnych.
+
+Jeśli $\sum_{I:e\in E(I)}a_I\le w_e$, niech $R$ będzie sumą
+niepokrytych wag. Każda ich jednostka dodaje najwyżej $1$ do celu
+i $U_n/n$ do $tU_n$. Od prawej strony pierwszej nierówności
+\eqref{eq:linear} odejmujemy więc $(1-U_n/n)R$. Przy parzystym $n$
+ta poprawka jest zerowa. W tym wariancie pojemności dotyczą krawędzi
+bez względu na pochodzenie cykli.
+
+\section{Wpływ wyboru rozkładu dla parzystej długości}
+
+\begin{thm}\label{thm:comparison}
+Niech $n\ge4$ będzie parzyste, a $\mathcal C,\mathcal D$ niech będą
+dwoma rozkładami tego samego grafu na cykle długości $n$. Wówczas
+\begin{equation}\label{eq:comparison}
+ \nu(\mathcal C)\le \frac n2\nu(\mathcal D).
+\end{equation}
+Stała $n/2$ jest ostra dla każdej parzystej długości $n$.
+Równość osiąga graf spójny, na którym granica \eqref{eq:linear}
+dla $\mathcal C$ wyznacza dokładną wartość $\kP(G)$.
+\end{thm}
+
+\begin{proof}
+Niech $\omega(G)$ oznacza największą łączną wagę ułamkowego
+pakowania prostych cykli nieparzystych z pojemnością $1$ na każdej
+krawędzi. W niezgodnym bloku $I$ rozkładu $\mathcal C$ jest cykl
+nieparzysty. Po usunięciu jego krawędzi wszystkie stopnie nadal są
+parzyste, a liczba pozostałych krawędzi jest nieparzysta. Rozkład
+reszty na cykle zawiera więc drugi cykl nieparzysty. Nadajemy obu
+wagę $a_I$. Cykle w parze są rozłączne krawędziowo. Na danej
+krawędzi ich sumaryczny udział przez wszystkie bloki nie przekracza
+$1$ dzięki \eqref{eq:capacities}, bo krawędź należy do jednego
+cyklu $\mathcal C$. Stąd $2\nu(\mathcal C)\le\omega(G)$.
+Ten krok działa również dla bloków z różnych rozkładów przy
+pojemności $1$ na krawędzi.
+
+W drugą stronę, dla każdego pakowanego cyklu nieparzystego $O$
+o wadze $b_O$ bierzemy wszystkie cykle $\mathcal D$ mające z nim
+wspólną krawędź. Ich suma zawiera $O$, więc tworzą blok niezgodny.
+Nadajemy mu wagę $b_O/n$, dodając wagi przy powtórzeniu bloku.
+Dla ustalonego $C\in\mathcal D$ obciążenie jest co najwyżej
+\[
+ \frac1n\sum_{e\in E(C)}\sum_{O\ni e}b_O\le1.
+\]
+Wynika stąd $\omega(G)\le n\nu(\mathcal D)$ i
+\eqref{eq:comparison}. Ostrość daje poniższy przykład.
+\end{proof}
+
+\subsection{Spójny przykład i jego dokładna wartość}
+
+Połóżmy $h=n/2$. Indeksy $i,r,j$ liczymy modulo $h$. Bierzemy
+wierzchołki $u_i$ oraz ścieżki $P_{i,r}=(u_i,v_{i,r},u_{i+1})$
+z różnymi wierzchołkami wewnętrznymi $v_{i,r}$. Cykl $A_r$ składa
+się kolejno ze ścieżek $P_{0,r},\ldots,P_{h-1,r}$. Gdy $h=2$,
+są to dwie różne ścieżki między tymi samymi $u_0,u_1$.
+Dla każdego $i$ dodajemy cykl $B_i$ z dwóch nowych ścieżek długości
+$2,n-2$ między $u_i$ a $v_{i,i}$. Wszystkie wnętrza dodanych ścieżek
+są nowe i rozłączne. Graf jest prosty i spójny.
+
+Rozkład $\mathcal C$ składa się z $A_r,B_i$. Każda para $A_i,B_i$
+zawiera trójkąt z krawędzi $u_i v_{i,i}$ i nowej ścieżki długości $2$.
+Mamy $h$ par rozłącznych jako zbiory cykli i łącznie $2h$ cykli.
+Stąd $\nu(\mathcal C)=h$. W rozkładzie $\mathcal D$ zostawiamy
+$B_i$, a zamiast $A_r$ bierzemy
+\[
+ A'_j=P_{0,j}\,P_{1,1+j}\cdots P_{h-1,h-1+j}\qquad(0\le j<h).
+\]
+Dla każdego $i$ permutujemy wykorzystanie $h$ ścieżek. Zbiór krawędzi
+pozostaje ten sam. Po usunięciu $A'_0$ graf jest dwudzielny.
+Wszystkie $u_i$ umieszczamy po jednej stronie, a wszystkie $v_{i,r}$
+z $r\ne i$ po drugiej. Każdy cykl $B_i$ styka się z tą częścią
+tylko w $u_i$, więc kolorowanie rozszerzamy na każdy $B_i$. Każdy
+niezgodny blok w $\mathcal D$ zawiera zatem $A'_0$. Cały graf
+jest niedwudzielny, więc $\nu(\mathcal D)=1$. Otrzymujemy równość
+w \eqref{eq:comparison} oraz $\omega(G)=n$.
+
+Przypisujemy barwę $A$ wszystkim $u_i$ oraz $B$ wszystkim $v_{i,r}$.
+Na każdej nowej ścieżce $B_i$ pierwszy wierzchołek od $u_i$
+otrzymuje $S$. Pozostała część ścieżki od końca $B$ zmienia barwy
+naprzemiennie do sąsiada $S$. Na parę $A_i,B_i$ otrzymujemy między
+klasami profil $(2n-4,2,2)$ w kolejności $AB,AS,BS$. Stosujemy
+tabelę trzech punktów
+\begin{equation}\label{eq:three}
+ d(A,B)=1-s^2,\qquad d(A,S)=d(B,S)=(1+s)/2
+ \qquad(0\le s\le1/2).
+\end{equation}
+Jest dopuszczalna. Nierówności trójkąta zachodzą, w każdej czwórce
+powtarza się punkt, a różnica stron \eqref{eq:mass} dla mas $a,b,c$
+wynosi $(c-s(a+b))^2+(1-s^2)(a-b)^2$. Przy $s=1/(2n-4)$ obwód
+każdej pary wynosi $2n-2+1/(2n-4)$. Wartość całego grafu osiąga
+\eqref{eq:linear}. W każdym cięciu w parze tracimy co najmniej
+dwie krawędzie, bo para zawiera dwa rozłączne krawędziowo
+cykle nieparzyste. Zamiana wszystkich $S$ na $A$ traci po dwie,
+po jednej na każdej nowej ścieżce. Dostajemy
+\[
+ \operatorname{MaxCut}(G)=n^2-n,\qquad
+ \kP(G)=n^2-n+\frac{n}{4(n-2)}.
+\]
+Dla czterech kwadratów wagi pakowań wynoszą $2$ i $1$,
+maksymalne cięcie ma $12$ krawędzi, a $\kP(G)=25/2$.
+Możemy też skleić $r$ kopii całego przykładu w $u_0$.
+W pierwszym rozkładzie pary dają wagę $rh$ i jest to maksimum
+ze względu na liczbę cykli. W drugim każda kopia daje blok
+niezgodny, a usunięcie jednego $A'_0$ w każdej kopii przywraca
+dwudzielność. Wszystkie bloki niezgodne zużywają co najmniej
+jedną z tych $r$ pojemności, więc $\nu(\mathcal D)=r$.
+
+\section{Granica nieliniowa dla długości nieparzystych od dziewięciu}
+
+\begin{thm}\label{thm:nonlinear}
+Niech $\mathcal C$ będzie rozkładem na $t\ge1$ cykli tej samej
+nieparzystej długości $n\ge9$ i niech $x=n-2$. Wtedy dla każdej
+wagi ułamkowego pakowania $\nu=\sum_I a_I$ zachodzi
+\begin{equation}\label{eq:nonlinear}
+ \kP(G)\le t(n-1)+\frac{(t-\nu)^2}{4(tx+\nu)}.
+\end{equation}
+Najmocniejszą granicę uzyskujemy dla $\nu=\nu(\mathcal C)$.
+Dla każdej całkowitej wartości $0\le \nu\le t/2$ równość osiąga
+graf spójny z $\nu(\mathcal C)=\nu$.
+\end{thm}
+
+\paragraph{Porównanie granic.}
+Przy $\nu>0$ twierdzenie daje dolną granicę $\nu g_n(t/\nu)$ na stratę.
+Rozszerzamy wzór dla $g_n(m)$ na liczby rzeczywiste $m\ge2$.
+Funkcja jest ściśle rosnąca i ściśle wklęsła, ponieważ
+\[
+ g_n(m)=\frac{2x+1}{4x^2}-\frac{(x+1)^2}{4x^2(mx+1)}.
+\]
+Z nierówności Jensena i ograniczeń wag na cyklach mamy
+\[
+ \sum_I a_I g_n(|I|)
+ \le\nu g_n\left(\frac{\sum_I a_I|I|}{\nu}\right)
+ \le\nu g_n(t/\nu).
+\]
+Poprawa jest ścisła, jeśli podrodziny o dodatniej wadze mają różne
+liczebności lub któryś cykl jest obciążony wagą mniejszą od jedności.
+
+\subsection{Wspólny parametr i wybór podrodziny}
+
+Dla $\nu=0$ sumujemy granice pojedynczych cykli. Załóżmy, że
+$\nu>0$ i że suma obwodów $Y_C=\sum_{e\in E(C)}d_e$ pewnej
+dopuszczalnej pseudometryki przekracza prawą stronę
+\eqref{eq:nonlinear}. Wybieramy dowolną parę średnicową $P,Q$.
+Oznaczmy
+\begin{gather*}
+ D=d(P,Q)>0,\quad p_{ij}=d_{ij}/D,\quad s=\sqrt{1-D},\\
+ L=\frac{tx+\nu}{t-\nu},\qquad
+ M=\frac{(L+1)s^2+1/(4L)}D,\qquad e_C=Y_C/D-(n-1).
+\end{gather*}
+Mamy $L\in[x,2x+1]$ z $0<\nu\le t/2$. Prawa strona
+\eqref{eq:nonlinear} maleje z $\nu$ w tym zakresie, bo licznik
+maleje, a mianownik rośnie. Lemat o obwodzie
+ze wspólną średnicą \cite[§1]{cykle} daje dla
+$y\ge(x+1)/2$
+\begin{equation}\label{eq:obwod}
+ Y_C\le n-1+\frac1{4y}-(x-y)s^2 .
+\end{equation}
+Dla $y=L$ daje $e_C\le M$. Równość $(t-\nu)(L+1)=t(x+1)$
+pokazuje, że prawa strona \eqref{eq:nonlinear} wynosi
+$t(n-1)D+(t-\nu)DM$. Założone przekroczenie oznacza więc
+$\sum_C(M-e_C)<\nu M$. Z warunków pakowania mamy
+\[
+ \sum_I a_I\sum_{C\in I}(M-e_C)\le\sum_C(M-e_C)<\nu M .
+\]
+Pewna niezgodna podrodzina $I$ o dodatniej wadze spełnia zatem
+\begin{equation}\label{eq:budget}
+ \sum_{C\in I}(M-e_C)<M,\qquad 0<e_C\le M\quad(C\in I).
+\end{equation}
+Drugi warunek wynika z nieujemności pojedynczych składników
+pierwszej sumy.
+
+Średni obwód na całym rozkładzie przekracza
+$n-1+(x+1)/[4L(L+1)]$. Z \eqref{eq:obwod} otrzymujemy
+\begin{equation}\label{eq:average}
+ \frac{x+1}{4L(L+1)}<\frac1{4y}-(x-y)s^2.
+\end{equation}
+Dla $y=(x+1)/2$ i $L\le2x+1$ wynika stąd
+$s^2<(7x+3)/[4(2x+1)(x^2-1)]<1/x^2$.
+W zakresie $7\le L<10$ potrzebujemy także
+\begin{equation}\label{eq:diam-sharp}
+ s\le\frac{1+\sqrt{1-56/[L(L+1)]}}{14}.
+\end{equation}
+Dla $x=7$ bierzemy najpierw $y=4$ w \eqref{eq:average}.
+Daje to $s^2<13/880<1/64$. Przy $s>0$ wolno teraz podstawić
+$y=1/(2s)$, co daje $2/[L(L+1)]<s-7s^2$. Górny pierwiastek
+odpowiedniego trójmianu daje \eqref{eq:diam-sharp}. Przy $s=0$
+granica jest bezpośrednia. Dla $x\ge9$ mamy $L\ge9$, a prawa
+strona \eqref{eq:diam-sharp} jest większa niż $1/9>s$.
+
+Od tej chwili używamy wyłącznie cykli z $I$. Barwę $A$ lub $B$
+wyznacza bliższy koniec średnicy. Wszystkie remisy rozstrzygamy
+na korzyść tego samego końca. Na każdym cyklu jest dokładnie jedna
+krawędź jednobarwna. Istotnie, jak w \cite[§1]{dodatek}, dla
+jednobarwnej pary $i,j$ test mas $3/2,3/2,1/2,1/2$ na $P,Q,i,j$
+daje
+\[
+ \bar h=\tfrac12(h_i+h_j)
+ \le\frac{4s^2/D+(1-p_{ij})/4}{3/2},\qquad
+ p_{ij}\le(1+\bar h)^2/2,
+\]
+gdzie $h_i=p_{Pi}+p_{Qi}-1$. Druga nierówność wynika z Ptolemeusza.
+Gdyby $p_{ij}\ge2/3$, to z $s^2<1/49$ mielibyśmy
+$\bar h<1/9$ i $p_{ij}<50/81<2/3$. Przy trzech jednobarwnych
+krawędziach obwód w skali $p$ byłby mniejszy niż $n-1$.
+Przeczy to $e_C>0$. Liczba krawędzi jednobarwnych na nieparzystym
+cyklu jest nieparzysta, więc wynosi jeden.
+
+Graf krawędzi jednobarwnych jest dwudzielny. Stosujemy wykluczenie
+nieparzystej obręczy z \cite[§3]{dodatek} dla $L\ge7$.
+Wykorzystany tam rachunek wymaga $e_C>0$, $s<1/x$, $L\ge7$
+i tego, że suma $M-e_C$ w \eqref{eq:budget} jest mniejsza niż $M$.
+Istnienie obręczy pozwala wybrać $2k+1$ jej cykli, dla których
+$\sum_C e_C\le 2kM$. To narusza \eqref{eq:budget}. Punkt grafu
+krawędzi jednobarwnych nazywamy zablokowanym, gdy na pewnym cyklu
+z $I$ leży poza końcami jego krawędzi jednobarwnej. Jeśli w każdej
+składowej wszystkie blokady są po jednej stronie dwupodziału,
+drugiej stronie nadajemy $S$. W składowych bez blokad wybieramy
+dowolną stronę. Taki wybór usuwa po jednym końcu każdej krawędzi
+jednobarwnej i daje zgodność. Skoro $I$ jest niezgodna, istnieje
+prosta ścieżka nieparzystej długości między zablokowanymi końcami.
+Argument z \cite[§4 i §5, podrozdział „Ścieżka długości co najmniej trzy”]{dodatek}
+wyklucza długości od trzech. Używa tych samych warunków co rachunek
+dla obręczy. Daje zbiór $2k+1+b$ cykli ścieżki i cykli spoza niej,
+które blokują jej końce, na którym $\sum_C e_C\le(2k+b)M$.
+Pozostaje ścieżka długości jeden.
+
+\subsection{Przydział dwóch zablokowanych końców}
+
+Niech $fg$ będzie jednobarwną krawędzią cyklu $B$ o obu końcach
+zablokowanych. Przypisujemy każdy koniec do jednego cyklu, który
+go blokuje. Dla cyklu $C\ne B$ oznaczamy jego zbiór
+przypisanych punktów przez $F$.
+
+Ustalimy granicę $s_0\ge s$, $s_0\le1/7$. Kładziemy
+$H=s_0/(1-s_0)$, $u=(1+H)/2$, $v=(1+H)^2/2$, $E=4s_0^2$.
+Niech $l_i,w_i$ będą mniejszą i większą odległością od $P,Q$
+w skali $p$. Piszemy $h_i=l_i+w_i-1$ i $t_i=l_i-h_i=1-w_i$.
+Z trójkąta i testu mas na punkcie z końcami średnicy
+\cite[§1]{dodatek} mamy
+\[
+ 0\le h_i\le\min(l_i,2s_0\sqrt{l_i},H),\qquad l_i\le u.
+\]
+Dla tej samej barwy Ptolemeusz daje
+$p_{ij}\le l_i w_j+w_i l_j\le v$. Zatem
+\[
+ R_{ij}=l_i+l_j-p_{ij}\ge l_j t_i+l_i t_j .
+\]
+Z trójkąta dla trzech punktów tej samej barwy mamy też
+$R_{iJ}+R_{jJ}\le2l_J+R_{ij}$. Dla różnych barw stosujemy
+\begin{align}
+ K_{ij}&=w_i+w_j-1-p_{ij}\le\min(l_i l_j,h_i,h_j),\\
+ \xi_{ij}&=\pos{p_{ij}-w_i}\le\min(l_i h_j,\eta_i l_i),\qquad
+ \eta_i=\begin{cases}E&l_i\le1/3,\\H&l_i>1/3.\end{cases}
+ \label{eq:xi}
+\end{align}
+Oszacowanie przez $l_i l_j$ wynika z Ptolemeusza w postaci
+$p_{ij}\ge w_i w_j-l_i l_j$. Oszacowania przez $h_i,h_j$
+wynikają z trójkąta. Ptolemeusz daje też
+$p_{ij}-w_i\le l_i h_j-(1-2l_i+h_i)t_j$. Przy $l_i\le1/3$
+mamy $1-2l_i+h_i\ge l_i$, a
+$h_j-t_j=2h_j-l_j\le4s_0\sqrt{l_j}-l_j\le E$.
+Przy dodatniej poprawce $\xi_{ij}$ zachodzi dokładna równość
+$K_{ij}=-t_j-\xi_{ij}$.
+
+Jeśli $cd$ jest jedyną krawędzią jednobarwną cyklu $C$, niech
+$J_i$ dla $i=c,d$ oznacza sąsiada na ścieżce po usunięciu $cd$,
+a $\xi_i=\xi_{iJ_i}$. Piszemy $R=R_{cd}$, $X=l_c$, $Y=l_d$.
+Z ograniczeń na krawędzie mamy
+\begin{equation}\label{eq:cycle-loss}
+ e_C\le h_c+h_d-R+\xi_c+\xi_d-\mathcal B,
+\end{equation}
+gdzie $\mathcal B$ jest sumą wybranych strat $1-p_{ij}$ na ścieżce
+poza dwiema skrajnymi krawędziami. Istotnie, krawędź $cd$ ma
+długość $l_c+l_d-R$, skrajne krawędzie ścieżki mają długości
+co najwyżej $w_c+\xi_c,w_d+\xi_d$, a pozostałe co najwyżej $1$.
+Każdemu $i\in F$ przypisujemy stratę co najmniej $t_i-\eta_i l_i$
+na krawędzi wychodzącej z $i$. Wybranemu sąsiadowi $J\notin F$
+możemy dodatkowo przypisać stratę $b_J$ spełniającą
+\begin{equation}\label{eq:bJ}
+ b_J\ge\max(0,(1-H)l_J-h_J),\qquad
+ Lb_J-A l_J\ge-\frac A{1-H}h_J\quad(0\le A\le L(1-H)).
+\end{equation}
+Pierwsze oszacowanie wynika z $p_{ij}\le w_i+l_i h_j$.
+Aby przydziały były rozłączne, kierujemy ścieżkę po odcięciu
+dwóch skrajnych krawędzi do wierzchołka bez przydziału i bierzemy
+krawędzie wychodzące z przydzielonych punktów. Krótsza ścieżka
+ma $n-2\ge7$ wierzchołków, więc taki wybór istnieje.
+
+Na $B$ przy każdym końcu $i=f,g$ używamy także straty $b_{J_i}$
+na następnej krawędzi, poza skrajną. Niech
+$\eta_i^0=\min(\eta_i,E/(1-H))$. Jeżeli $h_{J_i}\le E/(1-H)$,
+to $\xi_i\le l_i h_{J_i}$ wystarcza do
+$\xi_i-b_{J_i}\le\eta_i^0 l_i$. Przy $h_{J_i}>E/(1-H)$
+i $E>0$ z \eqref{eq:bJ} i $h_{J_i}\le\sqrt{E l_{J_i}}$
+mamy $b_{J_i}\ge (1-H)h_{J_i}^2/E-h_{J_i}\ge h_{J_i}-E/(1-H)$.
+Razem z $l_i\le1$ i \eqref{eq:xi} daje to tę samą granicę.
+Gdy $E=0$, wszystkie $h_i$ i poprawki znikają. Stąd
+\begin{equation}\label{eq:B}
+ e_B\le\sum_{i=f,g}(h_i+\eta_i^0l_i)-R_{fg}.
+\end{equation}
+Wystarczy dla każdego cyklu z przydziałem wykazać
+\begin{equation}\label{eq:goal}
+ L(M-e_C)\ge L\sum_{i\in F}(h_i+\eta_i^0l_i)-LR_F,\qquad
+ R_F=\begin{cases}R_{fg}&|F|=2,\\0&|F|=1.\end{cases}
+\end{equation}
+Gdy oba końce są przypisane jednemu cyklowi, sumowanie daje
+$M-e_C\ge e_B$ z \eqref{eq:B}. Gdy są przypisane różnym
+cyklom, sumowanie daje nawet $\sum_C(M-e_C)\ge e_B+R_{fg}$.
+W obu przypadkach, po dodaniu $M-e_B$, dostajemy sprzeczność
+z \eqref{eq:budget}.
+
+Jeżeli $X,Y\le U$, $0\le\lambda\le1$ i
+$\lambda(U-H)\ge H$, to przy co najmniej jednej dodatniej
+poprawce wybieramy $J$ z największym $h_J$ wśród sąsiadów
+z dodatnią poprawką. Wtedy
+\begin{equation}\label{eq:J}
+ \xi_c+\xi_d\le U h_J+\lambda R.
+\end{equation}
+Ponieważ $\xi_c+\xi_d\le(X+Y)h_J$ i $h_J\le H$, wystarczy
+$X+Y-\lambda R/H\le U$. Dla $H>0$ podstawiamy
+$R\ge Y\pos{X-H}+X\pos{Y-H}$ i sprawdzamy
+$X,Y\in\{0,H,U\}$. Wystarczy ta siatka, bo funkcja jest
+afiniczna na odcinkach każdej zmiennej przy ustalonej drugiej.
+Dla pary $(H,H)$ potrzebujemy $2H\le U$, co wynika z założenia.
+Para $(H,U)$ daje $H+U-\lambda(U-H)\le U$, a $(U,U)$ daje
+$2U(1-\lambda(U-H)/H)\le0$. W przypadku $H=0$ wszystkie
+poprawki są zerowe. Przy braku dodatnich poprawek pomijamy $J$.
+
+Oznaczmy przez $P$ bliższy koniec średnicy dla $c,d$, a przez
+$Q$ dalszy. W skali $p$ energia mas to $\sum_{i<j}a_i a_j p_{ij}$.
+Od energii maksymalnej $(2L+1)^2/(4D)$ odejmujemy początkową
+energię $L(L+1)$ mas $L+1,L$ na $P,Q$. Dostępny przyrost
+wynosi $LM$. Przeniesienie po jednostce z $P$ do $c,d$ daje
+przyrost $L(h_c+h_d)-R$. Stąd $h_c+h_d-R/L\le M$.
+Z \eqref{eq:cycle-loss}, \eqref{eq:J} dla $U=u$ i
+$\lambda=1-1/L$ oraz $e_C>0$ dostajemy
+\[
+ (1-H)l_i-H\le t_i-Hl_i<M+uH\qquad(i\in F).
+\]
+W certyfikacie wybierzemy z tego wspólną granicę $l_i\le W\le u$.
+
+\subsection{Wspólny test mas na cyklu z przydziałem}
+
+Niech $r=9/5$, $R_*=23/10$, $a=8/5$ i $b=6/5$. Gdy $F$ ma
+jeden punkt, dla potrzeb testu dopisujemy wystąpienie jego
+bliższego końca średnicy, z $l=h=0$. Pozostawiamy $R_F=0$,
+bo $R$ między punktem a jego bliższym końcem to zero. Przeniesienie
+do dodatkowego wystąpienia nie zmienia energii. Wystąpienia liczymy
+oddzielnie, a masy w odległości zero sumują się w teście \eqref{eq:mass}.
+
+Przeniesienie po jednostce do $c,d$ wykorzystuje przyrost
+$L(h_c+h_d)-R$. Aby uzyskać \eqref{eq:goal} z \eqref{eq:cycle-loss},
+pozostaje pokryć
+\begin{equation}\label{eq:need}
+ L(\xi_c+\xi_d)-(L-1)R
+\end{equation}
+przez dalszy przyrost energii oraz $L\mathcal B$ po odjęciu
+$L\sum_{i\in F}(h_i+\eta_i^0 l_i)$. W rachunku możemy pominąć
+koszty do $LR_F$ na mocy \eqref{eq:goal}.
+
+Do każdego $i\in F$ przenosimy $m_i$ z jego bliższego końca
+średnicy. Dla $z_i=h_i/l_i$, z wartością zero, gdy $l_i=0$,
+oznaczmy
+\[
+ V_i(m)=L(1-\eta_i-\eta_i^0+(m-2)z_i)-m(1+m).
+\]
+Sam przyrost energii przy przeniesieniu do $i$ po stronie $P$
+wynosi $m_i(Lh_i+l_i-R_{ci}-R_{di})-m_i^2 l_i$. Z trójkąta
+mamy $R_{ci}+R_{di}\le2l_i+R$. Dla punktu po stronie $Q$
+przyrost wynosi $m_i(Lh_i-t_i-K_{ci}-K_{di})-m_i^2 l_i$.
+Te wzory wynikają z rozwinięcia energii po zastąpieniu jednostki
+masy na końcu średnicy jednostką w $i$. Współczynnik kwadratowy
+$-l_i$ pochodzi od ubytku masy na bliższym końcu. Koszty par
+przeniesień z tego samego końca to $R_{ij}$ razy obie masy.
+Dla różnych końców zamiast $R_{ij}$ występuje $K_{ij}$.
+Po doliczeniu przypisanej straty $L(t_i-\eta_i l_i)$ i odjęciu
+$L(h_i+\eta_i^0 l_i)$ wkład punktu poza kosztem wzajemnym
+$m_fm_gR_F$ jest co najmniej
+\begin{equation}\label{eq:contribution}
+ \begin{cases}
+ V_i(m_i)l_i-m_i R,&i\text{ po stronie }P,\\
+ V_i(m_i)l_i+m_i(h_i-K_{ci}-K_{di}),&i\text{ po stronie }Q .
+ \end{cases}
+\end{equation}
+Tutaj $m_f,m_g$ oznaczają dwie masy, także po uzupełnieniu $F$.
+
+Gdy $J$ jest sąsiadem $c$ z dodatnią poprawką $\xi$ i $J\notin F$,
+możemy przenieść do $J$ dodatkową masę $m$ z $Q$. Wkład przed
+kosztami z $F$ wynosi
+\begin{equation}\label{eq:gain}
+ m(Lh_J+\xi-K_{dJ})-m^2 l_J .
+\end{equation}
+Wynika to z wyrażenia $m(Lh_J-t_J-K_{cJ}-K_{dJ})-m^2l_J$
+i $K_{cJ}=-t_J-\xi$. Jeśli wybrany $J$ jest sąsiadem $d$,
+możemy zamienić nazwy $c,d$, chyba że ustalimy kolejność według
+$X\ge Y$.
+
+\subsection{Oba przypisane punkty po stronie \texorpdfstring{$P$}{P}}
+
+Punkty $f,g$ mają tę samą barwę, więc w dowolnym cyklu
+z przydziałem są po tej samej stronie średnicy. Dotyczy to też
+dopisanego wystąpienia. W przypadku strony $P$ bierzemy $m_i=r$.
+Certyfikat daje $V_i(r)\ge0$. Po kosztach z \eqref{eq:contribution}
+pozostaje $(L-1-2r)R$ na poprawki. W \eqref{eq:J} bierzemy
+$\lambda=1-(1+2r)/L$ i $U=u$. Potrzebujemy jeszcze $Lu h_J$
+tylko przy dodatniej poprawce. Wtedy $J$ leży po stronie $Q$,
+więc $J\notin F$. Przenosimy do niego $a$. Koszt z oboma punktami
+$F$ wynosi co najwyżej $2arW l_J$ z $K_{iJ}\le l_i l_J$.
+Ponieważ $K_{dJ}\le h_J$, wzory \eqref{eq:gain} i \eqref{eq:bJ}
+dają po odjęciu kosztu co najmniej
+\[
+ a\left(L-1-\frac{a+2rW}{1-H}\right)h_J\ge Lu h_J.
+\]
+Pokrywa to \eqref{eq:need}. Współczynnik przy $R_F$ wynosi $r^2\le L$.
+
+\subsection{Oba przypisane punkty po stronie \texorpdfstring{$Q$}{Q}}
+
+Używamy progu $q$ z certyfikatu. Przy braku dodatnich poprawek
+bierzemy $m_i=r$. Mamy
+$K_{ci}+K_{di}\le (X+Y)l_i\le(v+R)l_i$.
+W \eqref{eq:contribution} używamy
+$V_i(r)+r(z_i-v)\ge0$. Koszt przy $R$ jest najwyżej $2rW R$.
+Pokrywa go $(L-1)R$. Współczynnik przy $R_F$ wynosi $r^2\le L$.
+
+\paragraph{Gdy $X,Y\le q$.}
+Wybieramy $J$ z \eqref{eq:J} dla $U=q$ i $\lambda=1-1/L$.
+Wystarczy uzyskać $Lq h_J$. Każdy punkt $i\in F$ inny niż $J$
+otrzymuje masę $r$. Wkład \eqref{eq:contribution} jest nieujemny,
+bo $K_{ci}+K_{di}\le2q l_i$ i $V_i(r)+r(z_i-2q)\ge0$.
+
+Gdy $J\in F$, temu punktowi dajemy $R_*$ zamiast $r$.
+W \eqref{eq:contribution} wstawiamy $K_{cJ}=-t_J-\xi$
+oraz $K_{dJ}\le q l_J$. Wkład wynosi co najmniej
+\[
+ [V_J(R_*)+R_*(1-q)]l_J\ge Lq h_J .
+\]
+Koszt wzajemny przy $R_F$ wynosi najwyżej $R_*r R_F\le LR_F$.
+
+Gdy $J\notin F$, przenosimy do niego $b$. Z trójkąta mamy
+$\sum_{i\in F}R_{iJ}\le2l_J+R_F$, więc koszt wynosi co najwyżej
+$rb(2l_J+R_F)$. Cały koszt przy $R_F$ wynosi najwyżej
+$r(r+b)R_F\le LR_F$. Z \eqref{eq:gain}, $K_{dJ}\le ql_J$
+i \eqref{eq:bJ} dostajemy co najmniej
+\[
+ b\left(L-\frac{b+2r+q}{1-H}\right)h_J\ge Lq h_J .
+\]
+
+\paragraph{Gdy $X\ge q$ po uporządkowaniu $X\ge Y$.}
+W tej części $J$ jest sąsiadem $c$, a $\xi=\xi_c$. Mamy
+\begin{equation}\label{eq:large}
+ R\ge(q-H)Y+q\pos{Y-H},\qquad \xi_d\le HY,\qquad
+ \xi\le u h_J .
+\end{equation}
+Jeżeli $\xi=0$, bierzemy $m_i=r$. Z oszacowania jak przy braku
+obu poprawek wystarcza $(L-1-2rW)R\ge LHY$. Wynika to
+z \eqref{eq:large} i certyfikatu.
+
+Gdy $\xi>0$ i $J\notin F$, bierzemy $m_i=r$ i przenosimy
+jednostkę z $Q$ do $J$. Z $p_{iJ}\ge p_{cJ}-p_{ci}$ wynika
+$K_{ci}+R_{iJ}\le l_J+h_i-\xi$.
+Zatem \eqref{eq:contribution} po odjęciu kosztu $r R_{iJ}$
+daje dla każdego $i\in F$ co najmniej
+\[
+ [V_i(r)-rY]l_i-r(l_J-\xi)
+ \ge-rW\pos{Y-H}-r(l_J-\xi).
+\]
+Użyliśmy $K_{di}\le Yl_i$ i $V_i(r)\ge rH$.
+Dodajemy oba wkłady, \eqref{eq:gain} i stratę $Lb_J$.
+Poza kosztem $2rW\pos{Y-H}$ pozostaje co najmniej
+\[
+ \left(L-\frac{1+2r+u}{1-H}\right)h_J+(1+2r)\xi\ge L\xi .
+\]
+Z \eqref{eq:large} i certyfikatu $(L-1)R$ pokrywa koszt
+$2rW\pos{Y-H}$ oraz $L\xi_d$. Przy $R_F$ płacimy $r^2R_F$.
+
+Gdy $\xi>0$ i $J\in F$, dajemy $J$ masę $R_*$, a drugiemu
+punktowi $r$. Wkład drugiego wynosi co najmniej $-rW R$
+jak przy braku poprawek. Dokładna wartość $K_{cJ}$ oraz
+$K_{dJ}\le Yl_J$ w \eqref{eq:contribution} dają dla $J$
+co najmniej
+\[
+ [V_J(R_*)+R_*(1-H)]l_J+R_*\xi-R_*W\pos{Y-H}
+ \ge L\xi-R_*W\pos{Y-H}.
+\]
+Z \eqref{eq:large} i certyfikatu $(L-1-rW)R$ pokrywa koszt
+$R_*W\pos{Y-H}$ oraz $L\xi_d$. Przy $R_F$ płacimy $R_*rR_F$.
+
+\subsection{Certyfikat nierówności i zakres parametru}
+
+Przedział $[7,10]$ dzielimy na 300 przedziałów długości $1/100$,
+o końcach $L_0,L_1$. W każdym z nich bierzemy za $s_0$ prawą
+stronę \eqref{eq:diam-sharp} przy $L_1$, zaokrąglając pierwiastek
+w górę do wielokrotności $10^{-5}$. Wystarczy sprawdzić
+$(14s_0-1)^2\ge1-56/[L_1(L_1+1)]$ i $14s_0-1\ge0$.
+Przyjmujemy
+\[
+ M_0=\frac{(L_1+1)s_0^2+1/(4L_0)}{1-s_0^2}\ge M,\qquad
+ W=\min\left(u,\frac{M_0+(1+u)H}{1-H}\right).
+\]
+Dla $L\ge10$ bierzemy $L_0=10$, $s_0=1/7$, $W=u$.
+Wszędzie kładziemy $q=6/25+(3/50)(L_0-7)$.
+W szczególności $H<q<u$ i $H\le1/6$.
+
+Program \texttt{047-wiele-nieparzyste/sprawdz.py} sprawdza
+na liczbach wymiernych wystarczającą ilość mas w obu końcach,
+\[
+ 2+2r\le L+1,\qquad \max(2r+b,r+R_*,a)\le L.
+\]
+Sprawdza również $\max(r(r+b),R_*r)\le L$ i możliwość użycia
+\eqref{eq:bJ} dla $A=a(a+2rW)$, $A=b(b+2r+q)$ oraz $A=1+2r+u$.
+Ponieważ przy $l_i\le1/3$ mamy $0\le z_i\le1$, testujemy w tym
+zakresie $z_i=0,1$. Przy $l_i>1/3$ mamy
+$z_i\le2s_0/\sqrt{l_i}<1/2$, więc testujemy $0,1/2$.
+Przy $l_i=0$ wszystkie odpowiednie wkłady są zerowe. Wyrażenia
+są afiniczne w $z_i$. Wystarczą zatem testy końców dla
+\begin{align*}
+ V_i(r)&\ge rH,&
+ V_i(r)+r(z_i-\max(v,2q))&\ge0,\\
+ V_i(R_*)+R_*(1-H)&\ge (L-R_*)u z_i,&
+ V_i(R_*)+R_*(1-q)&\ge Lq z_i.
+\end{align*}
+Certyfikat sprawdza także
+\begin{align*}
+ a\left(L-1-\frac{a+2rW}{1-H}\right)&\ge Lu,\\
+ b\left(L-\frac{b+2r+q}{1-H}\right)&\ge Lq,\\
+ L-\frac{1+2r+u}{1-H}&\ge(L-1-2r)u,
+\end{align*}
+oraz cztery warunki
+\begin{align*}
+ (L-1-2r)(u-H)&\ge LH,& (L-1-2rW)(q-H)&\ge LH,\\
+ (L-1-rW)q&\ge R_*W,&(L-1)q&\ge2rW.
+\end{align*}
+Pierwszy wiersz zapewnia założenia \eqref{eq:J} we wszystkich
+zastosowaniach. Drugi wiersz wraz z pierwszym daje odpowiednie
+granice na koszty przy $R$ w \eqref{eq:large}. Z ostatniej
+nierówności i $q<1$ wynika też $L-1\ge2rW$.
+
+W każdym przedziale stałe poza $L$ są ustalone. W nierównościach
+z $V_i$ różnice lewej i prawej strony rosną z $L$. Istotnie,
+$\eta_i,\eta_i^0\le1/6$, $q\le u\le7/12$ i $z_i\le1$.
+Dla $r$ mamy dolną granicę współczynnika $2/3-1/5>0$.
+Dla $R_*$, po uwzględnieniu składowej po prawej stronie,
+dolna granica to $2/3+(3/10-7/12)>0$.
+W pozostałych testach różnice stron są stałe lub rosną z $L$.
+Dla pierwszego wiersza czterech warunków wystarczy zauważyć,
+że już przy $L_0$ mamy $u-H,q-H\ge H$.
+Dlatego program sprawdza tylko $L=L_0$, także dla przedziału
+$[10,\infty)$. Uzyskaliśmy \eqref{eq:goal}, co kończy dowód
+górnej granicy po zsumowaniu z \eqref{eq:B}. Parametr $L$ jest
+wspólny dla całego pakowania, a jego związek ze średnicą
+w \eqref{eq:diam-sharp} pochodzi ze średniego obwodu całej rodziny.
+
+\subsection{Osiągalność dla wag całkowitych}
+
+Weźmy dwie kopie cyklu ze wspólnymi tylko wierzchołkami
+$a,b,c,d$, w tej kolejności. Ich kolejne ścieżki mają długości
+$(2,n-6,2,2)$ oraz $(1,n-4,1,2)$. Wszystkie wnętrza są rozłączne.
+Parzystości na $ab$ i $cd$ są różne w obu cyklach. Jeżeli
+wspólny wierzchołek $S$ leży w $\{a,b,c,d\}$, jeden z tych dwóch
+odcinków go omija i wymusza sprzeczne barwy swoich końców.
+Gdy oba $S$ są prywatne, po usunięciu $S$ w każdym cyklu
+zmienia się warunek parzystości na odcinku, w którym leżał
+$S$. Pozostałe warunki są takie same jak przed jego usunięciem.
+Aby uzgodnić oba odcinki $ab,cd$, w drugim cyklu jeden z nich
+musiałby mieć punkt wewnętrzny. Każdy jest pojedynczą krawędzią.
+Para jest zatem niezgodna.
+
+Kolorujemy pierwszy cykl z $S$ we wnętrzu $ab$, a pozostałe
+wierzchołki naprzemiennie. Na drugim cyklu nadajemy barwy $A,B$
+naprzemiennie z wyjątkiem krawędzi $cd$. Profil pary między
+klasami w kolejności $AB,AS,BS$ wynosi $(2x+1,1,1)$, a jedna
+krawędź jest jednobarwna. Bierzemy $\nu$ kopii takiej pary i
+$t-2\nu$ dodatkowych cykli. Łączymy wszystkie w jednym wybranym
+wierzchołku $A$. Każdy dodatkowy cykl ma jeden własny $S$.
+Para daje niezgodny blok wagi $1$. Usunięcie drugiego cyklu
+w każdej parze przywraca zgodność, więc wszystkie niezgodne
+bloki zużywają choć jedną spośród tych $\nu$ pojemności.
+Stąd $\nu(\mathcal C)=\nu$. Dla $\nu=0$ bierzemy same
+cykle zgodne, połączone w wierzchołku $A$.
+
+Profil całego grafu wynosi $(tx+\nu,t-\nu,t-\nu)$.
+W tabeli \eqref{eq:three} przy
+$s=(t-\nu)/[2(tx+\nu)]$ otrzymujemy prawą stronę
+\eqref{eq:nonlinear}. To kończy dowód twierdzenia.
+
+\input{packing-seven}
+
+\input{packing-five}
+
+\input{packing-reduction}
+
+\input{packing-weights}
+
+\clearpage
+\section{Odtworzenie sprawdzeń}
+
+Z katalogu \texttt{paper/v4.0/data} uruchamiamy
+\begin{verbatim}
+python 046-pakowanie/sprawdz.py
+python 047-wiele-nieparzyste/sprawdz.py
+python 049-wiele-siedem/sprawdz.py
+\end{verbatim}
+Pierwszy program odtwarza oba rozkłady oraz wartości tabeli
+dla 49 parzystych długości od 4 do 100. Dla kwadratów sprawdza
+wszystkie cięcia. Porównuje też 4900 wartości straty dla długości
+nieparzystych. Ogólną optymalność konstrukcji daje dowód.
+Drugi program sprawdza 301 przedziałów dla $L\ge7$.
+Trzeci kontroluje oba rodzaje przeszkód dla siedmiokątów
+na 600 przedziałach $5\le L\le11$.
+Sprawdzenia potrzebne do wykluczenia obręczy i dłuższych ścieżek
+opisano w \cite[§8]{dodatek}.
+Pełny zestaw, w tym testy dla wszystkich wag pięciokątów oraz
+przykłady z ostatniej sekcji matematycznej, uruchamiamy
+z katalogu głównego projektu poleceniem
+\begin{verbatim}
+python -B -X utf8 paper/v4.0/check.py
+\end{verbatim}
+
+\begin{thebibliography}{9}
+\bibitem{cykle}
+\emph{Luka ptolemejska dla rozkładów na cykle}.
+\href{decompositions.pdf}{Dodatek o pojedynczej przeszkodzie}.
+\bibitem{dodatek}
+\emph{Rozkłady na cykle. Dowód górnej granicy}.
+\href{long-cycles.pdf}{Dodatek techniczny}.
+\bibitem{pieciokaty}
+\emph{Dokładna luka dla rozkładów na pięciokąty}.
+\href{pentagons.pdf}{Dowód dla pięciokątów}.
+\bibitem{parzyste}
+\emph{Ostra granica pakowania dla cykli parzystych}.
+\href{even.pdf}{Dowód dla długości parzystych}.
+\bibitem{piatki}
+\emph{Ostra granica dla pakowań pięciokątów}.
+\href{pairs.pdf}{Dowód dla dużych wag pakowania}.
+\end{thebibliography}
+\end{document}

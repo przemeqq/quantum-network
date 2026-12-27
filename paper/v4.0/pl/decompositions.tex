@@ -1,0 +1,780 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=23mm,bottom=23mm,headheight=15pt]{geometry}
+\usepackage{fontspec}
+\setmainfont{lmroman10-regular.otf}[
+ BoldFont=lmroman10-bold.otf,
+ ItalicFont=lmroman10-italic.otf,
+ BoldItalicFont=lmroman10-bolditalic.otf]
+\usepackage[polish]{babel}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\usepackage[expansion=false]{microtype}
+\usepackage{hyperref}
+\definecolor{navy}{HTML}{15334B}
+\definecolor{teal}{HTML}{006C70}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,filecolor=teal,
+ pdfauthor={Przemysław Lepiarz},pdftitle={Luka ptolemejska dla rozkładów na cykle}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Luka ptolemejska dla rozkładów na cykle}
+\fancyfoot[C]{\thepage}
+\newtheorem{thm}{Twierdzenie}
+\newtheorem{lem}[thm]{Lemat}
+\newcommand{\kP}{\kappa_{\rm P}}
+\newcommand{\mass}{\mathcal F}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\clubpenalty=10000 \widowpenalty=10000
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{navy}Luka ptolemejska\\[4pt]
+dla rozkładów na cykle\par}
+\vspace{7pt}
+{\large Przemysław Lepiarz\par}
+\vspace{4pt}
+{\small\color{teal}Dodatek A \enspace$\cdot$\enspace Do recenzji \enspace$\cdot$\enspace Grudzień 2026}
+\par{\footnotesize Przekład polski. W razie rozbieżności rozstrzyga tekst angielski.}
+\end{center}
+
+\begin{abstract}
+Badamy, ile traci suma obwodów cykli, gdy wszystkie muszą korzystać
+z jednej pseudometryki ptolemejskiej spełniającej warunek masy.
+Dla $t$ cykli parzystej długości $n$ najmniejsza strata
+w przypadku niedwudzielnym wynosi $2-1/(nt-4)$.
+Dla niezgodnych rozkładów na cykle nieparzystej długości $n\ge5$
+najmniejsza strata wynosi $t/[4(n-2)]-(t-1)^2/[4(t(n-2)+1)]$
+z jednym wyjątkiem. Dla dwóch pięciokątów wynosi ona $1/6$.
+Wszystkie granice osiągają grafy spójne. Charakteryzujemy równość
+w oszacowaniu ze wspólną średnicą. Dla tabel o co najwyżej pięciu
+punktach uzyskujemy też granicę zależną od wagi cykli wymagających
+usunięcia. Dowód dla pięciokątów wykorzystuje certyfikaty komputerowe
+sprawdzane na liczbach wymiernych.
+\end{abstract}
+
+Wyniki dla wielu niezgodnych podrodzin rozwijamy w dwóch dodatkach.
+Pierwszy obejmuje \href{packing.pdf}{ułamkowe pakowania przeszkód}.
+Drugi podaje \href{even.pdf}{ostrą granicę dla różnych długości
+parzystych}. Osobno dowodzimy \href{odd.pdf}{twierdzenia dla
+grafów ważonych bez ograniczenia długości cykli}.
+
+\section{Model i wyniki dla pojedynczego cyklu}
+
+Niech $G=(V,E)$ będzie skończonym grafem prostym, a $w_e\ge0$ wagą
+krawędzi. Pseudometrykę $d$ na $V$ nazywamy dopuszczalną, jeżeli
+dla każdych czterech punktów zachodzi nierówność Ptolemeusza
+\[
+ d_{ij}d_{k\ell}\le d_{ik}d_{j\ell}+d_{i\ell}d_{jk}
+\]
+oraz dla każdego wektora mas $a_i\ge0$ zachodzi warunek Zhou
+\begin{equation}
+ \sum_{i<j}a_i a_j d_{ij}\le \frac{(\sum_i a_i)^2}{4}.
+ \label{eq:mass}
+\end{equation}
+Niech $\kP(G,w)=\max_d\sum_{e\in E}w_e d_e$.
+Gdy wszystkie wagi są równe $1$, zapisujemy $\kP(G)$.
+Dwie jednostkowe masy dają $d_{ij}\le1$. Zbiór tabel jest domknięty
+i ograniczony, więc maksimum istnieje. Punkty w odległości zero
+można utożsamić, dodając ich masy.
+
+Wang, Cao, Li i Gao \cite[tw.~13 i wniosek~17]{wang} wyznaczają wartość
+dla każdego cyklu z nieujemnymi wagami. Tomar \cite[tw.~8.31 i
+wniosek~8.32]{tomar} rozpatruje cykle nieparzyste i wskazuje dowód
+analityczny Wang i współautorów. Dla wag jednostkowych i $n\ge4$
+wartość wynosi $n$ przy $n$ parzystym i $n-1+1/[4(n-2)]$ przy $n$
+nieparzystym. Maksymalne cięcie ma odpowiednio $n$ i $n-1$ krawędzi.
+Przy $n$ parzystym podział na dwie klasy w odległości $1$ osiąga $n$.
+Poniższy rachunek przypomina dowód dla $n$ nieparzystego i przygotowuje
+ograniczenia dla wielu cykli.
+
+Dla $0\le s\le1/2$ stosujemy trzy punkty o odległościach
+\begin{equation}
+ d(A,B)=1-s^2,\qquad d(A,S)=d(B,S)=(1+s)/2 .
+ \label{eq:three}
+\end{equation}
+Nierówności trójkąta zachodzą, a w każdej czwórce powtarza się punkt.
+Dla mas $a,b,c$ różnica stron \eqref{eq:mass} pomnożona przez~$4$ wynosi
+$(c-s(a+b))^2+(1-s^2)(a-b)^2$. Umieszczając na cyklu jeden punkt $S$,
+a pozostałe wierzchołki naprzemiennie w $A,B$, otrzymujemy obwód
+$(n-2)(1-s^2)+1+s$. Dla $s=1/[2(n-2)]$ daje to żądaną wartość.
+
+Dla górnej granicy weźmy nieparzysty cykl $C$ długości $m=2k+1$
+w dowolnej dopuszczalnej tabeli. Niech $Y$ będzie jego obwodem,
+$S_0$ sumą odległości wszystkich par jego wierzchołków, $D$ średnicą
+całej tabeli, a $R$ sumą odległości od obu jej końców $P,Q$ do
+wszystkich wierzchołków cyklu. Z \cite[lem.~10 i tw.~11]{wang} mamy
+\[
+ g=R-Y-D\ge0,\qquad \Phi=S_0-kY+k(k-1)D\ge0 .
+\]
+Dla $z\ge k$ dajemy masę jednostkową na cyklu i po $z-k$ dodatkowych
+jednostek na obu końcach średnicy. Rozwinięcie \eqref{eq:mass} daje
+\begin{equation}
+ z\bigl(Y+(z+2-m)D\bigr)+\Phi+(z-k)g\le (z+1/2)^2.
+ \label{eq:diam}
+\end{equation}
+Podstawienie $z=m-2$ daje $Y\le m-1+1/[4(m-2)]$.
+W szczególności $\kP(C_5)=49/12$ i $\kP(C_7)=121/20$.
+
+\section{Pakowanie przy wspólnej średnicy i równość}
+
+Poniższy dowód wykorzystuje ograniczenie długości z~\cite[tw.~23]{wang}.
+\href{odd.pdf}{Pełna wersja twierdzenia} usuwa to ograniczenie
+zarówno z nierówności, jak i z charakterystyki równości.
+
+\begin{thm}\label{thm:packing}
+Niech cykle nieparzyste $C_j$ o długościach $m_j$ mają wagi
+$\lambda_j>0$, przy czym $\sum_{j:e\in C_j}\lambda_j\le w_e$ na każdej
+krawędzi. Niech $W=\sum_e w_e$, $b=\sum_j\lambda_j>0$,
+$H=W/b>3$ i $x=H-2$. Jeżeli wszystkie $m_j\le2H-3$, to
+\begin{equation}
+ \kP(G,w)\le W-b+\frac{b^2}{4(W-2b)} .
+ \label{eq:pack}
+\end{equation}
+Równość zachodzi wtedy i tylko wtedy, gdy istnieje trójpodział $A,B,S$
+o łącznych wagach między klasami $(W-2b,b,b)$ odpowiednio dla
+$AB,AS,BS$. Przy równości każda optymalna pseudometryka na wierzchołkach
+incydentnych z dodatnimi wagami ma po utożsamieniu dokładnie trzy punkty
+o odległościach \eqref{eq:three} dla $s=1/(2x)$. Każdy pakowany cykl
+ma jeden wierzchołek w $S$, a resztę naprzemiennie w $A,B$. Każda krawędź
+z dodatnią niewykorzystaną wagą łączy $A$ z $B$.
+\end{thm}
+
+\begin{proof}
+W \eqref{eq:diam} bierzemy $z=x$. Otrzymujemy
+$Y_j+(H-m_j)D\le H-1+1/(4x)$. Sumujemy z wagami $\lambda_j$,
+a krawędzie o niewykorzystanej wadze $W-\sum_j\lambda_j m_j$
+ograniczamy przez $D$. To daje oszacowanie \cite[tw.~23]{wang}.
+Podany trójpodział z tabelą \eqref{eq:three} daje równość.
+
+Załóżmy równość. Każdy pakowany cykl nasyca \eqref{eq:diam} przy $z=x$
+dla dowolnej pary średnicowej. Reszta dodatniej wagi ma długość $D$.
+Ważona średnia długość cyklu jest co najwyżej $H<2H-3$, więc dla pewnego
+cyklu $k<x$. W tym cyklu funkcja $z+1+1/(4z)-Y-(z+2-m)D$ ma minimum
+zero w punkcie wewnętrznym $z=x$. Z pochodnej mamy $D=1-1/(4x^2)$,
+a na każdym cyklu $Y=(m-2)D+1+1/(2x)$.
+
+Jeśli test mas o wektorze $a$ i sumie $M$ daje równość, to
+$(da)_v\le M/2$ w każdym punkcie $v$, z równością przy $a_v>0$.
+Wynika to z dodania małej masy w $v$ i, gdy jest dodatnia, także z jej
+odjęcia. Dla $k<x$ mamy $g=0$ z \eqref{eq:diam}. Dla $k=x$
+jednostkowe masy na cyklu dają z warunku na wiersze $R\le m$.
+Ponieważ wtedy $Y+D=m$, również $g=0$.
+
+Ustalmy $P,Q$. Na cyklu piszemy $u_i=d(P,i)/D$, $v_i=d(Q,i)/D$,
+$h_i=u_i+v_i-1$ oraz $J=\sum_i h_i$. W przypadku równości
+$J=1/(2x-1)<1$. Gdy $J<1$, losujmy niezależnie barwy $A,B$
+z prawdopodobieństwami $(1-u_i)/(1-h_i)$ i $(1-v_i)/(1-h_i)$.
+Niech $c_{ij}$ będzie prawdopodobieństwem jednakowych barw na krawędzi
+$ij$. Z nieparzystości $E_0=\sum_{ij\in C}c_{ij}-1\ge0$.
+Użyjemy oszacowania
+\begin{equation}
+ \frac{g}{D}\ge (1-J)
+ \left(E_0+\sum_i h_i\sum_{\substack{ab\in C\\ i\notin\{a,b\}}}c_{ab}\right).
+ \label{eq:slack}
+\end{equation}
+Ptolemeusz daje
+$d(i,j)/D\le u_i v_j+v_i u_j
+=1+h_ih_j-(1-h_i)(1-h_j)c_{ij}$.
+Po zsumowaniu i odjęciu $(1-J)E_0$ od dolnej granicy na $g/D$
+pozostaje
+\[
+ B_0-\sum_{ij\in C}h_i h_j(1-c_{ij}),\qquad
+ B_0=\sum_{ij\in C}(J-h_i-h_j)c_{ij}.
+\]
+Druga suma jest najwyżej $JB_0$. Dla każdego wyniku losowania wybierzmy
+krawędź jednobarwną $ab$. Każda krawędź różnobarwna ma koniec poza
+$\{a,b\}$. Przypiszmy iloczyn jej mas do jednego takiego końca $i$.
+Łącznie otrzyma najwyżej $h_i J$. Suma jest więc najwyżej
+$J(J-h_a-h_b)$. Uśrednienie daje twierdzenie o $JB_0$,
+a zmiana kolejności sumowania w $B_0$ daje \eqref{eq:slack}.
+
+Przy $g=0$ w każdym możliwym wyniku losowania występuje jedna krawędź
+jednobarwna. Co najwyżej jeden wierzchołek może mieć obie barwy
+z dodatnim prawdopodobieństwem. Zmiana barwy w takim wierzchołku
+przenosi krawędź jednobarwną na drugą krawędź przy nim. Jeśli dwie
+zmiany są możliwe, oba wierzchołki są najpierw końcami tej samej
+krawędzi. Po pierwszej zmianie drugi z nich nie leży na nowej krawędzi
+jednobarwnej, a niezależność nadal pozwala zmienić jego barwę.
+Otrzymalibyśmy trzy krawędzie jednobarwne.
+
+Na cyklu z $k<x$ wierzchołek $i$ o ustalonej barwie ma jedną z odległości
+do $P,Q$ równą $D$. Gdy $d(i,Q)=D$, porównanie wiersza $i$ w nasyconych
+testach dla $(P,Q)$ i $(i,Q)$ daje $(x-k)d(i,P)=0$. Drugi przypadek
+jest symetryczny. Ponieważ $Y>(m-1)D$, jest dokładnie jeden
+wierzchołek $c$ o obu możliwych barwach. Pozostałe tworzą naprzemienną
+ścieżkę, bo oba wybory barwy $c$ muszą pozostawiać jedną krawędź
+jednobarwną. Łączne masy na $P,Q,c$ to $x,x,1$. Równość w wierszach
+$P,Q$ daje $d(P,c)=d(Q,c)=x+1/2-xD=:d_*$.
+
+Dla dowolnej pary średnicowej $P',Q'$ te same dwa wiersze nasyconego
+testu na tym cyklu dają
+$d(P,P')+d(P,Q')=d(Q,P')+d(Q,Q')=D$.
+Dla $\alpha=d(P,P')/D$ i $\eta=d(Q,P')/D$ z Ptolemeusza wynika
+$1\le\alpha(1-\eta)+(1-\alpha)\eta\le1$.
+Równość wymusza $(\alpha,\eta)=(0,1)$ lub $(1,0)$. Każda para
+średnicowa łączy zatem te same dwie klasy.
+
+Na pozostałych cyklach każdy wierzchołek o ustalonej barwie należy do
+$A$ lub $B$ przez jednoznaczność pary średnicowej. Ponownie $Y>(m-1)D$,
+więc dokładnie jeden punkt $c'$ może przyjąć obie barwy, a reszta
+tworzy naprzemienną ścieżkę. Wiersze dla mas $x,x,1$ dają odległość $d_*$
+od obu końców średnicy. Nasycony test z pierwszego cyklu oceniony
+w $c'$ daje $2xd_*+d(c,c')\le x+1/2=2xd_*$. Stąd $d(c,c')=0$.
+Wszystkie cykle mają wspólną klasę $S$. Każdy zużywa po jednej
+krawędzi $AS,BS$, a reszta wagi łączy $A$ z $B$.
+\end{proof}
+
+\section{Rozkłady na cykle parzyste}
+
+\begin{thm}\label{thm:even}
+Niech graf ma rozkład na $t$ krawędziowo rozłącznych cykli
+parzystej długości $n\ge4$. Niech $N=nt$. Gdy graf jest dwudzielny,
+$\kP(G)=N$. W przeciwnym razie $t\ge2$ i
+\[
+ \kP(G)\le N-2+\frac1{N-4}.
+\]
+W przypadku niedwudzielnym równość zachodzi dokładnie dla grafów
+z trójpodziałem o liczbach krawędzi między klasami $(N-4,2,2)$.
+Dla każdego $n,t$ z tego zakresu istnieje spójny przykład osiągający
+równość.
+\end{thm}
+
+\begin{proof}
+W dwudzielnym grafie wystarczają dwa punkty odległe o $1$.
+W przypadku niedwudzielnym wybierzmy cykl nieparzysty.
+Usunięcie go pozostawia graf o parzystych stopniach i nieparzystej
+liczbie krawędzi. Można je rozłożyć na cykle, z których co najmniej
+jeden jest nieparzysty. Dwa wybrane cykle są rozłączne krawędziowo
+i każdy ma długość najwyżej $N-3$. W tw.~\ref{thm:packing} bierzemy
+$W=N$, $b=2$, $H=N/2$. Granica i kryterium równości wynikają
+z \eqref{eq:pack}.
+
+Połączmy $u,v$ czterema ścieżkami o długościach $1,n-1,2,n-2$
+i rozłącznych wnętrzach. Pierwsze dwie tworzą jeden cykl długości $n$,
+pozostałe dwie drugi. Ścieżki długości $1$ i $2$ tworzą cykl
+nieparzysty. Pozostałe $t-2$ cykli przyłączamy wyłącznie w $u$.
+Dajemy $u,v$ kolejno barwy $A,B$. Na ścieżkach nieparzystych
+i przyłączonych cyklach używamy ich naprzemiennie. Na obu ścieżkach
+parzystych dajemy barwę $S$ pierwszemu wierzchołkowi po $u$,
+a pozostałe kolorujemy naprzemiennie od $v$. Każdy $S$ sąsiaduje
+z jednym $A$ i jednym $B$. Trójpodział ma profil $(N-4,2,2)$.
+\end{proof}
+
+Najmniejsza luka dla ustalonych $n,t$ wynosi $2-1/(nt-4)$.
+Dla kwadratów to $2-1/(4t-4)$, z minimum $7/4$ dla dwóch kwadratów.
+Przy ustalonym $n$ luka rozwija się jako
+$2-1/(nt)-4/(n^2t^2)+O(t^{-3})$.
+
+\section{Rozkłady na cykle nieparzyste}
+
+Rozkład nazywamy zgodnym, jeżeli istnieje wspólne kolorowanie $A,B,S$,
+w którym każdy cykl ma jeden wierzchołek $S$, a po jego usunięciu
+barwy na ścieżce zmieniają się naprzemiennie między $A$ i $B$.
+Dla rozkładu na $t$ krawędziowo rozłącznych cykli tej samej
+nieparzystej długości $n\ge5$ niech $x=n-2$, $U_n=n-1+1/(4x)$,
+$\Delta=tU_n-\kP(G)$, a $\beta$ będzie najmniejszą liczbą cykli,
+które trzeba pominąć, aby uzyskać zgodność.
+
+\begin{thm}\label{thm:odd}
+Zachodzi $\Delta\ge\beta/(400x)$, a $\Delta=0$ dokładnie dla rozkładów
+zgodnych. Dla $t\ge2$ i nieparzystego $n\ge5$, gdy $(n,t)\ne(5,2)$,
+największa wartość
+$\kP(G)$ wśród rozkładów niezgodnych wynosi
+\begin{equation}
+ T_n(t)=t(n-1)+\frac{(t-1)^2}{4(tx+1)} .
+ \label{eq:T}
+\end{equation}
+Najmniejsza luka w tej klasie wynosi zatem
+\begin{equation}
+ \frac{t}{4x}-\frac{(t-1)^2}{4(tx+1)}
+ =\frac{2x+1}{4x^2}-\frac{(x+1)^2}{4x^2(tx+1)} .
+ \label{eq:gap}
+\end{equation}
+Przy $(n,t)=(5,2)$ maksimum wynosi $8$, a luka $1/6$.
+Wszystkie te wartości osiągają grafy spójne. Przy ustalonym $n\ge7$
+najmniejsza luka po wszystkich $t\ge2$ przypada na $t=2$ i wynosi
+$1/(2x)-1/[4(2x+1)]$. Dla $n=5$ minimum wynosi $3/20$
+i przypada na $t=3$.
+\end{thm}
+
+\subsection{Luka zależna od liczby usuwanych cykli}
+
+Dla cyklu niech $\delta=U_n-Y$. Weźmy w \eqref{eq:diam} parametr $z=x$.
+Niech $a$ będzie użytym tam wektorem mas, $M_a=2x+1$ jego sumą,
+a $\mass(a)=M_a^2/4-\sum_{i<j}a_i a_j d_{ij}$ luzem testu.
+Mamy $\mass(a)+\Phi+(k-1)g=x\delta$.
+Załóżmy, że przynajmniej jeden cykl ma $\delta\le1/(400x)$, zatem
+$D>0$. Na dowolnym takim cyklu $g,\mass(a)\le1/400$.
+Zmieniając masę w $P$ o $\pm1/10$, uzyskujemy
+$|M_a/2-(da)_P|\le1/20$, gdyż
+\[
+ 0\le \mass(a\pm \alpha\mathbf1_P)
+   =\mass(a)\pm \alpha(M_a/2-(da)_P)+\alpha^2/4
+ \qquad(\alpha=1/10).
+\]
+To samo zachodzi w $Q$. Dodanie i odjęcie wierszy daje
+\[
+ |xD+Y+g-M_a|\le1/10,\qquad
+ \left|\sum_i(v_i-u_i)\right|\le 1/(10D).
+\]
+Stąd $x(1-D)\le 1/(4x)+g+1/10$. Korzystając z $x\ge3$ i
+$J=[Y-(n-1)D+g]/D$, otrzymujemy
+$D>0{,}93$, $J<0{,}36$ i $\epsilon:=g/[D(1-J)]<0{,}0043$.
+
+Niech $f_i=(v_i-u_i)/(1-h_i)$ będzie różnicą prawdopodobieństw
+w \eqref{eq:slack}, a $z_i=1-|f_i|$, $\ell_i=\min(u_i,v_i)$.
+Wybieramy barwę bliższego końca średnicy, z jedną ustaloną barwą
+przy remisie. Każda krawędź jednobarwna ma $c_{ij}=(1+f_if_j)/2\ge1/2$.
+Z \eqref{eq:slack} wynika $E_0\le\epsilon$, więc istnieje dokładnie jedna
+krawędź jednobarwna $ab$. Po jej usunięciu zostaje naprzemienna ścieżka.
+Dla zbioru $I$ wewnętrznych wierzchołków ścieżki
+\[
+ 2E_0=2\sum_{i\in I}z_i-\sum_{ij\in C\setminus\{ab\}}z_i z_j+z_a z_b
+ \ge \tfrac12\sum_{i\in I}z_i+z_a z_b .
+\]
+Na skrajnych krawędziach ścieżki iloczyn ograniczamy przez czynnik
+wewnętrzny, a na pozostałych przez średnią obu czynników.
+Zatem $\sum_{i\in I}z_i<0{,}0172$ i $\min(z_a,z_b)<0{,}093$.
+Ponieważ $|f_i-(v_i-u_i)|\le h_i$, mamy $|\sum_i f_i|<0{,}47$.
+Suma znaków wybranych barw wynosi $1$ lub $-1$. Większy z $z_a,z_b$,
+oznaczony $z_c$, jest zatem większy od
+$1-0{,}47-0{,}0172-0{,}093>0{,}41$.
+
+Dla $i\ne c$ co najmniej jedna krawędź przy $c$ omija $i$.
+Prawdopodobieństwo zgodnych barw na niej wynosi co najmniej $z_c/2$.
+Drugi składnik w \eqref{eq:slack} daje
+$\sum_{i\ne c}h_i\le2\epsilon/z_c<0{,}021$. Z tożsamości
+$\ell_i=h_i+(1-h_i)z_i/2$ mamy $\ell_c>0{,}205$
+oraz $\ell_i<0{,}068$ dla $i\ne c$.
+Reguła $\ell_i>1/8$ nadaje $S$ dokładnie jednemu końcowi krawędzi
+jednobarwnej w każdym cyklu spełniającym próg $\delta\le1/(400x)$.
+Jest wspólna dla wszystkich cykli, bo używa tej samej średnicy.
+Po pominięciu cykli o $\delta>1/(400x)$ zostaje rozkład zgodny,
+więc takich cykli jest co najmniej $\beta$. Gdy żaden cykl nie spełnia
+progu, wniosek wynika z $\beta\le t$.
+Dla rozkładu zgodnego wspólna tabela \eqref{eq:three} przy
+$s=1/(2x)$ osiąga $tU_n$.
+
+\subsection{Górna granica dla długości od siedmiu}
+
+Przypuśćmy, że suma obwodów przekracza $T_n(t)$. Przy ustalonych
+końcach średnicy $P,Q$ i $D>0$ niech
+\[
+ L=\frac{tx+1}{t-1},\qquad s=\sqrt{1-D},\qquad
+ M=\frac{(L+1)s^2+1/(4L)}{D},\qquad
+ e_C=Y_C/D-(n-1).
+\]
+W \eqref{eq:diam} dla $z=L$ dostajemy $e_C\le M$.
+Tożsamość $t(n-1)D+(t-1)DM=T_n(t)$ daje
+$\sum_C(M-e_C)<M$ i w szczególności $e_C>0$.
+Nadajmy każdemu wierzchołkowi barwę bliższego końca średnicy
+z jednolitą regułą dla remisów.
+
+Stosujemy następujące stwierdzenia, których dowody zawiera
+\href{long-cycles.pdf}{dodatek techniczny}.
+\begin{enumerate}
+ \item Dla nieparzystego $n\ge7$ każdy cykl ma dokładnie jedną
+ krawędź jednobarwną. Graf $F$ tych krawędzi jest dwudzielny
+ (sekcje 1--3 dodatku).
+ \item Wierzchołek jest zablokowany, gdy na którymś cyklu leży
+ poza końcami jego krawędzi jednobarwnej. Dla nieparzystego $n\ge9$
+ żadna prosta ścieżka o nieparzystej długości w $F$ nie łączy
+ dwóch zablokowanych wierzchołków. Dla $n=7$ to samo wynika
+ z osobnych oszacowań dla ścieżek długości $1$ oraz długości
+ nieparzystej co najmniej $3$ (sekcje 4--7 dodatku).
+\end{enumerate}
+W obu stwierdzeniach rozkład składa się z $t\ge2$ prostych cykli
+tej samej długości, bez wspólnych krawędzi, a założenie o
+przekroczeniu $T_n(t)$ dotyczy jednej dopuszczalnej pseudometryki.
+Dowody szacują sumę luzów $\sum_C(M-e_C)$ w obecności przeszkody.
+Dla obręczy używają wspólnego testu mas na jej wierzchołkach
+i testów na poszczególnych cyklach. Dla ścieżek rozdzielają masy
+między cykle ścieżki oraz cykle, które blokują jej końce.
+
+W każdej składowej $F$ mającej krawędź zablokowane wierzchołki leżą
+po jednej stronie dwudzielności. W przeciwnym razie łączyłaby je
+prosta ścieżka nieparzystej długości. Wybieramy na $S$ drugą stronę,
+a gdy żadna strona nie ma zablokowanych wierzchołków, dowolną z nich.
+Pozostałe wierzchołki zachowują barwy. Na każdym cyklu dokładnie jeden
+koniec jego krawędzi jednobarwnej dostaje $S$. Wierzchołki poza tą
+krawędzią są zablokowane, więc zachowują naprzemienną ścieżkę.
+Otrzymujemy zgodny rozkład, co dowodzi górnej granicy dla niezgodnych.
+
+\subsection{Konstrukcja osiągająca granicę}
+
+Dla nieparzystego $n\ge7$ dwa cykle mają wspólne wyłącznie wierzchołki
+$a,b,c,d$, w tej kolejności. Ich odcinki między kolejnymi wspólnymi
+wierzchołkami mają długości
+\[
+\begin{array}{c|rrrr}
+ &ab &bc &cd &da\\\hline
+ C_1 & 2 & n-6 & 2 & 2\\
+ C_2 & 1 & n-4 & 1 & 2
+\end{array}
+\]
+i rozłączne wnętrza. Parzystości różnią się na $ab$ i $cd$.
+Jeżeli oba cykle mają ten sam wspólny wierzchołek $S$, jeden
+z tych odcinków go omija i wymusza sprzeczne barwy swych końców.
+Jeżeli obie pozycje $S$ są prywatne, każda zmienia warunek
+parzystości na jednym odcinku. Po usunięciu $S$ jego końce łączy
+łuk dopełniający o przeciwnej parzystości. Aby usunąć dwie
+różnice, potrzeba w $C_2$ punktu $S$ we wnętrzu $ab$ lub $cd$,
+a oba odcinki są pojedynczymi krawędziami. To dowodzi niezgodności.
+
+Nadajmy $S$ we wnętrzu $ab$ na $C_1$, a na pozostałej ścieżce
+barwy naprzemienne. Wtedy na $C_2$ można użyć barw $A,B$
+z wyjątkiem jednej jednobarwnej krawędzi $cd$.
+Pozostałe $t-2$ cykli dołączamy tylko w $a$, każdy z prywatnym $S$.
+Trójpodział ma profil $(tx+1,t-1,t-1)$ i jedną krawędź wewnątrz
+klasy. W \eqref{eq:three} z $s=(t-1)/[2(tx+1)]$ daje to $T_n(t)$.
+Wzór \eqref{eq:gap} wynika przez odjęcie od $tU_n$.
+Luka rośnie wraz z $t$, więc minimum jest przy $t=2$.
+Przy ustalonym $n$ pierwszy wyraz poprawki do granicy po $t$
+wynosi $-(x+1)^2/(4x^3t)$.
+
+\section{Granica zależna od wagi usuniętych cykli}
+
+\begin{thm}\label{thm:three}
+Weźmy skończoną niepustą rodzinę prostych cykli nieparzystych $C_j$
+długości $n_j\ge5$ z wagami $\lambda_j>0$. Cykle mogą mieć wspólne
+krawędzie. Waga krawędzi jest sumą wag cykli, które ją zawierają.
+Niech $t=\sum_j\lambda_j$, $W=\sum_j\lambda_j n_j$ oraz $X=W-2t$.
+Niech $\beta$ będzie najmniejszą łączną wagą cykli, które trzeba
+pominąć dla zgodności. Maksimum $L_3$ przy co najwyżej trzech punktach
+po utożsamieniu odległości zerowych spełnia
+\begin{equation}
+ L_3(G,w)\le W-t+\frac{(t-\beta)^2}{4(X+\beta)} .
+ \label{eq:beta}
+\end{equation}
+Ta sama granica obowiązuje przy co najwyżej pięciu punktach, a oba
+ograniczenia liczby punktów dają to samo maksimum.
+\end{thm}
+
+\begin{proof}
+Wang i współautorzy \cite[tw.~8]{wang} utożsamiają maksimum
+ptolemejskie z maksimum na trzech punktach dla grafu o co najwyżej
+pięciu aktywnych wierzchołkach. Zastosujmy to do ilorazu tabeli, sumując
+wagi między jego punktami. Każdy uzyskany trójpodział ilorazu podnosi
+się do trójpodziału grafu. To wystarcza do równości obu maksimów.
+
+Dla wag pomiędzy klasami uporządkowanych jako $p\ge q\ge r\ge0$
+maksimum wynosi \cite[(2.6)]{wang}
+\[
+ U(p,q,r)=p+q+\frac{[r^2-(p-r)(q-r)]_+^2}{4pqr}\quad(r>0),
+ \qquad U(p,q,0)=p+q ,
+\]
+gdzie $[a]_+=\max(a,0)$. Funkcja jest symetryczna, wypukła
+i niemalejąca w każdej zmiennej jako maksimum form liniowych
+o nieujemnych współczynnikach. Przy tej samej sumie majoryzacja
+składowych nie zmniejsza $U$.
+
+Ustalmy trójpodział i dobierzmy $A,B$ tak, by waga $AB$ wynosiła $p$.
+Niech $b$ będzie łączną wagą cykli z krawędzią jednobarwną, $R=t-b$,
+a $c$ wagą pozostałych cykli z co najmniej dwoma wierzchołkami barwy $S$.
+Każdy właściwie pokolorowany cykl nieparzysty ma wszystkie trzy
+rodzaje krawędzi, a każdy jego wierzchołek barwy $S$ wnosi dwie krawędzie do
+$AS,BS$. Usunięcie cykli zliczonych przez $b$ i $c$ daje zgodność.
+Zatem
+\[
+ \beta\le b+c,\quad p+q+r\le W-b,\quad r\ge R,\quad q+r\ge 2R+2c .
+\]
+Gdy $R=0$, otrzymujemy $U\le W-t$. Dla $R>0$ niech $h=\min(c,R/2)$,
+$P=X+b-2h$ i $Q=R+2h$. Z $X\ge3t$ mamy $P\ge2R\ge Q\ge R$.
+Zwiększamy $p$ do $W-b-q-r$, co pozostawia największą składową
+co najwyżej $P$ i najmniejszą co najmniej $R$.
+Trójka $(P,Q,R)$ ma sumę $W-b$ i majoryzuje uzyskane wagi.
+Ponieważ $P+Q=W-t$, zachodzi
+\[
+ U(p,q,r)\le W-t+\frac{[R^2-2h(P-R)]_+^2}{4PR(R+2h)}.
+\]
+Gdy $h=R/2$, ułamek znika. Gdy $h=c<R/2$, korzystamy z
+$[R^2-2c(P-R)]_+\le R(R-2c)$ oraz $P(R+2c)\ge R(P+3c)$.
+Wówczas ułamek jest co najwyżej
+\[
+ \frac{(R-2c)^2}{4(P+3c)}
+ \le\frac{(t-b-c)^2}{4(X+b+c)}
+ \le\frac{(t-\beta)^2}{4(X+\beta)}.
+\]
+Ostatni krok wynika z monotoniczności $(t-z)^2/(X+z)$ na $[0,t]$.
+\end{proof}
+
+Dla jednostkowych wag cykli tej samej długości $n\ge7$ granica
+jest osiągalna dla $t\ge2\beta$. Bierzemy $\beta$ kopii niezgodnej pary
+z poprzedniej sekcji i dołączamy $t-2\beta$ cykli.
+Możemy połączyć kopie przez utożsamienie po jednym wierzchołku $A$.
+Z każdej pary trzeba usunąć co najmniej jeden cykl i usunięcie
+drugiego w każdej wystarcza. Przed usunięciem profil wynosi
+$(X+\beta,t-\beta,t-\beta)$, co daje \eqref{eq:beta}.
+Dla $\beta=0$ wystarczy połączyć zgodne cykle w wierzchołku $A$.
+Dla pięciokątów konstrukcja działa dla $t\ge3\beta$, gdy każdą parę
+zastąpimy trzema cyklami z rdzenia opisanego poniżej dla $m=3$.
+Po usunięciu cyklu zawierającego jedyną krawędź jednobarwną
+pozostałe dwa mają wspólny wzór.
+
+Dla niezgodnych rozkładów i wag jednostkowych mamy $\beta\ge1$.
+Wartość \eqref{eq:T} jest dokładnym maksimum przy co najwyżej
+pięciu punktach dla $n\ge7,\ t\ge2$ oraz $n=5,\ t\ge3$.
+W pełnej relaksacji pozostaje pytanie o oszacowanie \eqref{eq:beta}
+dla dowolnych wag i dowolnej wartości $\beta$.
+
+\section{Pięciokąty}
+
+\subsection{Dwa cykle}
+
+\begin{thm}\label{thm:twofive}
+Dwa krawędziowo rozłączne pięciokąty o $r$ wspólnych wierzchołkach mają
+\[
+ \begin{array}{c|ccc}
+ r & 0\text{--}3 & 4 & 5\\\hline
+ \kP(G) & 49/6 & 8 & 25/4\\
+ 2U_5-\kP(G) & 0 & 1/6 & 23/12
+ \end{array}
+\]
+Najmniejsza dodatnia luka to $1/6$.
+\end{thm}
+
+\begin{proof}
+Dla $r=0$ używamy tej samej optymalnej tabeli na dwóch osobnych cyklach.
+Dla $r=1,2$ wybieramy wspólny $S$, a naprzemienne barwy $A,B$ można
+zamienić na jednej ścieżce, aby uzgodnić ewentualny drugi wspólny punkt.
+Dla $r=3$ każda para wspólnych wierzchołków wyznacza w każdym cyklu
+odcinek omijający trzeci. Suma trzech długości jest nieparzysta
+w obu cyklach. Parzystości zgadzają się na co najmniej jednym odcinku.
+Trzeci, pominięty wierzchołek dostaje $S$, a oba końce wybranego odcinka
+mają ten sam warunek zgodności barw na obu ścieżkach. Tak uzyskujemy
+zgodny rozkład i wartość $49/6$.
+
+Dla $r=4$ każdy cykl wyznacza na części wspólnej ścieżkę o trzech
+krawędziach. Obie ścieżki tworzą $K_4$. Każdy wspólny wierzchołek
+jest końcem dokładnie jednej ścieżki, bo jego stopień w $K_4$ to $3$.
+Jednostkowe masy w klice dają górną granicę $4$, a cztery pozostałe
+krawędzie mają łącznie długość co najwyżej $4$.
+Końce pierwszej ścieżki kolorujemy $A$, a końce drugiej $B$.
+Wierzchołki prywatne otrzymują barwę przeciwną do swych sąsiadów.
+Cięcie przecina cztery krawędzie kliki i wszystkie cztery poza nią.
+
+Dla $r=5$ suma cykli to $K_5$. Jednostkowe masy dają $25/4$.
+Klasy o rozmiarach $2,2,1$ mają profil $(4,2,2)$.
+Tabela \eqref{eq:three} dla $s=1/4$ osiąga $25/4$.
+\end{proof}
+
+Maksimum niezgodnego rozkładu dwóch pięciokątów wynosi $8$ także
+przy trzech punktach. W szczególności $T_5(2)=8+1/28$ jest tu
+granicą nieostrą.
+
+\subsection{Jedna krawędź jednobarwna od progu włącznie}
+
+\begin{thm}\label{thm:fiveedge}
+Jeżeli suma obwodów $t\ge2$ krawędziowo rozłącznych pięciokątów
+w jednej dopuszczalnej pseudometryce wynosi co najmniej $T_5(t)$, to po
+nadaniu barwy bliższego końca dowolnej średnicy każdy z tych
+cykli ma dokładnie jedną krawędź jednobarwną. Remisy rozstrzygamy
+według jednej ustalonej reguły.
+\end{thm}
+
+\begin{proof}
+Niech $D>0$ będzie średnicą, $q=1-D$, $s=\sqrt q$ i
+$L=(3t+1)/(t-1)\le7$. Dla badanego cyklu piszemy
+$e=Y_C/D-4$. Korzystamy z $u_i,v_i,h_i$ z dowodu
+tw.~\ref{thm:packing} i $J=\sum_{i\in C}h_i$, więc $g=D(J-e)$.
+W \eqref{eq:diam} dla $z=4$ otrzymujemy
+\begin{equation}
+ JD\le10q+\tfrac18-eD.
+ \label{eq:fiveJ}
+\end{equation}
+Dla dowolnego $z\ge2$ ta sama nierówność daje
+$Y_C\le4+1/(4z)-(3-z)q$. Średni obwód wynosi co najmniej
+$4+1/[L(L+1)]\ge4+1/56$. Porównanie z oszacowaniem dla $z=2$
+daje $q\le3/28$ i $e\le(1/8+3q)/(1-q)\le1/2$.
+
+Wybór $z=1/(2s)$ dla $0<s\le1/4$, $z=2$ dla $s\ge1/4$,
+a granicy $z\to\infty$ dla $s=0$, daje $Y_C\le4+u(q)$, gdzie
+$u(q)=s-3q$ dla $s\le1/4$ i $u(q)=1/8-q$ poza tym zakresem.
+Niech $k=t-1$. Odejmując granicę dla pozostałych $k$ cykli od
+$T_5(t)$, uzyskujemy $eD\ge4q+k(1/(4L)-u(q))$.
+Dla $s\le1/4$ niech $c=3(s-1/6)^2=1/12-u(q)$. Prawa strona jest równa
+\[
+ 4q-\tfrac19-\tfrac43c+(k+\tfrac43)c+\frac4{27(k+\tfrac43)}
+ \ \ge\ \tfrac83\max(0,s-\tfrac16).
+\]
+Korzystamy z nierówności między średnią arytmetyczną i geometryczną
+dla dwóch ostatnich składników. Dla $s\ge1/4$ prawa strona jest
+liniowa w $q$ z nachyleniem $4+k\ge5$, a w $s=1/4$ ma wartość co
+najmniej $2/9$. Otrzymujemy $eD\ge E_1$, gdzie
+\[
+ E_1=
+ \begin{cases}
+ 0 & 0\le s\le1/6,\\
+ (8/3)(s-1/6) & 1/6\le s\le1/4,\\
+ 5q-13/144 & s\ge1/4.
+ \end{cases}
+\]
+Z \eqref{eq:fiveJ} wynika
+$JD-\tfrac89(eD+D/2)\le(94/9)q-23/72-(17/9)E_1$.
+Prawa strona jest wypukła w $s$ na dwóch pierwszych przedziałach.
+W ich końcach $0,1/6,1/4$ wynosi kolejno $-23/72,-19/648,-7/81$.
+Na ostatnim przedziale rośnie liniowo w $q$ z nachyleniem $1$.
+Pozostaje ujemna, gdyż $q\le3/28$ i $-7/81+3/28-1/16<-19/648$.
+Zatem $J<\tfrac89(e+1/2)<1$.
+
+Niech $\delta_i=|u_i-v_i|\le1$. Ptolemeusz daje
+\[
+ d_{ij}/D\le\tfrac12\big[(1+h_i)(1+h_j)+\sigma_{ij}\delta_i\delta_j\big],
+\]
+gdzie $\sigma_{ij}=1$ dla różnych barw, a $-1$ dla tej samej barwy.
+Przy co najmniej trzech krawędziach jednobarwnych suma wyrazów
+$\sigma_{ij}\delta_i\delta_j$ nie przekracza $2$.
+Ponadto $\sum_{ij\in C}h_i h_j\le J^2/4$. Istotnie, można
+przenosić masy z pary niesąsiadujących wierzchołków na tego z nich,
+którego sąsiedzi mają większą sumę mas, bez zmniejszenia sumy iloczynów.
+Po powtórzeniu kroku dodatnie masy leżą na klice o co najwyżej dwóch
+wierzchołkach. Sumując oszacowania Ptolemeusza, dostajemy
+\[
+ e\le J-\tfrac12+\tfrac18J^2\le\tfrac98J-\tfrac12<e.
+\]
+Liczba krawędzi jednobarwnych jest nieparzysta, więc musi wynosić jeden.
+Na jedynej takiej krawędzi $ij$ mamy ponadto
+\[
+ \delta_i+\delta_j-\delta_i\delta_j\ge \frac{19}{288D}.
+\]
+Istotnie, suma składników ze znakiem jest teraz najwyżej
+$2+\delta_i+\delta_j-\delta_i\delta_j$. Wystarczy powtórzyć ostatni
+rachunek, zachowując $JD-\tfrac89(eD+D/2)\le-19/648$.
+\end{proof}
+
+\subsection{Dokładna wartość dla rodziny z ustalonym rdzeniem}
+
+\begin{thm}\label{thm:fivefamily}
+Niech $3\le m\le t$, gdzie $m=2k+1$ jest nieparzyste. Użyjmy wierzchołków
+$b_0,b_1$ oraz $v_i,z_i$ dla $0\le i<m$, z indeksami modulo $m$.
+Ustalmy $m$ pięciokątów $C_i=(v_i,v_{i+1},b_0,z_i,b_1)$
+i dołączmy dowolne $t-m$ pięciokątów, zachowując rozłączność
+krawędziową. Rozkład jest niezgodny i $\kP(G)\le T_5(t)$.
+Gdy każdy nowy pięciokąt ma co najwyżej jeden wierzchołek wspólny
+z wcześniej zbudowanym grafem, zachodzi równość.
+Dla $t=m$ górna granica wymaga tylko nierówności trójkąta
+i warunku masy.
+\end{thm}
+
+\begin{proof}
+Rdzeń to $K_{2,2m}$ na stronach $\{b_0,b_1\}$ i $\{v_i,z_i\}_i$
+z dodatkowym cyklem na $v_i$. Właściwe kolorowanie nieparzystego cyklu
+wymaga co najmniej trzech barw. Punkt $b_0$ sąsiaduje z każdym jego
+wierzchołkiem, więc cały graf wymaga co najmniej czterech.
+Zgodne kolorowanie byłoby poprawnym kolorowaniem trzema barwami.
+
+Niech $D$ będzie średnicą pełnej tabeli, $Y$ sumą długości krawędzi
+rdzenia, a $R$ obwodem cyklu na $v_i$. Niech $L=(3t+1)/(t-1)$,
+$a=kL$ i $c=1-[(3m+1)/2-a]/m$. Mamy $3k\le a\le3k+2$ oraz
+$1-2/m\le c\le1$. Dajmy masy $1$ w punktach $v_i$ oraz $c$ w $z_i$.
+Niech $S_1$ będzie sumą odległości po parach tych $2m$ punktów
+ważoną iloczynami mas.
+
+Każdy wiersz odległości od $z_i$ do wszystkich $v_j$ ma sumę
+co najmniej $R/2$ z nierówności trójkąta dla każdej krawędzi cyklu.
+Wiersz od $v_i$ obejmuje dwie krawędzie przy $v_i$. Pozostałe
+$m-3$ punkty parujemy kolejno wzdłuż cyklu, a odległość każdej
+pary jest najwyżej sumą odległości do $v_i$. Przy sumowaniu
+po $i$ każda krawędź występuje $(m+1)/2$ razy. Po podzieleniu
+sumy wierszy przez $2$ pary $v_i,v_j$ dają co najmniej $(m+1)R/4$.
+Zatem $S_1\ge[(m+1)/4+mc/2]R=aR/2$.
+
+W dwóch testach mas dodajemy masę $a$ kolejno na $b_0$ i $b_1$.
+Suma mas każdego testu wynosi $a+m+mc=2a+k$. Dodajemy wyniki
+i dzielimy przez $a$. Składnik wewnętrzny $2S_1/a$ pokrywa $R$.
+Krawędzie $v_i b_j$ mają współczynnik $1$, a $z_i b_j$
+współczynnik $c$. Pozostałą część ich wagi ograniczamy przez $D$.
+Stąd
+\begin{align*}
+ Y&\le \frac{(2a+k)^2}{2a}+2m(1-c)D\\
+  &=4mD+(m-1)\left((L+1)(1-D)+\frac{1}{4L}\right).
+\end{align*}
+Każdy dodatkowy pięciokąt ma z \eqref{eq:diam} dla $z=L$
+obwód co najwyżej $4D+(L+1)(1-D)+1/(4L)$. Sumując, dostajemy
+$T_5(t)$, ponieważ $(t-1)(L+1)=4t$. Jeżeli $t=m$, wystarczą
+dwa poprzednie testy.
+
+Przypiszmy $b_0,b_1$ barwę $B$, a wszystkim $z_i$ barwę $A$.
+Na cyklu $v_i$ użyjmy naprzemiennie $A,S$, zaczynając i kończąc
+w $A$. Jedyna krawędź jednobarwna ma oba końce w $A$.
+W rdzeniu mamy profil $(3m+1,m-1,m-1)$. Przy każdym kolejnym cyklu
+z najwyżej jednym ustalonym wierzchołkiem możemy wybrać jeden $S$
+i naprzemiennie pokolorować pozostałą ścieżkę. Dodajemy do profilu
+$(3,1,1)$. Końcowy profil to $(3t+1,t-1,t-1)$, a
+\eqref{eq:three} dla $s=1/(2L)$ daje dokładnie $T_5(t)$.
+\end{proof}
+
+Dla $m=t=3$ rdzeń ma osiem wierzchołków i wartość $121/10$.
+Jedna numeracja jego cykli to $(0,1,2,3,4)$, $(0,3,5,1,6)$,
+$(1,4,6,3,7)$. W tej numeracji $b_0=1$, $b_1=3$,
+a cykl na $v_i$ to $(0,4,6)$.
+
+\subsection{Dowolna liczba pięciokątów}
+
+Kończymy dowód twierdzenia~\ref{thm:odd}. Przypadek $t=2$ wynika
+z twierdzenia~\ref{thm:twofive}. Dla $t\ge3$ twierdzenie~\ref{thm:fivefamily}
+z $m=3$ daje spójny przykład osiągający $T_5(t)$. Pozostaje wykluczyć
+przekroczenie tej liczby w niezgodnym rozkładzie.
+
+Twierdzenie~\ref{thm:fiveedge} daje jedną krawędź jednobarwną na każdym
+cyklu. Przy $3\le t\le9$ badamy graf tych krawędzi. Wystarczy wykluczyć
+nieparzysty cykl oraz nieparzystą ścieżkę między dwoma wierzchołkami,
+które na innych pięciokątach leżą poza krawędzią jednobarwną.
+Wówczas w każdej składowej można wybrać na S jedną stronę dwudzielności
+bez takich wierzchołków. Przy $t\ge10$ wystarcza wybór zachłanny
+w kolejności od największej sumy odległości od końców średnicy.
+Oba dowody wraz ze specyfikacją certyfikatów podajemy
+w \href{pentagons.pdf}{dodatku o pięciokątach}, twierdzenie~1.
+Wreszcie prawa strona \eqref{eq:gap} rośnie ściśle
+z $t$, a dla trzech pięciokątów daje $3/20<1/6$.
+
+\section{Związek z asymptotyczną rangą}
+
+Tensor grafowy opisuje sieć, w której każda krawędź przenosi
+niezależny indeks, a przy każdym wierzchołku grupuje się jego
+indeksy incydentne. Niech $\Gamma_F(G,w)$ będzie wykładnikiem jego
+asymptotycznej rangi nad ciałem $F$ w modelu Wang i współautorów.
+Dla wag jednostkowych i wspólnego wymiaru krawędzi $q$ jest to
+logarytm asymptotycznej rangi przy podstawie $q$.
+W \cite[(1.1)]{wang} autorzy uzyskują
+\[
+ \operatorname{MaxCut}(G,w)\le L_3(G,w)\le\Gamma_F(G,w)
+ \le B_{\rm PZ}(G,w)=\kP(G,w).
+\]
+Górne ograniczenie korzysta z geometrii spektralnej
+i nierówności masy \cite{geometry,zhou}. Dolne pochodzi
+z grupowania wierzchołków w trzy klasy i wykładnika prostokątnego
+mnożenia macierzy. W ujęciu Tomara \cite{tomar} wniosek~8.32
+o wykładniku $\tau$ używa hipotez (H1), (H3), (H5), (H6) i (H13).
+Dowody geometryczne w tym artykule korzystają z dopuszczalności
+tabeli i podanych hipotez grafowych.
+
+W ramach powyższych zależności geometryczne granice górne dają
+granice górne wykładnika. Dokładna wartość przenosi się, gdy
+dolna granica ją osiąga, na przykład w grafach dwudzielnych,
+w przypadkach równości tw.~\ref{thm:packing}, w konstrukcji z
+\eqref{eq:T} oraz w rodzinie z tw.~\ref{thm:fivefamily}
+przy podanym warunku dołączania cykli. W interpretacji sieciowej
+wagi jednostkowe i $q=2$ odpowiadają parze Bella na każdej
+krawędzi. Wykładnik mierzy koszt w stanach GHZ na kopię
+w granicy wielu kopii, dla dokładnej konwersji stochastycznej
+z dopuszczoną dowolną dodatnią szansą sukcesu.
+Ranga dla ustalonej liczby kopii jest odrębną wielkością.
+
+\begin{thebibliography}{9}
+\bibitem{wang}
+Z.~Wang, Y.~Cao, H.~Li i X.-S.~Gao,
+\emph{Three-Block Bounds for the Asymptotic Rank of Weighted Graph Tensors},
+2026. \href{https://arxiv.org/abs/2611.37796v1}{arXiv:2611.37796v1}.
+\bibitem{tomar}
+T.~S.~Tomar, \emph{Euclidean prices for tensors and graphs}, wersja 10,
+2026. \href{https://aixiv.online/pdf/2612.01066v10}{aiXiv:2612.01066v10}.
+\bibitem{geometry}
+OpenAI, \emph{Euclidean geometry in the asymptotic spectrum of tensors},
+2026. \href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf}{Rękopis}.
+\bibitem{zhou}
+H.~Zhou, \emph{Asymptotic Rank of Weighted Graph Tensors via Completely
+Positive Bounds}, 2026.
+\href{https://arxiv.org/abs/2610.34273v3}{arXiv:2610.34273v3}.
+\end{thebibliography}
+
+\end{document}

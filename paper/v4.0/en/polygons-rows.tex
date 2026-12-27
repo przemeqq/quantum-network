@@ -1,0 +1,274 @@
+\section{Two rows from an arbitrary pair}
+\label{wr:section}
+
+Let $d$ be a Ptolemaic pseudometric. This means that for any four
+points $a,b,c,f$,
+\[
+ d(a,b)d(c,f)\le d(a,c)d(b,f)+d(a,f)d(b,c).
+\]
+Points may recur in a cyclic list. An edge of the list is a pair of
+adjacent positions, with position indices taken modulo the list length.
+
+\begin{thm}\label{wr:main}
+Let $A,B$ be points in a Ptolemaic pseudometric, let $r=d(A,B)$,
+and let $(v_0,\dots,v_{m-1})$ be a cyclic list of odd length $m\ge3$.
+Suppose $D\ge r$ and $d(v_i,v_{i+1})\le D$ for every $i$. Then
+\begin{equation}\label{wr:bound}
+ R=\sum_i\bigl(d(A,v_i)+d(B,v_i)\bigr)
+ \ge Y+\max\{0,2r-D\},\qquad
+ Y=\sum_i d(v_i,v_{i+1}).
+\end{equation}
+The inequality is strict for $D/2<r<D$.
+\end{thm}
+
+When $r=D$ and $D$ is the diameter of the space, the theorem gives
+Lemma~10 of~\cite{wang}. If $A$ or $B$ occurs in the list,
+Lemma~9 of~\cite{wang} gives $R\ge Y+r$ for any pseudometric.
+In the proof below we use Ptolemy's inequality only on quadruples
+$A,B,v_i,v_{i+1}$.
+
+Theorem \texttt{rows\_bound} in \texttt{Rows.lean} formalises the
+version on the scale $r=1$, including strictness for $1<D<2$.
+For $m\ge5$, the formalisation also assumes that distances from
+$A,B$ to the points of the list are at most $D$, and uses the
+shorter proof in Subsection~\ref{wr:diameter}. For $m=3$ the
+hypotheses of Theorem~\ref{wr:main} suffice. For $m\ge5$ with
+arbitrary distances from $A,B$, we give the quadratic form proof
+in the text only.
+
+\subsection{Bounds at a single position}
+\label{wr:local}
+
+\begin{proof}[Proof of Theorem~\ref{wr:main}]
+The triangle inequalities via $A$ give $Y\le 2\sum_i d(A,v_i)$.
+Those via $B$ give $Y\le 2\sum_i d(B,v_i)$. Averaging gives $Y\le R$,
+which suffices for $2r\le D$.
+
+For $2r>D$, we have $r>0$. Divide all distances and $D$ by $r$,
+so henceforth $r=1$. Set $\eta=D-1\in[0,1)$, $\alpha=1-\eta$ and
+\[
+ u_i=d(A,v_i),\quad w_i=d(B,v_i),\quad
+ x_i=u_i-w_i,\quad h_i=u_i+w_i-1.
+\]
+The triangle inequalities for $A,B,v_i$ give $h_i\ge0$ and $|x_i|\le1$.
+For an edge $e=ij$, write
+\[
+ d_e=d(v_i,v_j),\qquad
+ s_e=\frac{u_i+w_i+u_j+w_j}{2}-d_e,\qquad
+ S=\sum_e s_e=R-Y.
+\]
+We have
+\begin{equation}\label{wr:edge}
+ 2s_e\ge |x_i+x_j|,\qquad
+ 2s_e\ge h_i+h_j-2\eta,\qquad
+ 2s_e\ge 1+x_ix_j-h_ih_j .
+\end{equation}
+The first inequality follows from $d_e\le\min\{u_i+u_j,w_i+w_j\}$.
+The second follows from $d_e\le1+\eta$. For the third, apply
+Ptolemy's inequality in the form $d_e\le u_iw_j+w_iu_j$. Since
+\[
+ 2(u_iw_j+w_iu_j)=(1+h_i)(1+h_j)-x_ix_j,
+\]
+subtracting from $2+h_i+h_j$ gives the third inequality.
+
+It suffices to consider $S\le\alpha$. Fix a position $i$ and let
+$L=s_{i-1,i}+s_{i,i+1}$. Removing the two edges incident with $i$
+leaves a path from $i+1$ to $i-1$ of odd length $m-2$.
+In the alternating sum of $x_j+x_{j+1}$ along the path, the interior
+terms cancel and the endpoints give $x_{i+1}+x_{i-1}$.
+Thus the first inequality in \eqref{wr:edge} gives
+$|x_{i-1}+x_{i+1}|\le2(S-L)$. The second inequality on the two
+edges at $i$ gives $h_{i-1}+h_{i+1}\le2L+4\eta-2h_i$.
+Adding the third inequality on the same edges and substituting
+these two bounds gives
+\[
+ \begin{aligned}
+ 2L&\ge 2+x_i(x_{i-1}+x_{i+1})-h_i(h_{i-1}+h_{i+1})\\
+ &\ge 2-2|x_i|(S-L)-h_i(2L+4\eta-2h_i).
+ \end{aligned}
+\]
+Rearranging gives
+\begin{equation}\label{wr:incident}
+ (1+h_i)S\ge
+ 1+h_i^2-2\eta h_i+(1-|x_i|+h_i)(S-L).
+\end{equation}
+The last term is non-negative because $s_e\ge0$, $|x_i|\le1$
+and $h_i\ge0$. Substituting $S\le1-\eta$ gives
+\[
+ 0\ge 1+h_i^2-2\eta h_i-(1+h_i)(1-\eta)
+   =(h_i-1)(h_i-\eta).
+\]
+Therefore $\eta\le h_i\le1$ at every position.
+
+\subsection{Rescaling and summing over the cycle}
+\label{wr:sum}
+
+Set
+\[
+ H_i=\frac{h_i-\eta}{\alpha},\qquad
+ X_i=\frac{x_i}{\alpha},\qquad
+ b_e=\frac{s_e}{\alpha},\qquad
+ B_0=\sum_e b_e\le1,\qquad
+ y_e=\frac{X_i+X_j}{2}\quad(e=ij).
+\]
+We have $H_i\in[0,1]$. The first two inequalities in \eqref{wr:edge}
+give $|y_e|\le b_e$ and $H_i+H_j\le2b_e$. Substituting
+$h_i=\eta+\alpha H_i$, $x_i=\alpha X_i$ and dividing by $\alpha$
+in the third gives
+\begin{equation}\label{wr:scaled}
+ 2b_e\ge 1+X_iX_j-H_iH_j
+       +\eta\bigl((1-H_i)(1-H_j)-X_iX_j\bigr).
+\end{equation}
+The sum of the bracketed expressions with coefficient $\eta$ is positive.
+Summing $H_i+H_j\le2b_e$ gives $\sum_i H_i\le B_0$, while
+\[
+ \sum_{e=ij}X_iX_j\le\sum_e y_e^2\le\sum_e b_e^2\le B_0^2.
+\]
+The first inequality follows from $y_e^2-X_iX_j=(X_i-X_j)^2/4$.
+The sum of the bracketed terms is therefore at least
+$m-2B_0-B_0^2\ge0$, since $H_iH_j\ge0$. For it to be zero, we
+would need $m=3$, $B_0=1$, $\sum_i H_i=1$ and $\sum_e b_e^2=B_0^2$.
+The last equality requires that only one edge have $b_e>0$.
+The other two edges cover all three positions and force $H_i=0$
+at each of them. This contradicts $\sum_i H_i=1$.
+
+The quadratic form bound from Subsection~\ref{wr:quadratic} gives
+\begin{equation}\label{wr:form}
+ -\sum_{e=ij}X_iX_j+\sum_{e=ij}H_iH_j\le(m-2)B_0^2.
+\end{equation}
+Summing \eqref{wr:scaled} and using \eqref{wr:form} gives
+\[
+ 2B_0\ge m-(m-2)B_0^2\ge2.
+\]
+The first inequality is strict for $\eta>0$. Since $B_0\le1$,
+the assumption $S\le\alpha$ implies $\eta=0$ and $S=\alpha$.
+On the original scale, the lower bound on the slack $R-Y$ is
+therefore $r\alpha=2r-D$, with strict inequality for $D/2<r<D$.
+
+\subsection{Bounding the quadratic form}
+\label{wr:quadratic}
+
+For each edge $e$, let $\sigma_e$ be the vector taking $+1$ at both
+endpoints of $e$ and changing sign across every other edge.
+This vector exists because the path between the endpoints of $e$
+along the remaining edges has even length $m-1$.
+The mean of the coordinates of $\sigma_e$ on edge $f$ is $1$
+for $f=e$ and $0$ for $f\ne e$. Therefore $X$ and
+$\sum_e y_e\sigma_e$ have the same means. Their difference changes
+sign across every edge and hence vanishes because the cycle is odd.
+Also, summing $2y_e^2=(X_i^2+X_j^2)/2+X_iX_j$ gives
+\[
+ -\sum_{e=ij}X_iX_j
+ =\sum_i X_i^2-2\sum_e y_e^2
+ =(m-2)\sum_e y_e^2
+    +2\sum_{e<f}y_e y_f\langle \sigma_e,\sigma_f\rangle.
+\]
+Here $e<f$ means that we count each unordered pair of distinct edges
+once. The coordinatewise product of $\sigma_e$ and $\sigma_f$ changes
+sign precisely at edges $e$ and $f$. If they separate $j$ positions
+from the other $m-j$, then
+$|\langle\sigma_e,\sigma_f\rangle|=|m-2j|$.
+
+\paragraph{A cycle with at least five positions.}
+For $m\ge5$, the absolute value of the inner product is at most
+$m-2$, since $1\le j\le m-1$. For edges with no common position,
+we have $2\le j\le m-2$ and the absolute value is at most $m-4$.
+Using $|y_e|\le b_e$ and expanding $B_0^2$ gives
+\[
+ -\sum_{e=ij}X_iX_j
+ \le(m-2)B_0^2-4\sum_{\substack{e<f\\e\cap f=\varnothing}} b_e b_f.
+\]
+Write $b_i$ for the edge with endpoints $i,i+1$. The inequalities
+$H_{i-1}+H_i\le2b_{i-1}$ and $H_{i+1}+H_{i+2}\le2b_{i+1}$ and
+non-negativity of $H$ give $H_iH_{i+1}\le4b_{i-1}b_{i+1}$.
+The edges $i-1$ and $i+1$ share no positions. The same pair could
+occur for a different $i$ only with the edges exchanged, which
+would require $4\equiv0\pmod m$. Therefore summing the terms
+$H_iH_{i+1}$ gives the bound \eqref{wr:form}.
+
+\paragraph{A cycle with three positions.}
+Each column $\sigma_e$ has one negative sign, at the position
+outside $e$. Thus two distinct columns have inner product $-1$.
+The form
+\[
+ -\sum_{e=ij}X_iX_j=\sum_e y_e^2-2\sum_{e<f}y_e y_f
+\]
+is convex in each variable $y_e$ separately. On the interval
+$[-b_e,b_e]$ its value is at most the larger of the two endpoint
+values when the other variables are fixed. Repeating for the
+three variables reduces the estimate to points $y_e=\varepsilon_e b_e$,
+where $\varepsilon_e\in\{-1,1\}$. Two of the three signs agree.
+Compared with the expansion of $B_0^2$, each pair of equal signs
+reduces the value of the form by $4b_e b_f$, and a pair of opposite
+signs keeps the corresponding term. Hence
+\[
+ -\sum_{e=ij}X_iX_j\le B_0^2-4\min_{e<f} b_e b_f .
+\]
+The two smallest weights attain the minimum product, since the
+weights are non-negative. If they correspond to the edges $ij$
+and $jk$, then
+\[
+ \sum_{e=ab}H_aH_b=(H_i+H_j)(H_j+H_k)-H_j^2\le4b_{ij}b_{jk}.
+\]
+This gives \eqref{wr:form} for $m=3$ as well.
+\end{proof}
+
+\subsection{A shorter proof with an additional distance bound}
+\label{wr:diameter}
+
+Let $m\ge5$ and additionally suppose $d(A,v_i),d(B,v_i)\le D$
+for every $i$. Use the notation on the scale $r=1$ from
+Subsection~\ref{wr:local}, with $S\le\alpha$.
+For a fixed position $i$, set
+\[
+ b=h_i-\eta,\qquad c=1-|x_i|+\eta.
+\]
+We have $0\le b\le\alpha$. Since
+$|x_i|+h_i=2\max\{u_i,w_i\}-1\le1+2\eta$, we also have $c\ge b$.
+Rearrange the term in $S$ in \eqref{wr:incident} to obtain
+\[
+ \begin{aligned}
+ (b+c)L
+ &\ge 1+h_i^2-2\eta h_i-|x_i|S\\
+ &\ge b^2+\alpha c\\
+ &\ge (b+c)\frac{b+\alpha}{2}.
+ \end{aligned}
+\]
+The second inequality uses $S\le\alpha$ and
+$1+h_i^2-2\eta h_i=b^2+1-\eta^2$. The difference between the two
+sides of the last inequality is $(c-b)(\alpha-b)/2\ge0$.
+
+If $b+c=0$ at some position, then $c=0$, so $\eta=0$ and $|x_i|=1$.
+Alternating summation over the full cycle gives
+\[
+ 2x_i=\sum_{j=0}^{m-1}(-1)^j(x_{i+j}+x_{i+j+1}).
+\]
+By \eqref{wr:edge}, $S\ge |x_i|=1=\alpha$.
+If $b+c>0$ at every position, then $L\ge\alpha/2$ at each of them.
+Each edge occurs in two such sums, so $2S\ge m\alpha/2>2\alpha$.
+This contradicts $S\le\alpha$. Here too, $S\le\alpha$ requires
+$\eta=0$ and $S=\alpha$.
+
+\subsection{Equality examples}
+\label{wr:sharp}
+
+For $r=D>0$, take two points $A,B$ at distance $D$.
+The list $A,B,A,B,\dots,A$ has one edge of length zero and
+$m-1$ edges of length $D$. Each position contributes $D$ to $R$,
+so $R=mD=Y+D$.
+
+For $D>0$ and $0\le r\le D/2$, take positions $v_i$ at distance
+$D$ from each other and $D/2$ from each of $A,B$. Set $d(A,B)=r$.
+A triangle with two positions and one of $A,B$ has sides $D,D/2,D/2$.
+A triangle with $A,B$ and one position has sides $r,D/2,D/2$.
+The remaining triangles of distinct points are equilateral.
+These lengths satisfy the triangle inequalities.
+For a quadruple containing $A,B$ and two distinct positions, the
+products of paired distances are $rD,D^2/4,D^2/4$. Each is at most
+the sum of the other two, since $rD\le D^2/2$. In a quadruple of
+distinct points containing one or neither of $A,B$, the three
+products are equal. When a point recurs, one pair of distances has
+product zero and the other two have equal products.
+The pseudometric is therefore Ptolemaic and $R=Y=mD$.
+In particular, the example with $r=D/2>0$ shows that the coefficient
+$2$ in $2r-D=D-2(D-r)$ cannot be decreased.

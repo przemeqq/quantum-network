@@ -1,0 +1,878 @@
+\section{Nonlinear bound for heptagons}\label{hep:section}
+
+\begin{thm}\label{hep:main}
+Let $\mathcal C$ be a decomposition of a simple graph $G$ into
+$t\ge1$ cycles of length seven. Every fractional packing with
+total weight $\nu=\sum_I a_I$ satisfies
+\begin{equation}\label{hep:bound}
+ \kP(G)\le6t+\frac{(t-\nu)^2}{4(5t+\nu)}.
+\end{equation}
+The strongest bound uses $\nu=\nu(\mathcal C)$.
+For every integer value $0\le\nu\le t/2$, a connected graph
+attains that weight and equality in \eqref{hep:bound}.
+\end{thm}
+
+For $\nu>0$, the bound \eqref{hep:bound} corresponds to a loss of
+$\nu g_7(t/\nu)$, with the formula \eqref{eq:exact-gap} extended
+to real arguments $m\ge2$. The comparison with the linear bound
+is as for $n\ge9$ after Theorem~\ref{thm:nonlinear}. In the proof
+for heptagons the threshold for the total loss in an incompatible
+subfamily depends on its size. The same parameter $\Pi$ determines
+it for all subfamilies.
+
+\subsection{Common parameter and choice of obstruction}\label{hep:reduction}
+
+For $\nu=0$, sum the single-cycle bounds. Assume $\nu>0$ and
+suppose the sum of the perimeters $Y_C=\sum_{e\in E(C)}d_e$
+of some admissible pseudometric exceeds the right-hand side of
+\eqref{hep:bound}. Choose a diameter pair $P,Q$ and write
+$D=d(P,Q)>0$, $s=\sqrt{1-D}$, $p=d/D$ and
+\begin{gather*}
+ T=\frac t\nu\ge2,\qquad L=5+\frac6{T-1}\in(5,11],\qquad
+ M=\frac{(L+1)s^2+1/(4L)}D,\\
+ e_C=Y_C/D-6,\qquad d_C=M-e_C .
+\end{gather*}
+The perimeter lemma with a common diameter \cite[§1]{cykle},
+stated in \eqref{eq:obwod}, gives $d_C\ge0$ for $x=5$ and $y=L$.
+Since $(t-\nu)(L+1)=6t$, the right-hand side of \eqref{hep:bound}
+is $6tD+(t-\nu)DM$. The assumed excess gives $\sum_C d_C<\nu M$.
+Dividing the right-hand side of \eqref{hep:bound} by $t$
+gives $6+3/[2L(L+1)]$. By \eqref{eq:obwod} and the excess
+mean perimeter, for $y\ge3$ we have
+\[
+\frac{3}{2L(L+1)}<\frac1{4y}-(5-y)s^2.
+\]
+At $y=3$ this gives $s^2<1/24-3/(4L(L+1))$. If this bound
+is at most $1/36$, we may take $y=1/(2s)$ to obtain
+$s\le (1+\sqrt{1-30/(L(L+1))})/10$. For $s=0$, the second
+bound is immediate.
+
+Colour each vertex by its nearer diameter endpoint, breaking
+every tie in favour of the same endpoint. Write $l_i\le w_i$
+for the distances to $P,Q$ in scale $p$, $h_i=l_i+w_i-1$ and
+$t_i=l_i-h_i$. Define
+\[
+\Pi=\rho\max_i[h_i-0.35l_i]_+,\qquad
+\rho=\begin{cases}
+0.25&5<L<6,\\
+0.30&6\le L<6.9,\\
+0.26&6.9\le L<7.2,\\
+0.22&7.2\le L<8,\\
+0&8\le L\le11 .
+\end{cases}
+\]
+It suffices to prove
+\begin{equation}
+d_C\ge\Pi,\qquad
+\sum_{C\in I}(d_C-\Pi)\ge M-T\Pi
+\quad\text{for every incompatible subfamily }I. \label{hep:shifted}
+\end{equation}
+Multiply the second inequality by $a_I$ and sum over $\mathcal I$.
+The first inequality and \eqref{eq:capacities} give
+\[
+ \sum_C d_C\ge t\Pi+\sum_I a_I\sum_{C\in I}(d_C-\Pi)
+ \ge t\Pi+\nu(M-T\Pi)=\nu M .
+\]
+This contradicts the assumed excess in perimeter.
+
+The mass test with $L,L,1$ at $P,Q,i$ gives
+$L(L+1)+Lh_i\le(2L+1)^2/(4D)$, so $h_i\le M$.
+Hence $0\le\Pi\le M$. If $e_C\le0$, then $d_C-\Pi\ge M-\Pi\ge0$.
+In a subfamily $I$ containing such a cycle it contributes at
+least $M-T\Pi$, once the remaining cycles satisfy the first
+inequality in \eqref{hep:shifted}.
+
+If $s^2\le1/32$, the mass test with $3/2,3/2,1/2,1/2$ and
+Ptolemy's inequality from \cite[§1]{dodatek} give $p_{ij}<2/3$
+on each monochromatic edge. Three such edges on a heptagon
+give perimeter less than $6$ in scale $p$. If $s^2>1/32$,
+the bound for $y=3$ gives $L>8$, $\Pi=0$ and $s^2<38/1056$.
+The same test then gives $p_{ij}<0.669$ and $e_C<0.007$
+on a cycle $C$ with at least three monochromatic edges.
+For any other cycle $C'$, \eqref{eq:obwod} with $y=3$ gives
+\[
+ d_{C'}\ge \frac{(L-3)(s^2-1/(12L))}D
+ >5(1/32-1/96)>0.007 .
+\]
+Every incompatible subfamily containing $C$ contains a second
+cycle, so its total loss is at least $M$. In the remaining
+cases with $e_C>0$, the number of monochromatic edges is odd
+and therefore equals one.
+
+Now consider cycles with one monochromatic edge. Once the first
+inequality in \eqref{hep:shifted} is proved, it suffices to prove
+the second on a choice of $m$ cycles from $I$. Substituting
+$d_C=M-e_C$ gives the condition on the sum over those cycles
+\begin{equation}
+\sum e_C\le(m-1)M+(T-m)\Pi. \label{hep:obstruction}
+\end{equation}
+As in \cite[§4]{dodatek}, the graph of monochromatic edges has
+an odd rim or a simple odd path between two blocked sites.
+A site is blocked if it occurs away from the endpoints of
+the monochromatic edge on some cycle of $I$. Otherwise, in
+every component we could colour an entire unblocked side S,
+giving compatibility. For \eqref{hep:obstruction}, take the
+cycles corresponding to the edges of the rim or path and,
+for a path, one cycle blocking each endpoint. Count each cycle once.
+
+\subsection{Local inequalities}\label{hep:local}
+
+In each range take the upper bounds $H\ge s/(1-s)$ and $E\ge4s^2$
+from §\ref{hep:certificate}, with $u=(1+H)/2$ and $v=2u^2$.
+Use \cite[§1, §2 and §6]{dodatek} and the inequalities in the
+proof of Theorem~\ref{thm:nonlinear}. We have
+$0\le h_i\le\min(l_i,2s\sqrt{l_i},H)$, $l_i\le u$.
+For sites of the same colour and of different colours, respectively,
+\[
+R_{ij}=l_i+l_j-p_{ij}\ge l_j t_i+l_i t_j,\quad p_{ij}\le v,\qquad
+K_{ij}=w_i+w_j-1-p_{ij}\le\min(h_i,h_j,l_i l_j).
+\]
+For the same colour, Ptolemy's inequality gives
+$p_{ij}\le l_i w_j+w_i l_j\le (1+h_i)(1+h_j)/2\le v$.
+For different colours, $p_{ij}\ge w_i w_j-l_i l_j$ gives
+$K_{ij}\le l_i l_j-t_i t_j\le l_i l_j$.
+Also $p_{ij}-w_i\le l_i h_j-(1-2l_i+h_i)t_j\le l_i h_j$.
+The bound $p_{ij}\le1$ gives $\xi_{ij}\le t_i$.
+For $z_i=h_i/l_i$ (zero when $l_i=0$) we have
+\[
+\xi_{ij}=[p_{ij}-w_i]_+\le\min(t_i,\eta_i l_i),\quad
+\eta_i=\begin{cases}E&z_i\ge0.34,\\ H&z_i<0.34.\end{cases}
+\]
+Indeed, when $l_i\le1/3$, the bound $E$ from \cite[§6]{dodatek}
+suffices. For $l_i>1/3$, \cite[§6]{dodatek} gives the bound
+on $\xi_{ij}/l_i$
+\begin{equation}
+\frac{9s^2/(1-s^2)+(1-3z_i)l_i}{2+l_i}. \label{hep:xi-large}
+\end{equation}
+For $z_i\ge0.34$, the coefficient $1-3z_i$ is at most $-1/50$.
+The bound \eqref{hep:xi-large} at $z_i=0.34$ decreases with
+$l_i$, so the checker compares its value at $l_i=1/3$ with $E$.
+For smaller $z_i$, the ratio is monotone in $l_i$ because the
+numerator and denominator are affine. Then we can tighten $H$
+by taking the maximum of $E$ and the values of \eqref{hep:xi-large}
+at both ends of $[1/3,u]$, and then the minimum of the result and $H$.
+
+Removing the monochromatic edge $cd$ from a cycle $C$ leaves
+an alternating path. Write $X=l_c$, $Y=l_d$, $R=R_{cd}$.
+On the outer path edges the corrections $\xi_c,\xi_d$ occur at
+the neighbours $J_c,J_d$ of $c,d$. We have
+\begin{equation}
+e_C\le h_c+h_d-R+\xi_c+\xi_d-\mathcal B, \label{hep:cycle}
+\end{equation}
+where $\mathcal B$ is the sum of selected losses $1-p_{ij}$
+on the remaining four edges. We may also keep the signed
+correction $p_{cJ}-w_c$, in which case $K_{cJ}=-t_J-(p_{cJ}-w_c)$.
+The loss at $i$ is at least $[1-z_i-\eta_i]_+l_i$.
+For the loss $b_J$ on the next edge after the correction at $c$,
+\begin{equation}
+\begin{aligned}
+\xi_c-b_J&\le e_c^0 l_c,\quad e_i^0=\min(1-z_i,\eta_i,E/(1-H)),\\
+Lb_J-A l_J&\ge -A h_J/(1-E)
+\quad(0\le A\le B_*),\\
+B_*&=L\min\left(1-E,\frac{1-H-0.34}{1-0.34/(1-E)}\right).
+\end{aligned} \label{hep:loss}
+\end{equation}
+In the first inequality use $\xi_c\le l_c h_J$ and
+$b_J\ge\pos{(1-H)l_J-h_J}$. If $h_J\le E/(1-H)$, the bound
+on $\xi_c$ suffices. If $h_J>E/(1-H)$, then $l_J\ge h_J^2/E$,
+so $b_J\ge h_J-E/(1-H)$. Since $l_c\le1$, we again get
+$\xi_c-b_J\le l_c E/(1-H)$. The other two bounds follow from
+the bound on $\xi_c$.
+
+In the second inequality, for $z_J\ge0.34$ use
+$b_J\ge\pos{(1-E)l_J-h_J}$ and $A\le L(1-E)$. For
+$z_J<0.34$ use $b_J\ge(1-H-z_J)l_J$.
+For $l_J>0$ it suffices to show $L(1-H-z_J)\ge A[1-z_J/(1-E)]$.
+The difference is affine in $z_J$. At $z_J=0$, the bound
+$A\le L(1-H)$ suffices. This follows from
+$(1-H-0.34)/(1-0.34/(1-E))\le1-H$ when $E<H$.
+At $z_J=0.34$, the required bound follows directly from
+$A\le B_*$. For $l_J=0$, the inequality holds without dividing.
+
+If $\xi_c>b_J$, then $1-H-z_J<u z_J$. Since $H\le0.24$ and
+$u\le0.62$, we have $z_J>0.34$, so $b_J\ge(1-E-z_J)l_J$.
+This gives $z_J>(1-E)/(1+u)$. By $h_J\le H$ and $h_J^2\le E l_J$,
+\begin{equation}
+l_J\le W=\min\{u,(1+u)H/(1-E), E((1+u)/(1-E))^2\}. \label{hep:W}
+\end{equation}
+
+For $X,Y\le q$, $q\ge H$, $0\le\lambda\le1$, put
+\[
+Z(q,\lambda)=\max\{q,2H,q+H-\lambda(q-H),2q-2\lambda q(q-H)/H\}.
+\]
+We have $C_{cd}=[X+Y-\lambda R/H]_+\le Z(q,\lambda)$ by substituting
+$R\ge Y[X-H]_++X[Y-H]_+$ and checking $X,Y\in\{0,H,q\}$.
+With $p_c=XC_{cd}/(X+Y)$, $p_d=YC_{cd}/(X+Y)$, set to zero when
+the denominator is zero, we have $0\le p_i\le l_i$ and
+$\sum_i(l_i-p_i)=X+Y-C_{cd}$. The term
+$\xi_i-\min(\xi_i,p_i h_{J_i})$ is at most $(l_i-p_i)h_{J_i}$,
+so we get
+\begin{equation}
+\xi_c+\xi_d\le\lambda R+\sum_{i=c,d}\min(\xi_i,p_i h_{J_i}). \label{hep:split}
+\end{equation}
+In particular, $\lambda R+Z(q,\lambda)h_J$ suffices if we
+choose the largest $h_J$ among the positive corrections.
+If there are none, omit the transfer to $J$. If
+$\lambda(q-H)\ge H$, then $Z=q$. For $X\ge H$ we also have
+\begin{equation}
+R\ge Y(X-H)+X\xi_d\ge\left(X+\frac{X-H}{H}\right)\xi_d. \label{hep:large-R}
+\end{equation}
+
+\subsection{Mass transfers and the single-cycle test}\label{hep:transfers}
+
+Use a separate mass vector for each test. When sites coincide,
+add the masses of their occurrences. Start with masses $L+1,L$
+at $P,Q$. The mass test~\eqref{eq:mass} bounds the energy
+$\sum_{i<j}m_i m_j p_{ij}$ by $(2L+1)^2/(4D)$. Its initial
+value is $L(L+1)$. The difference is $LM$.
+Transferring mass $r$ from the nearer endpoint to $i$ gives
+$r(Lh_i+l_i)-r^2l_i$ on the $P$ side and
+$r(Lh_i-t_i)-r^2l_i$ on the $Q$ side. The mutual cost of
+transfers to $i,j$ is the product of the masses times $R_{ij}$
+or $K_{ij}$ according to the colours.
+
+Let $P$ be the locally nearer endpoint for $c,d$.
+Transferring one unit each to $c,d$ increases energy by
+$L(h_c+h_d)-R$. We can now transfer $b$ from $Q$ to $J=J_c$ with
+positive correction $\xi$. The contribution before costs with
+further sites is
+\begin{equation}
+b(Lh_J+\xi-K_{dJ})-b^2l_J. \label{hep:new-J}
+\end{equation}
+The formula also applies after interchanging $c,d$.
+
+To prove $d_C\ge\Pi$, transfer another $\rho$ to the site $x$
+attaining the positive maximum in $\Pi$. When $\Pi=0$,
+\eqref{eq:obwod} with $y=L$ suffices. For the $P$ side the
+triangle inequality $R_{cx}+R_{dx}\le2l_x+R$ gives an increase
+of at least $\rho[Lh_x-(1+\rho)l_x-R]$. For the $Q$ side we have
+$K_{cx}+K_{dx}\le(v+R)l_x$ and an increase of at least
+$\rho[(L+1)h_x-(1+v+\rho)l_x-R]$. Both give $L\Pi-\rho R$
+by §\ref{hep:certificate}.
+
+By \eqref{hep:cycle} it remains to cover the corrections, with
+$L\lambda R$ available for $\lambda=1-(1+\rho)/L$. Take
+$q=H(1+1/\lambda)$. When $X,Y\le q$, use \eqref{hep:split}
+with $Z=q$. Otherwise, order the sites so that $X\ge Y$, $X>q$.
+Then $\lambda R\ge\xi_d$ and only the correction at $c$ remains.
+For the required correction, transfer one unit to $J$.
+By \eqref{hep:new-J}, \eqref{hep:loss} and the cost with $x$
+of at most $2\rho l_J$, we obtain
+\[
+\left(L-\frac{1+u+2\rho}{1-E}\right)h_J+\xi
+\ge \max(Lq,(L-1)u)h_J+\xi.
+\]
+This suffices in both cases and proves the first part of \eqref{hep:shifted}.
+
+\subsection{Path of length one}\label{hep:short-p}
+
+Let $fg$ be a monochromatic edge of cycle $B$ with both endpoints
+blocked. For each of the $m-1$ cycles with assigned sites, write
+$F$ for the set of sites assigned to $C$. For $m=2$ this is a
+pair, and for $m=3$ it is one site. Let $R_F=R_{fg}$ for the
+pair and zero for one site. From \eqref{hep:cycle} and
+\eqref{hep:loss} on $B$, we have
+\[
+e_B\le\sum_{i=f,g}(h_i+e_i^0 l_i)-R_{fg}.
+\]
+If $T\ge3$, then $T\ge m$. If $T<3$, then $L>8$ and $\Pi=0$.
+In both cases $(T-m)\Pi\ge0$. Thus we can allocate $(T-m)\Pi/2$
+to each endpoint. For \eqref{hep:obstruction}, it suffices to
+cover the sum of $L(h_i+e_i^0 l_i)$ for $i\in F$ on each $C$
+using $L(M-e_C)+LR_F$ and these allocations multiplied by $L$.
+In §\ref{hep:short-q}, we cover part of $e_i^0 l_i$ directly
+by retaining the correction and loss from $B$.
+
+In the test in §\ref{hep:transfers}, after transferring one unit
+each to $c,d$, we also cover $L(\xi_c+\xi_d)$, with $(L-1)R$
+available from \eqref{hep:cycle}. For a site $i$ with $z=z_i$,
+define
+\begin{equation}
+\begin{aligned}
+V_i(r)={}&L\left[
+1-e_i-(1-\beta_i)e_i^0-2z+(\gamma-1)(1-z-e_i)
++\rho [T-m]_+[z-0.35]_+/2
+\right]\\
+&+r(Lz-1-r),\qquad e_i=\min(1-z,\eta_i).
+\end{aligned} \label{hep:V}
+\end{equation}
+Here $\gamma$ is the number, possibly fractional, of allocated
+losses on $C$ of size at least $(1-z-e_i)l_i$ each. The fraction
+$\beta_i$ specifies the part of the correction from $B$ covered
+directly. The usual choice is $\beta_i=0$. Transfer mass $r_i$
+to $i$ from the nearer endpoint. After accounting for the
+allocations and losses, before the mutual cost $r_f r_g R_F$
+for a pair, at least the following remains.
+\begin{equation}
+\begin{cases}
+V_i(r_i)l_i-r_iR,& i\text{ on the }P\text{ side},\\
+V_i(r_i)l_i+r_i(h_i-K_{ci}-K_{di}),& i\text{ on the }Q\text{ side}.
+\end{cases} \label{hep:assigned}
+\end{equation}
+This follows by direct expansion as in §\ref{hep:transfers},
+using $R_{ci}+R_{di}\le2l_i+R$. In every case involving a
+pair we check $r_f r_g\le L$.
+
+Removing the three edges $cd,cJ_c,dJ_d$ from $C$ leaves a
+path on five sites. Positions 2 and 4 have colour $P$, and
+positions 1, 3 and 5 have colour $Q$. The outer positions
+1 and 5 are $J_c,J_d$.
+
+\paragraph{Sites in \texorpdfstring{$F$}{F} on the \texorpdfstring{$P$}{P} side}
+
+For each site take the full loss on one incident edge and
+$0.4$ of the loss on the other, so $\gamma=1.4$. With both
+sites, these edge pairs are disjoint. If a loss is needed on
+the edge at $J_c$ or $J_d$, use $0.4$ there and leave at
+least $0.6$ available.
+
+Choose masses $r_i$ with $V_i(r_i)\ge0$ and common bounds
+$r_i\le r$, $r_i l_i\le G$ as in §\ref{hep:certificate}. For
+$j=|F|$ take $\lambda=1-(1+jr)/L$ and use \eqref{hep:split}
+with $q=u$. Transfer $b=1.4$ to the chosen $J$. The cost
+with $F$ is at most $bjG l_J$. By \eqref{hep:new-J},
+$K_{dJ}\le h_J$ and \eqref{hep:loss} with $0.6$ of the
+loss, we obtain at least
+\[
+b\left(L-1-\frac{b+jG}{1-E}\right)h_J
+\ge L Z(u,\lambda)h_J.
+\]
+Together with \eqref{hep:assigned}, this covers the cycle.
+
+\subsection{Path of length one with blocking on the \texorpdfstring{$Q$}{Q} side}\label{hep:short-q}
+
+In \eqref{hep:V}, allocate $\gamma=1$ to an outer position and
+$\gamma=2$ to the middle position. These use every edge incident
+to those positions on the remaining path. If $J_c$ or $J_d$
+does not belong to $F$, its loss remains available.
+
+\paragraph{Covering part of the correction from \texorpdfstring{$B$}{B} directly}
+
+For the $j$ sites of $F$ specified below, take
+\[
+\beta_i=\min(1,G_0/l_i),\qquad
+G_0=\frac1j\left(1-\frac{2+A_0}{L(1-E)}\right)
+\]
+with zero when $l_i=0$. For these sites replace $e_i^0$ by $e_i$
+in \eqref{hep:V}, setting aside the full loss from $B$ for
+the calculation below. Let $N_i$ denote the neighbour of $i$
+on $B$ outside the edge $fg$. Use
+$\xi_{iN_i}\le(1-\beta_i)e_i l_i+\beta_i l_i h_{N_i}$.
+
+Among the specified sites with positive corrections, choose
+$N_i$ with largest $h_{N_i}$ and transfer one unit from $P$ to
+this $N=N_i$. The triangle inequality gives
+$R_{cN}+R_{dN}\le2l_N+R$. Also $K_{iN}=-t_N-\xi_{iN}<0$.
+The cost with the remaining transfers is at most $A_0l_N$,
+as checked separately in each case. The energy contribution
+is therefore at least $Lh_N-(2+A_0)l_N-R$. Omit terms for
+sites with zero correction. The amount still to recover is
+at most $L\sum_i\beta_i l_i h_N\le LjG_0h_N$. To cover $R$
+use one unit of the coefficient $L-1$.
+
+By \eqref{hep:loss} at $N$, we recover the required amount,
+since $2+A_0\le B_*$. If there is no positive correction,
+omit this transfer. We have $(L-2)R$ available from here on.
+In the calculations we may decrease $G_0$ or use an upper
+bound on $l_i$ in the denominator of $\beta_i$.
+
+\paragraph{Both sites in outer positions}
+
+Here $m=2$, $j=2$, $A_0=0.78$. Each site satisfies
+$r_i l_i\le0.78$, so $K_{iN}\le l_i l_N$ gives the claimed
+bound on the remaining cost. Let $X\ge Y$, interchanging the
+endpoints if needed. In \eqref{hep:assigned} for $i=J_c$, keep
+the exact value $K_{ci}=-t_i-(p_{ci}-w_c)$. After covering the
+signed correction in \eqref{hep:cycle}, the contribution is
+at least
+\begin{equation}
+[V_i(r_i)+r_i(1-Y)-(L-r_i)X z_i]l_i. \label{hep:both-edges}
+\end{equation}
+We use $K_{di}\le Yl_i$. The second site has the same bound
+with $X,Y$ interchanged. Since $Y\le v-X+R$, in the first
+bound we may replace $Y$ by $\min(u,v-X)$ at cost at most $G R$,
+where $G\ge r_{J_c} l_{J_c}$. In the second, replace $Y$ by
+$\min(X,v-X)$ at cost at most $LH R$. It suffices that
+$L-2\ge G+LH$. With these substitutions, the checker finds
+masses for both sites with a nonnegative bracket in \eqref{hep:both-edges}.
+
+\paragraph{One outer site, with an optional middle site}
+
+Let $i=J_c\in F$ and $J=J_d\notin F$. The transfers to $N$
+apply only to $i$, so $j=1$, $A_0=1.15$. Fix $0\le b\le1$.
+If $\xi=\xi_d>0$, transfer $b$ to $J$. At each position $a\in F$,
+combine the cost with $J$ with part of the cost with $d$ using
+\[
+K_{da}+R_{aJ}\le l_J+h_a-\xi
+\]
+from the triangle inequality $p_{aJ}\ge p_{dJ}-p_{da}$. For
+the remaining share $1-b$, use $K_{da}\le Y l_a$. For $\xi=0$,
+omit the transfer and use $K_{da}\le h_a$ for the share $b$.
+
+With a positive correction, set aside the cost $b r_a(l_J-\xi)$.
+For $l_a>0$, divide the remaining contributions by $l_a$ to
+get the following lower bounds.
+\begin{equation}
+\begin{aligned}
+J_c:\quad &V_a(r_a)+r_a(1-b z_a-(1-b)Y)-(L-r_a)Xz_a,\\
+\text{middle}:\quad &V_a(r_a)+r_a((1-b)(z_a-Y)-X). \label{hep:single-edge}
+\end{aligned}
+\end{equation}
+At $J_c$ the signed correction is already included as in
+\eqref{hep:both-edges}. For zero $l_a$, the contributions outside
+the cost set aside are nonnegative without division. Replace $Y$
+by $\min(u,v-X)$, at cost at most $(1-b)G R$ for
+$G\ge\sum_{a\in F}r_a l_a$. With this substitution the program
+finds masses giving nonnegative bounds in \eqref{hep:single-edge}.
+It also checks $r_{\rm mid}l_{\rm mid}+bu\le A_0$ (zero for a
+missing middle site), bounding the cost with $N$.
+
+Let $r$ bound the sum of the masses $r_a$ and set $C=L-2-(1-b)G\ge0$.
+Combining \eqref{hep:new-J}, \eqref{hep:loss} and the costs
+set aside, we can obtain
+\[
+A h_J+b(1+r)\xi+C R,\qquad
+A=b\left(L-\frac{b+X+r}{1-E}\right).
+\]
+Increasing the sum of masses to $r$ weakens the bound because
+$\xi\le u h_J$. By Ptolemy's inequality and $\xi\le HY$ we have
+$R\ge(X+[X-H]_+/H)\xi$. The checked conditions suffice.
+\[
+A\ge0,\quad A+u[b(1+r)+C(X+[X-H]_+/H)-L]\ge0.
+\]
+
+\paragraph{Only the middle site}
+
+Now $m=3$, $F=\{i\}$, $j=1$, $A_0=u$. The only possible
+additional cost with $N$ is from transferring one unit to a
+neighbour $J$ on $C$. Take
+\[
+q=\frac H{1+H}\left(1+\frac L{L-5/2}\right).
+\]
+A larger threshold also works, as in §\ref{hep:certificate}.
+
+If $X\ge Y$, $X\ge q$ after ordering, take $J=J_c$. Use the
+triangle inequality $K_{ci}+R_{iJ}\le l_J+h_i-\xi_c$,
+as in \eqref{hep:single-edge} with $c,d$ interchanged and $b=1$.
+It suffices that $V_i(r_i)-r_i(v-q)\ge0$, since $Y\le v-q+R$
+and we reserve $0.5R$ with $r_i l_i\le0.5$. By
+\eqref{hep:large-R}, $(L-5/2)R\ge L\xi_d$. If $\xi_c=0$,
+use $K_{ci}\le h_i$ and omit the transfer to $J$. For $\xi_c>0$,
+transfer one unit to $J$. By \eqref{hep:new-J}, the cost set
+aside and \eqref{hep:loss}, the remainder is
+\[
+\left(L-\frac{1+u+r_i}{1-E}\right)h_J+(1+r_i)\xi_c\ge L\xi_c.
+\]
+
+If $X,Y\le q$, allocate $(L-2)R$ to \eqref{hep:split} with
+$\lambda=1-2/L$. For any $J=J_c$ with positive correction $\xi$,
+transfer one unit to it. Take $0\le b\le1$ and apply the above
+triangle inequality to share $b$, and $R_{iJ}\le2l_J$ to the
+rest. By \eqref{hep:assigned} it suffices that
+\[
+V_i(r_i)+r_i((1-b)(z_i-q)-q)\ge0 .
+\]
+This also holds after interchanging endpoints. With no positive
+corrections, omit the transfer and use $K_{ci}\le h_i$ for
+share $b$. By \eqref{hep:new-J} and \eqref{hep:loss}, we obtain
+at least the following for the chosen $J$.
+\[
+A h_J+B\xi,\qquad A=L-\frac{1+q+(2-b)r_i}{1-E},\quad B=1+b r_i.
+\]
+Choose the largest such value $D_0$. For each $i$ with
+positive correction, $A h_{J_i}+B\xi_i\le D_0$. Since $A,B\ge0$,
+the left-hand side is at least
+$(A+Bp_i)\min(\xi_i,p_i h_{J_i})/p_i$ when $p_i>0$.
+A zero coefficient $p_i$ gives a zero term in the sum.
+By concavity and monotonicity of $p/(A+Bp)$, the sum of terms
+in \eqref{hep:split} is at most $D_0 Z/(A+BZ/2)$
+for $Z=Z(q,\lambda)$. The program checks $A\ge(L-B/2)Z>0$.
+In both cases it suffices to check the last bound at the
+upper bound on $r_i$, since the decrease in $A$ outweighs
+the increase in the term involving $B$. This completes the
+proof of \eqref{hep:obstruction} for a path of length one.
+
+\subsection{Rims and longer paths}\label{hep:long}
+
+Let $k\ge1$. For a rim take its $2k+1$ cycles. For a path
+$f,y_1,\ldots,y_{2k},g$, take the $2k+1$ path cycles and $j$
+distinct external cycles with assigned sites, $0\le j\le2$.
+Choose the names $P,Q$ so that every site on the rim or path
+has colour $P$. Let $y=1/k$. In one test with the usual masses
+$L+1,L$ at $P,Q$, transfer the following masses from $P$.
+
+\begin{itemize}
+\item For a rim, each site receives $y$.
+\item For a path, each $y_i$ receives $y$. The endpoints $i=f,g$
+  receive $a_i y$ with $0\le a_i\le1$ chosen separately in §\ref{hep:ends}.
+\end{itemize}
+
+We multiply the energy increase by $2k$ and compare it with
+$L\sum e_C$ for the $2k+1$ cycles. After multiplication, the
+test allows an increase of $2kLM$. For the vertex $x$ attaining
+the maximum in $\Pi$, also transfer from its nearer diameter endpoint
+to $x$ the mass
+\[
+c=\rho\left[1-\frac{y(T-j_*-1)}2\right]_+,\qquad
+j_*=\begin{cases}0&\text{rim},\\2&\text{path}.\end{cases}
+\]
+When $\Pi=0$, omit this transfer. For positive $\Pi$, the
+aim is to obtain $c L(h_x-0.35l_x)$ before multiplication.
+After multiplication this is at least $(m-T)L\Pi$, since
+$m\le2k+1+j_*$. This suffices in \eqref{hep:obstruction}
+when we use $LM$ for each external cycle and cover the
+remaining costs.
+
+\paragraph{Base contribution and site \texorpdfstring{$x$}{x}}
+
+On a rim let $R_0$ denote the sum of $R$ over its edges.
+The calculation in \cite[§3]{dodatek} gives, after multiplication,
+a base contribution of at least
+\[
+2L\sum_i h_i-(1+y)R_0 .
+\]
+Indeed, divide the masses there by $k$ and multiply the energy
+change by $2k$. For every $w$ of the same colour, the triangle
+inequality and $p_{ij}\le v$ give the following bounds for
+the sites of the rim.
+\[
+y\sum_i R_{wi}\le(2+y)l_w+yR_0/2,\qquad
+y\sum_i l_i\le v_1+yR_0/2,\quad v_1=(1+y/2)v.
+\]
+It suffices to sum $R_{wi}+R_{wj}\le2l_w+R_{ij}$ and
+$l_i+l_j\le v+R_{ij}$ over the edges.
+
+On a path, let $R_0$ denote the sum over the matching
+$y_1y_2,\ldots,y_{2k-1}y_{2k}$ and $R_1$ the sum over the
+remaining edges. The base contribution after multiplication
+is at least
+\[
+2L\sum_{j=1}^{2k}h_{y_j}-2R_0-4yR_1+
+\sum_{i=f,g} [2a_i Lh_i-2a_i(1+a_i y)l_i].
+\]
+The interior contribution follows from pairing the sites as
+in \cite[§4]{dodatek}. Each row of the distance table sums
+to at least the sum of distances in the matching. Hence
+$\sum_{i<j} R_{y_i y_j}\le(k-1)\sum_i l_{y_i}+kR_0$.
+With masses $y=1/k$, after multiplication by $2k$ the terms
+in $\sum_i l_{y_i}$ cancel and the cost of the matching is at
+most $2R_0$. With different endpoint masses the same pairing gives
+\[
+\sum_{j=1}^{2k}R_{f,y_j}\le
+2k l_f+R_1-R_{fg}.
+\]
+Pair $y_2y_3,\ldots,y_{2k-2}y_{2k-1}$, and at the far end
+use $R_{f,y_{2k}}+R_{fg}\le2l_f+R_{g,y_{2k}}$. The term
+$R_{f,y_1}$ already belongs to $R_1$. Treat $g$ in the same way.
+After weighting by $a_f,a_g$, the coefficient of the cost in
+$R_1$ is at most 2 before the factor $2y$. Including the
+mutual cost, the $R_{fg}$ term has a favourable sign because
+$a_f+a_g\ge a_f a_g$. The matching also gives
+\[
+y\sum_j R_{w,y_j}\le 2l_w+yR_0,\qquad
+y\sum_j l_{y_j}\le v_1+yR_0,\quad v_1=v .
+\]
+
+Let $\sigma=1/2$ for a rim and $\sigma=1$ for a path.
+The gain from transferring to $x$, before multiplication
+and before costs with the endpoints $f,g$ in the path case,
+is at least
+\[
+cL(h_x-0.35l_x)-c\sigma y R_0 .
+\]
+On the $P$ side use the above bounds on sums of $R$ and
+$0.35L\ge1+c+y$ on a rim, $0.35L\ge1+c$ on a path.
+On the $Q$ side use $K_{ix}\le l_i l_x$, $l_x\le1$,
+the sums of lengths and $0.35(L+1)\ge1+v_1+c$.
+These conditions are needed only for $c>0$.
+The cost with endpoint $i=f,g$ after multiplication is
+at most $2a_i c D_1 l_i$, where $(D_1,D_2)=(2,u)$ for $x$
+on the $P$ side and $(u,2)$ on the $Q$ side. The cost with
+$x$ of transferring one unit to any $J$ on the $Q$ side,
+before multiplication, is then at most $cD_2 l_J$.
+
+\paragraph{Corrections at interior sites and on the rim}
+
+Choose an upper bound $a$ on the sum of further transfers
+from $Q$ and put $g=aW$, where $W$ comes from \eqref{hep:W}.
+Use
+\[
+\lambda=
+\begin{cases}
+1-(1+y+c+g)/L&\text{rim},\\
+1-(2+2c+2g)/L&\text{path}.
+\end{cases}
+\]
+In \eqref{hep:cycle}, after subtracting the costs in $R_0$
+from the base contribution and site $x$, each edge of $R_0$
+has $L\lambda R_{ij}$ remaining and $2\sigma g R_{ij}$ for
+further transfers. For $R_1$, it suffices to have $4y\le L$
+on the outer edges and $4y\le2$ on the interior edges,
+which occur only for $k\ge2$.
+
+On every edge between interior sites and on the rim, use
+\eqref{hep:split}. On an outer path edge take $p_i=l_i$ for
+its interior endpoint $i$. For each occurrence we still have
+to cover $\min(\xi_i,p_i h_J)-b_J$. Omit nonpositive terms.
+The remaining neighbours $J$ satisfy \eqref{hep:W}. Choose
+the edges for the losses $b_J$, the analogous losses at the
+corrections of endpoints $f,g$, and assigned blocked sites
+in these cycles as in \cite[§4]{dodatek}. Neighbours have
+the opposite colour from the blocked sites. After removing
+the outer edges, direct the path on five sites towards an
+unassigned site. At most four sites need outgoing edges.
+
+Count the coefficients $p_i$ by occurrence. We have
+\[
+0\le p_i\le u,\qquad
+y\sum p_i\le P_0=2u+2y[2H-\lambda(u-H)]_+ .
+\]
+For a path, close the list of interior sites using $P$ for
+this bound alone. As in \cite[§3]{dodatek}, substitute
+$R_{ij}\ge l_j[l_i-H]_++l_i[l_j-H]_+$ and check
+$l_i\in\{0,H,u\}$. By piecewise convexity the maximum of
+the sum of $C_{ij}$ is attained at these points. If
+$\lambda(u-H)\ge H$, each edge gives at most $u$, and a pair
+$u,u$ gives zero. Without a pair $u,u$, an odd number of
+edges have both labels in $\{0,H\}$. If there are at least
+three such edges, the sum is at most $(2k-2)u+6H$, because
+each contributes at most $2H\le u$ when $H\le0.24$.
+Since $\lambda\le1$,
+\[
+6H-2u=4H-2(u-H)\le 2[2H-\lambda(u-H)]_+ .
+\]
+Multiplying by $y=1/k$ gives the desired bound. With one
+such edge, its contribution together with the two adjacent ones
+is at most $2u+2[2H-\lambda(u-H)]_+$, as seen for the pairs
+$0,0$, $0,H$ and $H,H$.
+
+Put
+\[
+B=a/2,\quad N=1+v_1+B+D_2c,\quad A=L+1-B-N/(1-E),\qquad
+r_J=\frac{L p_i}{2(A+B p_i)} .
+\]
+Transfer mass $y r_J$ from $Q$ to $J$. The certificate in
+§\ref{hep:certificate} gives
+\[
+A>0,\quad r_{\max}=\frac{Lu}{2(A+Bu)}\le1,\quad
+2r_{\max}N\le B_*,\quad
+y\sum_J r_J\le\frac{L P_0}{2(A+B P_0/(4+2y))}\le a.
+\]
+The penultimate inequality follows from concavity of the function
+defining $r_J$ and the bound of $4k+2$ occurrences. Pad the list
+to $4k+2$ with zeros and take the mean coefficient $p_i$.
+Since $y(4k+2)=4+2y$, monotonicity of the function gives the
+stated bound.
+
+Check the energy change before multiplication. Write $b_J'=yr_J$
+and $a'=\sum b_J'\le a$. The mutual cost of the further transfers
+is $\frac12\sum_{J,Z}b_J'b_Z'R_{JZ}$ including the diagonal.
+By \cite[§3]{dodatek}, for an occurrence of $J$ at $i$ we have
+\[
+R_{JZ}\le l_J+h_Z-\xi_i-K_{iZ}.
+\]
+Substituting this bound reduces the coefficient of the cost
+$K_{iZ}$ from the original mass $y$ at $i$ by half the sum
+of the transfers at $i$. It remains nonnegative because there
+are at most two occurrences and $r_{\max}\le1$. Thus we
+can use $K_{iZ}\le l_i l_Z$ and the bounds on the sums of
+$l_i$ from the first part of §\ref{hep:long}.
+
+In total, before costs involving $R_0$ and the endpoints,
+we obtain at least the following for each unit transferred to $J$.
+\[
+(L+1)h_J-(1+v_1+D_2 c)l_J-\frac{a'}2(l_J+h_J-\xi_i)
+\ge (L+1-B)h_J-Nl_J+B\xi_i.
+\]
+We used $\xi_i\le h_J$. The cost in $R_0$ before multiplication
+is at most $\sigma y R_0\sum b_J'l_J\le\sigma y R_0 g$.
+After multiplication it is covered by the reserved amount.
+The cost at $i=f,g$ after multiplication is at most
+$2a_i g l_i$. Now by \eqref{hep:loss}, after multiplying and
+adding $L b_J$, we obtain
+\[
+2r_J(A h_J+B\xi_i)\ge L\min(\xi_i,p_i h_J).
+\]
+Indeed, $2r_J N\le B_*$ permits the use of \eqref{hep:loss}.
+After substituting the formula for $r_J$, the last inequality
+follows from $p_i(Ah_J+B\xi_i)\ge(A+Bp_i)\min(\xi_i,p_i h_J)$.
+This covers the rim. For a path, both endpoints still remain.
+
+\subsection{Endpoints of a longer path}\label{hep:ends}
+
+Let $C_0=g+D_1c$. For each $i=f,g$, use \eqref{hep:loss} at
+its outer edge and one loss of at least $(1-\eta_i-z_i)l_i$
+in the cycle to which it is assigned. From the base contribution
+and costs in §\ref{hep:long}, the remainder is $V l_i$, where
+\[
+V=L(1-\eta_i-e_i^0+(2a_i-2)z_i)
+-2a_i(1+C_0+y a_i).
+\]
+In the sum of the perimeters, $h_i$ occurs once at the end of
+the path. After adding a correction of at most $e_i^0 l_i$ and
+subtracting the loss $(1-\eta_i-z_i)l_i$, we get
+$L[2z_i+e_i^0+\eta_i-1]l_i$. Subtract this expression from the
+energy increase $[2a_i Lz_i-2a_i(1+C_0+y a_i)]l_i$ to get the
+formula for $V$. Check $V\ge0$. This suffices for an assignment
+to an interior cycle.
+
+On each external cycle use the test in §\ref{hep:transfers}
+without site $x$. Put $\lambda=1-1/L$ and $q=H(1+1/\lambda)$.
+When $X,Y\le q$, choose the largest $h_J$ among the positive
+corrections and, after \eqref{hep:split}, $Lq h_J$ suffices.
+Otherwise, after ordering $X\ge Y$, we have $\lambda R\ge\xi_d$
+and $L\xi_c$ at $J_c$ suffices. If the chosen $J$ is not the
+assigned blocked site, \eqref{hep:new-J} with mass 1 and
+its additional loss from \eqref{hep:loss} give at least
+$(L-1-1/(1-E))h_J\ge Lu h_J$. Assign edges as in §\ref{hep:long}.
+
+If the chosen $J$ is the assigned endpoint $i$, we have already
+used its loss. Transfer $0\le b\le1$ to it. By \eqref{hep:new-J}
+and $K_{dJ}\le h_J$, it suffices that
+\[
+V\ge0,\quad
+V+b(L-1)z_i-b^2\ge\max\{Lq,(L-b)u\}z_i.
+\]
+In the first case, omit the positive term $b\xi$. In the second,
+use it with $\xi\le u h_J$. Each endpoint can use its reserve
+on just one cycle. Even when both blocked sites are in the same
+cycle, choose only one occurrence $J$. This completes the proof
+of \eqref{hep:obstruction}.
+
+\subsection{Inequality certificate}\label{hep:certificate}
+
+The program \texttt{049-wiele-siedem/sprawdz.py} checks the
+scalar inequalities used in the proof. All calculations use
+rational numbers and integers.
+
+\paragraph{Common parameters}
+
+Divide $5\le L\le11$ into 600 intervals $[L_0,L_1]$ of length
+$0.01$. At a change point of $\rho$, use the interval to
+its right. The function \texttt{param} takes the upper bound
+on $s$ from §\ref{hep:reduction} at $L_1$. For a rational
+$b\ge0$, it uses the square-root upper bound
+$(\lfloor\sqrt{\lfloor 10^{12}b\rfloor}\rfloor+1)/10^6$.
+It rounds $H$ and $E$ upwards to multiples of $10^{-6}$.
+For fixed-sign expressions, use $L_0$ for positive contributions
+and $L_1$ for costs. For terms that change sign take the
+minimum of the values at both endpoints of the range of $L$.
+Take $1+6/(L_1-5)$ as a lower bound for $T$. Check $H\le0.24$,
+$E<H$, the bound \eqref{hep:xi-large} for $z_i\ge0.34$,
+and the lower bound on $B_*$ from \eqref{hep:loss}.
+
+\paragraph{The short function}
+
+Divide $z_i\in[0,1]$ at steps of $0.05$ and at
+$0.34,0.35,1-H,1-E,1-E/(1-H)$. For $z_i\in[z_0,z_1]$ take
+\[
+l_i\le W_i=\min\{u,1/(2-z_1),H/z_0,E/z_0^2\}
+\]
+omitting any terms with denominator zero. This follows from
+$l_i\le u$, $l_i\le w_i=1-(1-z_i)l_i$, $h_i\le H$ and
+$h_i^2\le E l_i$. Substitute $W_i$ into $\beta_i$. Use the
+same mass $r_i$ over the whole interval of $z_i$. On it, with
+the other parameters fixed, the expressions being checked
+are affine in $z_i$. Their minimum over the two endpoints
+of the interval for $L$ is concave in $z_i$, so it suffices
+to check both endpoints of the interval for $z_i$. At $0.34$
+from the left, use the weaker bound $\eta_i=H$.
+
+Each of the two conditions has the form $p+qr_i-r_i^2\ge0$.
+For $D_*=10^6$, put it in the form $P D_*+Qh-h^2\ge0$,
+where $h=D_*r_i$ is integral and $P,Q$ are lower bounds on
+$D_*p,D_*q$. The function \texttt{mass} finds the smallest
+integer $h\ge0$ at the start of the nonnegative region of
+the quadratic. The function \texttt{minimum} takes the
+larger of the two values $h$ and checks both quadratics by
+direct substitution. For \eqref{hep:both-edges} and
+\eqref{hep:single-edge}, round $X$ upwards. In the positive
+product $Xz_i$, any excess after rescaling is less than 1,
+so \texttt{trial} subtracts a further 2. A failed trial
+returns mass 100, which fails the capacity check. Over all
+intervals of $z_i$, take the maximum $r_i$ and the maximum
+$r_i W_i$ separately.
+
+\begin{itemize}
+\item For the $P$ side, check the conditions in §\ref{hep:short-p}
+  with fixed $b=1.4$.
+\item For both outer positions and for one outer position in
+  §\ref{hep:short-q}, bisect $X\in[0,u]$ until the conditions
+  are satisfied. If a trial fails on an interval shorter
+  than $1/512$, the checker reports an error. On $[x_0,x_1]$
+  use $X\le x_1$ and $Y\le\min(u,v-x_0)+R$. In the second
+  bracket of \eqref{hep:both-edges} with both outer positions,
+  use $Y\le\min(x_1,v-x_0)+R$. In the bound on $R$ from
+  \eqref{hep:large-R}, use $X\ge x_0$. For \eqref{hep:single-edge},
+  trials for $b$ at steps of $0.05$ suffice.
+\item For one middle position the threshold is
+  $q=H(1+L_1/(L_0-5/2))/(1+H)$. In the second case, check
+  successive values of $b$ from 1 down to $0.70$ in steps
+  of $0.02$.
+\end{itemize}
+
+For each additional transfer to a neighbour, check that
+\eqref{hep:loss} applies. Also check the total mass transferred
+and the cost in $R_F$. With both outer positions, the coefficient
+of $R$ used in the first estimate in \eqref{hep:both-edges} is
+at most the computed maximum $r_iW_i$. In the second, it is
+at most $L_1H$. Check that their sum is at most $L_0-2$.
+
+\paragraph{The long function}
+
+First check the single-cycle conditions in §\ref{hep:transfers},
+then the conditions for an external cycle in §\ref{hep:ends}.
+For a single cycle, the bound on $q$ is $H[1+L_0/(L_0-1-\rho)]$.
+The program checks $q\le u$, $1+u+2\rho\le B_*$, and that
+the left-hand side of the energy-increase condition suffices for
+$L_1q$ and $(L_1-1)u$. It also checks $0.35L_0\ge1+\rho$
+and $0.35(L_0+1)\ge1+v+\rho$. For an external cycle it
+uses $\rho=0$ in the bound on $q$ and checks $q\le u$, the
+condition $1\le B_*$ and the inequality
+$L_0-1-1/(1-E)\ge L_1u$.
+
+For $y=1/k$, take the points $1,1/2,1/3$ and the intervals
+$[1/5,1/4],[1/10,1/6],[0,1/10]$. Use the lower endpoint
+only to increase $c$ and compute the other costs at the
+upper endpoint. Indeed, when $\rho>0$, we have $L<8$, so
+$T>3\ge j_*+1$. Thus $c$ is nonincreasing with $y$. When
+$\rho=0$, we have $c=0$. Check each side for site $x$ separately.
+Take $a\in\{0.80,0.82,\ldots,1.60\}$ and check the
+conditions in §\ref{hep:long}, including $\lambda(u-H)\ge H$,
+$2r_{\max}N\le B_*$ and the nonnegativity of the remaining masses.
+The conditions $a+c\le L$ and $2+2y+c\le L+1$ suffice for the
+last check. With the bounds on the remaining parameters fixed,
+larger $L$ increases $\lambda$ and lowers the bound $P_0$.
+The quotient involving $P_0$ in the mass bound increases with $P_0$.
+
+For the path endpoints, divide $z_i$ at steps of $0.02$.
+For $z_i<0.34$, tighten $\eta_i$ by \eqref{hep:xi-large} with
+the left endpoint of the range of $z_i$ and the bound
+$s^2\le E/4$. The function \texttt{endcost} chooses fixed
+$a_i,b$ in $[0,1]$ for each range based on its midpoint.
+In both conditions of §\ref{hep:ends}, replace $e_i^0$ by
+$\min(\eta_i,E/(1-H))$. After this substitution, it suffices
+to check both ends of the range for $z_i$, since the minimum
+of affine functions over the endpoints of the range for $L$
+is concave. For each data set, the program confirms at least
+one feasible choice of masses. Thus \eqref{hep:shifted}
+covers all obstructions, completing the proof.
+
+
+\subsection{Attainment for integer weights}\label{hep:attainment}
+
+The right-hand side of \eqref{hep:bound} decreases for
+$0\le\nu\le t/2$ because the numerator decreases and the
+denominator increases. The construction in the proof of
+Theorem~\ref{thm:nonlinear} also works for $n=7$. The consecutive
+segment lengths of the two cycles in a pair are $(2,1,2,2)$
+and $(1,3,1,2)$. Both cycles are simple and edge-disjoint.
+The segments $ab$ and $cd$ force incompatibility as in that proof.
+Glue $\nu$ such pairs and $t-2\nu$ individual cycles at a
+single vertex of colour $A$. The pairs give a packing of weight
+$\nu$, and removing one cycle of each pair restores compatibility.
+Every incompatible block uses at least one capacity of a
+removed cycle, so $\nu(\mathcal C)=\nu$. The profile
+$(5t+\nu,t-\nu,t-\nu)$ in the order $AB,AS,BS$, together with
+the table \eqref{eq:three} at parameter $s=(t-\nu)/[2(5t+\nu)]$,
+gives equality in \eqref{hep:bound}.

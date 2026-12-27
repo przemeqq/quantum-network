@@ -1,0 +1,338 @@
+\section{Niezgodna para i mieszany test mas}\label{p5:miesz}
+
+\begin{thm}\label{p5:redukcja}
+Jeżeli pakowanie nie używa niezgodnych trójek lub $T=3\nu$,
+wyrażenie \eqref{p5:goal} jest górną granicą ważonej sumy obwodów.
+W pozostałym przypadku wystarczy oszacować każdą trójkę o dodatniej
+wadze za pomocą wspólnego parametru wyznaczonego przez średnicę
+i największą sumę obwodów niezgodnej pary użytej w pakowaniu.
+\end{thm}
+
+\subsection{Jeden parametr dla całej tabeli}
+
+Niech $Y_C$ oznacza obwód cyklu $C$ w ustalonej dopuszczalnej
+pseudometryce $d$. Dla każdej niezgodnej podrodziny $B$ o wadze
+$\alpha_B$ piszemy $Z_B=\sum_{C\in B}(Y_C-4)$ i $m=|B|$.
+Indeksujemy cykle listy przez $C$, więc $c_C$ oznacza pojemność
+wystąpienia cyklu na liście. Przypadek $D=0$ daje zerowe obwody.
+Dalej $D>0$.
+
+Niech $8b$ będzie największą sumą obwodów pary o dodatniej wadze
+w pakowaniu. Jeżeli pakowanie nie używa par, kładziemy $b=0$.
+W każdej niezgodnej parze pięciokąty mają co najmniej cztery
+wspólne wierzchołki \cite[§6, Dwa cykle]{cykle}. Przy czterech
+wspólnych wierzchołkach sześć krawędzi tworzy $K_4$.
+Test mas jednostkowych na tych czterech wierzchołkach ogranicza
+sumę ich długości przez $4$. Pozostałe cztery krawędzie mają
+łączną długość co najwyżej $4D$. Przy pięciu wspólnych
+wierzchołkach suma obu cykli to $K_5$. Jednostkowe masy dają
+granicę $25/4<8$. W szczególności $b\le1$, a z $b=1$ wynika $D=1$.
+
+Wybieramy
+\[
+ a=\min(1/10,s,\sqrt{1-b}),\qquad \lambda=2a-2a^2.
+\]
+Do uzyskania \eqref{p5:goal} wystarczą nierówności
+\begin{equation}\label{p5:m2}
+ Y_C-4\le\lambda,\qquad
+ Z_B\le(m-2)\lambda-8a^2\quad(m=|B|).
+\end{equation}
+Pierwsza dotyczy każdego cyklu, a druga podrodzin o dodatniej wadze.
+Mnożymy drugą przez $\alpha_B$ i sumujemy. Za każdą niewykorzystaną
+jednostkę pojemności cyklu doliczamy najwyżej $\lambda$ z pierwszej.
+Otrzymujemy
+\begin{align*}
+ \sum_C c_C(Y_C-4)
+ &\le \sum_B\alpha_B\bigl((|B|-2)\lambda-8a^2\bigr)
+  +\sum_C\left(c_C-\sum_{B\ni C}\alpha_B\right)\lambda\\
+ &=(T-2\nu)\lambda-8\nu a^2
+  =2ra-(8p+10r)a^2.
+\end{align*}
+Ostatnie wyrażenie nie przekracza maksimum z \eqref{p5:goal}.
+Dla $m=2$ druga nierówność
+\eqref{p5:m2} wynika z $Z_B\le8b-8\le-8a^2$.
+
+Dla pojedynczego cyklu mamy $Y_C-4\le1/12$ \cite[§1]{cykle}.
+Z dokładnej luki dla pięciokątów \cite[§6]{cykle} wynika, że
+w niezgodnej podrodzinie rozmiaru $m\ge3$ zachodzi
+\[
+ Z_B\le\frac{(m-1)^2}{4(3m+1)}\le\frac{m-2}{10}.
+\]
+Różnica prawej i środkowej strony to
+$(m-3)(m+3)/[20(3m+1)]$. Przy $a=1/10$ mamy $\lambda=9/50$.
+Dla $m\ge3$ zachodzi $(m-2)/10\le9(m-2)/50-2/25$,
+więc obie nierówności \eqref{p5:m2} są spełnione.
+
+Wybierzmy dowolne końce średnicy $P,Q$, czyli $d(P,Q)=D$.
+W pierwotnej skali odległości piszemy
+\[
+ \ell_i=\min\{d(i,P),d(i,Q)\},\qquad
+ t_i=D-\max\{d(i,P),d(i,Q)\},\qquad h_i=\ell_i-t_i .
+\]
+Barwą punktu jest bliższy koniec średnicy, przy remisie $P$.
+Trójkąt $P,Q,i$ daje $h_i\ge0$.
+
+Przez $C$ możemy również oznaczać listę $2j+1$ punktów tabeli,
+gdzie $j\in\{1,2\}$, z obwodem liczonym cyklicznie. Niech
+$R_C=\sum_{i\in C}(d(P,i)+d(Q,i))$ oznacza sumę dwóch wierszy
+po pozycjach listy. Z lematu o dwóch wierszach \cite[lem.~10]{wang}
+mamy $g_C=R_C-Y_C-D\ge0$. Niech $S_C$ oznacza sumę odległości po
+wszystkich parach pozycji. Z oszacowania sumy par
+\cite[tw.~11]{wang} mamy $S_C\ge jY_C-j(j-1)D$.
+Oba oszacowania stosujemy do pseudometryki na pozycjach
+listy. Różne pozycje mogą reprezentować ten sam punkt.
+Przypisujemy każdej pozycji jednostkę masy i dodajemy po $z-j$
+na $P,Q$, gdzie $z\ge j$. Masy w tym samym punkcie sumujemy.
+Po rozwinięciu testu mas otrzymujemy
+\[
+ (z+1/2)^2\ge S_C+(z-j)R_C+(z-j)^2D
+ \ge z\bigl(Y_C+(z+1-2j)D\bigr)+(z-j)g_C.
+\]
+Jest to nierówność z \href{../data/004-rownosc/README.md}{004, wzór (1)}
+po pominięciu nieujemnego składnika $S_C-jY_C+j(j-1)D$.
+Przy $s=0$ wstawiamy $D=1$ i bierzemy granicę dla
+$z\to\infty$ po przekształceniu
+$Y_C\le 2j+1/(4z)$. Jeżeli $a=0$, to $s=0$ lub $b=1$,
+a w drugim przypadku także $s=0$. Stąd przy $a=0$ mamy
+$Y_C\le4$ dla każdego pięciokąta, co daje \eqref{p5:m2}.
+
+Przyjmijmy teraz $0<a<1/10$ i wprowadźmy
+\[
+ L=\frac1{2a}>5,\qquad \delta=s^2-a^2\ge0,\qquad
+ M_c=\frac{a+a^2+c\delta}{D}.
+\]
+Wykażemy dla każdego pojedynczego pięciokąta, również spoza pary, że
+\begin{equation}\label{p5:m3}
+ Y_C\le4D+DM_4=4+a-3a^2.
+\end{equation}
+Stąd $Y_C-4\le\lambda$, bo $\lambda-(a-3a^2)=a+a^2$.
+Dla $m\ge4$ sumujemy \eqref{p5:m3} i korzystamy z tożsamości
+\[
+ (m-2)\lambda-8a^2-m(a-3a^2)=(m-4)(a+a^2)\ge0.
+\]
+Jeżeli $\delta=0$, wcześniejszy test mas dla $z=L$ daje
+\[
+ Y_C-2jD+\frac{L-j}{L}g_C
+ \le\frac{(L+1/2)^2}{L}-(L+1)D
+ =a+a^2.
+\]
+Przy $j=2$ jest to \eqref{p5:m3} po odrzuceniu składnika z $g_C$.
+Gdy $\delta>0$, mamy $a<s$ i $a<1/10$, więc $a^2=1-b$ oraz
+$\delta=b-D>0$.
+
+\subsection{Położenie niezgodnej pary przy \texorpdfstring{$b>D$}{b>D}}
+
+Wybierzmy parę osiągającą $8b$. Ponieważ $b>99/100$, ma ona
+dokładnie cztery wspólne wierzchołki. Z poprzedniej części
+wynika, że tworzą $K_4$. Każdy z czterech jest końcem
+dokładnie jednej ścieżki na wspólnych wierzchołkach, bo jego
+stopień w $K_4$ wynosi trzy. Ma więc dokładnie jedną krawędź
+do jednego z dwóch wierzchołków prywatnych. Nazywamy te
+cztery krawędzie szprychami.
+
+Niech $4w$ będzie łączną stratą szprych względem $4D$.
+Zapisujemy sumę sześciu długości w $K_4$ jako $4(D+K)$.
+Rozkład sumy $8b$ oraz test mas jednostkowych na $K_4$ dają
+$8b=4(D+K)+4D-4w$ i $K\le1-D=s^2$. Zatem
+\begin{equation}\label{p5:m4}
+ K=2\delta+w,\qquad 0\le w\le a^2-\delta,\qquad
+ 0\le\delta\le a^2,\qquad s^2\le2a^2<1/50.
+\end{equation}
+
+Test mas na punktach $P,Q,i$ daje
+\[
+ 0\le h_i/D\le\frac{s}{1-s}<\frac16,\qquad
+ h_i/D\le2s\sqrt{\ell_i/D}.
+\]
+Istotnie, przy $u=d(P,i)/D$, $v=d(Q,i)/D$ i
+$h=u+v-1=h_i/D$, masy proporcjonalne do
+$v(1+u-v),u(1+v-u),h$ spełniają $4Duv\le4uv-h^2$,
+jak w \href{../data/005-nieparzyste/README.md}{005, wzór (6)}.
+Przy $uv=0$ mamy $h=0$. Ponieważ $\max(u,v)\le1$,
+otrzymujemy $h\le 2s\sqrt{uv}\le2s\sqrt{\ell_i/D}$.
+Z $2\sqrt{uv}\le u+v=1+h$ wynika $h\le s/(1-s)$.
+
+Nierówność Ptolemeusza dla $i,j,P,Q$ daje
+\begin{equation}\label{p5:m5}
+ d(i,j)\le\frac{\ell_i\ell_j+(D-t_i)(D-t_j)}{D}
+ \le D-t_i+\frac{\ell_i h_j}{D}.
+\end{equation}
+W pierwszej granicy zestawiamy większe składniki ze sobą,
+co może tylko powiększyć sumę iloczynów. W drugiej używamy
+$D-t_i\ge\ell_i$ i $t_j\ge0$.
+
+Na każdej szprysze $ij$ mamy $D-d(i,j)\le4w$.
+Z \eqref{p5:m5} wynika $t_i-\ell_i h_j/D\le4w$.
+Kładąc $z=\ell_i/D$ i korzystając z granic na $h_i,h_j$,
+dostajemy
+\[
+ \frac56 z-2s\sqrt z\le\frac{4w}{D}
+ \le\frac{200}{49}(2a^2-s^2).
+\]
+Ostatni krok wynika z \eqref{p5:m4} i $D>49/50$.
+Z $2s\sqrt z\le (200/49)s^2+(49/200)z$ mamy
+$(5/6-49/200)z\le4/49$, więc $z<1/7$. Wniosek dotyczy
+obu końców każdej szprychy, zatem wszystkich sześciu
+wierzchołków pary. Każda szprycha ma długość co najmniej
+$D-4w>2D/7$, ponieważ $w\le a^2<1/100$ i $D>49/50$.
+Dwa punkty tej samej barwy dzieli mniej niż $2D/7$ na mocy
+nierówności trójkąta. Każda szprycha łączy więc różne barwy.
+Dwaj sąsiedzi każdego wierzchołka prywatnego mają tę samą
+barwę. Obie pary są różnobarwne względem siebie, gdyż przy
+jednej barwie suma sześciu długości w $K_4$ byłaby mniejsza
+niż $12D/7$, choć wynosi $4(D+K)\ge4D$.
+
+Oznaczmy te pary przez $X$ i $Y$. Niech $t$ będzie średnią
+czterech strat $D-d(i,j)$ dla $i\in X$, $j\in Y$. Piszemy
+\[
+ E=\frac12\sum_{i\in K_4}\ell_i,\qquad
+ H=\frac12\sum_{i\in K_4}h_i .
+\]
+Dwie krawędzie wewnątrz $X,Y$ mają łączną długość $4(K+t)$,
+gdyż pozostałe cztery mają łączną długość $4(D-t)$.
+Trójkąty przez bliższe końce średnicy dają $2E\ge4(K+t)$.
+Z \eqref{p5:m5} dla szprychy $ij$ z $i$ w klice i $j$ poza
+nią dostajemy $t_i\le D-d(i,j)+\ell_i/7$, bo
+$h_j\le\ell_j<D/7$. Sumujemy po czterech takich krawędziach.
+Ponieważ $H=E-\frac12\sum_{i\in K_4}t_i$, mamy
+\begin{equation}\label{p5:m6}
+ H\ge\frac67 E-2w\ge\frac{12}7(K+t)-2w.
+\end{equation}
+
+\subsection{Mieszanie dwóch wektorów mas}
+
+Dla wektora mas $v$ piszemy
+$\mathcal E(v)=\sum_{i<j}v_i v_j d(i,j)$,
+a dla dwóch wektorów
+$\langle u,v\rangle=\sum_{i,j}u_i v_j d(i,j)$.
+Niech $\mathbf A$ daje po jednostce masy na $P,Q$,
+a $\mathbf B$ po połowie jednostki na każdym wierzchołku $K_4$.
+Wówczas
+\[
+ \mathcal E(\mathbf A)=D,\qquad
+ \mathcal E(\mathbf B)=D+K,\qquad
+ \langle\mathbf A,\mathbf B\rangle=2D+H .
+\]
+Ostatnia równość wynika z $d(i,P)+d(i,Q)=D+h_i$.
+
+Dla listy $C$ długości $2j+1$, $j\in\{1,2\}$, niech
+$U$ daje po jednostce masy na każdej pozycji. Mamy
+$\mathcal E(U)=S_C$ i $\langle\mathbf A,U\rangle=Y_C+D+g_C$.
+Lemat o dwóch wierszach dla dowolnej pary
+\href{../data/073-dwa-wiersze/README.md}{(073, wzór (1))}
+ogranicza sumę wierszy od $i,j$ przez $Y_C+2d(i,j)-D$ od dołu.
+Uśredniamy po $i\in X$, $j\in Y$. Daje to
+\[
+ \langle\mathbf B,U\rangle\ge Y_C+D-2t.
+\]
+Testy sumują masy wszystkich wystąpień danego punktu.
+Punkty listy mogą należeć do kliki i mogą się powtarzać.
+
+Niech $x=L-j\ge3$. Stosujemy test do $U+(x/2)(\mathbf A+\mathbf B)$
+o łącznej masie $2j+1+2x=2L+1$. Wkład kwadratowy z dodanych
+mas wynosi $x^2D+(x^2/4)(K+H)$. Wkład mieszany z $U$ ma dolną
+granicę $x(Y_C+D)+(x/2)g_C-xt$. Ponieważ
+$\mathcal E(U)\ge jY_C-j(j-1)D$, otrzymujemy
+\begin{equation}\label{p5:m7}
+ \begin{aligned}
+ (L+1/2)^2
+ &\ge L\bigl(Y_C+(L+1-2j)D\bigr)+\frac{x}{2}g_C+G,\\
+ G&=\frac{x^2}{4}(K+H)-xt .
+ \end{aligned}
+\end{equation}
+Z \eqref{p5:m6} i \eqref{p5:m4} mamy
+\[
+ G\ge\frac{x^2}{4}\left(
+       \frac{38}{7}\delta+\frac57w+
+       \left(\frac{12}{7}-\frac4x\right)t\right)
+ \ge\frac{19}{14}x^2\delta\ge L(L-3)\delta .
+\]
+Przedostatni krok korzysta z $x\ge3$ i $w,t\ge0$.
+W ostatnim wystarczy wziąć $x=L-2$, bo $x\ge L-2$ i
+$\delta\ge0$. Wtedy $19x^2/14-(x+2)(x-1)=5x^2/14-x+2>0$.
+Ponieważ $D=1-a^2-\delta$ i $La=1/2$, mamy
+\[
+ (L+1/2)^2-L(L+1)D=L\bigl(a+a^2+(L+1)\delta\bigr).
+\]
+Odejmujemy $L(L+1)D$ w \eqref{p5:m7}, korzystamy z dolnej
+granicy na $G$ i dzielimy przez $L$. Dostajemy
+\begin{equation}\label{p5:m8}
+ Y_C-2jD+\frac{L-j}{2L}g_C\le DM_4.
+\end{equation}
+Przy $\delta=0$ ten sam wniosek daje test z pierwszej części
+sekcji, ze współczynnikiem $(L-j)/L$ przy $g_C$.
+Nierówność \eqref{p5:m8} dotyczy także trójek dowolnych pozycji
+w tabeli, również gdy nie tworzą trójkąta w grafie.
+Przy $j=2$ otrzymujemy \eqref{p5:m3}. To kończy dowód granicy
+\eqref{p5:goal} dla pakowań bez trójek.
+
+Można wzmocnić \eqref{p5:m8}, zastępując $M_4$ przez
+$M_{249/70}$. Zachowujemy $G\ge19(L-2)^2\delta/14$.
+Wtedy współczynnik przy $\delta$ po podzieleniu przez $L$
+wynosi $L+1-19(L-2)^2/(14L)$. Jest malejący dla $L\ge5$
+i przy $L=5$ wynosi $249/70$.
+
+\subsection{Sprowadzenie do niezgodnych trójek}
+
+Jeżeli $T=3\nu$, z $Z_B\le(|B|-2)/10$ dla wszystkich bloków
+i $Y_C-4\le1/12$ otrzymujemy po ważeniu
+$\sum_C c_C(Y_C-4)\le(T-2\nu)/10$. To jest
+\eqref{p5:goal} przy $p=0$. Gdy $T<3\nu$, ograniczenia pojemności
+$\sum_B |B|\alpha_B\le T$ wymuszają parę o dodatniej wadze.
+Przy $0<a<1/10$ w \eqref{p5:m2} pozostaje tylko oszacowanie
+dla niezgodnej trójki $I$ użytej w pakowaniu.
+\begin{equation}\label{p5:m9}
+ \sum_{C\in I}(Y_C-4)\le 2a-10a^2 .
+\end{equation}
+Po wprowadzeniu $e_C=Y_C/D-4$ jest ono równoważne
+$\sum_{C\in I} e_C\le 2M_6$. Istotnie,
+$Z_I=D\sum_{C\in I}e_C-12s^2$.
+Przy naruszeniu \eqref{p5:m9} z $e_C\le M_4$ dla każdego
+pięciokąta wynika $e_C>2(M_6-M_4)=4\delta/D$ dla każdego
+$C\in I$.
+
+Każdy z tych trzech cykli ma dokładnie jedną krawędź
+jednobarwną w kolorowaniu według bliższego końca średnicy.
+Aby to wykazać, niech $J_C=R_C/D-5$ będzie sumą odchyleń
+$h_i/D$ po pięciu pozycjach cyklu. Z $g_C=D(J_C-e_C)$
+i testu mas przy $z=4$ mamy $DJ_C\le10s^2+1/8-e_CD$.
+Stąd
+\[
+ D\left(J_C-\frac89(e_C+1/2)\right)
+ \le \frac{94}{9}s^2-\frac{23}{72}-\frac{17}{9}e_CD<0 .
+\]
+Istotnie, $s^2<1/50$ z \eqref{p5:m4} przy $\delta>0$
+i z $s=a$ przy $\delta=0$. Ponadto
+$e_C\le M_4<1/2$, bo $a+a^2+4\delta\le a+5a^2<3/20$
+i $D>49/50$. A więc $J_C<1$.
+
+Jak w \href{../data/019-piec/README.md}{019, §4}, piszemy
+$\eta_i=h_i/D$ i $\rho_i=(D-t_i-\ell_i)/D\in[0,1]$.
+Nierówność Ptolemeusza ma postać
+\[
+ \frac{d(i,j)}{D}
+ \le\frac{(1+\eta_i)(1+\eta_j)+\sigma_{ij}\rho_i\rho_j}{2},
+\]
+gdzie $\sigma_{ij}=1$ dla różnych barw, a $\sigma_{ij}=-1$ dla
+tej samej barwy. Gdy co najmniej trzy krawędzie są jednobarwne,
+suma składników ze znakiem wynosi co najwyżej $2$. Ponadto
+$\sum_{ij\in E(C)}\eta_i\eta_j\le J_C^2/4$. Istotnie, masy dwóch
+niesąsiednich wierzchołków można przenieść na tego z nich,
+którego sąsiedzi mają większą sumę mas. Suma iloczynów nie
+maleje, a po powtórzeniu kroku dodatnia masa leży na jednej
+krawędzi lub jednym wierzchołku. Stąd po zsumowaniu
+nierówności Ptolemeusza mielibyśmy
+\[
+ e_C\le J_C-\frac12+\frac{J_C^2}{8}
+ \le\frac98 J_C-\frac12<e_C.
+\]
+Liczba krawędzi jednobarwnych w dwubarwnym pięciokącie jest
+nieparzysta, więc wynosi jeden.
+
+Pozostaje dwanaście układów wspólnych wierzchołków, opisanych
+w \href{../data/027-trzy-pieciokaty/README.md}{027, §1}. Parametr
+$a$ jest wyznaczony przez średnicę i najlepszą parę, więc
+oszacowanie dotyczy co najwyżej pięciu cykli w tej samej tabeli.
+Przy $b\le D$ mamy $a=s$ i wystarczy sama trójka.
+Nierówność \eqref{p5:m9} dla $L\ge7$ udowodnimy w
+sekcji~\ref{p5:small}, a dla $5<L\le7$ w sekcji~\ref{p5:large}.

@@ -1,0 +1,327 @@
+\section{Analytic proof of the local inequality}\label{wc:analytic}
+
+We retain the notation of Section~\ref{wc:section}. First we prove
+two estimates needed when exactly one sum $L_i=w_i(f)+w_i(g)$ is positive.
+
+\begin{lem}\label{wca:comparison}
+Let $0<x\le2/3$, $0\le L\le4/5$ and $s=1-L/2$. If
+\begin{equation}\label{wca:range}
+ \begin{aligned}
+  0\le\tau&\le \min\left(\frac{L}{2x},\frac{2x+L/2}{3}\right),\\
+  1-x<A&\le 1+L/2-\sqrt{(1/5+L-L^2/4-6\tau/5)_+},
+ \end{aligned}
+\end{equation}
+then
+\begin{equation}\label{wca:comparison-bounds}
+ \begin{aligned}
+  (2-A)(A/2-1/20+L/16)&\ge s(A+x-1),\\
+  (2-A)x&\ge s(A+x-1).
+ \end{aligned}
+\end{equation}
+\end{lem}
+
+\begin{proof}
+Let $t=L/2$ and $r=1+t-A$. Then $0\le t\le2/5$ and
+$0\le r<x+t$. Substituting both upper bounds on $\tau$ into
+\eqref{wca:range} gives
+\[
+ r^2\ge\max\{U(t),V(t)\},\qquad
+ \begin{cases}
+  U(t)=1/5+2t-t^2-6t/(5x),\\
+  V(t)=1/5+8t/5-t^2-4x/5.
+ \end{cases}
+\]
+Substituting $A=1+t-r$, the differences between the two sides in
+the successive rows of \eqref{wca:comparison-bounds} are
+\[
+ \begin{aligned}
+  H(r)&=s(9/20-3t/8-x)+r(19/20+t/8)-r^2/2,\\
+  J(r)&=(s+x)r-st.
+ \end{aligned}
+\]
+
+\paragraph{Lower bounds on $r$.}
+For $x\ge3/5$ we have $U(t)\ge1/5-t^2$ and
+$V(t)\ge8t/5-t^2-1/3$. When $t\le1/3$, the first bound
+is at least $4/45$. When $t\ge1/3$, the second increases
+and is at least $4/45$. Thus $r>59/200$.
+
+For $x\le3/5$, the function $U$ is non-increasing and $V$ increases
+on $[0,2/5]$. They meet at $t_*=2x^2/(3-x)\in[0,3/10]$.
+Thus $\max\{U(t),V(t)\}\ge V(t_*)$. For $u=x-7/20$ we have
+\[
+ \begin{aligned}
+  625(3-x)^2\bigl(V(t_*)-(6/25)^2\bigr)
+  ={}&\frac{12479}{1600}-\frac{96}{5}u\\
+    &{}+u^2\left(\frac{9253}{2}-6000u-2500u^2\right).
+ \end{aligned}
+\]
+On $[-7/20,1/4]$, the first two terms sum to more than $2$,
+and the expression in parentheses is positive because
+$6000u+2500u^2\le1500+2500(7/20)^2$. Hence $r>6/25$.
+
+\paragraph{Checking both estimates.}
+Let $r_0$ denote $6/25$ for $x\le3/5$ and $59/200$ for $x>3/5$.
+It suffices to check the concave function $H$ at the endpoints
+of $[r_0,x+t]$. At $r=x+t$ we have $A=1-x$.
+In the first row of \eqref{wca:comparison-bounds}, the right-hand
+side vanishes and the left-hand side is positive, since $1/3\le A\le1$.
+At $r=r_0$, the last two terms of $H$ give at least $4r_0/5$,
+since $r_0\le3/10$. Completing the square in $s=1-t$ gives
+\[
+ s(x-9/20+3t/8)=s(x-3/40)-3s^2/8
+ \le \frac23(x-3/40)^2.
+\]
+For $x\le3/5$ this bound is at most
+$\tfrac23(21/40)^2<\tfrac45(6/25)$, and for $x\le2/3$
+it is at most $\tfrac23(71/120)^2<\tfrac45(59/200)$.
+It follows that $H(r)>0$.
+
+For $x\le1/3$, to prove $J(r)\ge0$ it suffices to show $r\ge t$.
+When $t\le6/25$, this follows from the lower bound on $r$.
+For $t\ge6/25$ we have
+\[
+ r^2\ge V(t)\ge 1/5+(8/5)(6/25)-(6/25)^2-4/15
+ > (2/5)^2\ge t^2.
+\]
+For $x\ge1/3$ we have $s/(s+x)\le3/4$, so it suffices to show
+$r\ge3t/4$. When $t\le3/10$, this follows from $r>6/25$.
+On $[3/10,2/5]$,
+\[
+ r^2-(3t/4)^2\ge 8t/5-25t^2/16-1/3>0.
+\]
+The last polynomial is concave and has positive endpoint values
+$29/4800$ and $17/300$. This proves $J(r)\ge0$ and completes the proof.
+\end{proof}
+
+\begin{thm}\label{wca:local}
+Under the assumptions and in the notation of Lemma~\ref{weights:cross},
+fix an edge $\{u,v\}$ satisfying $G_{uv}\ge0$ and \eqref{wc:neighbours}.
+Then
+\begin{equation}\label{wca:local-bound}
+ \sum_i (L_i)_+\le 2x\tau+
+ \sum_i\bigl[(1-g_i)z_i(f)+(1-f_i)z_i(g)\bigr].
+\end{equation}
+\end{thm}
+
+\begin{proof}
+Write $F_i=f_i+g_i$. We have $F_i=d'+P_i\ge d'$ and
+$L_i=2-F_j-F_k=2\tau-P_j-P_k$, where $\{i,j,k\}=\{0,1,2\}$.
+By \eqref{wc:neighbours} we have $x>0$, since for $x=0$ we would
+have $\eta_i=0$ for every $i$ and $W(f)=W(g)=0$.
+Moreover,
+\begin{equation}\label{wca:positive-bound}
+ 3\tau<x+W(f)+W(g)\le
+ \min\left(x+\sum_i\eta_i F_i,\ 2x+\tfrac12\sum_i(L_i)_+\right).
+\end{equation}
+The first estimate follows from $(w_i(f))_+\le\eta_i$
+and $(w_i(g))_+\le\eta_i$. The second uses $f_i,g_i\le1$ and
+the inequality $(w_i(f))_++(w_i(g))_+\le\eta_i+(L_i)_+/2$.
+If both values of $w_i$ are positive, their sum is $L_i\le2\eta_i$.
+Otherwise at most one term is positive, and it is at most $\eta_i$.
+
+If no $L_i$ is positive, the claim follows from non-negativity of
+the right-hand side. If at least two $L_i$ are positive, each $F_i$
+occurs in some pair of sum less than $2$. The other member of the
+pair is at least $d'$, so $F_i<1+\tau$ for every $i$.
+Then \eqref{wca:positive-bound} gives
+\begin{equation}\label{wca:tau-bound}
+ \tau<\frac{2x}{3-x}\le\frac47.
+\end{equation}
+
+\paragraph{Three positive terms.}
+When $x\le1/3$, from $G_{uv}\ge0$ and $\tau\le x$ we have
+$P_{uv}\ge1-x+\tau\ge3\tau$, so $\sum_iL_i=6\tau-2P_{uv}\le0$.
+This leaves $x>1/3$. Suppose $\sum_i L_i>2x\tau$. Write $D_i=f_i-g_i$.
+The triangle inequality gives $f_j+f_k,g_j+g_k\ge1-\eta_i$,
+so $|D_j+D_k|\le2\eta_i-L_i$. Since $2D_i$ is the sum of two
+such pairs minus the third, we have $|D_i|\le x-\sum_iL_i/2<xd'$.
+Thus $\sum_{i<j}D_iD_j\ge-x^2(d')^2$.
+The expression on the left is linear in each variable separately,
+so its minimum on $[-xd',xd']^3$ is attained at a vertex.
+Its vertex values are $3x^2(d')^2$ or $-x^2(d')^2$.
+
+Let $\overline F=\sum_iF_i/3$ and $V=\sum_i(F_i-\overline F)^2$.
+From $\sum_iL_i=6-2\sum_i F_i>2x\tau$ we have $3\overline F<3-x\tau$.
+The sum of the three Ptolemy inequalities gives
+\[
+ 2(3-x)d'\le\sum_{i<j}(F_iF_j-D_iD_j)
+ \le 3\overline F^2-V/2+x^2(d')^2.
+\]
+We obtain
+\[
+ \begin{aligned}
+  V/2
+  &\le (3-x\tau)^2/3+x^2(1-\tau)^2-2(3-x)(1-\tau)\\
+  &\le B(\tau)=-11/9+22\tau/9+16\tau^2/27.
+ \end{aligned}
+\]
+The expression on the first line is convex in $x$.
+The difference between its values at $x=2/3$ and $x=1/3$ is
+$(3-6\tau+4\tau^2/3)/3\ge0$. Indeed, the numerator decreases
+on $[0,4/7]$ and is $1/147$ at $4/7$.
+The value at $x=2/3$ gives $B(\tau)$.
+
+We have $\sum_i\eta_iF_i=x\overline F+
+\sum_i(\eta_i-x/3)(F_i-\overline F)$ and
+$\sum_i(\eta_i-x/3)^2\le 2x/5-x^2/3\le3/25$.
+By the Cauchy--Schwarz inequality and \eqref{wca:positive-bound},
+\[
+ 3\tau<x(2-x\tau/3)+\sqrt{3V/25}
+ \le4/3-4\tau/27+\sqrt{6B(\tau)/25}.
+\]
+For the second estimate, we used that $x(2-x\tau/3)$ increases in
+$x$ for $0\le x\le2/3$ and $0\le\tau\le4/7$.
+Since $B(\tau)\ge0$, $B$ increases for $\tau\ge0$ and $B(4/9)<0$,
+we have $\tau>4/9$. Hence $85\tau/27-4/3>0$.
+However, the polynomial $(85\tau/27-4/3)^2-6B(\tau)/25$
+has positive coefficient of $\tau^2$ and discriminant
+$-350056/1366875<0$. It is therefore positive, contrary to the
+strict inequality above. Thus $\sum_iL_i\le2x\tau$.
+
+\paragraph{Two positive terms.}
+Let $L_0,L_1>0$, $L_2\le0$. Suppose $L_0+L_1>2x\tau$.
+Write $b=P_2$, $Z=-L_2$ and $a=1-x$. Then
+\begin{equation}\label{wca:two-range}
+ F_2=d'+b,\qquad F_0+F_1=2+Z,\qquad Z+2b<2a\tau.
+\end{equation}
+Set $s=f_0+f_1-1$, $t=g_0+g_1-1$. We have $s+t=Z$ and
+$s,t\ge-\eta_2$, so $|s-t|\le Z+2\eta_2$.
+Summing the Ptolemy inequalities for sides $a_0a_2$, $a_1a_2$
+and using $|f_2-g_2|\le d'$ gives
+\[
+ \begin{aligned}
+  (1+a+\eta_2)d'
+  &\le d'+b+g_2s+f_2t\\
+  &\le d'+b+(d'+b)Z/2+d'(Z+2\eta_2)/2.
+ \end{aligned}
+\]
+Hence $ad'\le b+(d'+b/2)Z$. Substituting the bound on $Z$
+from \eqref{wca:two-range} and dividing by $a>0$ gives
+\begin{equation}\label{wca:two-condition}
+ (1-\tau)(1-2\tau)<b\left(\tau-\frac{1-2\tau+b}{a}\right).
+\end{equation}
+For $x\le1/2$, \eqref{wca:tau-bound} gives $\tau<2/5$.
+The left-hand side of \eqref{wca:two-condition} is greater than
+$3/25$. Since $a\le1$ and $1-2\tau>0$, the right-hand side is
+at most $b(2/5-b)\le1/25$.
+
+For $x\ge1/2$, order the first two indices so that $F_0\ge F_1$.
+From $L_1>0$ we have $F_0<1+\tau-b$, and $F_0+F_1=2+Z$ then gives
+$F_1>F_2$. In the sum $\sum_i\eta_i F_i$ we may therefore move
+all weight to $F_0,F_1$ and assign weight $2/5$ to $F_0$.
+The remaining weight $x-2/5$ lies in $[0,2/5]$.
+Using \eqref{wca:positive-bound} and \eqref{wca:two-range}, we have
+\[
+ \begin{aligned}
+  3\tau
+  &< x+(2/5)(1+\tau-b)+(x-2/5)(1+Z-\tau+b)\\
+  &\le x\bigl(2-b+(9/5-2x)\tau\bigr)\\
+  &\le (2/3)(2-b+7\tau/15).
+ \end{aligned}
+\]
+In the first line the coefficient of $F_0$ after substituting
+$F_1=2+Z-F_0$ is $4/5-x>0$. In the last line we used monotonicity
+in $x$ for fixed $b,\tau$. The derivative $2-b+(9/5-4x)\tau$
+is positive, since $b<\tau\le4/7$ and $x\le2/3$. Thus
+$\tau<T=(60-30b)/121<1/2$.
+
+Since $a\le1/2$ and $1-2\tau+b>0$, \eqref{wca:two-condition}
+implies $\Psi(\tau)<0$, where
+\[
+ \Psi(u)=(1-u)(1-2u)-b\bigl(u-2(1-2u+b)\bigr).
+\]
+On $[\tau,T]$ the derivative $\Psi'(u)=4u-3-5b$ is negative,
+since $u<1/2$ and $b\ge0$. Thus $\Psi(T)<\Psi(\tau)<0$.
+Yet
+\[
+ \Psi(T)=\frac{49232b^2-3328b+61}{14641}>0,
+\]
+since the numerator has discriminant $-937024$.
+This rules out $L_0+L_1>2x\tau$.
+
+\paragraph{One positive term.}
+Let $L=L_2>0$, $L_0,L_1\le0$. After exchanging indices $0$ and $1$
+if needed, assume $f_0+g_1\le f_1+g_0$. Write
+\[
+ m_0=f_0,\quad m_1=g_1,\quad a=1-f_1,\quad b=1-g_0,\qquad
+ A=a+b,\quad M=m_0+m_1,\quad\delta=\eta_2.
+\]
+We have $L=A-M$ and $M\le2-A$, so $A\le1+L/2$.
+Let $h=2\delta-L$, $e=2\tau-L$ and $s=1-L/2$.
+From $w_2(f),w_2(g)\le\delta$ and $L=2\tau-P_0-P_1$ we get $h,e\ge0$.
+
+From the right-hand side of \eqref{wca:local-bound} it suffices to
+take $2x\tau$ and $K=bz_0(f)+az_1(g)$. The triangle inequality gives
+$f_2+m_0\ge1-\eta_1$ and $g_2+m_1\ge1-\eta_0$. By the definition
+of $z_i$ and these estimates,
+\begin{equation}\label{wca:one-reserve}
+ \begin{aligned}
+  K &\ge b(1-a-m_0-\eta_0-\eta_1)
+           +a(1-b-m_1-\eta_0-\eta_1)\\
+    &=(1-x)A-AM+(a-b)^2+a(m_0-a+\delta)+b(m_1-b+\delta).
+ \end{aligned}
+\end{equation}
+The numbers $m_0-a+\delta$ and $m_1-b+\delta$ are non-negative
+by the triangle inequality for side $a_0a_1$, and they sum to $h$.
+When $A\le1-x$, all three last terms in \eqref{wca:one-reserve}
+are non-negative. As $M\ge0$, we obtain $K\ge(1-x)(A-M)=(1-x)L$
+directly. The bound $L\le2\tau$ gives $K+2x\tau\ge L$.
+
+Now assume $A>1-x$. Bound the last three terms of
+\eqref{wca:one-reserve} below by
+\[
+ (a-b)^2 + h\,\min(a,b)
+ = (a-b)^2+Ah/2-|a-b|h/2
+ \ge h(A/2-h/16).
+\]
+The Ptolemy inequality for side $a_0a_1$ gives
+\[
+ (1-\delta)d'\le f_0g_1+f_1g_0
+ \le \bigl(M^2+(2-A)^2\bigr)/4.
+\]
+Since $M+2-A=2s$, $2\delta=h+L$ and $2\tau=e+L$,
+substituting these expressions gives
+\begin{equation}\label{wca:one-product}
+ (2-A)M\le 2s^2-2(1-\delta)d'=d'h+se.
+\end{equation}
+Write $r=1+L/2-A\ge0$, so $M=s-r$ and $2-A=s+r$.
+The same Ptolemy estimate gives
+\[
+ r^2\ge 2(1-\delta)d'-s^2
+ \ge 1/5+L-L^2/4-6\tau/5,
+\]
+where we used $\delta\le2/5$. If $L\le2x\tau$, the claim follows
+from $K\ge0$. Otherwise $\tau<L/(2x)$. Also $3\tau<2x+L/2$
+by \eqref{wca:positive-bound}. We have $L\le2\delta\le4/5$,
+so \eqref{wca:range} holds.
+
+Since $h\le4/5-L$ and $d'\le s$, multiplying the first row
+of \eqref{wca:comparison-bounds} by $h$ and the second by $e$ gives
+\[
+ (2-A)\bigl(h(A/2-h/16)+xe\bigr)
+ \ge (A+x-1)(d'h+se)
+ \ge (A+x-1)(2-A)M.
+\]
+The last estimate follows from \eqref{wca:one-product} and $A+x-1>0$.
+Divide by $2-A>0$, substitute into \eqref{wca:one-reserve}, and use
+$2\tau=e+L$ to obtain
+\[
+ K+2x\tau\ge (1-x)A-AM+(A+x-1)M+xL=L.
+\]
+This proves \eqref{wca:local-bound}.
+\end{proof}
+
+\begin{cor}\label{wca:cross}
+Under the assumptions of Lemma~\ref{weights:cross}, \eqref{wc:goal} holds.
+\end{cor}
+
+\begin{proof}
+Suppose $F<0$. On each edge the conditions of Theorem~\ref{wca:local}
+follow from \eqref{wc:edge-bound} and \eqref{wc:neighbours}.
+Sum \eqref{wc:cut} over $i$ and apply \eqref{wca:local-bound}.
+The terms involving $z_i$ cancel on each edge. Using
+$\sum_i\eta_i=x$ and $\sum_{\{u,v\}\in E}\tau_{uv}=y$ gives
+$\sum_i B_i\le(l-1)x+xy$. Together with \eqref{wc:identity}
+and $S_{uv}\ge0$, this gives $F\ge0$, contrary to the assumption.
+\end{proof}

@@ -1,0 +1,296 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=23mm,bottom=23mm,headheight=15pt]{geometry}
+\usepackage{fontspec}
+\setmainfont{lmroman10-regular.otf}[
+ BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf,
+ BoldItalicFont=lmroman10-bolditalic.otf]
+\usepackage[english]{babel}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\usepackage[expansion=false]{microtype}
+\usepackage{hyperref}
+\definecolor{navy}{HTML}{15334B}
+\definecolor{teal}{HTML}{006C70}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,filecolor=teal,
+ pdfauthor={Przemysław Lepiarz},pdftitle={Odd polygons in Ptolemaic pseudometrics}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Odd polygons}
+\fancyhead[R]{\small\color{teal}Review draft}
+\fancyfoot[C]{\thepage}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\kP}{\kappa_{\rm P}}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\clubpenalty=10000 \widowpenalty=10000
+\raggedbottom
+\numberwithin{equation}{section}
+\setcounter{tocdepth}{1}
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{navy}Odd polygons\\[4pt]
+in Ptolemaic pseudometrics\par}
+\vspace{7pt}
+{\large Przemysław Lepiarz\par}
+\vspace{4pt}
+{\small\color{teal}Supplement G \enspace$\cdot$\enspace Review draft \enspace$\cdot$\enspace December 2026}
+\end{center}
+
+\begin{abstract}
+Let $Y$ be the perimeter of a cyclic list of $m$ points, where
+$m\ge3$ is odd and every side has length at most $D$.
+For two points at distance $r\le D$ from each other, the sum of their
+distances to the list is at least $Y+\max(0,2r-D)$.
+The perimeter of the list read at step two is at least $Y-(m-3)D$.
+Both estimates allow distances other than those specified to exceed $D$.
+When $D$ is the diameter, we also derive a lower bound for the sum of distances
+between two odd lists of arbitrary lengths. We obtain a sharp bound
+when one list has all sides of length $D$. We prove the same
+inequality with unrestricted sides when the shorter list has at least
+21 positions and the longer one has at least 101.
+\end{abstract}
+\tableofcontents
+
+\section{Introduction}
+For a single cycle, Wang, Cao, Li and Gao~\cite{wang} used sums of
+distances from the endpoints of a diameter pair and sums over all pairs
+of vertices. Theorem~\ref{wr:main} permits an arbitrary pair and
+requires bounds only on the side lengths and the distance within the
+pair. Theorem~\ref{wk:main} concerns one class of diagonals.
+In the proof, we read the list at step two. This gives a path of pairs
+of points whose coordinates are interchanged at the end.
+An inequality for six points relates the length of this path to the
+perimeter in the original order.
+
+In Section~\ref{wp:section} we study the sum of distances between two
+lists. In particular, if their perimeters are $X,Y$, their lengths are
+$2k+1,2l+1$, and all sides of the second list are diameter pairs, then
+the sum is at least $lX+kY-(2kl-k-l)D$. In Section~\ref{wd:section}
+we prove this estimate also for $k\ge10$, $l\ge50$ and narrow the
+ranges of lengths in which a smallest counterexample can occur.
+In the last section we explain how this inequality relates to
+packings of cycles of different lengths.
+
+\input{polygons-rows}
+\input{polygons-step}
+
+\section{Sum of distances between the lists}\label{wp:section}
+
+Consider two cyclic lists $(a_i)$, $(b_u)$ of lengths
+$m=2k+1$, $n=2l+1$, where $k,l\ge1$. Here $D$ denotes
+the diameter of the set of points in both lists or any larger value.
+When $D=0$, all distances under consideration vanish. We therefore
+divide distances by $D>0$ and use the scale $D=1$ in this section.
+Let $X,Y$ denote the perimeters and $B$ the step-two perimeter of
+the first list. Write
+\[
+ R=\sum_{i,u}d(a_i,b_u),\quad F=R-lX-kY+2kl-k-l,\quad x=m-X,\quad y=n-Y.
+\]
+We count positions even when points recur.
+For $E=E_1$ from the following lemma, set
+\[
+ \eta_i=1-d(a_{i-1},a_{i+1}),\qquad \tau_{uv}=1-d(b_u,b_v)
+ \quad(\{u,v\}\in E).
+\]
+We have $\sum_i\eta_i=m-B$ and $\sum_E\tau_{uv}=y$.
+
+\begin{lem}\label{wp:steps}
+Let $n=2l+1\ge3$ and let $E_r$ denote the pairs of positions
+$\{u,u+r\}$ modulo $n$. For $q_u\in[0,1]$ and $s_+=\max(s,0)$,
+\begin{equation}\label{wp:step-bound}
+ \sum_{\{u,v\}\in E_2}(q_u+q_v-1)_+
+ -\sum_{\{u,v\}\in E_1}(q_u+q_v-1)_+\le l-1.
+\end{equation}
+\end{lem}
+
+\begin{proof}
+Set $h_u=q_u-1/2$. In the expansion
+$(h_u+h_v)_+=(h_u+h_v+|h_u+h_v|)/2$, the linear terms cancel in
+the difference of the sums because both graphs have degree 2.
+In the expansion of $|h_u+h_v|$, the terms $|h_u|+|h_v|$ also cancel.
+For a pair of opposite signs, we then subtract
+$2\min(|h_u|,|h_v|)$. For $0<t\le1/2$, give each position with
+$|h_u|\ge t$ the sign of $h_u$ and leave the other positions unsigned.
+Let $N_r(t)$ count the pairs in $E_r$ of opposite signs.
+The left-hand side of~\eqref{wp:step-bound} is
+$\int_0^{1/2}(N_1(t)-N_2(t))\,dt$.
+
+For every $t$ we have $N_1-N_2\le n-3$. It suffices to consider
+$N_1>n-3$. When all positions are signed, the number of sign
+changes on the cycle is even, so $N_1=n$ is impossible. If $N_1=n-1$,
+all positions have signs and one edge has equal signs at its ends.
+The two paths of length 2 containing that edge have opposite signs at
+their ends. Thus $N_2\ge2$. If $N_1=n-2$, exactly one position is
+unsigned. Signing all positions would make $N_1$ even, and two
+unsigned positions remove at least three edges. The remaining
+positions form a path with alternating signs. It has an even number
+of positions and its ends form a pair in $E_2$, so $N_2\ge1$.
+Integration gives $(n-3)/2=l-1$.
+\end{proof}
+
+\begin{thm}\label{wp:estimate}
+With the notation above,
+\begin{equation}\label{wp:lower}
+ 3F\ge(l-1)(B+x-3)+(k-1)y+xy
+ -\sum_i\sum_{\{u,v\}\in E}\min(\eta_i,\tau_{uv}).
+\end{equation}
+The roles of the lists may also be exchanged.
+\end{thm}
+
+\begin{proof}
+Let $c_i(u)=1-d(a_i,b_u)$, $C_i=\sum_u c_i(u)$ and $C=\sum_i C_i$.
+The triangle inequality gives
+$\lambda_i(u)=1+\eta_i-c_{i-1}(u)-c_{i+1}(u)\ge0$.
+Apply Ptolemy's inequality to every pair of sides from different lists.
+Expanding the products of distances between the lists gives
+\[
+ XY\le 2mn-4C+Q,\quad
+ Q=\sum_{i,\{u,v\}\in E}
+ \bigl(c_i(u)c_{i+1}(v)+c_i(v)c_{i+1}(u)\bigr).
+\]
+Assigning half of each product to each of its two factors gives
+$Q=C+\sum_i L_i$, where
+\[
+ L_i=\sum_u c_i(u)
+ \left(\eta_i-\frac{\lambda_i(u-1)+\lambda_i(u+1)}2\right).
+\]
+We will show that
+\[
+ L_i\le (l-1)\eta_i+\sum_{\{u,v\}\in E}\min(\eta_i,\tau_{uv}).
+\]
+If $\eta_i=0$, then $L_i\le0$. Otherwise, set
+$q_u=(1-\lambda_i(u)/(2\eta_i))_+$. We have
+\[
+ L_i/\eta_i\le\sum_{\{u,v\}\in E_2}(q_u+q_v-1)_+,
+\]
+because $0\le c_i(u)\le1$. Applying the triangle inequality twice,
+via $a_{i-1}$ and $a_{i+1}$, gives
+$\lambda_i(u)+\lambda_i(v)\ge2(\eta_i-\tau_{uv})$ for
+$\{u,v\}\in E_1$. Thus
+$(q_u+q_v-1)_+\le \min(1,\tau_{uv}/\eta_i)$ on $E_1$.
+If either $q_u,q_v$ is zero, the left-hand side vanishes.
+The desired bound on $L_i$ follows from Lemma~\ref{wp:steps}.
+
+We have $F=2kl+1+lx+ky-C$. Substituting $X=m-x$, $Y=n-y$
+into the bound on $XY$ gives
+\[
+ 3F\ge 2(k-1)(l-1)+(l-1)x+(k-1)y+xy-\sum_i L_i .
+\]
+Apply the bounds on $L_i$ and use $\sum_i\eta_i=m-B$.
+\end{proof}
+
+\begin{cor}\label{wp:diam}
+If all sides of one of the two lists have length $D$, then on the
+original scale
+\begin{equation}\label{wp:diameter}
+ R\ge lX+kY-(2kl-k-l)D .
+\end{equation}
+Equality is possible for every pair $k,l\ge1$.
+\end{cor}
+\begin{proof}
+We may assume that $y=0$ after normalisation. Then all $\tau_{uv}$
+vanish. By Theorem~\ref{wk:main}, $B+x-3\ge0$, so~\eqref{wp:lower}
+gives $F\ge0$. Restore the original scale.
+Equality is attained on three points $P,Q,S$ at pairwise distance $D$.
+Both lists have the form $S,P,Q,\ldots,P,Q$. The sum of distances
+between them is $(2kl+2k+2l)D$.
+\end{proof}
+
+\begin{cor}\label{wp:defect}
+With $D=1$, for arbitrary lists we have
+\[
+ F\ge (l-1)(x-1)-\frac y2
+     +\frac12\sum_i(1-2d(a_i,a_{i+1}))_+,
+\]
+and the symmetric estimate with the lists exchanged. In particular,
+inequality~\eqref{wp:diameter} holds when $l>1$ and
+$x\ge1+y/(2l-2)$.
+\end{cor}
+\begin{proof}
+Apply Theorem~\ref{wr:main} to each side of the first list and
+the entire second list. This gives
+\[
+ 2R\ge mY+2X-m+\sum_i(1-2d(a_i,a_{i+1}))_+ .
+\]
+Substitute the definitions of $F,x,y$ to obtain the result.
+\end{proof}
+
+\input{polygons-long}
+
+\section{Connection with cycle packings}
+
+The question of whether~\eqref{wp:diameter} holds for two arbitrary
+lists remains open here. We explain its application to packings.
+The packing result below follows without the additional pairwise
+assumption from a separate proof~\cite{wagi}. That proof uses only the
+special case of the inequality for a triangle and an odd cycle.
+Here we obtain a single mass test for all cycles.
+
+Consider a finite simple graph with non-negative edge weights of sum
+$W$ and a Ptolemaic pseudometric on its vertices.
+Assume also that this pseudometric satisfies the mass test
+for every choice of masses $m_i\ge0$,
+\[
+  \sum_{i<j}m_im_jd(i,j)\le\tfrac14\left(\sum_i m_i\right)^2.
+\]
+Let $D$ be the diameter of the full distance table. The simple odd
+cycles $C_j$ of lengths $2k_j+1$ and perimeters $X_j$ have weights
+$\lambda_j>0$ of sum $b>0$. For each edge, the sum of the weights of
+the cycles containing it is at most the weight of the edge.
+
+\clearpage
+\begin{thm}\label{wp:packing}
+Suppose inequality~\eqref{wp:diameter} holds with the specified $D$
+for every pair of distinct cycles in the packing. Then
+\[
+ \sum_e w_e d(e)\le W-b+\frac{b^2}{4(W-2b)}.
+\]
+\end{thm}
+\begin{proof}
+For two copies of the same cycle, inequality~\eqref{wp:diameter}
+follows from Theorem~11 of~\cite{wang}. Indeed, the left-hand side is
+twice the sum of distances over all pairs of positions in one cycle.
+Set $p_j=\lambda_j/b$, $K=\sum_jp_j k_j$,
+$\bar X=\sum_jp_jX_j$ and $z=W/b-2$. Since $W\ge b(2K+1)$,
+we have $z\ge 2K-1\ge K$. Give each position of $C_j$ mass $p_j$,
+adding the masses where positions coincide. Averaging
+\eqref{wp:diameter} with weights $p_ip_j/2$ over ordered pairs
+shows that the left-hand side of the mass test is at least
+$K\bar X-K(K-1)D$.
+
+Place an additional mass of $z-K$ at each endpoint of a diameter pair.
+By Theorem~\ref{wr:main}, this adds at least
+$(z-K)(\bar X+D)+(z-K)^2D$. The total mass is $2z+1$. Thus
+\[
+  z\bigl(\bar X+(z+1-2K)D\bigr)\le(z+1/2)^2.
+\]
+The weight remaining after removing the packing is $b(z+1-2K)$, and
+every distance is at most $D$. Multiply the inequality by $b/z$ to
+obtain the result.
+\end{proof}
+
+This proof requires estimates between lists for the distance table
+under consideration. In particular, the hypothesis of
+Corollary~\ref{wp:diam} suffices for each pair of distinct cycles.
+For a pair that fails the hypothesis, one can use
+Corollary~\ref{wp:defect} or directly~\eqref{wp:lower} if they give
+$F\ge0$. When both lists have length at least $21$ and one has
+length at least $101$, apply Theorem~\ref{wd:main}.
+
+\begin{thebibliography}{9}
+\bibitem{wang}
+Z.~Wang, Y.~Cao, H.~Li and X.-S.~Gao,
+\emph{Three-Block Bounds for the Asymptotic Rank of Weighted Graph Tensors},
+2026. \href{https://arxiv.org/abs/2611.37796v1}{arXiv:2611.37796v1}.
+\bibitem{tomar} T.~S.~Tomar.
+\emph{Ptolemaic and CAT(0) Metric Relaxations of Clique-Decomposed
+Graphs: Aspect-Ratio Thresholds, Sharp Phase Transition, Uniform
+Stability, and Johnson Graphs}.
+\href{https://hexagonmath.org/pdf/2612.05119v2}{Hexagon 2612.05119v2}, 2026.
+\bibitem{wagi}
+\emph{Odd-cycle packings without a length restriction}.
+\href{odd.pdf}{Review draft from this project}.
+\end{thebibliography}
+\end{document}

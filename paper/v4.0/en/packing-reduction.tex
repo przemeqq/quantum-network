@@ -1,0 +1,108 @@
+\section{All pentagon packing weights}\label{packnew:section}
+
+\begin{thm}\label{packnew:all}
+Let $G$ have a decomposition into $t\ge1$ pentagons.
+For every packing of incompatible subfamilies with weight $\nu$ we have
+\begin{equation}\label{packnew:allbound}
+ \kP(G)\le4t+\frac{(t-\nu)^2}{4(3t+\nu)}.
+\end{equation}
+When $2\nu\le t\le3\nu$, we also have
+\begin{equation}\label{packnew:tight}
+ \kP(G)\le4t+\frac{t-2\nu}{10}.
+\end{equation}
+\end{thm}
+
+\subsection{Choosing a parameter from one table}\label{packnew:param}
+Use the notation of Section~\ref{pack5:section}.
+When $\nu=0$, the bound $Y_C\le49/12$ suffices. Henceforth $\nu>0$.
+Fix an admissible table of diameter $D>0$, since the conclusion
+is immediate at diameter zero. By Theorem~\ref{pack5:tangent},
+it suffices to consider $u<115/1444$. For each incompatible subfamily
+$B$ of size $m$ write $Z_B=\sum_{C\in B}(Y_C-4)$.
+
+Let
+\[
+ a=\min(1/7,\max(s,1/10)),\qquad v(a)=a-3a^2,\qquad
+ G_m(a)=(m-1)a-(3m+1)a^2.
+\]
+We have $G_m(a)=m v(a)-a-a^2$ and
+\[
+ G_x(a)=F(x)-(3x+1)\left(a-\frac{x-1}{2(3x+1)}\right)^2,\qquad x\ge2.
+\]
+Since $v$ increases up to $1/6$, we have $u\le v(a)$
+by \eqref{pack5:single} for $s\le1/7$ and by $u<115/1444<4/49$
+for $s>1/7$. It suffices to prove
+\begin{equation}\label{packnew:common}
+ Z_B\le G_m(a).
+\end{equation}
+Indeed, multiply \eqref{packnew:common} by $a_B$ and add the
+unused cycle capacities at $v(a)$ per unit.
+This gives $\sum_C(Y_C-4)\le\nu G_{t/\nu}(a)\le\nu F(t/\nu)$.
+
+For $m=2$, we have $Z_B\le0\le G_2(a)$ by~\cite[§6, Two cycles]{cykle}.
+Consider first $s\ge1/7$. Then $a=1/7$ and
+$G_m(a)=(4m-8)/49$. For $m\ge9$ apply
+\eqref{pack5:deficit} with $x=9$, giving
+\[
+ Z_B\le F(9)+(m-9)u\le(4m-8)/49.
+\]
+We consider the remaining six sizes in §\ref{packnew:small}.
+
+\subsection{Large diameter and the structure of the obstruction}
+For $s\le1/7$ and $m\ge3$ put $L=1/(2a)\in[7/2,5]$, $M=M_L$.
+It suffices to bound
+\begin{equation}\label{packnew:key}
+ \sum_{C\in B}e_C\le(m-1)M .
+\end{equation}
+Indeed, $Z_B=D\sum_{C\in B}e_C-4ms^2$.
+Subtracting $G_m(a)$ from $D(m-1)M-4ms^2$ gives zero when
+$s\ge1/10$. For $s\le1/10$ the difference is $(2m-6)(s^2-1/100)\le0$.
+At $s=0$ we have $e_C\le0$ by \eqref{pack5:single}.
+
+Suppose \eqref{packnew:key} fails when $s>0$.
+Since $e_C\le M$ for each cycle, any $r\ge1$ distinct cycles
+of this subfamily satisfy
+\begin{equation}\label{packnew:subset}
+ \sum_{i=1}^r e_{C_i}>(r-1)M .
+\end{equation}
+In particular, $0<e_C\le M_2<1/2$. As in
+\cite[§1, One monochromatic edge]{pieciokaty},
+\eqref{pack5:energy} with $z=4$ gives
+\[
+ D[J_C-\tfrac89(e_C+1/2)]
+ \le \tfrac{94}9s^2-\tfrac{23}{72}-\tfrac{17}9 e_C D<0.
+\]
+Thus every cycle has exactly one monochromatic edge in the
+colouring of §\ref{pack5:geometry}.
+
+Form the graph of monochromatic edges. A vertex is blocked if
+it occupies one of the positions $j,y,j'$ in the notation
+$(c,j,y,j',d)$ on any cycle of $B$. If every component admitted a
+bipartition with all blocked vertices on one side, we could colour
+the vertices on the other side S. Each cycle would then retain
+an alternating path, in contradiction with incompatibility.
+Thus there is an odd rim or a simple odd path between two blocked
+ends. The next two subsections rule out these possibilities.
+
+\input{packing-rims}
+\input{packing-short}
+\input{packing-small}
+
+\subsection{Completion of the proof}
+The exclusions in §§\ref{packnew:long} and \ref{packnew:short}
+give \eqref{packnew:key}. Together with Lemma~\ref{small82:main}
+and the calculation in §\ref{packnew:param}, this proves \eqref{packnew:allbound}.
+
+Let $p_0$ be the sum of the weights of the pairs. The capacity
+constraints give $2p_0+3(\nu-p_0)\le t$, so $p_0\ge3\nu-t$.
+By~\cite[§6, Two cycles]{cykle}, an incompatible pair loses at least
+$1/6$ relative to the sum of the separate optima. For $m\ge3$
+the loss is at least
+\[
+ \frac{m}{12}-F(m)=\frac7{36}-\frac4{9(3m+1)}\ge\frac3{20}.
+\]
+The total loss is thus at least $3\nu/20+p_0/60\ge(12\nu-t)/60$.
+Subtract this from $49t/12$ to obtain \eqref{packnew:tight}.
+The right-hand sides of \eqref{packnew:allbound} and \eqref{packnew:tight}
+differ by $(9\nu^2-t^2)/[20(3t+\nu)]$, so the second bound is stronger
+for $t<3\nu$. This completes the proof of Theorem~\ref{packnew:all}.

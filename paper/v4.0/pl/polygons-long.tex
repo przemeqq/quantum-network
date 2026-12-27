@@ -1,0 +1,306 @@
+\section{Dwie dostatecznie długie listy}\label{wd:section}
+
+Używamy oznaczeń z sekcji~\ref{wp:section}. Wszystkie odległości
+są co najwyżej $1$. Indeksy pozycji liczymy cyklicznie.
+
+\begin{thm}\label{wd:main}
+Jeżeli $k\ge10$ i $l\ge50$, to $F(A,B)\ge0$. Można zamienić
+listy miejscami. W skali o średnicy $D$ wniosek ma postać
+\eqref{wp:diameter}.
+\end{thm}
+
+\begin{cor}\label{wd:ranges}
+Jeżeli istnieje kontrprzykład do \eqref{wp:diameter}, to istnieje
+taki z $k\le l$, w którym zachodzi jeden z warunków
+\[
+ k=1,\qquad k=2\ \text{i}\ l\le18,\qquad
+ k=3\ \text{i}\ l\le7,\qquad 4\le k\le l\le5.
+\]
+Przy ustalonej pierwszej liście z $k\ge2$ wystarczy szukać
+kontrprzykładów z $l\le18$.
+\end{cor}
+
+\subsection{Koszt pary względem listy}
+
+Dla listy $A$ i pary $P,Q$ kładziemy $r_i=d(a_i,a_{i+1})$,
+$\tau=1-d(P,Q)$, $f_i=d(a_i,P)$ oraz $h_i=d(a_i,Q)$. Niech
+\[
+ s_i=\frac{f_i+h_i+f_{i+1}+h_{i+1}}2-r_i,\qquad
+ S=\sum_i s_i,\qquad g_A(P,Q)=S-1+2k\tau .
+\]
+Z twierdzenia~\ref{wr:main} mamy $S\ge1-2\tau$. Zatem
+\begin{equation}\label{wd:tau}
+ g_A(P,Q)\ge2(k-1)\tau .
+\end{equation}
+
+Przez $\gamma_A$ oznaczamy minimum $g_A(P,Q)$, gdzie $P,Q$ wybieramy
+spośród punktów występujących na co najmniej jednej z pierwotnych
+list. Zbiór kandydatów pozostaje ten sam przy każdym skróceniu list.
+
+\begin{lem}\label{wd:nearest}
+Jeżeli $h=\min_i f_i$, to
+\begin{equation}\label{wd:nearest-cost}
+ g_A(P,Q)\ge(k-1)h+(k-2)\tau .
+\end{equation}
+\end{lem}
+
+\begin{proof}
+Numerujemy pozycje tak, by $f_0=h$. Kładziemy $\alpha_i=f_i-h$
+i $\beta_i=1-h_i$. Dla boku $ij$ o długości $r$ niech
+\[
+ D_{ij}=f_i+f_j-h(\beta_i+\beta_j)-r+\tau,\qquad
+ E_{ij}=(1-h)(h_i+h_j)+h-r .
+\]
+Z Ptolemeusza $(1-\tau)r\le f_i h_j+f_j h_i$ i $r\le1$ mamy
+$D_{ij}\ge\alpha_i\beta_j+\alpha_j\beta_i\ge0$.
+Z nierówności $h_i+h_j\ge r$ oraz $r\le1$ wynika
+$E_{ij}\ge\max(0,(1-h)(1-\beta_i-\beta_j))$.
+
+Sumujemy $D$ po bokach z parzystym początkiem $0,2,\ldots,2k$
+i $E$ po pozostałych. Na pozycji $0$ spotykają się dwa boki
+parzyste. Po zebraniu składników suma wynosi
+\[
+ Z=g_A(P,Q)-(k-1)(h+\tau)+(1-2h)\beta_0 .
+\]
+Wystarczy $Z\ge(1-2h)\beta_0-\tau$. Z trójkąta mamy
+$\beta_i\le f_i+\tau$. Jeżeli $h\ge1/2$, wystarcza $Z\ge0$.
+Przy $h<1/2\le h+\tau$ mamy
+$(1-2h)\beta_0\le (1-2h)(h+\tau)\le\tau$,
+więc także wystarcza $Z\ge0$.
+
+Pozostaje $c=1-2h-2\tau>0$. Niech
+$t_i=\min(c,(\beta_i-h-\tau)_+)\le\alpha_i$.
+Na obu bokach $0j$ mamy $D_{0j}\ge\beta_0t_j$.
+Na pozostałych bokach z parzystym początkiem zachodzi
+$D_{ij}\ge\beta_0(t_i+t_j-c)$. Jeżeli prawa strona jest dodatnia,
+oba $t$ są dodatnie i oba $\beta$ przekraczają $h+\tau\ge\beta_0$.
+Na każdym boku z nieparzystym początkiem mamy
+$E_{ij}\ge\beta_0(c-t_i-t_j)$. Jeżeli prawa strona jest dodatnia,
+żadne $t$ nie osiąga $c$, więc
+$\beta_i+\beta_j\le2(h+\tau)+t_i+t_j$ oraz $1-h\ge\beta_0$.
+Po zsumowaniu wyrazy z $t_i$ się znoszą. Jest $k-1$ parzystych
+boków bez pozycji $0$ i $k$ nieparzystych, stąd
+$Z\ge\beta_0c\ge(1-2h)\beta_0-\tau$, bo $2\beta_0\le1$.
+\end{proof}
+
+\subsection{Rozkład listy na trójkąt i pary}
+
+\begin{lem}\label{wd:split}
+Jeżeli $k\ge2$, można wybrać trzy kolejne pozycje $T$ listy $A$
+i połączyć pozostałe pozycje w kolejne rozłączne pary $M$ tak, że
+\begin{equation}\label{wd:loss}
+ E_A=X-X_T-2\sum_{uv\in M}d(u,v)\le C_k\gamma_A,\qquad
+ C_k=\frac{11}{2}\left(\frac{k}{k-1}\right)^2 ,
+\end{equation}
+gdzie $X_T$ to obwód trójkąta $T$.
+\end{lem}
+
+\begin{proof}
+Jeżeli $C_k\gamma_A\ge1$, wystarczy uśrednić $E_A$ po $m$ wyborach
+początku trójki. Każdy bok $A$ występuje dwa razy w trójkach
+i $k-1$ razy w parach. Średnia wynosi
+$(X-\sum_i d(a_i,a_{i+2}))/m\le1$.
+
+Niech teraz para $P,Q$ realizuje $g=\gamma_A$ przy $C_kg<1$.
+Wybieramy jako pozycję $0$ pozycję najbliższą jednemu z końców
+tej pary, w odległości $h$. Po ewentualnej zamianie końców mamy
+$f_0\ge h_0$. Niech $c_0=1-|f_0-h_0|$. Z trójkąta $c_0\le2h+\tau$.
+
+Dla parzystych indeksów całkowitych kładziemy $(u_i,v_i)=(f_i,h_i)$,
+a dla nieparzystych $(u_i,v_i)=(h_i,f_i)$. Mamy
+$(u_{i+m},v_{i+m})=(v_i,u_i)$. Niech $e_i=v_i+u_{i+1}-r_i\ge0$,
+$w_i=e_i+\tau$. Ponieważ $u_m-u_0=-(1-c_0)$,
+\[
+ W=\sum_{i=0}^{m-1}w_i=S-1+c_0+m\tau=g+c_0+\tau
+ \le g+2h+2\tau\le g\left(\frac{k}{k-1}\right)^2 .
+\]
+Ostatni znak wynika z \eqref{wd:nearest-cost} i \eqref{wd:tau}.
+W szczególności $c_0\le W<2/11$.
+Ptolemeusz daje $(1-\tau)r_i\le u_i u_{i+1}+v_i v_{i+1}$.
+Po odjęciu od $v_i+u_{i+1}$ i użyciu $r_i\le1$ mamy
+\begin{equation}\label{wd:transition}
+ (1-u_i)u_{i+1}+v_i(1-v_{i+1})\le w_i .
+\end{equation}
+Niech $p$ będzie pierwszym dodatnim indeksem, dla którego $u_p\le1/2$.
+Istnieje, bo $u_0\ge1-c_0>1/2$ i $u_m=v_0\le c_0<1/2$.
+Jeżeli $p\le j<m$ oraz $u_j\le1/2$, to \eqref{wd:transition}
+daje $u_{j+1}\le2w_j\le2W<1/2$. Zatem
+\begin{align}
+ u_j&\le2w_{j-1} &&(p+1\le j\le m),\label{wd:after}\\
+ 1-u_j&\le2w_j &&(0\le j\le p-2),\label{wd:before}\\
+ v_j&\le1-u_{j+1}+e_j\le2w_{j+1}+w_j &&(0\le j\le p-3).
+ \label{wd:before-v}
+\end{align}
+
+Wybieramy $T=(a_{p-2},a_{p-1},a_p)$ i piszemy
+$D'=d(a_{p-2},a_p)$. Pozostałe pozycje mają indeksy
+$N=\{p+1,\ldots,m+p-3\}$ w tej kolejności. Dla każdej pary
+z $M$ mamy $r_j\ge1-\tau-u_j-u_{j+1}$ z trójkąta wzdłuż drogi
+od $P$ do $Q$ przez obie pozycje. Poza dwoma bokami trójki
+i $k-1$ bokami par zostaje $k$ boków listy. Na jednym stosujemy
+$r_p\le v_p+u_{p+1}$, na pozostałych $r_j\le1$. Otrzymujemy
+\begin{equation}\label{wd:loss-sum}
+ E_A\le v_p-D'+u_{p+1}+\sum_{j\in N}u_j+(k-1)\tau .
+\end{equation}
+Ptolemeusz daje $u_{p-2}v_p\le (1-\tau)D'+v_{p-2}u_p$.
+Dla $p\ge2$ korzystamy z $u_p\le1-v_{p-1}+e_{p-1}$
+oraz \eqref{wd:transition} i \eqref{wd:before}. Wtedy
+\[
+ v_p-D'\le 1-u_{p-2}+v_{p-2}u_p
+ \le 3w_{p-2}+w_{p-1}.
+\]
+Dla $p=1$ mamy $(u_{-1},v_{-1})=(v_{m-1},u_{m-1})$.
+Z nierówności $1-v_{m-1}\le \tau+u_{m-1}$ i \eqref{wd:after}
+wynika $v_p-D'\le4w_{m-2}+\tau$.
+
+W \eqref{wd:loss-sum} każdy $w_j$ występuje po podstawieniu
+ze współczynnikiem co najwyżej $5$. Istotnie, dla $2\le p<m$
+pozycje z $N$ przed $m$ dają po $2w_{j-1}$, od $w_p$ wzwyż.
+Pozycje od $m$ dają $2w_{j-m+1}+w_{j-m}$ z \eqref{wd:before-v},
+najdalej do $2w_{p-2}$. Dodatkowe $u_{p+1}$ daje $2w_p$.
+Dla $p=m$ występuje tylko grupa od $m$, a dodatkowe $u_{p+1}$
+daje $2w_2+w_1$, które nie pokrywają się z $w_{m-2},w_{m-1}$
+z oszacowania $v_p-D'$. Dla $p=1$ występują po $2w_j$
+od $w_1$ do $w_{m-3}$ i dodatkowe $2w_1$.
+Z $w_j=e_j+\tau\ge\tau$ wynika $W\ge(2k+1)\tau$.
+Stąd $E_A\le5W+k\tau\le(11/2)W\le C_kg$.
+\end{proof}
+
+\subsection{Dolna granica przed skracaniem}
+
+Dla dwóch trójkątów $T,U$ mamy $F(T,U)=R-X-Y\ge0$.
+Wykorzystujemy dowód twierdzenia~3.1(2) Tomara~\cite[s.~8]{tomar}.
+Wystarczy tu pseudometryka ptolemejska. Ustawmy na przekątnej macierzy
+odległości między trójkami dopasowanie o najmniejszej sumie.
+Dla pary indeksów $j,k$ oznaczmy przez $q$ sumę dwóch elementów
+przekątnej w podmacierzy o tych indeksach, a przez $b$ sumę
+elementów drugiej przekątnej tej podmacierzy. Mamy $q\le b$,
+bo zamiana $j,k$ nie zmniejsza sumy dopasowania.
+Niech $u,v$ będą długościami odpowiednich boków trójkątów.
+Średnia dwóch oszacowań przez punkty pośrednie daje
+$u,v\le C=(q+b)/2$, a Ptolemeusz daje $uv\le(q^2+b^2)/4$.
+Jeżeli $C=0$, oba boki są zerowe. Dla $C>0$ z
+$(C-u)(C-v)\ge0$ otrzymujemy
+\[
+ u+v\le C+\frac{q^2+b^2}{4C}
+       =b+\frac{q^2}{q+b}\le b+\frac q2 .
+\]
+Po zsumowaniu po trzech parach indeksów każdy element spoza
+przekątnej występuje raz, a każdy element przekątnej dwa razy
+ze współczynnikiem $1/2$. Zatem $X+Y\le R$.
+
+Przy rozkładzie $A$ na $T$ i $M$ z definicji otrzymujemy
+\begin{equation}\label{wd:split-cost}
+ F(A,B)=F(T,B)+\sum_{uv\in M}g_B(u,v)-l E_A .
+\end{equation}
+Jeżeli $l\ge2$, rozkładamy w ten sam sposób $B$. W porównaniu
+z $T$ współczynnik przy stracie $E_B$ wynosi $1$. Koszty par
+względem $T$ są nieujemne, więc przypadek dwóch trójkątów
+i lemat~\ref{wd:split} dają $F(T,B)\ge-C_l\gamma_B$.
+W \eqref{wd:split-cost} mamy $k-1$ par, każdą o koszcie
+co najmniej $\gamma_B$. Przy $k,l\ge2$ dostajemy
+\begin{equation}\label{wd:weak}
+ F(A,B)\ge(k-1-C_l)\gamma_B-lC_k\gamma_A .
+\end{equation}
+
+\subsection{Usuwanie dwóch pozycji}
+
+Dla kolejnych boków listy $B$ piszemy $d_j=d(b_j,b_{j+1})=1-\tau_j$,
+$g_j=g_A(b_j,b_{j+1})$ oraz $L_j=d(b_{j-1},b_{j+1})$. Stosujemy
+dowód lematu~\ref{wd:nearest} z $Q=b_j$. W miejsce odległości do $P$
+bierzemy średnie odległości do $b_{j-1}$ i do $b_{j+1}$, a w miejsce
+$\tau$ średnią defektów obu boków. Nierówności trójkąta i Ptolemeusza
+użyte w dowodzie są liniowe w zastępowanych wielkościach, więc zachodzą
+dla tych średnich. Minimum $h$ średnich odległości od pozycji $A$
+wynosi co najmniej $L_j/2$ z trójkąta. Zatem \eqref{wd:nearest-cost}
+daje
+\begin{equation}\label{wd:average}
+ (k-1)L_j+(k-2)(\tau_{j-1}+\tau_j)\le g_{j-1}+g_j .
+\end{equation}
+
+Jeżeli $l\ge2$, usuwamy pozycje $j,j+1$ i wstawiamy bok długości
+$D'=d(b_{j-1},b_{j+2})$. Spadek obwodu wynosi $2d_j+e_j$,
+gdzie $e_j=d_{j-1}+d_{j+1}-d_j-D'$. Dla skróconej listy $B'$ mamy
+$F(A,B)-F(A,B')=g_j-ke_j$. Ptolemeusz daje
+\[
+ (1-\tau_j)e_j\le L_jL_{j+1}
+                   -(\tau_j-\tau_{j-1})(\tau_j-\tau_{j+1}) .
+\]
+Z trójkąta $d_{j+1}\le L_j+D'$, więc $e_j\le L_j+\tau_j-\tau_{j-1}$.
+Dodajemy $\tau_j e_j$ i używamy $\tau_j-\tau_{j-1}\le L_j$.
+Otrzymujemy
+\[
+ e_j\le L_jL_{j+1}+\tau_jL_j+\tau_{j+1}(\tau_j-\tau_{j-1})
+     \le L_jL_{j+1}+L_j(\tau_j+\tau_{j+1}) .
+\]
+Po uśrednieniu z oszacowaniem w odwrotnym porządku i dodaniu
+$(\tau_{j-1}+\tau_j)(\tau_j+\tau_{j+1})/4$ dostajemy
+$e_j\le M_jM_{j+1}$, gdzie $M_j=L_j+(\tau_{j-1}+\tau_j)/2$.
+Piszemy $p_j=g_{j-1}+g_j$ i mamy $M_j\le a_kp_j$, gdzie
+\[
+ a_2=5/4,\qquad a_k=1/(k-1)\quad(k\ge3).
+\]
+Przy $k\ge3$ wynika to z \eqref{wd:average} i
+$(k-2)/(k-1)\ge1/2$. Przy $k=2$ używamy $L_j\le p_j$
+z \eqref{wd:average} i $\tau_{j-1}+\tau_j\le p_j/2$
+z \eqref{wd:tau}.
+
+Jeżeli dla pewnego $j$ mamy $p_j=0$, to $e_j\le0$ oraz $g_j=\gamma_A=0$.
+W przeciwnym razie wszystkie $p_j>0$ i
+\[
+ \sum_jg_j(1/p_j+1/p_{j+1})=n,\qquad
+ \sum_jp_jp_{j+1}(1/p_j+1/p_{j+1})=4\sum_jg_j .
+\]
+Z $e_j\le a_k^2p_jp_{j+1}$ i tych tożsamości wynika, że dla pewnego
+$j$ zachodzi $ke_j\le(4ka_k^2\sum_i g_i/n)g_j$. Gdyby dla każdego
+$j$ zachodziła nierówność przeciwna i ścisła, jej suma z wagami
+$1/p_j+1/p_{j+1}$ przeczyłaby górnej granicy sumy $ke_j$.
+
+Jeżeli $F<0$ oraz $k,l\ge2$, mamy
+$\sum_jg_j=2F+2k-2+x<2k-2+x$. Z wniosku~\ref{wp:defect} w obu
+orientacjach dostajemy $x<1+y/(2(l-1))$ oraz $y<1+x/(2(k-1))$.
+Po podstawieniu drugiej granicy do pierwszej wynika
+\[
+ x<X_0(k,l)=1+\frac{2k-1}{4(k-1)(l-1)-1}.
+\]
+Niech $\rho(k,l)=4ka_k^2(2k-2+X_0(k,l))$. Jeżeli $n\ge\rho(k,l)$,
+to wybrana para daje
+\begin{equation}\label{wd:deletion}
+ F(A,B)-F(A,B')\ge
+             \left(1-\frac{\rho(k,l)}{2l+1}\right)\gamma_A .
+\end{equation}
+Gdy $p_j=0$, prawa strona jest zerowa i ta sama nierówność
+wynika z $g_j=0$ oraz $e_j\le0$.
+
+\begin{proof}[Dowód wniosku~\ref{wd:ranges}]
+Dla $k\ge3$ liczba $\rho(k,l)$ maleje z każdym argumentem.
+Wynika to z postaci
+\[
+ \rho(k,l)=4\frac{k}{k-1}\left(2+\frac{X_0(k,l)}{k-1}\right),
+ \qquad X_0(k,l)=1+\frac{2+1/(k-1)}{4(l-1)-1/(k-1)} .
+\]
+Dla $k=2$ maleje z $l$. Bezpośrednie podstawienie daje
+$\rho(2,19)<39$, $\rho(3,8)<17$ i $\rho(4,6)<13$. Każde
+skrócenie \eqref{wd:deletion} zachowuje $F<0$. Przy ustalonym $k$
+skracamy więc drugą listę do $l\le18$ dla $k=2$, do $l\le7$
+dla $k=3$ i do $l\le5$ dla $k\ge4$. W dowolnym kontrprzykładzie
+porządkujemy listy tak, by $k\le l$. Jeżeli konieczne jest skrócenie,
+zastępujemy parę list skróconą i ponownie porządkujemy listy.
+Proces kończy się, bo suma długości maleje. Otrzymujemy jeden
+z zakresów podanych we wniosku.
+\end{proof}
+
+\begin{proof}[Dowód twierdzenia~\ref{wd:main}]
+Załóżmy $F(A,B)<0$ przy $k\ge10$ i $l\ge50$. Dla $j\ge6$ mamy
+$\rho(k,j)\le\rho(10,6)<9{,}5$. Stosujemy \eqref{wd:deletion} aż
+do $l'=5$. Przy tej długości $k-1\ge9>C_5$,
+więc \eqref{wd:weak} daje $F(A,B')\ge-5C_k\gamma_A$.
+Suma współczynników z tych skróceń jest większa niż $5C_k$, bo
+\[
+ \sum_{j=6}^{50}\left(1-\frac{9{,}5}{2j+1}\right)>34>5C_{10}\ge5C_k .
+\]
+Grupując indeksy po trzy, dostajemy
+$\sum_{j=6}^{50}1/(2j+1)\le3\sum_{t=0}^{14}1/(13+6t)<22/19$,
+co daje pierwszą nierówność. Sumując \eqref{wd:deletion} i granicę dla $F(A,B')$,
+otrzymujemy $F(A,B)\ge0$. Sprzeczność kończy dowód.
+\end{proof}

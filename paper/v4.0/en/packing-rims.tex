@@ -1,0 +1,629 @@
+\subsection{Rims and long paths}\label{packnew:long}
+
+Assume \(s\le1/7\), \(a=\max(s,1/10)\), \(L=1/(2a)\) and \(M=M_L\). The following bounds use only \(7/2\le L\le5\).
+In the graph of monochromatic edges, we rule out every simple odd
+rim and every simple odd path of length at least five with blocking
+at both endpoints. An endpoint is blocked if it occurs off the
+monochromatic edge of some pentagon. Take the cycles of the rim or
+path together with the witness cycles for blocking, counting each
+cycle once. If we have selected \(N\) cycles in total, we show that
+\(\sum_C e_C\le(N-1)M\), contrary to \eqref{packnew:subset}.
+
+\paragraph{Geometry and mass-test rules.}
+Use the scale and notation of Section~\ref{pack5:geometry}.
+In the proof by contradiction, \eqref{pack5:energy} gives
+\begin{equation}\label{long77:budget}
+ \sum_C g_C<\frac{LM}{L-2}\le\frac7{18}<\frac12 .
+\end{equation}
+Indeed, \(M\le(L+1+49/(4L))/48\) for \(s\le1/7\). After clearing denominators it suffices to
+check \(LM/(L-2)\le7/18\) at \(L=7/2,5\), since the difference between the sides is convex.
+In the calculations for rims and in the main calculation for the path,
+we use \(H=1/5\), \(U=3/5\), \(E=1/9\). These bounds follow already from \(s\le1/6\).
+We have \(h_i\le H\), \(\ell_i\le U\) and \(2\ell_i-h_i\le1\).
+The three-point mass test gives \(h_i^2\le4s^2\ell_i w_i\).
+We can use masses proportional to \(w_i(1+\ell_i-w_i),\ell_i(1+w_i-\ell_i),h_i\) at the nearer and farther
+endpoints of the diameter pair and at \(i\). For \(\ell_i w_i>0\), the value
+of the left-hand side of \eqref{eq:mass} after normalising the masses to sum
+to \(1\) is \(4D\ell_iw_i/(4\ell_iw_i-h_i^2)\). At \(\ell_i w_i=0\) we have \(h_i=0\).
+
+For points of the same colour and points of different colours use
+\(R_{ij}=\ell_i+\ell_j-p_{ij}\) and \(K_{iJ}=w_i+w_J-1-p_{iJ}\), respectively. The triangle inequality gives \(R_{ij}\ge0\).
+By Ptolemy's inequality for \(i,j,P,Q\) and \(i,J,P,Q\),
+\begin{equation}\label{long77:ptolemy}
+ \begin{split}
+ R_{ij}&\ge\ell_i t_j+\ell_j t_i,\qquad
+ K_{iJ}\le\ell_i\ell_J-t_it_J=\ell_i h_J+h_it_J,\\
+ \xi_i:=p_{iJ}-w_i&\le\min(t_i,\ell_i\ell_J-w_i t_J)
+                 \le\ell_i h_J,\\
+ b_J:=1-p_{Jy}
+ &\ge\max\{0,t_J-\ell_J h_y,\,
+                 t_y-\ell_y h_J+(1-\ell_y-t_y)t_J\}.
+ \end{split}
+\end{equation}
+In the last line \(y\) has the opposite colour to \(J\).
+The first two bounds follow from \(p_{ij}\le\ell_i w_j+\ell_j w_i\) and \(p_{iJ}\ge w_i w_J-\ell_i\ell_J\), respectively.
+For \(b_J\), use \(p_{Jy}\le w_Jw_y+\ell_J\ell_y\) in both orders. In the pentagon \((i,J,y,Z,j)\) the
+notation at \(j,Z\) is symmetric. Directly from the definitions,
+summing over the two occurrences \(J,Z\), we have
+\begin{equation}\label{long77:cycle}
+ e_C=h_i+h_j-R_{ij}+\sum_J(\xi_i-b_J),\qquad
+ g_C=R_{ij}+h_y+\sum_J(h_J-\xi_i+b_J).
+\end{equation}
+Every term in the second formula is non-negative.
+
+Write the energy as \(\sum_{i<j}m_i m_j p_{ij}\) and the slack as the right-hand side of \eqref{eq:mass}
+divided by \(4D\), less the energy. With masses \(Z_0+B,Z_0\) at \(P,Q\),
+transferring mass \(q\) from the nearer endpoint to \(i\) contributes
+\(q(Z_0h_i+B\ell_i)-q^2\ell_i\) on the \(P\) side and \(q(Z_0h_i-Bt_i)-q^2\ell_i\) on the \(Q\) side.
+With several transfers, subtract the product of the masses times
+\(R_{ij}\) for the same colour or times \(K_{iJ}\) for different colours.
+These formulas follow by expanding the products in the energy.
+If positions denote the same point, add their masses.
+With masses \(k(z+1),kz\) at \(P,Q\) the initial slack is \(k^2 zM_z\).
+
+We use the bound \(\xi_i\le E\ell_i\) in two situations. If \(\ell_i\le1/3\), then \(w_i-\ell_i\ge\ell_i\) and by
+\eqref{long77:ptolemy} we have \(\xi_i\le\ell_i(h_J-t_J)\le E\ell_i\). The last step uses \(h_J-t_J=2h_J-\ell_J\le4s\sqrt{\ell_J}-\ell_J\le4s^2\le E\). When \(\xi_i>0\), the test
+with masses \(3,3\) and a unit transfer to each of \(i,J\) gives \(3h_i-\ell_i+2h_J+\xi_i\le9s^2/D\).
+Combining this with \(\xi_i\le\ell_i h_J\) gives
+\begin{equation}\label{long77:eta-core}
+ \frac{\xi_i}{\ell_i}\le
+ \frac{9s^2/D-3h_i+\ell_i}{2+\ell_i}.
+\end{equation}
+If \(\ell_i>1/3\) and \(h_i\ge\ell_i/2\), the right-hand side is less than \(1/9\), since \(9s^2/D\le9/35\).
+
+\paragraph{An odd rim.}
+Let the rim have \(2k+1\) edges, with \(k\ge1\). Here and in the path proof,
+\(k\) denotes half of one less than the length.
+Every vertex on the rim has the same colour. Locally call its
+endpoint of the diameter pair \(P\). Set \(K=1/k\), \(\beta=(1+K)/2\), \(\lambda=1-2\beta/L\) and define
+\[
+ u=K\sum_i\ell_i,\qquad v=K\sum_i h_i,\qquad
+ R=K\sum_{ij\text{ on the rim}}R_{ij}.
+\]
+For each vertex \(i\), count the two edges incident to \(i\).
+Pair the remaining \(2k-2\) points consecutively along the rim.
+Let \(R_i^*\) be the sum of \(R_{ab}\) over these \(k+1\) edges.
+Triangles based on the paired edges give \(\sum_j p_{ij}=ku+\ell_i-R_i^*+k\sigma_i\) with \(\sigma_i\ge0\).
+Rotational symmetry gives \(\sum_i R_i^*=(k+1)kR\).
+Transfer one unit from \(P\) to each point of the rim, starting with
+\(k(z+1),kz\) at \(P,Q\). Summing the rows gives slack divided by \(k^2\)
+equal to \(z(M_z-v)+\beta R-(K/2)\sum_i\sigma_i\). For \(z=L\) write
+\begin{equation}\label{long77:ring-bank}
+ d_0=L(M-v)+\beta R,\qquad d=d_0-(K/2)\sum_i\sigma_i\ge0 .
+\end{equation}
+At \(z=3\) we have \(M_3\le1/5\), so \(v\le1/5+\beta R/3\). By \eqref{long77:budget} and \eqref{long77:cycle}, we have \(R\le K/2\).
+
+We need \(u\le1/2+v/2+5R/4\). For \(x_i=2\ell_i-h_i\) we have \(h_i\le\min(x_i,H)\), \(0\le x_i\le1\) and \(2R_{ij}\ge x_i x_j-h_i h_j\) by \eqref{long77:ptolemy}.
+It therefore suffices to bound the expression
+\[
+ \sum_i x_i-
+ \sum_{ij}\frac{x_i x_j-\min(x_i,H)\min(x_j,H)}{1-H}.
+\]
+by \(k\). It is piecewise affine in each variable, so check \(x_i\in\{0,H,1\}\).
+With no ones, \((2k+1)H\le k\) suffices. With all ones, the expression is negative.
+When \(b\) ones form \(c\) blocks, the \(11\) edges contribute
+a cost of \((b-c)(1+H)\). Points with value \(H\) next to a one are covered
+by the edge cost. If \(j_0\) of the remaining points have no
+neighbour with value one, the expression is at most \(c-H(b-c)+Hj_0\).
+For \(b\ge k+1\) we have \(j_0\le2k+1-b-c\) and \(c\le k\). For \(b\le k\) at least one gap
+between blocks has length at least two. Then \(j_0\le2k-b-c\), and the upper
+bound \(c+2H(k-b)\) is at most \(k\). Thus \(u\le3/5+(5/4+\beta/6)R\).
+The following ranges suffice for the remaining tests.
+\[
+ \begin{array}{c@{\qquad}ccc}
+ \toprule
+ k& \text{upper bound on }v & \text{upper bound on }u &\mu\\
+ \midrule
+ 1&2/5&131/100&0\\
+ 2&3/10&19/20&0\\
+ \ge3&1/4&3/5+7K/10&3/4\\
+ \bottomrule
+ \end{array}
+\]
+Both lower bounds are zero. For \(k\ge3\), in particular, \(u\le5/6\).
+Let \(C_J=\pos{\xi_i-b_J}\) for an occurrence of \(J\) next to \(i\).
+Exceeding the budget \(2kM\) and using \eqref{long77:cycle} gives
+\begin{equation}\label{long77:ring-lower}
+ K\sum_J C_J>2(M-v)+R=2d_0/L+\lambda R.
+\end{equation}
+
+Fix \(C_J>0\) and write \(l=\ell_i\), \(w=w_i\), \(z=t_J/\ell_J\), \(\xi_i/\ell_J=l-wz-e\) with \(e\ge0\).
+Then \(l,\ell_J>0\), and \(b_J\ge\ell_J\pos{z-H}\) implies \(z\le(l+H)/(1+w)\le1/2\). Thus \(h_J\ge\ell_J/2\), and the earlier
+bounds on the correction at \(J\) give \(b_J\ge\ell_J\pos{z-E}\). Consequently,
+\begin{equation}\label{long77:ring-occ}
+ C_J/\ell_J\le l-wz-e-\pos{z-E},\quad
+ z\le Z=\frac{l+E}{1+w}\le\frac49,\quad
+ \ell_J\le\frac{E}{(1-z)^2}\le\frac9{25}.
+\end{equation}
+Here we used \(w\ge l\), \(l\le3/5\) and \(h_J^2\le E\ell_J\). We also have \(C_J\le l/8\),
+since the function \((l(1-z)-\pos{z-E})/(1-z)^2\) increases up to \(E\) and then decreases
+over the range under consideration.
+
+Transferring mass \(kq\), \(0\le q\le L\), from \(Q\) to \(J\) changes the
+energy divided by \(k^2\) by \(\ell_Jq(F-q)\), where
+\[
+ F=L(1-z)-z-\frac K{\ell_J}\sum_j K_{jJ}.
+\]
+Here \(F\le L+2+K\le2L\), since \(K_{jJ}\ge-(1+z)\ell_J\) by the triangle inequality through \(Q\).
+The choice \(q=\pos{F}/2\) gives
+\begin{equation}\label{long77:dual}
+ fd/\ell_J\ge\alpha F-\alpha^2/f\qquad(\alpha\ge0,\ f>0).
+\end{equation}
+For \(D_*=L+1-u+v\), \(W=2+K-u+v\) the two lower bounds are
+\begin{equation}\label{long77:ring-rows}
+ F\ge L-u+2Kl-D_*z-Ke,\qquad
+ F\ge L+\frac{(2-u+v)l-u}{w}-D_*z-\frac{We+\sigma_i}{w}.
+\end{equation}
+The first uses the exact value \(K_{iJ}=-\xi_i-t_J\) and \eqref{long77:ptolemy} for the rest
+of the row. The second follows by summing \(p_{iJ}w_j\le w p_{jJ}+p_{ij}\ell_J\) over \(j\),
+using \(K\sum_j w_j=W\) and dropping \(-R_i^*\) from the upper bound on \(\sum_j p_{ij}\).
+
+Let \(T=(L+7/2)/2-u+\mathbf1_{k=1}l\). Combine \eqref{long77:ring-rows} with weights \(1-\mu w,\mu w\). From \eqref{long77:dual} with \(\alpha=2l/T\),
+\(f=4l/T^2\) we obtain
+\begin{equation}\label{long77:ring-local}
+ C_J\le\frac{4l}{T^2}d+\frac{\sigma_i}{2L}.
+\end{equation}
+To verify this bound, combine the two bounds to obtain \(F\ge
+T+c-D_*z-[K+\mu(W-Kw)]e-\mu\sigma_i\), where
+\[
+ c=L-u-T+2lK(1-\mu w)+\mu[(2-u+v)l-u(1-w)].
+\]
+We have \(\alpha[K+\mu(W-Kw)]\le1\) and \(\alpha\mu\ell_J\le1/(2L)\). For \(k=1,2\), \(T\ge7/2-131/100\) suffices.
+For \(k\ge3\), use \(T\ge8/3\), \(W-Kw\le2+1/6+1/4\) and \(4L(3/5)(3/4)(9/25)\le (L+7/2)/2-5/6\), checked at the endpoints.
+After applying \eqref{long77:ring-occ}, it suffices to show
+\[
+ c-D_*z+\frac{T}{2l}(wz+\pos{z-E})\ge0 .
+\]
+The coefficient of \(L\) is at least \(1/2-z>0\), so \(L=7/2\) suffices.
+Check \(z=0,E,Z\). At \(z=0\), we have \(c=l\) for \(k=1,2\). For \(k\ge3\)
+we have \(c\ge0\) by \(1-w\le l\) and \(u\le5/6\). After clearing factors,
+the two remaining tests are
+\begin{equation}\label{long77:ring-poly}
+ 2l(c-D_*E)+TwE\ge0,\qquad
+ (1+w)(c+T/2)-D_*(l+E)\ge0 .
+\end{equation}
+In the second, we can use \(Z-E\) in place of its positive part even
+when \(Z<E\). In both tests \(w=\max(l,1-l)\) suffices. For \(k=1,2\) the
+derivatives before multiplication are non-negative. For \(k\ge3\) the
+derivative of the first after multiplication by \(2l\) is at least
+\(-l^2+3lu/2+(7/2-u)/9\), which is positive at the endpoints \(l=0,3/5\) and concave in \(l\).
+The derivative of the second before multiplication is at least \(-l/2+D_*(l+E)/(1+w)^2\ge0\).
+In \eqref{long77:ring-poly}, after substituting \(w\), it suffices to check the endpoints
+of the ranges of \(u,v\) and, for \(k\ge3\), the values \(K=0,1/3\).
+The inequalities are affine in these parameters and the bound on \(u\)
+is affine in \(K\). On intervals with endpoints \(0,1/4,1/2,3/5\), the
+remaining polynomials in \(l\) have degree at most three.
+The checker \texttt{obrecze.py} confirms that all coefficients are non-negative
+after substituting \(l=(a_0+b_0X)/(1+X)\) and multiplying by \((1+X)^3\), where \(a_0,b_0\) are
+the endpoints of the interval. This proves \eqref{long77:ring-local}. At \(C_J=0\) the
+inequality holds directly.
+
+Let \(A=d_0/L\), \(\theta=2/3\) for \(k=1\) and \(\theta=1\) for \(k\ge2\).
+Summing \eqref{long77:ring-local} over the two occurrences at \(i\) gives
+\[
+ \frac K2\sum_J C_J\le \frac{P_* d}{L}+\frac{d_0-d}{L},
+ \qquad P_*=\frac{4Lu}{((L+7/2)/2-\theta u)^2}.
+\]
+For \(k=1\), use concavity of \(l/(b+l)^2\) for \(b=(L+7/2)/2-u\) and \(0\le l\le3/5\), with mean \(u/3\).
+The left-hand side is also at most \(u/8\). When \(P_*\le1\), subtracting
+\(A\) leaves a non-positive sum. When \(P_*>1\), use \(\min(P_*A,u/8)-A\le(u/8)(1-1/P_*)\).
+Since \(P_*\) is non-increasing in \(L\), in both cases we have
+\begin{equation}\label{long77:ring-final}
+ \frac K2\sum_J C_J-A\le
+ \frac18\pos{u-\frac{(7/2-\theta u)^2}{14}} .
+\end{equation}
+The expression inside the positive part is negative for \(u\le3/5\).
+Above \(3/5\), use the tangent at \(3/5\). For \(k\ge2\) the right-hand
+side of \eqref{long77:ring-final} is at most \((1+29/70)(11/8)R/8<2R/7\) when \(R>0\), since \(u-3/5\le(11/8)R\).
+We have \(\lambda/2\ge2/7\). For \(k=1\), with \(3/5\le u\le131/100\), the affine inequality
+\[
+ \frac18\left(u-\frac{(31/10)^2}{14}
+            +\frac{31}{105}(u-3/5)\right)
+ \le\frac3{14}\frac{12}{17}(u-3/5).
+\]
+holds at both endpoints of the interval. Then \(u-3/5\le(17/12)R\) and \(\lambda/2\ge3/14\)
+give the upper bound \(\lambda R/2\). In every case this contradicts \eqref{long77:ring-lower}.
+
+\paragraph{The path and endpoint assignments.}
+Suppose the simple path \(f,y_1,\ldots,y_{2k},g\) has \(2k+1\) edges, with \(k\ge2\).
+Choose one witness for blocking at each endpoint. The cycles
+associated with the path edges are distinct. Their monochromatic
+edges lie on the \(P\) side, as do both endpoints.
+A cycle of the path can therefore witness blocking only at
+position \(y\) in the notation \((i,J,y,Z,j)\). An external witness can block
+an endpoint in the middle position \(y\) or a side position \(J,Z\).
+If one witness blocks both endpoints, they occupy positions \(J,Z\),
+since they have the same colour. In that case the witness is external.
+
+Let \(\mathcal A=\{y_1y_2,\ldots,y_{2k-1}y_{2k}\}\) and let \(\mathcal A'\) contain the remaining edges of the path.
+Set \(K=1/k\) and
+\[
+ u=K\sum_{j=1}^{2k}\ell_{y_j},\qquad v=K\sum_{j=1}^{2k}h_{y_j},
+ \qquad B=K\sum_{ij\in\mathcal A}R_{ij},\quad
+ B'=K\sum_{ij\in\mathcal A'}R_{ij}.
+\]
+On the internal points of the path, triangles based on edges in
+\(\mathcal A\) give the rows \(\sum_j p_{ij}=ku-kB+k\sigma_i\), \(\sigma_i\ge0\). In the test with masses \(k(z+1),kz\),
+transfer one unit from \(P\) to each internal point. The slack
+divided by \(k^2\) is \(z(M_z-v)+B-(K/2)\sum_i\sigma_i\). The test for \(z=3\) gives \(v\le1/5+B/3\).
+For each pair in \(\mathcal A\), with \(x_i=2\ell_i-h_i\), we use
+\[
+ x_i+x_j\le1+\frac{x_ix_j-\min(x_i,H)\min(x_j,H)}{1-H}.
+\]
+Piecewise affinity makes it sufficient to check \(x_i,x_j\in\{0,H,1\}\).
+From \eqref{long77:ptolemy} we conclude
+\begin{equation}\label{long77:path-box}
+ 0\le v\le1/5+B/3,\qquad
+ 0\le u\le1/2+v/2+5B/4\le3/5+17B/12 .
+\end{equation}
+
+On a cycle with blocking in the middle at \(y\), by \eqref{long77:ptolemy} and \eqref{long77:cycle}
+we have
+\[
+ g_C\ge R_{ij}+h_y+
+ 2\min\left(1,\frac{1-U}{\ell_y}\right)t_y ,
+\]
+with multiplier \(1\) when \(\ell_y\) is zero. Indeed, each of the
+two corrections in \(g_C\) is at least \((1-U)h_J+\pos{t_y-\ell_y h_J}\). When \(\ell_y\ge2/5\), the last two
+terms of the bound on \(g_C\) sum to at least \(h_y+(4/5)(1-5h_y/2)\ge3/5\), contradicting
+\eqref{long77:budget}. Hence on such a cycle
+\begin{equation}\label{long77:mid-budget}
+ g_C\ge R_{ij}+\ell_y+t_y,\qquad \ell_y+t_y\le1/2 .
+\end{equation}
+If \(\ell_y>1/3\), this implies \(h_y=2\ell_y-(\ell_y+t_y)
+\ge\ell_y/2\), so the correction at endpoint \(y\)
+on the end edge of the path is at most \(\min(t_y,E\ell_y)\).
+
+Let \(a_*\), \(\mu\), \(t_0\), \(\gamma\) be the constants in the table.
+They are independent of \(a\), which determines \(L\).
+\[
+ \begin{array}{c@{\qquad}cccc}
+ \toprule
+ k&a_*&\mu&t_0&\gamma\\
+ \midrule
+ 2&5/4&13/20&5/8&3/50\\
+ \ge3&3/2&17/20&1/2&63/400\\
+ \bottomrule
+ \end{array}
+\]
+Assign each endpoint \(i\in\{f,g\}\) a mass \(a_i\), \(0\le a_i\le a_*\), and a cost \(P_i\).
+For blocking in the middle, set \(a_i=a_*\). At the middle position
+\(y\), write \(z_y=h_y/\ell_y\), with value zero when \(\ell_y=0\).
+Let \(\theta_y=0\) for \(k\ge3\), and for \(k=2\) let \(\theta_y=\min(1,\pos{5(z_y-53/100)})\). Use \(H_y=H-(H-E)\theta_y\).
+We have \(\theta_y\ell_y\le1/2-\ell_y-t_y\), since for \(\theta_y>0\)
+\[
+ \frac{1/2-\ell_y-t_y}{\ell_y}\ge\frac{9z_y^2+z_y-3}{2}
+ \ge5(z_y-53/100).
+\]
+The first step follows from \(h_y^2\le E\ell_y w_y\), and the second from the values
+and derivatives at \(53/100\). In \eqref{long77:ptolemy} use \(1-\ell_y-t_y\ge1/2+\theta_y\ell_y\), \(h_J-t_J\le E\) and \(h_J\le H\).
+This gives
+\begin{equation}\label{long77:mid-edge}
+ b_J\ge t_y-H_y\ell_y+t_J/2 .
+\end{equation}
+Therefore, for blocking in the middle, set \(P_y=h_y+\min(t_y,E\ell_y)-2(t_y-H_y\ell_y)\).
+We have
+\begin{equation}\label{long77:charge}
+ 2a_y\bigl(h_y-(1+a_yK)\ell_y/L\bigr)-P_y
+ \ge\gamma(a_y/a_*)\ell_y.
+\end{equation}
+For \(k\ge3\), \(8/5-E-9/7\ge1/5\) suffices and even gives \(1/5\) in place of \(\gamma\).
+For \(k=2\), divide by \(\ell_y>0\) and substitute \(L=7/2\). The difference
+between the sides is piecewise affine in \(z_y\).
+The checker \texttt{wewnetrzne.py} tests the endpoints \(0,53/100,73/100,8/9,1\).
+
+We need the same cost for external blocking in the middle.
+On its witness cycle we show
+\begin{equation}\label{long77:mid-outer}
+ e_C\le M-2(t_y-H_y\ell_y).
+\end{equation}
+Let \(x=\ell_i\), \(x'=\ell_j\), \(S=x+x'\), \(R=R_{ij}\) and \(\epsilon_i=\pos{p_{iJ}-w_i-t_J/2}\), and define \(\epsilon_j\)
+analogously at \(Z\). By \eqref{long77:mid-edge} it suffices to show \(h_i+h_j-R+\epsilon_i+\epsilon_j\le M\).
+After transferring one unit from \(P\) to each of \(i,j\), with
+initial masses \(L+1,L\), the slack is \(LD_0\), where \(D_0=M-h_i-h_j+R/L\ge0\).
+If \(\epsilon_i>0\), set \(z=t_J/\ell_J\), \(v_0=(p_{iJ}-w_i)/\ell_J\). Then \(z/2<v_0\le x(1-z)\), so \(z\le6/11\).
+Since \(x\le3/5\),
+\[
+ v_0-z/2\le x(1-11z/6)\le(9/8)x(1-z)^2 .
+\]
+The second inequality follows from the negative discriminant of the
+difference. Thus \(\epsilon_i\le x/8\) by \(\ell_J\le E/(1-z)^2\).
+A further transfer of mass \(q\) from \(Q\) to \(J\) contributes
+at least \(\ell_J q(F-q)\), where \(F=L(1-z)+v_0-x'+t_j z\), since \(K_{jJ}\le x'\ell_J-t_j t_J\). We have \(0<F<2L\),
+so \(LD_0\ge\ell_J F^2/4\). The ratio \((v_0-z/2)/F^2\) increases up to \(v_0=x(1-z)\), since \(F-2(v_0-z/2)\ge (L-x)(1-z)-x'>0\).
+At this value \(F\ge(L+x-x')(1-z)-Hz
+\ge (L-1/4+x-x')(1-z)\). From \(B_0=L-1/4\) we obtain
+\[
+ \epsilon_i\le\frac{9Lx}{2(B_0+x-x')^2}D_0 .
+\]
+Use the symmetric bound for \(\epsilon_j\). If \(\Delta=x-x'\), then \(x/(B_0+\Delta)^2+x'/(B_0-\Delta)^2\le S/B_0^2\).
+After clearing denominators, \(3S\le2B_0\) suffices. Combining the sum
+with the bound \(S/8\) as in \eqref{long77:ring-final} gives
+\[
+ \epsilon_i+\epsilon_j-D_0\le
+ \frac18\pos{S-\frac{2B_0^2}{9L}}\le(1-1/L)R .
+\]
+In the last inequality, \(L=7/2\) suffices, since \(B_0^2/L\) is increasing
+and \(R\ge x\pos{x'-H}+x'\pos{x-H}\). Before taking the positive part, the test is piecewise
+affine in each variable. The checker \texttt{wewnetrzne.py} tests \(x,x'\in\{0,1/5,3/5\}\).
+This proves \eqref{long77:mid-outer}.
+
+\paragraph{External blocking at a side position.}
+For this calculation alone, take \(H_1=1/6\), \(U_1=7/12\), \(E_1=4/49\) and \(L_0=7/2\), using
+\(s\le1/7\). Let
+\[
+ \eta(z)=
+ \begin{cases}
+ H_1 & z<17/50,\\ E_1 & z\ge17/50 .
+ \end{cases}
+\]
+The correction on the edge to a point of the opposite colour at
+\(i\) is at most \(\min(t_i,\ell_i\eta(z))\) by \(z=h_i/\ell_i\). When \(\ell_i=0\), take \(z=0\).
+To prove the bound \(E_1\) when \(\ell_i\le1/3\), use \(w_i-\ell_i\ge\ell_i\) and \(\xi_i\le\ell_i(h_J-t_J)\le4s^2\ell_i\le E_1\ell_i\).
+If \(\ell_i>1/3\) and \(z\ge17/50\), then \((9/48-\ell_i/50)/(2+\ell_i)\le E_1\) suffices in \eqref{long77:eta-core}.
+Let
+\[
+ G(z)=(1-U_1)z+\pos{1-z-\eta(z)},\qquad D_1(z)=1-z+z^2/E_1.
+\]
+If \(i\) occupies a side position \(J\) or \(Z\) of a cycle,
+its corresponding term \(h_i-\xi+b_i\) in \eqref{long77:cycle} is at least \(G(z)\ell_i\).
+Indeed, \(b_i=1-p_{iy}\ge\pos{t_i-\ell_i\eta(z)}\) and \(\xi\le U_1h_i\). We also have \(\ell_i D_1(z)\le1\) by \(h_i^2\le E_1\ell_iw_i\).
+
+For \(n=2,3\), let \(a_2=5/4\), \(a_3=3/2\), \(o_2=1/20\), \(o_3=21/200\) and
+\[
+ A_n(z)=\min\left(a_n,\tfrac n2\pos{L_0(z-o_n/2)-1}\right).
+\]
+The checker \texttt{blokady\_j.py}, described below, gives
+\begin{equation}\label{long77:side-budget}
+ 2-z\le3G(z),\qquad
+ A_n(z)/a_n-G(z)\le\tfrac9{100}D_1(z).
+\end{equation}
+By \eqref{long77:budget} and the first inequality, \(X_J+X_Z\le7/6\) on the cycle, where \(X_i=\ell_i+t_i\).
+Define
+\[
+ Z_1(z)=\max\left(0,\max_{n=2,3}\left\{
+ \min(1,z+\eta(z))-
+ 2A_n(z)\Big(z-\frac{1+A_n(z)/n}{L_0}\Big)+o_n A_n(z)
+ \right\}\right).
+\]
+For cycle \(C=(c,J,y,Z,d)\) we will show
+\begin{equation}\label{long77:side-outer}
+ M-e_C\ge \ell_J Z_1(h_J/\ell_J)+\ell_Z Z_1(h_Z/\ell_Z).
+\end{equation}
+Thus one witness can account for two endpoints of the path.
+If it witnesses only one endpoint, drop the other non-negative term.
+
+Write \(x=\ell_c\), \(x'=\ell_d\), \(R=R_{cd}\), \(h=h_y\). The names \(P,Q\) are local to
+this test and follow the colour of \(c,d\). Starting from masses \(L+1,L\),
+transfer one unit from \(P\) to each of \(c,d\) and mass \(q=6/5\) from
+\(P\) to \(y\). In separate trials, transfer additional mass from
+\(Q\), either mass \(b\) to \(J\) or mass \(b'\) to \(Z\),
+both in the interval \([0,49/24]\). Average the bounds on the energy
+increase with weights \(p_*,1-p_*\). The increase after the first two
+transfers is \(L(h_c+h_d)-R\). Besides its mutual cost with the side position,
+the transfer to \(y\) contributes at least \(q(Lh-(1+q)\ell_y-R)\), since \(R_{cy}+R_{dy}\le2\ell_y+R\) by
+the triangle inequality. Besides its cost with \(y\), the transfer
+to \(J\) contributes at least \(b(Lh_J+\xi_c-x'\ell_J-b\ell_J)\) by \(K_{dJ}\le x'\ell_J\).
+The cost with \(y\) is \(qbK_{Jy}=qb(b_J-t_J-t_y)\). For \(Z\), exchange the roles of \(c,d\).
+
+From the slack \(LM\), subtract the value of \(Le_C\) given by \eqref{long77:cycle}.
+The lower bound on the contribution of the first side of the
+cycle to \(L(M-e_C)\) is then
+\[
+ (L-p_*qb)b_J-(L-p_*b)\xi_c
+       +p_*b(Lz-x'-b)\ell_J+p_*qb(t_J+t_y),\qquad z=h_J/\ell_J .
+\]
+The coefficients in the brackets before \(b_J,\xi_c\) are non-negative.
+Substitute \(b_J\ge t_J-\ell_J h+(1-X_J)t_y\) and \(\xi_c\le xz\ell_J\). After adding the other side and the
+middle contribution, the coefficient of \(t_y\) is at least \(L(2-X_J-X_Z)-q(1+q)>0\),
+so drop this term. Dividing by \(L\) gives
+\begin{equation}\label{long77:side-lower}
+ M-e_C\ge \frac{L-1-q}{L}(R+qh)
+ +\sum_{i=J,Z}\ell_i
+ \left[1-(1+x)z-h+
+       \frac{p_* b}{L}\big((L+x)z-x'-b+qh\big)\right].
+\end{equation}
+In the bracket at \(Z\), swap \(x\) and \(x'\), replace \((p_*,b)\) with \((1-p_*,b')\),
+and evaluate \(z\) at \(Z\).
+
+By reversing the cycle we may assume \(x\ge x'\). Divide the domain
+into rectangles \(x\in[A,B_1]\), \(x'\in[A',B_2]\). By \eqref{long77:ptolemy} we have \(R\ge R_0=A\pos{A'-H_1}+A'\pos{A-H_1}\).
+In the brackets \eqref{long77:side-lower}, \(x=B_1,\ x'=B_2\) suffices because \(p_*b\le L\) and \((1-p_*)b'\le L\).
+In the first bracket set \(b=\pos{(L_0+B_1)z-B_2}/2\) and make the analogous choice
+in the second. The resulting \(b,b'\) are at most \(49/24\).
+Now \(L=L_0\) suffices. Indeed, \(b(B_1z-B_2-b)\le0\), and the positive contribution
+of both brackets with coefficient \(qh/L\) is at most \((49/24)U_1 qh/L\) and is
+covered by \(-(1+q)qh/L\) outside the sum. The coefficient of \(1/L\)
+is therefore non-positive.
+
+The remaining expression is affine in \(h\), so \(h=0,H_1\) suffice.
+For each of those endpoints, split \((L_0-1-q)(R_0+qh)/L_0\) into two non-negative
+parts \(d_1,d_2\). For the first bracket it suffices to show
+\begin{equation}\label{long77:side-poly}
+ 1-(1+B_1)z-h+\frac{p_*b(b+qh)}{L_0}+d_1 D_1(z)\ge Z_1(z),
+\end{equation}
+since \(\ell_i D_1(z)\le1\). To check the second bracket, swap \(B_1\) and \(B_2\)
+and replace \((p_*,d_1)\) with \((1-p_*,d_2)\).
+
+The file \texttt{blokady\_j.py} contains three subdivision trees. Their roots are
+\([0,H_1]^2\), \([H_1,U_1]\times[0,H_1]\) and \([H_1,U_1]^2\). The symbols \texttt{x}, \texttt{y} bisect the corresponding
+interval, and \texttt{*} denotes a rectangle in \(x\le x'\) covered by symmetry.
+A leaf gives \(100p_*\) and \(10^6d_1\) for \(h=0,H_1\). The checker tests both
+sides of \eqref{long77:side-poly} against each of the three branches of the maximum
+\(Z_1\). It splits \(0\le z\le1\) at the breakpoints of \(\eta\), of the minimum with \(1\), and of \(b\) and \(A_n\). It checks both one-sided values at \(17/50\).
+For \eqref{long77:side-budget} it uses the same subdivision without the threshold \(b\).
+After substituting \(z=(l_0+r_0X)/(1+X)\) on the interval \([l_0,r_0]\) and multiplying by
+\((1+X)^2\), it checks the coefficients \(a_0,2a_1,a_2\). It requires \(a_0,a_2\ge0\) and
+either \(a_1\ge0\) or \(a_1^2\le a_0a_2\), which guarantees non-negativity for \(X\ge0\).
+The check of \(75\) rectangles uses only rational arithmetic.
+This proves \eqref{long77:side-outer} and \eqref{long77:side-budget}.
+
+For \(k=2\), choose \(n=2\), and for \(k\ge3\), choose \(n=3\).
+At endpoint \(i\) with blocking at a side position, set
+\[
+ a_i=A_n(z),\qquad
+ P_i=\ell_i(\min(1,z+\eta(z))-Z_1(z)),\qquad z=h_i/\ell_i.
+\]
+On the end edge of the path we have \(h_i+\xi_i\le\ell_i\min(1,z+\eta(z))\). Inequality \eqref{long77:side-outer}
+reduces the bound on the perimeter sum of the witnesses by \(\ell_iZ_1(z)\)
+for each such endpoint, with two terms for a shared witness.
+Using \(K\le1/n\), \(L\ge L_0\) and \(\gamma\le a_*o_n\) in the definition of \(Z_1\) gives
+\eqref{long77:charge} also for an endpoint with blocking at a side position.
+
+\paragraph{Joint test for the path.}
+Let \(r=K\sum_{i=f,g}(a_i/a_*)\ell_i\). From \eqref{long77:mid-budget} for blocking in the middle and \eqref{long77:side-budget} for
+blocking at a side position we obtain
+\begin{equation}\label{long77:path-triangle}
+ B+r\le K(7/18+18/100)\le (57/100)K .
+\end{equation}
+For blocking in the middle, use its contribution \(\ell_i+t_i\) to \(g_C\)
+alongside the cost \(R_{cd}\) on the path cycle. For blocking at a side
+position, use \((a_i/a_*)\ell_i\le G(z)\ell_i+9/100\) by \(\ell_iD_1(z)\le1\). The two side terms for a shared
+witness are disjoint in \eqref{long77:cycle}. If all blocking is in the middle,
+\(B+r\le K/2\) also suffices.
+
+When \(J\) occurs next to an internal point \(i\), set
+\(z=t_J/\ell_J\), \(b_*(z)=\min(z/2,\pos{z-E})\) and
+\(C_J=\pos{\xi_i-\ell_J b_*(z)}\).
+For \(\ell_J=0\) or an endpoint \(i\), take \(C_J=0\). Sum these corrections
+only over the path cycles. On a cycle without assigned blocking
+in the middle, when \(\xi_i-b_J>0\), use \(b_J\ge\ell_J\pos{z-E}\) as in \eqref{long77:ring-occ}. When \(\xi_i-b_J\le0\),
+\(C_J\ge0\) suffices. On a cycle with assigned blocking in the
+middle, subtract \(t_y-H_y\ell_y\) at each of the two positions in \eqref{long77:mid-edge}.
+The remaining \(t_J/2\) suffices to bound the correction by \(C_J\)
+at an internal point \(i\). At the endpoints, retain the bounds
+\(h_i+\xi_i\) from the definition of \(P_i\).
+Finally, \eqref{long77:mid-outer} and \eqref{long77:side-outer} account for the external cycles.
+From \eqref{long77:cycle} and the strict excess over the budget \((2k+N_{\mathrm{zew}})M\),
+where \(N_{\mathrm{zew}}\) is the number of distinct external witnesses, we obtain
+\begin{equation}\label{long77:path-C}
+ K\sum_J C_J>2(M-v)+B+B'-K\sum_{i=f,g}P_i .
+\end{equation}
+
+In the test with masses \(k(L+1),kL\) and a unit transfer from \(P\) to
+each internal point, additionally transfer from \(P\) masses \(a_f,a_g\)
+to \(f,g\). There is enough mass since \(2a_*\le k(L-1)\). The row from \(f\)
+to the internal points has sum at least \(ku-kB'+R_{fg}\). In this bound
+retain \(p_{f,y_1}\), use \(p_{f,y_{2k}}\ge p_{g,y_{2k}}-p_{fg}\) at \(y_{2k}\), and use the triangle inequalities
+on the remaining pairs of \(\mathcal A'\). Compute the row from \(g\)
+symmetrically. Thus the additional energy gain divided by \(k^2\)
+is at least
+\[
+ K\sum_{i=f,g}a_i[Lh_i-(1+a_iK)\ell_i]-(a_f+a_g)KB'.
+\]
+We omitted the non-negative contribution \(K^2(a_f+a_g-a_fa_g)R_{fg}\), since \(0\le a_f,a_g\le3/2\).
+The slack divided by \(k^2\) is at most
+\begin{equation}\label{long77:path-bank}
+ \begin{split}
+ d&=d_0-(K/2)\sum_i\sigma_i\ge0,\\
+ d_0&=L(M-v)+B+2a_*KB'-
+       K\sum_{i=f,g}a_i[Lh_i-(1+a_iK)\ell_i].
+ \end{split}
+\end{equation}
+From \eqref{long77:path-C}, \eqref{long77:charge} and \(4a_*K\le L\) we obtain
+\begin{equation}\label{long77:path-lower}
+ \frac K2\sum_J C_J>d_0/L+3B/14+\gamma r/2 .
+\end{equation}
+Indeed, after subtracting \(d_0/L\), the excess at \(B,B'\) has
+coefficients \(1/2-1/L\) and \(1/2-2a_*K/L\) at least \(3/14\) and \(0\), respectively.
+
+Fix \(C_J>0\) and write \(l=\ell_i\), \(w=w_i\), \(\xi_i/\ell_J=l-wz-e\) with \(e\ge0\). We have \(C_J/\ell_J=l-wz-e-b_*(z)>0\).
+If \(z\le2E\), then \(\ell_J\le E/(1-z)^2\le9/49\). If \(z\ge2E\), we have \(b_*(z)=z/2\), so \(z\le Z=l/(w+1/2)\le6/11\) and \(\ell_J\le H/(1-z)\le11/25\).
+In both cases \(C_J\le l/8\). For \(z\le2E\) use the calculation from \eqref{long77:ring-occ}.
+Above \(2E\) we still have \(\ell_J\le E/(1-z)^2\), and \((l(1-z)-z/2)/(1-z)^2\) is decreasing.
+
+Let
+\[
+ T(l)=\frac{L+7/2}{2}-a_*r+
+ \begin{cases}
+ -u+\mu l,& k=2,\\
+ -3/5-57B/100,& k\ge3 .
+ \end{cases}
+\]
+For a further transfer to \(J\) as in \eqref{long77:dual}, use the sum over
+internal points and endpoints with weights \(a_f,a_g\),
+\[
+ F=L(1-z)-z-\frac K{\ell_J}
+   \left(\sum_{j=1}^{2k}K_{y_jJ}+a_f K_{fJ}+a_g K_{gJ}\right).
+\]
+We have \(F\le L+2+2a_*K\le2L\), so \eqref{long77:dual} holds again, now for the slack \(d\) from
+\eqref{long77:path-bank}. The endpoints contribute at least \(-a_*r\) to the lower
+bound on \(F\), since \(K_{jJ}\le\ell_j\ell_J\). For the internal points, use the
+same two bounds as in \eqref{long77:ring-rows}. The first is \(L-u+2Kl-D_*z-Ke\). In the second,
+substitute the row \(ku-kB+k\sigma_i\) and \(K\sum_j w_j=2-u+v\) to obtain
+\[
+ L+\frac{(2-u+v)l-u+B}{w}
+      -D_*z-\frac{(2-u+v)e+\sigma_i}{w},\qquad D_*=L+1-u+v .
+\]
+Combine the two bounds with weights \(1-\mu w,\mu w\). Including the
+contribution of the endpoints gives
+\[
+ \begin{split}
+ F&\ge T+c-D_*z-[K+\mu(2-u+v-Kw)]e-\mu\sigma_i,\\
+ c&=L-u-a_*r+2Kl+\mu[(2-u+v)l-u(1-w)-2wKl+B]-T ,
+ \end{split}
+\]
+where \(T=T(l)\). In \eqref{long77:dual} choose \(f=4l/T^2\), \(\alpha=2tl/T\), with \(t=1\) below
+\(2E\) and \(t=t_0\) above \(2E\). The checkers verify \(\alpha[K+\mu(2-u+v-Kw)]\le1\) and
+\(2L\alpha\mu\ell_J\le1\). It suffices to use \(w\ge1/2\), \(l\le3/5\), \(T\ge T(0)>0\) and the appropriate
+bounds \(\ell_J\), which depend on \(z\). Thus to obtain
+\begin{equation}\label{long77:path-local}
+ C_J\le 4l d/T^2+\sigma_i/(2L),
+\end{equation}
+from \eqref{long77:dual} it suffices to show
+\begin{equation}\label{long77:path-poly}
+ 2tl(c-D_*z)+T\big(wz+b_*(z)-(1-t)^2l\big)\ge0 .
+\end{equation}
+By piecewise affinity in \(z\), check \(z=0,E,2E\) at \(t=1\) and \(z=2E,Z\)
+at \(t=t_0\). At \(Z\) use \(b_*(Z)=Z/2\) in the test for the second
+range. When \(Z<2E\), that range is empty. The test at \(Z\),
+after division by \(2t_0l\) and multiplication by \(w+1/2\), is
+\[
+ (c+(1-t_0/2)T)(w+1/2)-D_*l\ge0 .
+\]
+It suffices to take \(w=\max(l,1-l)\) because the derivative with respect to
+\(w\) before the last multiplication is \(\mu(u-2Kl)+D_*l/(w+1/2)^2\ge0\).
+In the remaining tests \eqref{long77:path-poly} is affine in \(w\), so check \(w=\min(1,6/5-l)\)
+as well.
+
+For these tests and the bounds on the coefficients of \(e,\sigma_i\), it
+suffices to check the endpoints of \(L\), then the endpoints of
+the ranges of \(u,v\) from \eqref{long77:path-box}, and then the vertices of the
+domain \eqref{long77:path-triangle} in \((K,B,r)\). For \(k=2\) these are \(K=1/2\) and \((B,r)=(0,0),(57/200,0),(0,57/200)\).
+For \(k\ge3\), add \(K=0,B=r=0\) and \(K=1/3\) from \((B,r)=(0,0),(19/100,0),(0,19/100)\).
+These reductions work by affinity and because each bound substituted
+depends affinely on the remaining parameters. The polynomials
+remaining in \(l\) have degree at most three. The checker \texttt{rozszerzenie.py}
+confirms that the coefficients are non-negative after substituting
+\(l=(a_0+b_0X)/(1+X)\) and multiplying by \((1+X)^3\) on the intervals with endpoints
+\(0,1/5,7/20,1/2,3/5\). The checker \texttt{wewnetrzne.py} performs the same calculation for \(B+r\le K/2\).
+Each of these two checkers covers \(2016\) polynomial tests for
+individual occurrences. This proves \eqref{long77:path-local}, which holds directly
+when \(C_J=0\).
+
+Each internal point of the path occurs twice. Let \(\overline T=T(u/2)\).
+For \(k=2\), use concavity of \(l/T(l)^2\) on \(0\le l\le3/5\), since \(\mu l<2T(0)\). For \(k\ge3\),
+the quantity \(T\) is independent of \(l\). By \eqref{long77:path-local} and \(C_J\le l/8\) we
+obtain, as in \eqref{long77:ring-final},
+\[
+ \frac K2\sum_J C_J-\frac{d_0}{L}
+ \le\frac18\pos{u-\overline T^2/(4L)} .
+\]
+It suffices to take \(L=7/2\) because \(\overline T\le L\) and \(\overline T^2/L\) is
+non-decreasing in \(L\). For \(k\ge3\) use \(u\le3/5+17B/12\) and
+\[
+ \overline T^2\ge (29/10)^2-2(29/10)(57B/100+3r/2).
+\]
+The coefficients of \(B,r\) in the upper bound after division by
+\(8\) are at most \(3/14\) and \(63/800\), and the constant is negative.
+For \(k=2\) use
+\(\overline T^2\ge 2(14/5)\overline T-(14/5)^2\)
+and the same bound \(u\). The checker \texttt{rozszerzenie.py} verifies the
+remaining affine inequality at the three vertices \(B,r\ge0,\ B+r\le57/200\).
+In both cases the left-hand side is at most \(3B/14+\gamma r/2\), contrary
+to \eqref{long77:path-lower}. This rules out a long odd path with blocking.
+
+The checkers are in the repository directory
+\href{../data/077-piec-srednica/README.md}{\texttt{paper/v4.0/data/077-piec-srednica}}
+and use only the Python standard library. Run each checker from
+that directory with \texttt{python -B -X utf8} and the corresponding filename.

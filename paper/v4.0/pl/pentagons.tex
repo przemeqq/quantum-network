@@ -1,0 +1,344 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=23mm,bottom=23mm,headheight=15pt]{geometry}
+\usepackage{fontspec}
+\setmainfont{lmroman10-regular.otf}[
+ BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf,
+ BoldItalicFont=lmroman10-bolditalic.otf]
+\usepackage[polish]{babel}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\usepackage[expansion=false]{microtype}
+\usepackage{hyperref}
+\definecolor{navy}{HTML}{15334B}
+\definecolor{teal}{HTML}{006C70}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,filecolor=teal,
+ pdfauthor={Przemysław Lepiarz},pdftitle={Dokładna luka dla rozkładów na pięciokąty}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Rozkłady na pięciokąty}
+\fancyhead[R]{\small\color{teal}Dowód górnej granicy}
+\fancyfoot[C]{\thepage}
+\newtheorem{thm}{Twierdzenie}
+\newtheorem{lem}[thm]{Lemat}
+\newtheorem{cor}[thm]{Wniosek}
+\newcommand{\kP}{\kappa_{\rm P}}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\clubpenalty=10000 \widowpenalty=10000
+\raggedbottom
+\numberwithin{equation}{section}
+\setcounter{tocdepth}{1}
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{navy}Dokładna luka dla rozkładów\\[4pt]
+na pięciokąty\par}
+\vspace{7pt}
+{\large Przemysław Lepiarz\par}
+\vspace{4pt}
+{\small\color{teal}Dodatek C \enspace$\cdot$\enspace Do recenzji \enspace$\cdot$\enspace Grudzień 2026}
+\par{\footnotesize Przekład polski. W razie rozbieżności rozstrzyga tekst angielski.}
+\end{center}
+\begin{abstract}
+Badamy, ile może wynosić suma obwodów $t$ pięciokątów w jednej
+pseudometryce ptolemejskiej z ograniczeniem masy. W przypadku braku
+wspólnego kolorowania zapewniającego optymalność wszystkich cykli
+otrzymujemy dla $t\ge3$ dokładnie $4t+(t-1)^2/(4(3t+1))$
+jako maksimum po grafach. Wystarczą przykłady spójne.
+Dowód sprowadza problem do wyboru końców krawędzi jednobarwnych.
+Dla małych $t$ rozdzielamy przeszkody na cykle i ścieżki.
+Przy większych $t$ wystarcza wybór zachłanny. Część nierówności
+weryfikujemy na komputerze w arytmetyce dokładnej.
+\end{abstract}
+\tableofcontents
+
+\section{Twierdzenie i wspólne oszacowania}
+
+Niech $G$ będzie skończonym grafem prostym z ustalonym rozkładem
+krawędzi na $t$ pięciokątów. Wspólne wierzchołki są dozwolone.
+Rozkład nazywamy zgodnym, gdy można nadać wierzchołkom barwy
+A, B, S tak, aby w każdym pięciokącie był dokładnie jeden S,
+a po jego usunięciu barwy A i B zmieniały się naprzemiennie.
+Pseudometryka $d$ jest dopuszczalna, jeśli dla każdych czterech punktów
+oraz dla dowolnych mas $a_i\ge0$ zachodzą
+\[
+d_{ij}d_{uv}\le d_{iu}d_{jv}+d_{iv}d_{ju},\qquad
+4\sum_{i<j}a_i a_j d_{ij}\le\left(\sum_i a_i\right)^2.
+\]
+Przez $\kP(G)$ rozumiemy największą sumę długości krawędzi.
+Maksimum istnieje przez zwartość. W szczególności dwie masy jednostkowe
+dają $d_{ij}\le1$. Jeśli pewien punkt występuje w teście kilka razy,
+dodajemy masy w tym punkcie. Odległość dwóch wystąpień jest równa zero.
+
+\begin{thm}\label{intro:result}
+Dla $t\ge3$ największa wartość $\kP(G)$ wśród grafów z niezgodnym
+rozkładem na $t$ pięciokątów jest równa
+\[
+T(t)=4t+\frac{(t-1)^2}{4(3t+1)}.
+\]
+To samo zachodzi po ograniczeniu do grafów spójnych.
+\end{thm}
+
+\paragraph{Osiągalność.}
+Przy indeksach modulo 3 weźmy cykle
+$(v_i,v_{i+1},b_0,z_i,b_1)$ dla $i=0,1,2$ z ośmioma różnymi
+wierzchołkami. Wszystkie krawędzie są różne. Trzy punkty $v_i$
+wraz z $b_0$ tworzą klikę, więc nie istnieje właściwe trójkolorowanie.
+Zgodność wymaga takiego kolorowania. Każdy z pozostałych $t-3$
+pięciokątów dołączamy wyłącznie w $b_0$, zawsze z czterema nowymi
+wierzchołkami. Połóżmy $b_0,b_1$ w B, wszystkie $z_i$ w A
+i przypiszmy $v_0,v_1,v_2$ kolejno A, S, A. Na dołączonych cyklach
+stosujemy wzór zgodny. Między klasami AB, AS, BS mamy odpowiednio
+$3t+1,t-1,t-1$ krawędzi. Przy $u=(t-1)/(2(3t+1))$ weźmy
+\[
+d_{\rm AB}=1-u^2,\qquad d_{\rm AS}=d_{\rm BS}=(1+u)/2.
+\]
+To metryka na trzech punktach. Ptolemeusz zachodzi, bo w każdej
+czwórce jakiś punkt się powtarza. Dla mas $a,b,c$ różnica stron
+testu masy jest równa $(c-u(a+b))^2+(1-u^2)(a-b)^2$.
+Po zsumowaniu długości otrzymujemy $T(t)$.
+
+\subsection{Skala i energia}
+
+Przypuśćmy odtąd, że przy niezgodnym rozkładzie suma obwodów
+przekracza $T(t)$. Przyjmijmy
+\[
+D=d(P,Q)=\max d>0,\quad p=d/D,\quad s=\sqrt{1-D},\quad
+\kappa=1/D-1,\quad L=\frac{3t+1}{t-1}.
+\]
+Wielkość $\kappa$ w tym dodatku jest parametrem skali.
+Nie oznacza optimum $\kP(G)$. W skali $p$ zapas w teście masy
+i funkcję $M_z$ zapisujemy jako
+\[
+\mathcal F(a)=\frac{1+\kappa}4\left(\sum a_i\right)^2-
+   \sum_{i<j} a_i a_j p_{ij},\quad
+M_z=\left(z+1+\frac1{4z}\right)\kappa+\frac1{4z},\quad M=M_L .
+\]
+W punkcie $i$ mniejszą i większą odległość do $P,Q$ w skali $p$
+oznaczamy przez $\ell_i,w_i$. Niech
+\[
+t_i=1-w_i,\quad h_i=\ell_i-t_i,\quad
+m_i=\ell_i-h_i/2,\quad x_i=2m_i=\ell_i+t_i.
+\]
+Z trójkąta i wyboru średnicy mamy $0\le t_i\le\ell_i$ oraz $0\le x_i\le1$.
+Dla cyklu $C$ o obwodzie $Y_C$ w skali $d$ piszemy
+\[
+e_C=Y_C/D-4,\quad J_C=\sum_{i\in C}h_i,\quad g_C=J_C-e_C,\quad
+\Phi_C=\sum_{\{i,j\}\subset C}p_{ij}-2Y_C/D+2.
+\]
+W ostatniej sumie liczymy pary różnych wierzchołków.
+Lemat 10 oraz twierdzenie 11 Wang i in.~\cite{wang} dają
+$g_C\ge0$ i $\Phi_C\ge0$. Dla kompletności podajemy oba rachunki.
+
+Gdy $J_C\ge1$, pierwsza nierówność wynika z $Y_C/D\le5$.
+Gdy $J=J_C<1$, oznaczmy $u_i=p_{Pi},v_i=p_{Qi}$.
+Losujemy niezależnie po jednej z dwóch barw z prawdopodobieństwami
+$(1-u_i)/(1-h_i)$ i $(1-v_i)/(1-h_i)$.
+Przy prawdopodobieństwie $c_{ij}$ zgodności barw na krawędzi mamy
+\[
+p_{ij}\le u_iv_j+v_iu_j=1+h_i h_j-(1-h_i)(1-h_j)c_{ij}.
+\]
+Piszmy $E=\sum_{ij}c_{ij}-1$ oraz $V=\sum_{ij}(J-h_i-h_j)c_{ij}$,
+sumując po krawędziach $C$. W każdym wyniku losowania jest
+jednobarwna krawędź $ab$. Każdej różnobarwnej krawędzi przypiszmy
+koniec poza $\{a,b\}$. Suma iloczynów $h_i h_j$ przypisanych pozycji
+$i$ jest najwyżej $h_iJ$, więc łączna suma jest najwyżej
+$J(J-h_a-h_b)$. Uśredniając dostajemy
+$\sum_{ij}h_i h_j(1-c_{ij})\le JV$.
+Po zsumowaniu poprzedniej nierówności na $p_{ij}$ mamy
+$g_C\ge(1-J)(E+V)\ge0$.
+
+Druga nierówność ma postać
+\begin{equation}\label{blk:chords}
+ 2\sum_{ij\in E(C)}p_{ij}\le 2+\sum_{\{i,j\}\subset V(C)}p_{ij}.
+\end{equation}
+Przenumerujmy punkty w porządku przekątnych jako $v_i$ modulo 5.
+Niech $a_i=p_{v_i v_{i+1}}$, $y_i=p_{v_i v_{i+2}}$,
+$A=\sum_i a_i$, $Y=\sum_i y_i$, $X=\sum_i a_i(a_{i+2}+y_{i+2})$.
+Z Ptolemeusza dla iloczynu $y_i y_{i+1}$ oraz
+$(1-y_i)(1-y_{i+1})\ge0$ po zsumowaniu mamy $5-2Y+X\ge0$.
+Ponadto
+\[
+ 5A-Y-2X=\sum_i(1-a_{i-2})(a_i+a_{i+1}-y_i)+3\sum_i a_{i-2}(1-y_i)\ge0 .
+\]
+Pierwsza suma jest nieujemna z trójkąta, druga z ograniczenia
+przez średnicę. Dodanie podwojonej pierwszej nierówności do
+drugiej daje $5(A-Y+2)\ge0$, czyli \eqref{blk:chords}.
+Przy $z\ge2$ połóżmy $a=\mathbf1_C+(z-2)(\mathbf1_P+\mathbf1_Q)$.
+Rozwinięcie testu daje
+\begin{equation}\label{intro:main}
+\mathcal F(a)+\Phi_C+(z-2)g_C=z(M_z-e_C).
+\end{equation}
+Stąd $2e_C+(z-2)J_C\le(z+1/2)^2\kappa+1/4$.
+Wprowadźmy $\delta_z=M_z-\max_C e_C$ oraz $\delta=\delta_L$.
+Ponieważ $T(t)/D=4t+(t-1)M$, mamy
+\begin{equation}\label{intro:sum}
+0<e_C\le M-\delta,\qquad
+\sum_C(M-e_C)<M,\qquad 0\le\delta<M/t .
+\end{equation}
+Rzeczywiście, pojedynczy wyraz $e_C\le0$ pochłonąłby cały dozwolony
+zapas w sumie. Dla $z\ge2$ test mas $z,z,1$ na $P,Q,i$ daje
+$h_i\le M_z$. Ponadto
+\begin{equation}\label{intro:h}
+h_i\le \min\{\ell_i,2s\sqrt{\ell_i},s/(1-s)\}.
+\end{equation}
+Dla $a=p_{Pi}, b=p_{Qi}$, gdy $ab>0$, stosujemy na tych trzech pozycjach
+masy $b(1+a-b),a(1+b-a),h_i$. Po rozwinięciu dostajemy
+$4Dab\le4ab-h_i^2$. Korzystamy z $ab\le\ell_i$ i $2\sqrt{ab}\le1+h_i$.
+Gdy $ab=0$, mamy $h_i=0$.
+
+\subsection{Jedna krawędź jednobarwna}
+
+Kolorujemy każdy punkt według bliższego końca średnicy, przy remisie
+wybierając $P$. Podamy szczegóły tego kroku, bo wpływa on na wszystkie
+zakresy $t$. Piszemy $q=s^2$. Z~\eqref{intro:main} mamy dla każdego $z\ge2$
+\[
+Y_C\le4+1/(4z)-(3-z)q .
+\]
+Porównanie z $T(t)/t=4+1/[L(L+1)]$ daje przy $z=2$
+$q<1/8-1/[L(L+1)]\le3/28$ oraz $e_C\le(1/8+3q)/D\le1/2$.
+Po wyborze $z=1/(2s)$ dla $0<s\le1/4$ i $z=2$ dla $s\ge1/4$ mamy
+\[
+Y_C\le4+u(q),\qquad
+u(q)=\begin{cases}s-3q & s\le1/4,\\1/8-q & s\ge1/4.\end{cases}
+\]
+Przy $s=0$ bierzemy granicę $z\to\infty$.
+Ograniczając pozostałe $j=t-1$ obwodów dostajemy
+\[
+e_CD\ge4q+j(1/(4L)-u(q))\ge
+E(q)=\begin{cases}
+0 & 0\le s\le1/6,\\
+\frac83(s-1/6)&1/6\le s\le1/4,\\
+5q-13/144 &s\ge1/4.
+\end{cases}
+\]
+Istotnie, dla $s\le1/4$ podstawiamy $c=3(s-1/6)^2$.
+Środkowe wyrażenie to
+$4q-1/9-4c/3+(j+4/3)c+4/(27(j+4/3))$.
+Dwa ostatnie składniki mają sumę co najmniej $2\sqrt{4c/27}$.
+Dla $s\ge1/4$ nachylenie w $q$ wynosi $4+j\ge5$.
+Teraz w~\eqref{intro:main} bierzemy $z=4$. Mamy
+\[
+J_C D-\tfrac89(e_C D+D/2)
+\le \tfrac{94}9 q-\tfrac{23}{72}-\tfrac{17}9 E(q)<0 .
+\]
+Prawa strona jest wypukła w $s$ na każdym z pierwszych dwóch
+przedziałów. Na końcach wynosi $-23/72,-19/648,-7/81$.
+Na trzecim przedziale przyrasta o co najwyżej $3/28-1/16$.
+
+Zapiszmy $\rho_i=w_i-\ell_i$. Z nierówności Ptolemeusza
+\[
+2p_{ij}\le(1+h_i)(1+h_j)+\sigma_{ij}\rho_i\rho_j ,
+\]
+gdzie $\sigma_{ij}$ wynosi $1$ dla różnych barw, a $-1$ dla tych samych.
+Gdyby co najmniej trzy krawędzie miały końce jednej barwy, suma składników
+ze znakiem byłaby co najwyżej 2. Mamy $\sum_{ij\in E(C)}h_i h_j\le J_C^2/4$.
+Aby to zobaczyć, przenosimy łączną masę dwóch niesąsiednich punktów
+o dodatnim $h_i$ do tego, którego sąsiedzi mają większą sumę mas.
+Przy remisie wybieramy dowolny z tych punktów.
+Po skończonej liczbie kroków zostaje najwyżej jedna para sąsiadów.
+Suma iloczynów nie spada. Ponieważ $J_C<8(e_C+1/2)/9<1$,
+otrzymujemy sprzeczność
+\[
+e_C\le J_C-\tfrac12+J_C^2/8\le9J_C/8-\tfrac12<e_C.
+\]
+Liczba krawędzi jednobarwnych jest nieparzysta, więc wynosi jeden.
+
+\subsection{Dwie metody wyboru}
+
+Piszemy $C=(c,j,y,j',d)$ z krawędzią jednobarwną $cd$.
+W razie potrzeby zamieniamy nazwy stron po rozstrzygnięciu remisów.
+Wtedy $c,d,y$ są po tej samej stronie. Dla punktów $i,v$ po jednej
+stronie wprowadzamy $R_{iv}=\ell_i+\ell_v-p_{iv}$. Dla $i=j,j'$
+piszemy $a(j)=c$, $a(j')=d$, $\xi_i=p_{ia(i)}-w_{a(i)}$ oraz
+$b_i=1-p_{iy}$. Zachowujemy znak $\xi_i$.
+Stosowanie Ptolemeusza z $P,Q$ daje
+\begin{equation}\label{intro:pt}
+\begin{aligned}
+R_{iv}&\ge\ell_i t_v+\ell_v t_i=2m_i m_v-h_i h_v/2,\\
+\xi_i&\le \ell_{a(i)}h_i-(1-2m_{a(i)})t_i,\\
+b_i&\ge\max\{0,t_i-h_y\ell_i,t_y-h_i\ell_y\}.
+\end{aligned}
+\end{equation}
+W drugiej i trzeciej nierówności używamy
+$p_{iv}\le\ell_i\ell_v+w_iw_v$ dla przeciwnych stron.
+Mamy też
+\[
+e_C=h_c+h_d-R_{cd}+\sum_{i=j,j'}(\xi_i-b_i),\quad
+g_C=R_{cd}+h_y+\sum_{i=j,j'}(h_i-\xi_i+b_i).
+\]
+Przy wielokrotnym wystąpieniu $i$ wielkości $\xi_i,b_i$ odnoszą się
+do wskazanego cyklu.
+
+Niech $H$ będzie grafem krawędzi jednobarwnych. Wybór S jest zabroniony
+w punkcie występującym w którymkolwiek cyklu na pozycji $j,y,j'$.
+Taki punkt nazywamy zablokowanym. Jeżeli istnieje jeden zbiór dozwolonych
+wierzchołków zawierający dokładnie jeden koniec każdej krawędzi $H$,
+zmieniamy barwę jego elementów na S i otrzymujemy zgodność.
+Skoro jej nie ma, muszą wystąpić
+następujące przeszkody.
+
+\begin{enumerate}
+\item Jeżeli $H$ jest dwudzielny i wszystkie zakazy w każdej składowej
+leżą po jednej stronie, wybieramy drugą stronę. Przy braku zakazów
+w składowej wybieramy dowolną stronę. Zatem $H$ zawiera nieparzysty
+cykl lub nieparzystą prostą ścieżkę między dwoma zablokowanymi końcami.
+\item Rozpatrzmy punkty w porządku nierosnących $h_i$.
+Wybieramy każdy dozwolony punkt bez wcześniej wybranego sąsiada w $H$.
+Tak powstaje zbiór niezależny. Pewna krawędź musi pozostać bez wybranego
+końca. Każdy jej dozwolony koniec ma wcześniej wybranego sąsiada.
+\end{enumerate}
+Pierwszej metody użyjemy dla $3\le t\le9$, drugiej dla $t\ge10$.
+
+\input{pentagons-transfer}
+\input{pentagons-blocks}
+\input{pentagons-rim}
+\input{pentagons-selection}
+\input{pentagons-large}
+
+\section{Złożenie dowodu i odtwarzanie obliczeń}
+
+Przy $t=3$ wszystkie konfiguracje wyklucza rozdział~\ref{sec:block}.
+Dla $4\le t\le9$ rozdział~\ref{sec:rim} usuwa wszystkie nieparzyste
+cykle. Nieparzysta ścieżka długości $m$ wymaga $m$ różnych pięciokątów,
+więc $m\le t$. Wybieramy po jednym wystąpieniu blokującym każdy koniec.
+Blokada jest wewnętrzna, gdy leży w pięciokącie przypisanym krawędzi
+ścieżki. W przeciwnym wypadku $t\ge m+1$. Wystarczy poniższy podział.
+
+\begin{center}
+\begin{tabular}{cll}
+\toprule
+$m$ & Obie wewnętrzne & Przynajmniej jedna zewnętrzna\\
+\midrule
+1 & niemożliwe & rozdział~\ref{sec:block}\\
+3 & rozdział~\ref{sec:block} & rozdział~\ref{sec:block}\\
+5 & $t=5$ w~\ref{sec:block}, $t\ge6$ w~\ref{sec:internal}
+  & $t\ge6$ w~\ref{sec:block}\\
+7 & $t\ge7$ w~\ref{sec:internal} & $t=8,9$ w~\ref{sec:block}\\
+9 & $t=9$ w~\ref{sec:internal} & wymaga $t\ge10$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Przy $10\le t\le26$ niemożliwość pozostawienia krawędzi bez wybranego
+końca daje rozdział~\ref{sec:medium}. Przy $t\ge27$ daje ją
+rozdział~\ref{sec:large}. W każdym zakresie założenie o przekroczeniu
+$T(t)$ prowadzi zatem do sprzeczności. To kończy dowód
+twierdzenia~\ref{intro:result}.
+
+Skrypty dołączone do dodatku wymagają standardowego Pythona w wersji
+co najmniej 3.10. Z katalogu głównego projektu wykonujemy
+\begin{center}
+\texttt{python -B -X utf8 paper/v4.0/check.py}
+\end{center}
+Program uruchamia również testy pozostałych prac w tym katalogu.
+Użyte zbiory mnożników i podziałów są danymi wejściowymi.
+Do sprawdzenia wyniku nie są potrzebne programy, które je znalazły.
+Pliki Lean w projekcie dotyczą wybranych osobnych rachunków.
+Dowód tego dodatku łączy argumentację pisemną i certyfikaty komputerowe.
+
+\begin{thebibliography}{9}
+\bibitem{wang} Z.~Wang, Y.~Cao, H.~Li i X.-S.~Gao.
+\emph{Three-Block Bounds for the Asymptotic Rank of Weighted Graph Tensors}.
+\href{https://arxiv.org/abs/2611.37796v1}{arXiv:2611.37796v1}, 2026,
+lemat 10 i twierdzenie 11.
+\end{thebibliography}
+\end{document}

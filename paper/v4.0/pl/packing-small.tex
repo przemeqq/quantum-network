@@ -1,0 +1,449 @@
+\subsection{Małe podrodziny przy \texorpdfstring{\(s\ge1/7\)}{s ≥ 1/7}}\label{packnew:small}
+
+\newtheorem{small82lemma}[thm]{Lemat}
+\begin{small82lemma}\label{small82:main}
+Niech \(s\ge1/7\) i \(u\le115/1444\). Każda niezgodna podrodzina
+\(B\) o rozmiarze \(3\le m=|B|\le8\) spełnia
+\begin{equation}\label{small82:goal}
+ Z_B=\sum_{C\in B}(Y_C-4)\le\frac{4m-8}{49}.
+\end{equation}
+\end{small82lemma}
+
+\begin{proof}
+Przyjmijmy przekroczenie \eqref{small82:goal}. Średnica \(D\) jest
+dodatnia. Zachowujemy skalę i oznaczenia z podrozdziału
+\ref{pack5:geometry}. Kładziemy \(V=4/49\), \(L=7/2\) i
+\[
+ M=M_L,\qquad W=4k+V(1+k),\qquad
+ \alpha=M-W=\frac{48k-1}{98}\ge0,
+\]
+gdyż \(k\ge1/48\). Dla każdego zbioru \(r\) cykli z \(B\) mamy
+\begin{equation}\label{small82:target}
+ \sum_C e_C>T_r,\qquad
+ T_r=rW-2V(1+k)=(r-1)M+(9-r)\alpha.
+\end{equation}
+Istotnie, każdy z \(m-r\) pominiętych składników \(Y_C-4\)
+jest mniejszy od \(V\). Po odjęciu ich wkładu zostaje
+\(\sum_C(Y_C-4)>(r-2)V\). Dzielimy przez \(D\) i dodajemy \(4rk\),
+aby otrzymać pierwszą postać \(T_r\).
+W szczególności \(e_C>T_1=8\alpha\ge0\) dla każdego \(C\in B\).
+
+\paragraph{Jedna krawędź jednobarwna.}
+Niech \(q=s^2\). Granica \(e_C\le M_2\) daje \(Y_C-4\le1/8-q\).
+Z założonego przekroczenia i \(m\ge3\) wynika
+\(q<1/8-V/3<1/10\), więc \(e_C\le(1/8+3q)/(1-q)<1/2\).
+Dla każdego \(C\in B\) ograniczamy pozostałe \(m-1\) składników
+\(Y_{C'}-4\) przez \(\min(V,1/8-q)\). Stąd
+\[
+ e_CD>4q-V+(m-1)\pos{V-1/8+q}.
+\]
+Z \eqref{pack5:energy} przy \(z=4\) mamy
+\(J_CD\le10q+1/8-e_CD\). Zatem
+\[
+ D\left(J_C-\tfrac89(e_C+\tfrac12)\right)
+ \le \tfrac{94}{9}q-\tfrac{23}{72}-\tfrac{17}{9}e_CD<0.
+\]
+Po podstawieniu dolnej granicy na \(e_CD\) prawa strona rośnie
+do \(q=1/8-V\), a potem maleje, bo \(m-1\ge2\). W tym punkcie
+wynosi \(-47/1176\). Mamy więc \(J_C<8(e_C+1/2)/9<1\).
+Z rachunku jednej krawędzi jednobarwnej w \cite[§1, podrozdział
+„Jedna krawędź jednobarwna”]{pieciokaty}, przy co najmniej trzech
+takich krawędziach Ptolemeusz daje \(e_C\le J_C-1/2+J_C^2/8\).
+Prawa strona jest co najwyżej \(9J_C/8-1/2<e_C\). Liczba krawędzi
+jednobarwnych jest nieparzysta, więc wynosi dokładnie jeden.
+
+W grafie krawędzi jednobarwnych punkt jest zablokowany, gdy występuje
+na pozycji \(j,y,j'\) pewnego cyklu \((c,j,y,j',d)\) z \(B\).
+Jeśli graf jest dwudzielny i wszystkie blokady w każdej składowej
+leżą po jednej stronie dwupodziału, wybieramy do \(S\) drugą stronę.
+W składowej bez blokad bierzemy dowolną stronę. Na każdym cyklu
+wybieramy wtedy dokładnie jeden koniec \(cd\), co daje zgodność.
+Ponieważ \(B\) jest niezgodna, graf zawiera nieparzystą obręcz albo
+prostą nieparzystą ścieżkę między dwoma zablokowanymi końcami.
+Na ścieżce wybieramy po jednym świadku blokady każdego końca.
+Wszystkie krawędzie obręczy lub ścieżki mają tę samą barwę i każda
+pochodzi z innego cyklu. Świadek na cyklu ścieżki może leżeć tylko
+na jego pozycji \(y\), bo \(j,j'\) mają przeciwną barwę.
+Poza utożsamieniami wymaganymi przez układ możemy traktować
+wystąpienia punktów osobno, z odległością zero dla kopii danego
+punktu. W każdym teście masy kopii sumują się przez \eqref{eq:mass}.
+
+\paragraph{Wspólne ograniczenia dla sprawdzianów.}
+Niech \(e_* = \max_{C\in B}e_C\), a \(C_B\in B\) osiąga to maksimum.
+Piszemy \(\varepsilon=W-e_*\), \(\delta=M-e_*=\alpha+\varepsilon\).
+Jeśli \(m\ge N\), odejmujemy od \(mW\) nierówność
+\eqref{small82:target} dla \(B\). Suma strat \(W-e_C\) jest
+mniejsza od \(2V(1+k)\), a każda strata wynosi co najmniej
+\(\varepsilon\). Dostajemy
+\begin{equation}\label{small82:common}
+\begin{aligned}
+ (V-115/1444)(1+k)&\le\varepsilon,&
+ N\varepsilon&\le2V(1+k),\\
+ 4k-V(1+k)+(N-1)\varepsilon&\le e_C,&
+ e_C&\le W-\varepsilon \qquad(C\in B).
+\end{aligned}
+\end{equation}
+Pierwsza granica pochodzi z założenia o \(u\). W trzeciej
+ograniczyliśmy pozostałe \(m-1\) strat od dołu przez
+\((N-1)\varepsilon\). Obie zmienne \(\varepsilon,\delta\) należą
+do \([0,2]\), co wynika z \eqref{small82:common}, \(k<115/1061\)
+i wzoru na \(\alpha\).
+
+Ze średniego obwodu w \(B\) i \(Y_C-4\le1/8-q\) mamy
+\(q<1/8-(N-2)V/N\). W tabeli podajemy granice na \(k\)
+i \(h_i\) używane w poszczególnych trybach sprawdzianu.
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Tryb & \(N\) & \(k_{\min}\) & \(k_{\max}\) & \(H\)\\
+\midrule
+pełny & 3 & \(1/48\) & \(115/1061\) & 0.455\\
+\texttt{sm} & 3 & \(1/48\) & \(1/35\) & 0.200\\
+\texttt{lg} & 3 & \(1/35\) & \(115/1061\) & 0.455\\
+\texttt{cost}, \texttt{ext} & 6 & \(1/48\) & \(3/37\) & 0.378\\
+\texttt{g5} & 5 & \(16/425\) & \(33/400\) & 0.382\\
+\texttt{g7} & 7 & \(16/425\) & \(143/2000\) & 0.350\\
+\texttt{g8} & 8 & \(1/48\) & \(341/5000\) & 0.339\\
+\bottomrule
+\end{tabular}
+\end{center}
+Podane liczby dziesiętne są dokładne. Granice górne na \(k\)
+poza trybem \texttt{sm} uzyskujemy z granicy na \(q\) przez
+\(k=q/(1-q)\). Dla \texttt{sm} i \texttt{lg} dzielimy zakres przy
+\(k=1/35\), a w \texttt{g5} i \texttt{g7} dolna granica
+\(16/425\) odpowiada \(s=4/21\). W każdym wierszu sprawdzamy
+\(k_{\max}(1+2H)\le H^2\). To daje \(h_i\le s/(1-s)\le H\),
+a z \(x_i=\ell_i+t_i\le1\) mamy \(\ell_i\le U=(1+H)/2\).
+
+We wszystkich trybach z \(N\ge5\) używamy \(e_*\le M_z\) dla
+\(z\ge2\) i testu przeniesienia masy
+\begin{equation}\label{small82:transfer}
+ M_z-e_*\ge b\left(h_i-\frac{1+b}{z}\ell_i\right)
+ \qquad\bigl(z>2,\quad 0<b\le c_0(z-2)\bigr).
+\end{equation}
+Przy \(N\ge6\) bierzemy \(c_0=1/2\) z
+\href{../data/036-dlugie-greedy/dziewiec.md}{dodatku 036}.
+W jego rachunku wymagane są jedna krawędź jednobarwna na \(C_B\),
+\(k<3/37\) i \(e_*>4k+(1+k)/20\). Ostatnia granica wynika
+ze średniej na \(B\), bo \(2V/3>1/20\).
+Przy \(N=5\) bierzemy \(c_0=2/5\) z
+\href{../data/030-male-t/README.md}{030, §4}. Dla rachunku lokalnego
+z §1 tego źródła mamy \(H\le0.401\), \(U\le0.701\) i
+\(g_{C_B}<0.251\). Dokładniej, ze średniej oraz
+\eqref{pack5:energy} przy \(z=3\) wynika
+\[
+ g_{C_B}\le3(M_3-e_*)<3(1+k)(1/12-12/245)<0.112.
+\]
+Z \(g_{C_B}\ge R_{cd}+0.299(\ell_j+\ell_{j'})+h_y/2\)
+i \(R_{cd}\ge2\min(\ell_c,\ell_d)(\min(\ell_c,\ell_d)-H)\)
+wynikają granice \(\ell_j+\ell_{j'}<0.84\) i
+\(\min(\ell_c,\ell_d)<0.608\) potrzebne w 030.
+
+\paragraph{Obręcze długości pięć i siedem.}
+Trójkąt rozpatrujemy poniżej. Dla obręczy długości \(r=2a+1\),
+\(a\in\{2,3\}\), stosujemy rachunek z
+\href{../data/035-obrecz-pelna/README.md}{035, §§1--5} przy \(L=7/2\).
+Wymaga on dwóch granic na cyklach obręczy,
+\(\sum_C e_C/a>2M+O\) i \(\sum_C g_C/a\le G\), z \(O\ge0\).
+W tym zastosowaniu obie bierzemy bezpośrednio z
+\eqref{small82:target} i \eqref{pack5:energy}.
+Dla przedziału \(s\in[s_0,s_1]\) i parametru \(z>2\) kładziemy
+\[
+ \begin{gathered}
+ A(s)=\frac{T_r}{a}=\frac{4rs^2+(r-2)V}{a(1-s^2)},\\
+ O=\min_{s=s_0,s_1}(A(s)-2M),\qquad
+ G=\frac{z}{z-2}\max_{s=s_0,s_1}\bigl(rM_z/a-A(s)\bigr).
+ \end{gathered}
+\]
+Ekstrema występują na końcach, bo wyrażenia są afiniczne w \(k\).
+Nieujemność \(O\) wynika z drugiej postaci \(T_r\). Przedział
+z \(G<0\) jest pusty. W pozostałych przedziałach sprawdzian
+\texttt{obrecz} stosuje rachunek z 035, §6, z
+\(H=s_1/(1-s_1)\le2/5\). Pierwszy przedział zaczyna się w \(1/7\),
+a kwadrat ostatniego końca sięga co najmniej \(1/8-(r-2)V/r\).
+Końce zapisano w tysięcznych, a \(z\) w setnych.
+Węzły 0 i 1 dzielą na połowy odpowiednio przedziały sumy strat
+\(R\) i sumy wysokości \(v\) z 035. Znak \texttt{x} oznacza
+puste pole, co sprawdzian potwierdza z zachowanych granic.
+W pozostałych polach stałe \(B,c,P_0\) w skali \(10^8\)
+wyznaczają funkcję z 035, §4. Test lokalny dla niej działa
+w skali \(10^{15}\) z zaokrągleniem w kierunku osłabiającym
+granice. Łącznie 636 pól z wagami spełnia warunek wystarczający
+z 035, §4. Wynik przeczy \eqref{small82:target} na obręczy.
+
+\paragraph{Trójkąt i ścieżki długości jeden lub trzy.}
+Bierzemy 12 układów z \href{../data/027-trzy-pieciokaty/README.md}{027, §1}
+oraz 23 układy \texttt{joint}, \texttt{middle}, \texttt{far},
+\texttt{outer} z \href{../data/034-sciezka-trzy/README.md}{034, §1}.
+Jeśli układ zajmuje dwa cykle, dobieramy dowolny trzeci cykl z \(B\).
+Daje to odpowiednio jeden trójkąt, osiem układów jednej krawędzi
+i trzy układy ścieżki długości trzy z oboma świadkami na ścieżce.
+Przy ścieżce długości trzy i zewnętrznych świadkach dochodzą dwa
+układy ze wspólnym świadkiem, dwanaście z jedną blokadą zewnętrzną
+i dziewięć z dwiema na różnych cyklach zewnętrznych. Przyjmujemy
+porządki wartości \(x_i\) wskazane w tych klasyfikacjach.
+Dla trójkąta, przypadku \texttt{three} i wszystkich 23 dodatkowych
+układów używamy trybu pełnego. Dla pozostałych dziesięciu układów
+z 027 używamy obu trybów \texttt{sm} i \texttt{lg}.
+Certyfikaty liniowe sprawdzają \(\sum_C e_C\le T_r\) na \(r\)
+wybranych cyklach, gdzie \(3\le r\le5\). Jest to sprzeczne
+z \eqref{small82:target}.
+
+\paragraph{Ścieżka długości pięć ze świadkiem zewnętrznym.}
+Mamy \(m\ge6\). W tym przypadku używamy opłaty
+\(Z(i)=t_i/2+6h_i/25\). Tryb \texttt{cost} sprawdza
+\(e_C+t_i/2+h_i/4\le M\) dla jednego wybranego świadka \(i\)
+oraz \(e_C+Z(i)+Z(i')\le M\) dla dwóch świadków na jednym
+zewnętrznym cyklu \(C\). Pierwsza granica daje \(e_C+Z(i)\le M\).
+Jak w \href{../data/037-oplaty/README.md}{037, §1} przy \(i=j\)
+bierzemy oba porządki na \(c,d\), a przy \(i=y\) jeden.
+Przy dwóch świadkach tej samej barwy pozycje to \(j,j'\),
+a symetria pozwala przyjąć \(x_c\ge x_d\).
+
+Niech \(E\) będzie zbiorem końców z wybraną blokadą zewnętrzną,
+a \(b\) liczbą różnych cykli tych świadków. Tryb \texttt{ext}
+potwierdza na samych pięciu cyklach ścieżki
+\[
+ \sum_{C\text{ na ścieżce}}e_C-\sum_{i\in E}Z(i)\le T_5-|E|\alpha.
+\]
+Z \href{../data/041-piec-krawedzi/README.md}{041, §3} bierzemy
+16 przypadków \texttt{iE} oraz trzy przypadki \texttt{EE}.
+Wspólny cykl zewnętrzny także obejmuje \texttt{EE}, ponieważ
+test na ścieżce używa wyłącznie opłat od obu końców.
+Po dodaniu \(b\) granic z trybu \texttt{cost} i anulowaniu opłat
+dostajemy co najwyżej
+\[
+ T_5-|E|\alpha+bM\le T_5+bW=T_{5+b},
+\]
+gdyż \(b\le |E|\) i \(\alpha\ge0\). Przeczy to \eqref{small82:target}.
+
+\paragraph{Dwie blokady wewnętrzne przy \(s\le4/21\).}
+Dla \(r=5,7\) stosujemy rachunek z
+\href{../data/040-sciezka-wewnetrzna/README.md}{040, §§1--6}
+z pomocniczą wartością \(t=9\), która ustala \(L=7/2\).
+Przy \(1/7\le s\le4/21\) mamy
+\[
+ s-3s^2-V=3(s-1/7)(4/21-s)\ge0.
+\]
+Minimum \(M_z\) dla \(z\ge2\) przypada w \(z=1/(2s)\)
+i wynosi \((s+s^2)/D\ge W\). Zatem
+\(\alpha\ge M-\min_{z\ge2}M_z\), a \eqref{small82:target} daje
+\[
+ \sum_{C\text{ na ścieżce}}e_C>
+ (r-1)M+(9-r)\bigl(M-\min_{z\ge2}M_z\bigr).
+\]
+Jest to dolna granica na sumę po ścieżce, której używa 040 dla
+\(t=9\) do ustalenia \(O,G\). W każdym przedziale sprawdzianu
+040 wielkość \(O\) ogranicza od dołu drugi składnik po podzieleniu
+przez \((r-1)/2\). Wielkość \(G\) ogranicza z góry
+\(2\sum_C g_C/(r-1)\) przez \eqref{pack5:energy} i tę samą
+dolną granicę sumy \(e_C\). Pozostałe warunki 040 dotyczą
+wyłącznie pozycji oraz odległości na cyklach ścieżki. Zakres
+sprawdzianu \(0.01\le s\le0.28\) zawiera cały użyty tu przedział.
+Wynik dla \(t=9\) i \((r-1)/2=2,3\) wyklucza oba przypadki.
+
+\paragraph{Podział pozostałych długich ścieżek.}
+Stosujemy podział z \href{../data/039-podzial/README.md}{039, §§1--2}.
+Dla \(r=2a+1\) zapisujemy cykle w kolejności ścieżki
+\(B_0,A_1,B_1,\ldots,A_a,B_a\). Grupa przy \(A_i\) dostaje całe
+\(e_{A_i}\) i wkłady sąsiednich \(B_{i-1},B_i\). Dla \(B_0,B_a\)
+jest to całe \(e_B\). Dla innego \(B=(v,j,y,j',v')\) lewa
+i prawa grupa dostają odpowiednio wkłady \(\phi(v,j,y)\)
+i \(\phi(v',j',y)\), gdzie
+\[
+ \phi(v,j,y)=p_{vj}+p_{jy}+\ell_v-2,
+ \qquad \phi(v,j,y)+\phi(v',j',y)\ge e_B.
+\]
+Nierówność wynika z \(p_{vv'}\le\ell_v+\ell_{v'}\).
+W tym podziale opłata za koniec \(v\) wynosi \(Z(v)=7t_v/10+h_v/4\).
+Odejmujemy ją od grupy skrajnej zawierającej \(v\) i dodajemy
+w miejscu jego wybranego świadka. Gdy świadek leży na rozdzielonym
+\(B_i\), obie sąsiednie grupy dostają po połowie opłaty. Niech
+\(H_i\) oznacza wkład grupy po tych zmianach.
+
+\paragraph{Długość siedem ze świadkiem zewnętrznym.}
+Wtedy \(m=8\), a świadkowie zewnętrzni zajmują jeden cykl.
+Jeśli ten cykl blokuje oba końce, leżą one na pozycjach \(j,j'\).
+Ustawiamy zapis cyklu tak, by \(x_c\ge x_d\), i stosujemy \(Z\)
+dla \(j\), a \(Z'(v)=t_v+h_v/10\) dla \(j'\). W trybie
+\texttt{g8} sprawdzamy wszystkie 18 przypadków z 039, §§2--3.
+Dla każdej grupy lub cyklu zewnętrznego, o wkładzie po zmianach
+\(H'\), celem jest \(H'-bM+a'\delta/10\le0\) z następującymi
+współczynnikami.
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Kod z 039 & \(b\) & \(a'\)\\
+\midrule
+\texttt{j}, \texttt{y} & 1 & \(-1\)\\
+\texttt{jj} & 1 & \(-5\)\\
+\texttt{plain} & 2 & 5\\
+\texttt{A}, \texttt{B} & 2 & 3\\
+\texttt{l}, \texttt{lr} & 2 & 0\\
+\texttt{lA}, \texttt{lB} & 2 & \(-4\)\\
+\texttt{lC} & 2 & \(-2\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Tryby \texttt{jj}, \texttt{lr} uwzględniają \(Z'\) w miejscu
+cyklu z dwoma świadkami i w odpowiedniej grupie skrajnej.
+Funkcja \texttt{check\_groups(8)} z 039 sprawdza siedem położeń
+z co najmniej jednym świadkiem zewnętrznym. Saldo \(a'\) jest
+nieujemne. Opłaty znoszą się w sumie trzech grup i wkładu cyklu
+zewnętrznego. Ponieważ \(\delta\ge0\), dostajemy dla ośmiu cykli
+sumę co najwyżej \(7M\le T_8\), sprzecznie z \eqref{small82:target}.
+
+\paragraph{Długość pięć lub siedem z dwiema blokadami
+wewnętrznymi przy \(s\ge4/21\).}
+W trybach \texttt{g5}, \texttt{g7} bierzemy odpowiednio \(N=r=5,7\).
+Obie blokady leżą na pozycji \(y\) różnych cykli. Przy grupie
+skrajnej kod \texttt{l} oznacza brak świadka, a litery A, B, C
+oznaczają położenie na \(A_i\), całym skrajnym \(B\) lub na
+połowie rozdzielonego \(B\). W grupie środkowej A oznacza
+\(A_i\), a B i C oznaczają lewą i prawą połowę. Kod
+\texttt{plain} oznacza brak świadka w grupie środkowej.
+Niech \(w\) oznacza liczbę świadków w grupie z wagą \(1/2\)
+dla połówki. W każdym przypadku sprawdzian wykazuje
+\begin{equation}\label{small82:internal}
+ H_i\le 2M+\bigl((9-r)w/2+c_i\bigr)\alpha.
+\end{equation}
+Korekty \(c_i\) zależą od położenia grupy i świadków.
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Grupa & \(r=5\) & \(r=7\)\\
+\midrule
+Skrajna bez świadka & \(1/2\) & \(1/4\)\\
+Skrajna \texttt{lAB} & \(-1/2\) & 0\\
+Pozostałe skrajne & 0 & 0\\
+Środkowa & nie występuje & \(-1/2\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Możliwe kody grup skrajnych to \texttt{l}, \texttt{lA},
+\texttt{lB}, \texttt{lC}, \texttt{lAB}, \texttt{lAC}, \texttt{lBC}.
+Badamy oba porządki \(x_i\) na krawędzi jednobarwnej \(A_i\).
+Dla grup środkowych przez odwrócenie wystarczają kody
+\texttt{plain}, \texttt{A}, \texttt{B}, \texttt{AB}, \texttt{BC}.
+W \texttt{B}, \texttt{AB} badamy oba porządki, a w pozostałych
+jeden. Jeśli \(r=5\) i jedna grupa jest bez świadków, obie blokady
+muszą leżeć na całych cyklach drugiej grupy, czyli w \texttt{lAB}.
+Stąd \(\sum_i c_i\le0\). Jeśli \(r=7\), wystarcza
+\(2\cdot1/4-1/2=0\). Funkcja \texttt{internal} sprawdza rachunek
+dla wszystkich par różnych indeksów \(i\in\{1,\ldots,r-1\}\),
+\(j\in\{0,\ldots,r-2\}\), gdzie \(i,j\) wskazują cykle świadków
+lewego i prawego końca ścieżki w kolejności od 0 do \(r-1\).
+Suma \(w\) wynosi 2, a opłaty się znoszą. Dodanie
+\eqref{small82:internal} daje \(\sum_C e_C\le(r-1)M+(9-r)\alpha=T_r\).
+To przeczy \eqref{small82:target} i wyczerpuje wszystkie długości
+obręczy i ścieżek przy \(m\le8\).
+\end{proof}
+
+\paragraph{Wiersze certyfikatów liniowych.}
+Każdy wiersz ma postać \(f\le0\). Kody \texttt{m}, \texttt{t},
+\texttt{d}, \texttt{n}, \texttt{c}, \texttt{r}, \texttt{w},
+\texttt{e}, \texttt{g}, \texttt{b}, \texttt{H3} pochodzą z
+\href{../data/027-trzy-pieciokaty/README.md}{027, §2},
+\href{../data/031-blokady/README.md}{031} i
+\href{../data/037-oplaty/README.md}{037, §2}.
+W \texttt{m} stosujemy \eqref{eq:mass} w skali \(p=d/D\), więc
+\(4\sum_{i<j} w_i w_j p_{ij}\le(1+k)(\sum_i w_i)^2\).
+Kody \texttt{t}, \texttt{d}, \texttt{n} to odpowiednio trójkąt,
+\(p_{ij}\le1\) i \(p_{ij}\ge0\). Kody \texttt{c}, \texttt{r},
+\texttt{b}, \texttt{H3} dają \(x_i\le1\), porządek \(x_j\le x_i\)
+z wybranego układu, granicę przedziału na \(x_i\) i \(h_i\le H\).
+Wiersz \texttt{w} to nierówność cyklu
+\(2\sum_{ij\in E(C)}p_{ij}\le2+\sum_{\{i,j\}\subset V(C)}p_{ij}\)
+z \cite[§1, oszacowanie \(\Phi\ge0\)]{pieciokaty}.
+Kody \texttt{e} i \texttt{g} wyrażają \(e_C\le J_C\) i
+\((z-2)J_C+2e_C\le (z+1/2)^2 k+1/4\) z \eqref{pack5:energy}.
+W \texttt{g} parametr \(z\) zapisujemy w połówkach.
+
+Kody \texttt{k}, \texttt{lo} ograniczają \(k\) z góry i z dołu.
+Kody \texttt{dn}, \texttt{du} ograniczają zmienną
+\texttt{DELTA} do \([0,2]\). W trybach \texttt{g5}, \texttt{g7},
+\texttt{g8} oznacza ona \(\delta\), a w pozostałych trybach
+\(\varepsilon\). Po odjęciu \(\alpha\) w trybach grupowych
+kody \texttt{dl}, \texttt{tm}, \texttt{cmin}, \texttt{dd}
+stosują kolejno cztery nierówności \eqref{small82:common}.
+Kody \texttt{gamma} i \texttt{sup} oznaczają \(e_*\le M_z\)
+i \eqref{small82:transfer}. W obu \(z\) podajemy w dwudziestych.
+W \texttt{sup} ostatnia liczba \(j\) daje \(b=j/200\) w trybach
+grupowych oraz \(b=(z-2)j/10\) poza nimi.
+
+Węzeł może ustalić granice \(x_i\in[A,B]\). Z nich otrzymujemy
+\begin{equation}\label{small82:bounds}
+ A/2\le\ell_i\le\min(B,(B+H)/2),\qquad
+ 1-B/2\le w_i\le\min(1,1+(H-A)/2).
+\end{equation}
+Dla różnych barw Ptolemeusz daje
+\(p_{ij}\le1-t_i+\ell_i h_j-(1-x_i)t_j\).
+Kody \texttt{o3}, \texttt{p3} używają odpowiednio
+\(p_{ij}\le1-t_i+Uh_j\) i \(p_{ij}\le1-t_i+H\ell_i\).
+Kod \texttt{a3} podstawia obie górne granice na \(x_i,\ell_i\).
+Dla tej samej barwy mamy
+\(p_{ij}\le\ell_i+\ell_j-x_i t_j-t_i h_j\).
+Kod \texttt{l3} wykorzystuje \(x_i\ge A\) i
+\(t_i\ge\max(0,(A-H)/2)\).
+W kodzie \texttt{rv1} Ptolemeusz daje
+\(p_{iP_j}-p_{ij}\le p_{iP_j}t_j+p_{iQ_j}\ell_j\),
+gdzie \(P_j\) jest bliższym końcem średnicy dla \(j\), a \(Q_j\)
+dalszym. Dwie odległości od \(i\) ograniczamy przez
+\eqref{small82:bounds} zgodnie z barwą \(i\).
+Kod \texttt{rv2} stosuje dla różnych barw dolną nierówność
+\(p_{ij}\ge w_i w_j-\ell_i\ell_j\), stąd
+\(w_i-p_{ij}\le(1+h_i)t_j+\ell_i h_j\). Podstawiamy
+\(h_i\le\min(B,H)\) i górną granicę na \(\ell_i\)
+z \eqref{small82:bounds}.
+
+W niektórych układach na trzech cyklach sprawdzian korzysta
+z dwóch dalszych wierszy.
+\begin{itemize}
+\item W \texttt{sp} punkty \(i,j\) mają tę samą barwę, a \(P\)
+jest dla nich bliższym końcem. Ptolemeusz daje
+\(p_{ci}w_j\le p_{cj}w_i+p_{cQ}p_{ij}\), skąd
+\[
+ p_{ci}-p_{cj}\le p_{cQ}p_{ij}+p_{ci}t_j-p_{cj}t_i.
+\]
+Po prawej używamy górnej granicy z \eqref{small82:bounds}
+na \(p_{cQ}\), górnej granicy \(p_{ci}\le\min(1,p_{cP}+\ell_i)\)
+i dolnej \(p_{cj}\ge\max(0,p_{cP}-\ell_j)\).
+\item W \texttt{cross} niech \(P\) będzie bliższym końcem dla \(i\).
+Piszemy \(X=p_{ic}+p_{Pb}-p_{ib}-p_{Pc}\) oraz
+\(Y=p_{ic}p_{Pb}-p_{ib}p_{Pc}\).
+Z dwóch nierówności Ptolemeusza mamy \(|Y|\le\ell_i p_{cb}\).
+Dla \(v=p_{Pb}\) lub \(v=p_{Pc}\) różnica \(vX-Y\) jest
+iloczynem \(p_{Pb}-p_{Pc}\) i odpowiednio \(p_{Pb}-p_{ib}\)
+lub \(p_{Pc}-p_{ic}\). Z trójkąta mamy \(|vX-Y|\le\ell_i p_{cb}\),
+więc \(\max(p_{Pb},p_{Pc})|X|\le2\ell_i p_{cb}\).
+Jeśli \(v_0\) jest dolną granicą na to maksimum, a \(U_i\)
+górną na \(\ell_i\), poprawnym wierszem jest
+\(v_0X-2U_i p_{cb}\le0\), także przy \(X<0\).
+\end{itemize}
+
+\paragraph{Odtworzenie sprawdzeń.}
+Korzeń każdego drzewa odpowiada pełnemu zakresowi danego układu
+w danym trybie. Węzeł \([i,z,L',R']\) sprawdza lewą gałąź
+z \(x_i\le z/10000\) i prawą z \(x_i\ge z/10000\).
+W liściu sprawdzian buduje formę celu z odpowiedniego kroku
+dowodu w skali \(10^{17}\), po czym odejmuje kombinację
+wskazanych wierszy. Sprawdza ich dopuszczalność na gałęzi
+i całkowite nieujemne mnożniki. Resztę ogranicza z góry
+na przedziałach dla \(k\), \texttt{DELTA} i \(p_{ij}\),
+z dokładną wartością \(p_{PQ}=1\). Ponieważ kombinacja wierszy
+jest niedodatnia, niedodatniość reszty dowodzi celu.
+Mnożniki znaleziono programowaniem liniowym w HiGHS.
+Weryfikacja korzysta z zapisanego certyfikatu i prowadzi rachunek
+na liczbach całkowitych i wymiernych.
+
+Z katalogu głównego projektu wykonujemy poniższe polecenia
+z Pythonem 3.10 lub nowszym i biblioteką standardową.
+\begin{verbatim}
+python -B -X utf8 paper/v4.0/data/082-piec-duze/sprawdz_duze.py
+python -B -X utf8 paper/v4.0/data/040-sciezka-wewnetrzna/sprawdz.py
+\end{verbatim}
+Pierwszy sprawdzian czyta \texttt{duze.json.gz} i potwierdza
+121 drzew, 5156 liści i 636 pól obręczy. Drugi czyta
+\texttt{certyfikat.txt.gz} i potwierdza 16\,748 pól dla ośmiu
+par parametrów. Obejmuje pary \((9,2)\) i \((9,3)\) użyte
+w przypadku dwóch blokad wewnętrznych przy \(s\le4/21\).

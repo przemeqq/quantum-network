@@ -1,0 +1,330 @@
+\section{An incompatible pair and a mixed mass test}\label{p5:miesz}
+
+\begin{thm}\label{p5:redukcja}
+If the packing uses no incompatible triples or $T=3\nu$,
+\eqref{p5:goal} bounds the weighted sum of perimeters from above.
+In the remaining case it suffices to bound each triple of positive
+weight using a common parameter determined by the diameter and
+the largest sum of perimeters of an incompatible pair in the packing.
+\end{thm}
+
+\subsection{One parameter for the entire table}
+
+Let $Y_C$ denote the perimeter of cycle $C$ in a fixed admissible
+Ptolemaic pseudometric $d$. For each incompatible subfamily $B$
+of weight $\alpha_B$, write $Z_B=\sum_{C\in B}(Y_C-4)$ and $m=|B|$.
+The index $C$ refers to an entry in the list, so $c_C$ is the
+capacity of that occurrence. If $D=0$, all perimeters are zero.
+Assume henceforth that $D>0$.
+
+Let $8b$ be the largest sum of perimeters of a pair of positive
+weight in the packing. If the packing uses no pairs, set $b=0$.
+The pentagons of an incompatible pair share at least four
+vertices \cite[§6, Two cycles]{cykle}. With four common vertices,
+six edges form a $K_4$. The mass test with unit masses on these
+four vertices bounds their length sum by $4$. The other four
+edges have total length at most $4D$. With five common vertices,
+the union of the two cycles is $K_5$. Unit masses give the bound
+$25/4<8$. In particular, $b\le1$, and $b=1$ implies $D=1$.
+
+Choose
+\[
+ a=\min(1/10,s,\sqrt{1-b}),\qquad \lambda=2a-2a^2.
+\]
+The following inequalities suffice for \eqref{p5:goal}.
+\begin{equation}\label{p5:m2}
+ Y_C-4\le\lambda,\qquad
+ Z_B\le(m-2)\lambda-8a^2\quad(m=|B|).
+\end{equation}
+The first applies to every cycle, and the second to subfamilies
+of positive weight. Multiply the second by $\alpha_B$ and sum.
+The first inequality lets us add at most $\lambda$ for each
+unused unit of cycle capacity. We obtain
+\begin{align*}
+ \sum_C c_C(Y_C-4)
+ &\le \sum_B\alpha_B\bigl((|B|-2)\lambda-8a^2\bigr)
+  +\sum_C\left(c_C-\sum_{B\ni C}\alpha_B\right)\lambda\\
+ &=(T-2\nu)\lambda-8\nu a^2
+  =2ra-(8p+10r)a^2.
+\end{align*}
+The last expression is at most the maximum in \eqref{p5:goal}.
+For $m=2$, the second inequality in \eqref{p5:m2} follows from
+$Z_B\le8b-8\le-8a^2$.
+
+For a single cycle, $Y_C-4\le1/12$ \cite[§1]{cykle}.
+The exact gap for pentagons \cite[§6]{cykle} implies that an
+incompatible subfamily of size $m\ge3$ satisfies
+\[
+ Z_B\le\frac{(m-1)^2}{4(3m+1)}\le\frac{m-2}{10}.
+\]
+The right-hand side minus the middle expression is
+$(m-3)(m+3)/[20(3m+1)]$. At $a=1/10$ we have $\lambda=9/50$.
+For $m\ge3$ we have $(m-2)/10\le9(m-2)/50-2/25$,
+so both inequalities in \eqref{p5:m2} hold.
+
+Choose any diameter pair $P,Q$, so $d(P,Q)=D$.
+In the original distance scale, write
+\[
+ \ell_i=\min\{d(i,P),d(i,Q)\},\qquad
+ t_i=D-\max\{d(i,P),d(i,Q)\},\qquad h_i=\ell_i-t_i .
+\]
+The colour of a site is the nearer endpoint of the diameter
+pair, with ties assigned to $P$. The triangle $P,Q,i$ gives
+$h_i\ge0$.
+
+We also use $C$ for a list of $2j+1$ sites of the table, with
+$j\in\{1,2\}$, whose perimeter is measured cyclically. Let
+$R_C=\sum_{i\in C}(d(P,i)+d(Q,i))$ be the sum of the two rows
+over the positions in the list. The two-row lemma
+\cite[Lemma~10]{wang} gives $g_C=R_C-Y_C-D\ge0$.
+Let $S_C$ be the sum of distances over all pairs of positions.
+The pair-sum bound \cite[Theorem~11]{wang} gives
+$S_C\ge jY_C-j(j-1)D$. We apply both bounds to the pseudometric
+on list positions. Different positions may represent the same
+site. Give each position unit mass and add $z-j$ at each of
+$P,Q$, with $z\ge j$. Add masses at the same site.
+Expanding the mass test gives
+\[
+ (z+1/2)^2\ge S_C+(z-j)R_C+(z-j)^2D
+ \ge z\bigl(Y_C+(z+1-2j)D\bigr)+(z-j)g_C.
+\]
+This is the inequality from \href{../data/004-rownosc/README.md}{004, equation (1)}
+after dropping the nonnegative term $S_C-jY_C+j(j-1)D$.
+When $s=0$, substitute $D=1$, rearrange to get
+$Y_C\le 2j+1/(4z)$ and take the limit as $z\to\infty$.
+If $a=0$, then $s=0$ or $b=1$, and the second case also gives
+$s=0$. Thus $a=0$ gives $Y_C\le4$ for each pentagon, which
+proves \eqref{p5:m2}.
+
+Now assume $0<a<1/10$ and set
+\[
+ L=\frac1{2a}>5,\qquad \delta=s^2-a^2\ge0,\qquad
+ M_c=\frac{a+a^2+c\delta}{D}.
+\]
+We show that every individual pentagon, including those outside
+the pair, satisfies
+\begin{equation}\label{p5:m3}
+ Y_C\le4D+DM_4=4+a-3a^2.
+\end{equation}
+Thus $Y_C-4\le\lambda$, since $\lambda-(a-3a^2)=a+a^2$.
+For $m\ge4$, sum \eqref{p5:m3} and use the identity
+\[
+ (m-2)\lambda-8a^2-m(a-3a^2)=(m-4)(a+a^2)\ge0.
+\]
+If $\delta=0$, the earlier mass test at $z=L$ gives
+\[
+ Y_C-2jD+\frac{L-j}{L}g_C
+ \le\frac{(L+1/2)^2}{L}-(L+1)D
+ =a+a^2.
+\]
+For $j=2$ this gives \eqref{p5:m3} after dropping the term
+in $g_C$. If $\delta>0$, then $a<s$ and $a<1/10$, so
+$a^2=1-b$ and $\delta=b-D>0$.
+
+\subsection{The configuration of the incompatible pair when \texorpdfstring{$b>D$}{b>D}}
+
+Choose a pair attaining $8b$. Since $b>99/100$, it has exactly
+four common vertices. As above, these form a $K_4$. Each of the
+four is an endpoint of exactly one path on the common vertices,
+since its degree in $K_4$ is three. It therefore has exactly
+one edge to one of the two private vertices. Call these four
+edges the spokes.
+
+Let $4w$ be the total spoke deficit from $4D$. Write the
+length sum of the six edges in $K_4$ as $4(D+K)$.
+The decomposition of $8b$ and the mass test with unit masses
+on $K_4$ give $8b=4(D+K)+4D-4w$ and $K\le1-D=s^2$. Thus
+\begin{equation}\label{p5:m4}
+ K=2\delta+w,\qquad 0\le w\le a^2-\delta,\qquad
+ 0\le\delta\le a^2,\qquad s^2\le2a^2<1/50.
+\end{equation}
+
+The mass test on the sites $P,Q,i$ gives
+\[
+ 0\le h_i/D\le\frac{s}{1-s}<\frac16,\qquad
+ h_i/D\le2s\sqrt{\ell_i/D}.
+\]
+Indeed, for $u=d(P,i)/D$, $v=d(Q,i)/D$ and
+$h=u+v-1=h_i/D$, masses proportional to
+$v(1+u-v),u(1+v-u),h$ give $4Duv\le4uv-h^2$, as in
+\href{../data/005-nieparzyste/README.md}{005, equation (6)}.
+If $uv=0$, then $h=0$. Since $\max(u,v)\le1$, we obtain
+$h\le 2s\sqrt{uv}\le2s\sqrt{\ell_i/D}$.
+The inequality $2\sqrt{uv}\le u+v=1+h$ gives $h\le s/(1-s)$.
+
+Ptolemy's inequality for $i,j,P,Q$ gives
+\begin{equation}\label{p5:m5}
+ d(i,j)\le\frac{\ell_i\ell_j+(D-t_i)(D-t_j)}{D}
+ \le D-t_i+\frac{\ell_i h_j}{D}.
+\end{equation}
+In the first bound we match the larger factors to each other,
+which can only increase the sum of the products. In the second
+we use $D-t_i\ge\ell_i$ and $t_j\ge0$.
+
+On each spoke $ij$ we have $D-d(i,j)\le4w$.
+By \eqref{p5:m5}, $t_i-\ell_i h_j/D\le4w$. Set $z=\ell_i/D$
+and use the bounds on $h_i,h_j$ to obtain
+\[
+ \frac56 z-2s\sqrt z\le\frac{4w}{D}
+ \le\frac{200}{49}(2a^2-s^2).
+\]
+The last step follows from \eqref{p5:m4} and $D>49/50$.
+Using $2s\sqrt z\le (200/49)s^2+(49/200)z$ gives
+$(5/6-49/200)z\le4/49$, so $z<1/7$. This holds at both
+endpoints of each spoke, hence at all six vertices of the pair.
+Each spoke has length at least $D-4w>2D/7$, since
+$w\le a^2<1/100$ and $D>49/50$. Two sites of the same colour
+are less than $2D/7$ apart by the triangle inequality. Each
+spoke therefore joins different colours. The two neighbours of
+each private vertex have the same colour. The two pairs have
+different colours, since one colour would give a length sum below
+$12D/7$ for the six edges of $K_4$, whose sum is $4(D+K)\ge4D$.
+
+Call these pairs $X$ and $Y$. Let $t$ be the mean of the four
+deficits $D-d(i,j)$ with $i\in X$, $j\in Y$. Write
+\[
+ E=\frac12\sum_{i\in K_4}\ell_i,\qquad
+ H=\frac12\sum_{i\in K_4}h_i .
+\]
+The two edges internal to $X,Y$ have total length $4(K+t)$,
+since the other four have total length $4(D-t)$.
+Triangles through the nearer diameter endpoints give $2E\ge4(K+t)$.
+From \eqref{p5:m5} for a spoke $ij$ with $i$ inside the clique
+and $j$ outside, we obtain $t_i\le D-d(i,j)+\ell_i/7$, since
+$h_j\le\ell_j<D/7$. Sum over the four such edges. Since
+$H=E-\frac12\sum_{i\in K_4}t_i$, we have
+\begin{equation}\label{p5:m6}
+ H\ge\frac67 E-2w\ge\frac{12}7(K+t)-2w.
+\end{equation}
+
+\subsection{Mixing two mass vectors}
+
+For a mass vector $v$ write
+$\mathcal E(v)=\sum_{i<j}v_i v_j d(i,j)$, and for two vectors
+write $\langle u,v\rangle=\sum_{i,j}u_i v_j d(i,j)$.
+Let $\mathbf A$ place unit mass at each of $P,Q$ and $\mathbf B$
+half a unit at each vertex of $K_4$. Then
+\[
+ \mathcal E(\mathbf A)=D,\qquad
+ \mathcal E(\mathbf B)=D+K,\qquad
+ \langle\mathbf A,\mathbf B\rangle=2D+H .
+\]
+The last equality follows from $d(i,P)+d(i,Q)=D+h_i$.
+
+For a list $C$ of length $2j+1$, $j\in\{1,2\}$, let $U$ place
+unit mass at each position. We have $\mathcal E(U)=S_C$ and
+$\langle\mathbf A,U\rangle=Y_C+D+g_C$. The two-row lemma for
+an arbitrary pair
+\href{../data/073-dwa-wiersze/README.md}{(073, equation (1))}
+bounds the sum of the rows from $i,j$ below by $Y_C+2d(i,j)-D$.
+Averaging over $i\in X$, $j\in Y$ gives
+\[
+ \langle\mathbf B,U\rangle\ge Y_C+D-2t.
+\]
+The tests add the masses of all occurrences of each site.
+Sites in the list can belong to the clique and can repeat.
+
+Let $x=L-j\ge3$. Apply the test to $U+(x/2)(\mathbf A+\mathbf B)$,
+of total mass $2j+1+2x=2L+1$. The quadratic contribution from the
+added masses is $x^2D+(x^2/4)(K+H)$. The mixed contribution with
+$U$ is at least $x(Y_C+D)+(x/2)g_C-xt$. Since
+$\mathcal E(U)\ge jY_C-j(j-1)D$, we obtain
+\begin{equation}\label{p5:m7}
+ \begin{aligned}
+ (L+1/2)^2
+ &\ge L\bigl(Y_C+(L+1-2j)D\bigr)+\frac{x}{2}g_C+G,\\
+ G&=\frac{x^2}{4}(K+H)-xt .
+ \end{aligned}
+\end{equation}
+From \eqref{p5:m6} and \eqref{p5:m4} we have
+\[
+ G\ge\frac{x^2}{4}\left(
+       \frac{38}{7}\delta+\frac57w+
+       \left(\frac{12}{7}-\frac4x\right)t\right)
+ \ge\frac{19}{14}x^2\delta\ge L(L-3)\delta .
+\]
+The penultimate step uses $x\ge3$ and $w,t\ge0$. For the last step
+it suffices to take $x=L-2$, since $x\ge L-2$ and $\delta\ge0$.
+Then $19x^2/14-(x+2)(x-1)=5x^2/14-x+2>0$.
+Since $D=1-a^2-\delta$ and $La=1/2$, we have
+\[
+ (L+1/2)^2-L(L+1)D=L\bigl(a+a^2+(L+1)\delta\bigr).
+\]
+Subtract $L(L+1)D$ in \eqref{p5:m7}, use the lower bound on $G$
+and divide by $L$ to obtain
+\begin{equation}\label{p5:m8}
+ Y_C-2jD+\frac{L-j}{2L}g_C\le DM_4.
+\end{equation}
+When $\delta=0$, the test at the start of the section gives the
+same result, with coefficient $(L-j)/L$ on $g_C$.
+Inequality \eqref{p5:m8} also applies to arbitrary triples of
+table positions, even when they do not form a triangle in the
+graph. For $j=2$ we obtain \eqref{p5:m3}. This proves the
+bound \eqref{p5:goal} for packings without triples.
+
+We can strengthen \eqref{p5:m8} by replacing $M_4$ with
+$M_{249/70}$. Retain $G\ge19(L-2)^2\delta/14$. Then the
+coefficient of $\delta$ after division by $L$ is
+$L+1-19(L-2)^2/(14L)$. It decreases for $L\ge5$ and equals
+$249/70$ at $L=5$.
+
+\subsection{Reduction to incompatible triples}
+
+If $T=3\nu$, weight $Z_B\le(|B|-2)/10$ for all blocks and
+$Y_C-4\le1/12$ to obtain $\sum_C c_C(Y_C-4)\le(T-2\nu)/10$.
+This gives \eqref{p5:goal} at $p=0$. If $T<3\nu$, the
+capacity constraints $\sum_B |B|\alpha_B\le T$ force a pair
+of positive weight. For $0<a<1/10$, the remaining bound in
+\eqref{p5:m2} concerns an incompatible triple $I$ in the packing.
+\begin{equation}\label{p5:m9}
+ \sum_{C\in I}(Y_C-4)\le 2a-10a^2 .
+\end{equation}
+On setting $e_C=Y_C/D-4$, this is equivalent to
+$\sum_{C\in I} e_C\le 2M_6$. Indeed,
+$Z_I=D\sum_{C\in I}e_C-12s^2$. If \eqref{p5:m9} fails,
+the bound $e_C\le M_4$ for each pentagon yields
+$e_C>2(M_6-M_4)=4\delta/D$ for each $C\in I$.
+
+Each of these three cycles has exactly one monochromatic edge
+when coloured by the nearer diameter endpoint. To see this,
+let $J_C=R_C/D-5$ be the sum of the deviations $h_i/D$ over
+the five cycle positions. From $g_C=D(J_C-e_C)$ and the mass
+test at $z=4$, we get $DJ_C\le10s^2+1/8-e_CD$. Thus
+\[
+ D\left(J_C-\frac89(e_C+1/2)\right)
+ \le \frac{94}{9}s^2-\frac{23}{72}-\frac{17}{9}e_CD<0 .
+\]
+Indeed, $s^2<1/50$ follows from \eqref{p5:m4} when $\delta>0$
+and from $s=a$ when $\delta=0$. Also, $e_C\le M_4<1/2$,
+since $a+a^2+4\delta\le a+5a^2<3/20$ and $D>49/50$.
+Hence $J_C<1$.
+
+As in \href{../data/019-piec/README.md}{019, §4}, write
+$\eta_i=h_i/D$ and $\rho_i=(D-t_i-\ell_i)/D\in[0,1]$.
+Ptolemy's inequality takes the form
+\[
+ \frac{d(i,j)}{D}
+ \le\frac{(1+\eta_i)(1+\eta_j)+\sigma_{ij}\rho_i\rho_j}{2},
+\]
+where $\sigma_{ij}=1$ for different colours and $\sigma_{ij}=-1$
+for the same colour. If at least three edges are monochromatic,
+the sum of signed terms is at most $2$. Also,
+$\sum_{ij\in E(C)}\eta_i\eta_j\le J_C^2/4$. Indeed, move the
+masses of two nonadjacent vertices to the one whose neighbours
+have the larger mass sum. The sum of products cannot decrease.
+Repeat until the positive mass lies on one edge or one vertex.
+Summing Ptolemy's inequalities would then give
+\[
+ e_C\le J_C-\frac12+\frac{J_C^2}{8}
+ \le\frac98 J_C-\frac12<e_C.
+\]
+The number of monochromatic edges in a two-coloured pentagon
+is odd, so it equals one.
+
+There remain twelve configurations of shared vertices, described
+in \href{../data/027-trzy-pieciokaty/README.md}{027, §1}.
+The diameter and the best pair determine $a$, so the bound concerns
+at most five cycles in the same table. When $b\le D$, we have $a=s$
+and the triple alone suffices. Section~\ref{p5:small} proves
+\eqref{p5:m9} for $L\ge7$, and Section~\ref{p5:large} proves it
+for $5<L\le7$.

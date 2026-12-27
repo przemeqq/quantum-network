@@ -1,0 +1,282 @@
+\section{Dwa wiersze z dowolnej pary}
+\label{wr:section}
+
+Niech $d$ będzie pseudometryką ptolemejską. Oznacza to, że dla każdych
+czterech punktów $a,b,c,f$ zachodzi
+\[
+ d(a,b)d(c,f)\le d(a,c)d(b,f)+d(a,f)d(b,c).
+\]
+W liście cyklicznej dopuszczamy powtórzenia punktów. Krawędź listy
+to para sąsiednich pozycji, a indeksy pozycji liczymy modulo długość
+listy.
+
+\begin{thm}\label{wr:main}
+Niech $A,B$ będą punktami pseudometryki ptolemejskiej, $r=d(A,B)$,
+a $(v_0,\dots,v_{m-1})$ niech będzie listą cykliczną o nieparzystej
+długości $m\ge3$. Niech $D\ge r$ oraz $d(v_i,v_{i+1})\le D$ dla
+każdego $i$. Wówczas
+\begin{equation}\label{wr:bound}
+ R=\sum_i\bigl(d(A,v_i)+d(B,v_i)\bigr)
+ \ge Y+\max\{0,2r-D\},\qquad
+ Y=\sum_i d(v_i,v_{i+1}).
+\end{equation}
+Przy $D/2<r<D$ nierówność jest ścisła.
+\end{thm}
+
+Gdy $r=D$ i $D$ jest średnicą przestrzeni, twierdzenie daje
+lemat~10 z~\cite{wang}. Jeśli $A$ lub $B$ występuje na liście,
+z lematu~9 w~\cite{wang} wynika $R\ge Y+r$ dla dowolnej pseudometryki.
+W poniższym dowodzie stosujemy nierówność Ptolemeusza wyłącznie
+do czwórek $A,B,v_i,v_{i+1}$.
+
+Twierdzenie \texttt{rows\_bound} w~\texttt{Rows.lean} formalizuje
+wersję ze skalą $r=1$, w tym ścisłość przy $1<D<2$.
+Dla $m\ge5$ formalizacja zakłada dodatkowo, że odległości od $A,B$
+do punktów listy są co najwyżej $D$, i stosuje krótszy dowód
+z podsekcji~\ref{wr:diameter}. Dla $m=3$ wystarczają założenia
+twierdzenia~\ref{wr:main}. Dowód z formą kwadratową
+dla $m\ge5$ i dowolnych odległości od $A,B$ podajemy tylko w tekście.
+
+\subsection{Oszacowania przy jednej pozycji}
+\label{wr:local}
+
+\begin{proof}[Dowód twierdzenia~\ref{wr:main}]
+Nierówności trójkąta przez $A$ dają $Y\le 2\sum_i d(A,v_i)$.
+Przez $B$ otrzymujemy $Y\le 2\sum_i d(B,v_i)$. Ich średnia daje
+$Y\le R$, co wystarczy przy $2r\le D$.
+
+Dla $2r>D$ mamy $r>0$. Dzielimy wszystkie odległości i $D$ przez
+$r$, więc odtąd $r=1$. Kładziemy $\eta=D-1\in[0,1)$, $\alpha=1-\eta$ oraz
+\[
+ u_i=d(A,v_i),\quad w_i=d(B,v_i),\quad
+ x_i=u_i-w_i,\quad h_i=u_i+w_i-1.
+\]
+Nierówności trójkąta dla $A,B,v_i$ dają $h_i\ge0$ i $|x_i|\le1$.
+Dla krawędzi $e=ij$ oznaczamy
+\[
+ d_e=d(v_i,v_j),\qquad
+ s_e=\frac{u_i+w_i+u_j+w_j}{2}-d_e,\qquad
+ S=\sum_e s_e=R-Y.
+\]
+Mamy
+\begin{equation}\label{wr:edge}
+ 2s_e\ge |x_i+x_j|,\qquad
+ 2s_e\ge h_i+h_j-2\eta,\qquad
+ 2s_e\ge 1+x_ix_j-h_ih_j .
+\end{equation}
+Pierwsza nierówność wynika z $d_e\le\min\{u_i+u_j,w_i+w_j\}$.
+Druga wynika z $d_e\le1+\eta$. Do trzeciej stosujemy Ptolemeusza
+w postaci $d_e\le u_iw_j+w_iu_j$. Ponieważ
+\[
+ 2(u_iw_j+w_iu_j)=(1+h_i)(1+h_j)-x_ix_j,
+\]
+po odjęciu od $2+h_i+h_j$ otrzymujemy trzecią nierówność.
+
+Wystarczy rozważyć $S\le\alpha$. Ustalmy pozycję $i$ i niech
+$L=s_{i-1,i}+s_{i,i+1}$. Po pominięciu dwóch krawędzi
+przy $i$ zostaje ścieżka od $i+1$ do $i-1$ o nieparzystej
+długości $m-2$. W naprzemiennej sumie wyrazów $x_j+x_{j+1}$
+na tej ścieżce znikają wyrazy wewnętrzne, a końce dają
+$x_{i+1}+x_{i-1}$. Stąd pierwsza nierówność w~\eqref{wr:edge}
+daje $|x_{i-1}+x_{i+1}|\le2(S-L)$. Druga nierówność
+na dwóch krawędziach przy $i$ daje
+$h_{i-1}+h_{i+1}\le2L+4\eta-2h_i$. Dodając trzecią
+nierówność na tych samych krawędziach i podstawiając oba
+oszacowania, otrzymujemy
+\[
+ \begin{aligned}
+ 2L&\ge 2+x_i(x_{i-1}+x_{i+1})-h_i(h_{i-1}+h_{i+1})\\
+ &\ge 2-2|x_i|(S-L)-h_i(2L+4\eta-2h_i).
+ \end{aligned}
+\]
+Po uporządkowaniu mamy
+\begin{equation}\label{wr:incident}
+ (1+h_i)S\ge
+ 1+h_i^2-2\eta h_i+(1-|x_i|+h_i)(S-L).
+\end{equation}
+Ostatni składnik jest nieujemny, bo $s_e\ge0$, $|x_i|\le1$
+i $h_i\ge0$. Po podstawieniu $S\le1-\eta$ dostajemy
+\[
+ 0\ge 1+h_i^2-2\eta h_i-(1+h_i)(1-\eta)
+   =(h_i-1)(h_i-\eta).
+\]
+Zatem $\eta\le h_i\le1$ dla każdej pozycji.
+
+\subsection{Zmiana skali i suma po cyklu}
+\label{wr:sum}
+
+Kładziemy
+\[
+ H_i=\frac{h_i-\eta}{\alpha},\qquad
+ X_i=\frac{x_i}{\alpha},\qquad
+ b_e=\frac{s_e}{\alpha},\qquad
+ B_0=\sum_e b_e\le1,\qquad
+ y_e=\frac{X_i+X_j}{2}\quad(e=ij).
+\]
+Mamy $H_i\in[0,1]$. Pierwsze dwie nierówności
+w~\eqref{wr:edge} dają $|y_e|\le b_e$ i $H_i+H_j\le2b_e$.
+Po podstawieniu $h_i=\eta+\alpha H_i$, $x_i=\alpha X_i$
+i podzieleniu przez $\alpha$ trzecia daje
+\begin{equation}\label{wr:scaled}
+ 2b_e\ge 1+X_iX_j-H_iH_j
+       +\eta\bigl((1-H_i)(1-H_j)-X_iX_j\bigr).
+\end{equation}
+Suma nawiasów przy $\eta$ jest dodatnia. Sumowanie
+$H_i+H_j\le2b_e$ daje $\sum_i H_i\le B_0$, natomiast
+\[
+ \sum_{e=ij}X_iX_j\le\sum_e y_e^2\le\sum_e b_e^2\le B_0^2.
+\]
+Pierwszy znak wynika z $y_e^2-X_iX_j=(X_i-X_j)^2/4$.
+Suma nawiasów jest zatem co najmniej $m-2B_0-B_0^2\ge0$,
+gdyż $H_iH_j\ge0$. Aby wynosiła zero, musiałoby zachodzić
+$m=3$, $B_0=1$, $\sum_i H_i=1$ oraz $\sum_e b_e^2=B_0^2$.
+Ostatnia równość wymaga, aby tylko jedna krawędź miała
+$b_e>0$. Dwie pozostałe krawędzie obejmują wszystkie trzy
+pozycje i wymuszają $H_i=0$ na każdej z nich. To przeczy
+$\sum_i H_i=1$.
+
+Oszacowanie formy kwadratowej z podsekcji~\ref{wr:quadratic} daje
+\begin{equation}\label{wr:form}
+ -\sum_{e=ij}X_iX_j+\sum_{e=ij}H_iH_j\le(m-2)B_0^2.
+\end{equation}
+Suma nierówności~\eqref{wr:scaled} wraz z~\eqref{wr:form} daje
+\[
+ 2B_0\ge m-(m-2)B_0^2\ge2.
+\]
+Pierwsza nierówność jest ścisła przy $\eta>0$. Ponieważ $B_0\le1$,
+założenie $S\le\alpha$ prowadzi do $\eta=0$ i $S=\alpha$.
+W skali wyjściowej dolna granica zapasu $R-Y$ wynosi zatem
+$r\alpha=2r-D$, a dla $D/2<r<D$ zapas ją przekracza.
+
+\subsection{Oszacowanie formy kwadratowej}
+\label{wr:quadratic}
+
+Dla każdej krawędzi $e$ niech $\sigma_e$ będzie wektorem,
+który przyjmuje $+1$ na obu końcach $e$ i zmienia znak na
+każdej innej krawędzi. Taki wektor istnieje, ponieważ droga
+między końcami $e$ po pozostałych krawędziach ma parzystą
+długość $m-1$. Średnia współrzędnych $\sigma_e$ na krawędzi
+$f$ to $1$ dla $f=e$ i $0$ dla $f\ne e$.
+Zatem $X$ oraz $\sum_e y_e\sigma_e$ mają te same średnie.
+Ich różnica zmienia znak na każdej krawędzi i znika,
+ponieważ cykl jest nieparzysty. Dodatkowo po zsumowaniu
+$2y_e^2=(X_i^2+X_j^2)/2+X_iX_j$ dostajemy
+\[
+ -\sum_{e=ij}X_iX_j
+ =\sum_i X_i^2-2\sum_e y_e^2
+ =(m-2)\sum_e y_e^2
+    +2\sum_{e<f}y_e y_f\langle \sigma_e,\sigma_f\rangle.
+\]
+Tu $e<f$ oznacza, że każdą nieuporządkowaną parę różnych
+krawędzi liczymy raz. Iloczyn współrzędnych $\sigma_e$ i $\sigma_f$
+zmienia znak dokładnie na krawędziach $e$ i $f$. Jeśli rozdzielają
+one $j$ pozycji od pozostałych $m-j$, to
+$|\langle\sigma_e,\sigma_f\rangle|=|m-2j|$.
+
+\paragraph{Cykl z co najmniej pięcioma pozycjami.}
+Dla $m\ge5$ iloczyn skalarny ma moduł co najwyżej $m-2$,
+gdyż $1\le j\le m-1$. Dla krawędzi bez wspólnej pozycji
+mamy $2\le j\le m-2$ i moduł co najwyżej $m-4$.
+Stosując $|y_e|\le b_e$ oraz rozwijając kwadrat $B_0^2$,
+otrzymujemy
+\[
+ -\sum_{e=ij}X_iX_j
+ \le(m-2)B_0^2-4\sum_{\substack{e<f\\e\cap f=\varnothing}} b_e b_f.
+\]
+Piszemy $b_i$ dla krawędzi o końcach $i,i+1$. Z nierówności
+$H_{i-1}+H_i\le2b_{i-1}$ i $H_{i+1}+H_{i+2}\le2b_{i+1}$
+oraz z nieujemności $H$ wynika $H_iH_{i+1}\le4b_{i-1}b_{i+1}$.
+Krawędzie $i-1$ i $i+1$ nie mają wspólnej pozycji.
+Ta sama para mogłaby wystąpić dla innego $i$ tylko po
+zamianie jej krawędzi, co wymagałoby $4\equiv0\pmod m$.
+Zatem po zsumowaniu składników $H_iH_{i+1}$ otrzymujemy
+oszacowanie~\eqref{wr:form}.
+
+\paragraph{Cykl z trzema pozycjami.}
+Każda kolumna $\sigma_e$ ma jeden znak ujemny, na pozycji
+spoza krawędzi $e$. Dwie różne kolumny mają zatem iloczyn
+skalarny $-1$. Forma
+\[
+ -\sum_{e=ij}X_iX_j=\sum_e y_e^2-2\sum_{e<f}y_e y_f
+\]
+jest wypukła w każdej zmiennej $y_e$ osobno. Na przedziale
+$[-b_e,b_e]$ jej wartość nie przekracza większej wartości
+na końcach przy ustalonych pozostałych zmiennych. Powtarzając
+to dla trzech zmiennych, sprowadzamy oszacowanie do punktów
+$y_e=\varepsilon_e b_e$, gdzie $\varepsilon_e\in\{-1,1\}$.
+Dwa spośród trzech znaków są zgodne. Po porównaniu
+z rozwinięciem $B_0^2$ każda zgodna para zmniejsza wartość
+formy o $4b_e b_f$, a para przeciwnych znaków zachowuje
+odpowiedni składnik rozwinięcia. Stąd
+\[
+ -\sum_{e=ij}X_iX_j\le B_0^2-4\min_{e<f} b_e b_f .
+\]
+Dwie najmniejsze wagi realizują minimum iloczynu, ponieważ
+wagi są nieujemne. Jeśli odpowiadają krawędziom $ij$ i $jk$,
+to
+\[
+ \sum_{e=ab}H_aH_b=(H_i+H_j)(H_j+H_k)-H_j^2\le4b_{ij}b_{jk}.
+\]
+Wynika stąd~\eqref{wr:form} również dla $m=3$.
+\end{proof}
+
+\subsection{Krótszy dowód przy dodatkowym ograniczeniu odległości}
+\label{wr:diameter}
+
+Niech $m\ge5$ i załóżmy dodatkowo, że $d(A,v_i),d(B,v_i)\le D$
+dla każdego $i$. Stosujemy oznaczenia w skali $r=1$
+z podsekcji~\ref{wr:local}, z założeniem $S\le\alpha$.
+Przy ustalonej pozycji $i$ kładziemy
+\[
+ b=h_i-\eta,\qquad c=1-|x_i|+\eta.
+\]
+Mamy $0\le b\le\alpha$. Ponieważ
+$|x_i|+h_i=2\max\{u_i,w_i\}-1\le1+2\eta$, mamy też $c\ge b$.
+Z~\eqref{wr:incident} po przeniesieniu składnika z $S$ wynika
+\[
+ \begin{aligned}
+ (b+c)L
+ &\ge 1+h_i^2-2\eta h_i-|x_i|S\\
+ &\ge b^2+\alpha c\\
+ &\ge (b+c)\frac{b+\alpha}{2}.
+ \end{aligned}
+\]
+Drugi znak korzysta z $S\le\alpha$ oraz
+$1+h_i^2-2\eta h_i=b^2+1-\eta^2$. Różnica po obu stronach
+ostatniego znaku wynosi $(c-b)(\alpha-b)/2\ge0$.
+
+Jeśli dla pewnej pozycji $b+c=0$, to $c=0$, a więc
+$\eta=0$ i $|x_i|=1$. Przez naprzemienne sumowanie po
+pełnym cyklu dostajemy
+\[
+ 2x_i=\sum_{j=0}^{m-1}(-1)^j(x_{i+j}+x_{i+j+1}).
+\]
+Z~\eqref{wr:edge} wynika $S\ge |x_i|=1=\alpha$.
+Jeśli przy każdej pozycji $b+c>0$, to $L\ge\alpha/2$ przy
+każdej z nich. Każda krawędź występuje w dwóch takich sumach,
+więc $2S\ge m\alpha/2>2\alpha$. To przeczy $S\le\alpha$.
+Także w tym dowodzie $S\le\alpha$ wymaga $\eta=0$ i $S=\alpha$.
+
+\subsection{Przykłady równości}
+\label{wr:sharp}
+
+Dla $r=D>0$ bierzemy dwa punkty $A,B$ w odległości $D$.
+Lista $A,B,A,B,\dots,A$ ma jedną krawędź o długości zero
+i $m-1$ krawędzi o długości $D$. Każda pozycja wnosi $D$ do $R$,
+więc $R=mD=Y+D$.
+
+Dla $D>0$ i $0\le r\le D/2$ bierzemy pozycje $v_i$ w odległości
+$D$ od siebie i $D/2$ od każdego z $A,B$. Ustalamy $d(A,B)=r$.
+Trójkąt z dwiema pozycjami i jednym z $A,B$ ma boki
+$D,D/2,D/2$. Trójkąt z $A,B$ i jedną pozycją ma boki
+$r,D/2,D/2$. Pozostałe trójkąty z różnych punktów są równoboczne.
+Te długości spełniają nierówności trójkąta.
+Dla czwórki zawierającej $A,B$ i dwie różne pozycje iloczyny
+par odległości wynoszą $rD,D^2/4,D^2/4$. Każdy jest co najwyżej
+sumą dwóch pozostałych, ponieważ $rD\le D^2/2$. W czwórce
+różnych punktów z jednym z $A,B$ lub bez nich trzy iloczyny
+są równe. Przy powtórzeniu punktu jedna para odległości daje
+iloczyn zerowy, a pozostałe dwie dają równe iloczyny.
+Zatem pseudometryka jest ptolemejska i $R=Y=mD$.
+W szczególności przykład z $r=D/2>0$ pokazuje, że
+współczynnika $2$ w wyrażeniu $2r-D=D-2(D-r)$ nie można zmniejszyć.

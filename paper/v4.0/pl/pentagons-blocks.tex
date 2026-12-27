@@ -1,0 +1,440 @@
+\section{Certyfikaty wymierne}\label{sec:cert}
+
+W tej części oznaczamy graf krawędzi jednobarwnych przez \(B\).
+Każda krawędź badanej ścieżki lub obręczy pochodzi z innego cyklu
+rozkładu. Obręczą nazywamy nieparzysty cykl w \(B\).
+
+W opisie przypadku utożsamiamy tylko wystąpienia wskazane przez
+ścieżkę, obręcz i wybrane blokady. Inne wystąpienia mogą pozostać
+oddzielne i mieć odległość zero. Przez ściągnięcie każdej kopii do
+oryginału nierówności trójkąta i Ptolemeusza pozostają prawdziwe.
+W teście mas dodajemy masy kopii w oryginalnym punkcie.
+
+\subsection{Wiersze ograniczeń}
+
+Dla \(z\ge2\) mamy \(e_C\le M_z\) oraz \(e_C\le J_C\) z
+\(g_C=J_C-e_C\ge0\). Progi spełniają
+\(T(t)/D=4t+(t-1)M\) i \(T(t)/t=4+1/[L(L+1)]\).
+Stąd przekroczenie progu i \(e_C\le M-\delta\) dają
+\begin{equation}\label{blk:budget}
+ \sum_C e_C>(t-1)M,\qquad
+ 0\le t\delta<M,\qquad (t-1)\delta<e_C\le M-\delta .
+\end{equation}
+Również \(\delta\ge M-M_z\). Z \(e_C\le M_2\) wynika
+\(D(4+e_C)\le4+1/8-s^2\), więc
+\(s^2<1/8-1/[L(L+1)]\). Dla \(t\ge3\) daje to
+\(s^2<11/120\), \(\kappa<11/109<0.101\) i
+\(h_i\le s/(1-s)<0.436\). Dla \(t\ge4\) mamy
+\(s^2<17/208\), \(h_i<0.401\) oraz \(\delta<2\).
+Ostatnia granica wynika z \(L\le13/3\), \(\kappa<0.101\) i
+\(M=(L+1+1/(4L))\kappa+1/(4L)\).
+
+Gdy \(t\ge12\), mamy \(L\le37/11\) i \(s<1/4\). Przez
+\(e_C\le M_z\) przy \(z=1/(2s)\) każdy obwód jest co najwyżej
+\(4+s-3s^2\). Dla \(s=0\) tę samą granicę daje przejście
+z \(z\) do nieskończoności. Z porównania ze średnim obwodem
+dostajemy \(s-3s^2>1/[L(L+1)]\), a stąd \(s<0.238\).
+Istotnie \(s-3s^2\) maleje dla \(s\ge0.238\) i jego wartość
+w \(0.238\) jest mniejsza niż \(1/[(37/11)(48/11)]\).
+W konsekwencji \(h_i<0.313\).
+Dla \(5\le t\le8\) mamy \(L\le4\), \(s^2<3/40\)
+i \(h_i<0.379\). Dla \(t\ge9\) mamy \(L\le7/2\),
+\(s^2<1/16\) i \(h_i<0.338\). Wszystkie stałe dziesiętne w
+certyfikatach są wymierne i dokładne.
+
+Każdy wiersz ma postać \(f\le0\), z \(f\) afinicznym w
+odległościach, \(\kappa\) i, dla \(t\ge4\), \(\delta\). Wiersz
+\texttt{m} jest testem \(4\sum_{i<j}a_i a_j p_{ij}
+\le(1+\kappa)(\sum_i a_i)^2\) z nieujemnymi masami całkowitymi.
+Kody \texttt{d,n,t,c} oznaczają odpowiednio \(p_{ij}\le1\),
+\(p_{ij}\ge0\), trójkąt i \(x_i\le1\).
+Kody \texttt{r,s} oznaczają porządki uzasadnione symetrią danego
+przypadku, a \texttt{b} granicę z bieżącej gałęzi drzewa.
+Wiersze \texttt{w,e,dd,tm,cmin} to kolejno \eqref{blk:chords},
+\(e_C\le J_C\), \(e_C+\delta\le M\), \(t\delta\le M\) i
+\((t-1)\delta\le e_C\). Wiersz \texttt{g} stosuje
+\(2e_C+(z-2)J_C\le(z+1/2)^2\kappa+1/4\)
+dla półcałkowitego \(z\ge2\). Kody \texttt{q,k,dn,du} oznaczają
+\(0\le\kappa\le0.101\) i \(0\le\delta\le2\).
+
+Wiersze geometryczne wynikają z Ptolemeusza na \(i,j,P,Q\).
+Dla różnych barw, a następnie dla tych samych, mamy odpowiednio
+\begin{align}
+ p_{ij}&\le 1-t_i+\ell_i h_j-(1-x_i)t_j,\label{blk:opp}\\
+ p_{ij}&\le\ell_i+\ell_j-x_i t_j-t_i h_j.\label{blk:same}
+\end{align}
+Jeżeli \(h_i\le H\), to \(\ell_i\le(1+H)/2\). W \eqref{blk:opp}
+ograniczamy \(\ell_i h_j-(1-x_i)t_j\) przez \((1+H)h_j/2\)
+w wierszu \texttt{o}, a przez \(H\ell_i\) w \texttt{p}.
+Gdy \(x_i\le B\), wiersz \texttt{a} używa granicy
+\(\min(B,(B+H)/2)h_j-(1-B)t_j\). Gdy \(x_i\ge A\), wiersz
+\texttt{l} w \eqref{blk:same} używa \(x_i\ge A\) i
+\(t_i\ge\max(0,(A-H)/2)\). Dla \(t=3\) stosujemy \(H=0.436\).
+Dla \(t\ge4\) wiersze \texttt{a,l} zachowują tę wartość,
+a \texttt{o,p,H} stosują \(H=0.401\) przy \(t\le11\) i
+\(H=0.313\) przy \(t\ge12\). Warianty \texttt{o3,p3,a3,l3,H3}
+używają \(H=0.379\) dla \(5\le t\le8\) oraz \(H=0.338\) dla
+\(t\ge9\). Wiersze \texttt{H,H3} oznaczają wprost \(h_i\le H\).
+
+Jeśli \(P_j,Q_j\) są bliższym i dalszym końcem dla \(j\),
+Ptolemeusz daje
+\[
+ p_{iP_j}-p_{ij}\le p_{iP_j}t_j+p_{iQ_j}\ell_j.
+\]
+W \texttt{rev} dla \(x_i\ge A\) ograniczamy bliższą odległość od
+\(i\) przez \(0.701\), dalszą przez \(\min(1,1-(A-0.401)/2)\).
+W \texttt{rv1} przy \(A\le x_i\le B\) stosujemy dla tych odległości
+\(U=\min(B,(B+H)/2)\) i \(V=\min(1,1-(A-H)/2)\) z granicą
+\texttt{H3}. Dla różnych barw \texttt{rv2} korzysta dodatkowo z
+\(p_{ij}\ge w_i w_j-\ell_i\ell_j\), skąd
+\[
+ w_i-p_{ij}\le(1+h_i)t_j+\ell_i h_j
+ \le(1+\min(B,H))t_j+U h_j .
+\]
+
+Wiersz \texttt{gamma} oznacza \(\delta\ge M-M_z\) dla
+\(z=y/20\ge2\). Lemat~\ref{tr:main} daje wiersze
+\begin{equation}\label{blk:transfer}
+ \delta\ge M-M_z+r\left(h_i-\frac{1+r}{z}\ell_i\right),
+ \qquad 0<r\le b(z-2).
+\end{equation}
+W \texttt{delta} bierzemy \(z=L\) oraz \(r=y/20>0\) lub
+\(r=b(z-2)\), jeśli \(y=0\). W \texttt{sup} bierzemy \(z=y/20\)
+i \(r=b(z-2)\). Stosujemy \(b=2/5\) dla \(4\le t\le11\)
+i \(b=1/2\) dla \(t\ge12\). Zestaw 039 stosuje \(b=1/2\)
+także dla \(t=8,9\).
+
+\subsection{Drzewa i reszta liniowa}
+
+Każdy przypadek wyznacza cykle, barwy, porządki, punkty wyróżnione
+i cel \(U_0\), którego niedodatniość trzeba wykazać. Węzeł drzewa
+o indeksach \(i,z\) rozdziela \(x_i\le z/10\,000\) od
+\(x_i\ge z/10\,000\). Obie gałęzie zawierają równość.
+W sprawdzianach od 031 przy \(x_a\ge x_b\) przenosimy górną granicę
+z \(x_a\) na \(x_b\) i dolną granicę w odwrotnym kierunku.
+Sprawdzian 027 pomija ten krok. W liściu sprawdzian zaczyna od
+dodatniej wielokrotności celu i odejmuje wskazane nieujemne
+wielokrotności dopuszczalnych wierszy \(f\le0\).
+Skala celu wynosi \(10^{14}\) dla 027 oraz \(10^{17}\cdot20\,000\)
+dla wspólnego sprawdzianu od 031. Skala wierszy wynosi \(20\,000\),
+z wyjątkiem wierszy mas z 027, które wchodzą bez tej skali.
+Wystarczy wykazać niedodatniość otrzymanej reszty. Wszystkie
+działania sprawdzianu są dokładne.
+
+Pierwszy test reszty zastępuje odległości poza \(p_{PQ}=1\)
+przedziałem \([0,1]\), a \(\kappa,\delta\) odpowiednio przez
+\([0,0.101]\), \([0,2]\). Drugi test wykorzystuje odwzorowanie
+\(\pi\) na \(P,Q,S\). Pierwszy wyróżniony punkt to \(S\),
+pozostałe wyróżnione punkty przechodzą na \(S\), inne na
+bliższy koniec średnicy. Dla \(a_i=p_{i,\pi(i)}\) z trójkąta mamy
+\[
+ v p_{ij}\le v p_{\pi(i),\pi(j)}+|v|(a_i+a_j).
+\]
+Składniki już postaci \(v a_i\) zachowujemy ze znakiem.
+Jeśli \(S'\) ma barwę przeciwną do \(S\), to
+\(|p_{SP}-p_{SQ}|\le2p_{SS'}\). Wynika to z porządku
+odległości od końców średnicy dla \(S,S'\) i dwóch nierówności
+trójkąta. Współczynniki \(\alpha,\beta\) przy \(p_{SP},p_{SQ}\)
+można wtedy zastąpić ich średnią kosztem
+\(|\alpha-\beta|p_{SS'}\) w błędzie. Po uwzględnieniu błędu
+sprawdzian wymaga niedodatnich współczynników \(a_i,\delta\).
+Pozostała część jest nieujemną wielokrotnością
+\[
+ h_S-M=p_{SP}+p_{SQ}-1-M\le0 .
+\]
+Nierówność wynika z testu mas \(L,L,1\) na \(P,Q,S\).
+Dla 027 nie stosujemy uśredniania, a \(L=5\), więc badana forma
+to \(p_{SP}+p_{SQ}-(21+121\kappa)/20\).
+
+Jeśli oba testy zawiodą w sprawdzianie od 031, można zwiększyć
+resztę o \(F/5000\) w skali celu, gdzie dla zbioru punktów
+wyróżnionych \(\mathcal S\)
+\[
+ F=M-h_S+\delta+
+   \sum_{u\in\mathcal S\setminus\{S\}}p_{Su}
+   +\sum_{u\notin\mathcal S}\ell_u\ge0 .
+\]
+Ostatnia suma biegnie po odnotowanych pozycjach innych niż
+\(P,Q\). Wówczas wystarcza już pierwszy test.
+
+\section{Krótkie ścieżki i ich blokady}\label{sec:block}
+
+Dla rodziny \(\mathcal U\) złożonej z \(m\) cykli
+\eqref{blk:budget} wymaga
+\begin{equation}\label{blk:plain}
+ U(\mathcal U)=\sum_{C\in\mathcal U} e_C
+ -(m-1)M-(t-m)\delta>0 .
+\end{equation}
+Każdy pominięty cykl wnosi bowiem najwyżej \(M-\delta\).
+
+\subsection{Trzy pięciokąty i blokada jednej krawędzi}
+
+Dla \(t=3\) progiem jest \(121/10\). Nieparzysta obręcz w \(B\)
+musi być trójkątem. Można uporządkować jego wierzchołki tak, by
+\(x_0\ge x_1\ge x_2\), i wyróżnić 0. Nieparzysta ścieżka ma
+długość 1 albo 3. Dla ścieżki \(0,1,2,3\) oznaczmy kolejne
+cykle przez \(C_0,C_1,C_2\). Cała ścieżka ma tę samą barwę,
+więc świadków blokad na jej cyklach umieszczamy na pozycjach
+\(y\). Cykl \(C_0\) może blokować tylko 3, \(C_2\) tylko 0,
+a \(C_1\) najwyżej jeden koniec. Jeśli blokują oba skrajne cykle,
+odwracamy ścieżkę, by \(x_1\ge x_2\). W przeciwnym razie
+odwracamy ją w razie potrzeby, by \(C_0\) blokował 3 i
+\(C_1\) blokował 0, po czym dopuszczamy oba porządki na 12.
+Wyróżniamy wcześniejszy koniec krawędzi 12.
+
+Dla ścieżki długości 1 zapisujemy jej końce jako \(0,1\), a cykl
+jako \(C_0\). Jeśli obie blokady leżą na jednym \(C_1\), ich
+jednakowa barwa wymusza pozycje \(j,j'\). Dowolny trzeci cykl
+\(C_2\) ma krawędź jednobarwną barwy przeciwnej (\texttt{jj1})
+lub tej samej (\texttt{jj2}). Jeśli blokady leżą na różnych
+cyklach, wybieramy kolejność cykli i końców tak, by otrzymać
+\texttt{jj0}, \texttt{jy0} lub \texttt{yy0}. Pozycję typu \(j\)
+ustawiamy jako drugą w zapisie cyklu. Dwie cyfry \(0,1\)
+oznaczają porządki \(x_c\ge x_d\), \(x_d\ge x_c\) odpowiednio na
+\(C_1,C_2\). Cykl z blokadą na \(y\) lub bez blokady można
+odwrócić. W \texttt{jj1} i \texttt{jj2} można odwrócić \(C_1\)
+i zamienić \(0,1\). W \texttt{jj0} można zamienić \(C_1,C_2\)
+wraz z końcami \(0,1\). Zostaje osiem przypadków
+\[
+\begin{gathered}
+ \texttt{jj0\_00},\ \texttt{jj0\_01},\ \texttt{jj0\_11},\
+ \texttt{jy0\_00},\ \texttt{jy0\_10},\\
+ \texttt{yy0\_00},\ \texttt{jj1\_00},\ \texttt{jj2\_00}.
+\end{gathered}
+\]
+W \texttt{jj0\_00}, \texttt{jj0\_11} i \texttt{yy0\_00}
+zamiana pozwala też przyjąć \(x_0\ge x_1\). Wyróżniamy
+wcześniejsze końce w \(C_1,C_2\), w tej kolejności.
+
+Zestaw 027 sprawdza niedodatniość formy
+\(\sum_C(4+e_C)-(121/10)(1+\kappa)\) dla trójkąta,
+trzech przypadków długiej ścieżki i ośmiu przypadków pojedynczej
+krawędzi. To wyklucza przekroczenie progu przy niezgodnym
+rozkładzie na trzy pięciokąty.
+Dla \(4\le t\le26\) zestaw 031 sprawdza
+\(U(\{C_0,C_1,C_2\})\le0\) w ośmiu przypadkach pojedynczej
+krawędzi. Przez \eqref{blk:plain} krawędź jednobarwna nie może
+mieć zablokowanych obu końców.
+
+\subsection{Opłata za jedną blokadę}
+
+Dla \(6\le t\le26\) wprowadźmy
+\[
+ Z_t(v)=\frac12t_v+\beta_t h_v,\qquad
+ \beta_t=\begin{cases}7/20& t=6,7,\\1/4& t\ge8.\end{cases}
+\]
+Zestaw 037 sprawdza
+\begin{equation}\label{blk:onefee}
+ e_C+Z_t(v)-M\le0\qquad (v\in\{j,y,j'\}).
+\end{equation}
+Dla \(v=y\) odwracamy cykl, by \(x_c\ge x_d\). Dla
+\(v\in\{j,j'\}\) odwracamy w razie potrzeby cykl, by \(v=j\),
+i sprawdzamy oba porządki na \(cd\). Wyróżniamy wcześniejszy
+koniec krawędzi \(cd\). To daje \(3\cdot21=63\) drzew.
+
+Jeśli każdy punkt \(v\in V\) jest blokowany w innym pominiętym
+cyklu, stosujemy dla tych cykli \eqref{blk:onefee}, a dla
+pozostałych pominiętych granicę \(M-\delta\). Przekroczenie
+progu wymaga wtedy
+\begin{equation}\label{blk:charged}
+ U(\mathcal U,V)=\sum_{C\in\mathcal U}e_C-(m-1)M
+ -(t-m-|V|)\delta-\sum_{v\in V} Z_t(v)>0 .
+\end{equation}
+
+\subsection{Ścieżka długości trzy}\label{blk:three}
+
+Niech \(C_0,C_1,C_2\) odpowiadają krawędziom \(01,12,23\).
+Wybieramy po jednym świadku dla obu końców. W cyklach ścieżki
+dopuszczalna jest tylko pozycja \(y\). Odwracamy ścieżkę tak,
+by pojedynczy świadek zewnętrzny dotyczył 3. Przy obu świadkach
+wewnętrznych i świadku na \(C_1\) przyjmujemy, że dotyczy on 0.
+Możliwości, łącznie z liczbą porządków przy uwzględnieniu
+wszystkich cykli ze świadkami, są następujące.
+\[
+\begin{array}{llll}
+\toprule
+ \text{Kod}&\text{Świadek 0}&\text{Świadek 3}&\text{Porządki}\\
+\midrule
+ \texttt{inner}& C_2& C_0&1\\
+ \texttt{head}& C_1& C_0&2\\
+ \texttt{joint}& C_3 \text{ na } j& C_3 \text{ na } j'&2\\
+ \texttt{middle}& C_1& C_3 \text{ na } j\text{ lub }y&6\\
+ \texttt{far}& C_2& C_3 \text{ na } j\text{ lub }y&6\\
+ \texttt{outer}& C_3 \text{ na } j\text{ lub }y&
+                 C_4 \text{ na } j\text{ lub }y&9\\
+\bottomrule
+\end{array}
+\]
+Porównujemy \(x_1,x_2\), a na cyklu zewnętrznym \(x_c,x_d\).
+W \texttt{inner} i \texttt{joint} można odwrócić ścieżkę,
+by \(x_1\ge x_2\). W \texttt{joint} oba porządki dotyczą \(C_3\)
+z 0 na \(j\) i 3 na \(j'\). Przy pojedynczym świadku na \(y\)
+można odwrócić jego cykl, by \(x_c\ge x_d\). Przy świadku na
+\(j\) zostają oba porządki. W \texttt{outer} przy dwóch
+świadkach tego samego typu można przyjąć \(x_1\ge x_2\).
+Daje to cztery przypadki dla \(j,j\) i jeden dla \(y,y\).
+Dla pary mieszanej przyjmujemy \(j\) dla 0 i \(y\) dla 3.
+Oba porządki na 12 i na \(cd\) w \(C_3\) dają cztery przypadki.
+
+Przy \(t=4,5\) badamy \eqref{blk:plain} dla wszystkich cykli
+uwzględnionych w danym przypadku. Wiersz \texttt{outer} wymaga
+\(t\ge5\). Dla \(6\le t\le9\) zachowujemy \eqref{blk:plain}
+w \texttt{inner,head,joint}. W pozostałych przypadkach bierzemy
+w \eqref{blk:charged} \(\mathcal U=\{C_0,C_1,C_2\}\) oraz
+\(V=\{3\}\) w \texttt{middle,far} i \(V=\{0,3\}\)
+w \texttt{outer}. Pierwsze dwa przypadki mają po dwa
+porządki, ostatni jeden po odwróceniu ścieżki.
+Wyróżniamy najpierw wcześniejszy koniec na 12, potem wcześniejsze
+końce z uwzględnionych cykli zewnętrznych. Zestaw 034 sprawdza
+niedodatniość odpowiedniego \(U\) w każdym przypadku. Wyklucza to
+ścieżkę długości trzy między zablokowanymi końcami dla \(4\le t\le9\).
+
+\subsection{Ścieżka długości pięć}
+
+Numerujemy końce ścieżki od 0 do 5, a cykle odpowiadające
+krawędziom \(k,k+1\) oznaczamy \(C_k\), \(0\le k\le4\).
+Porządki zapisujemy jako \((a,b)\in\{0,1\}^2\), gdzie
+\(x_{1+a}\ge x_{2-a}\) oraz \(x_{3+b}\ge x_{4-b}\).
+Wyróżniamy \(1+a\) i \(3+b\), w tej kolejności.
+
+Dla \(t=5\) oba świadki są wewnętrzne. Niech \(y_i=0\) i
+\(y_j=5\) oznaczają wybrane wystąpienia w \(C_i,C_j\).
+Mamy \(1\le i\le4\), \(0\le j\le3\) i \(i\ne j\).
+Odwrócenie ścieżki przekształca \((i,j,a,b)\) w
+\((4-j,4-i,1-b,1-a)\). Spośród \(13\cdot4\) czwórek sześć
+jest stałych, bo \(i+j=4\), \(i\ne j\) i \(a+b=1\).
+Zostaje \(6+46/2=29\) przypadków. Pierwszy zestaw 041
+sprawdza w nich \(\sum_{k=0}^4 e_{C_k}-4M\le0\).
+
+Przy \(6\le t\le9\) rozważmy przypadek, w którym co najmniej
+jeden świadek jest zewnętrzny. Gdy tylko jeden jest zewnętrzny, odwracamy
+ścieżkę tak, by dotyczył 5. Zostają cztery wartości \(i\)
+z \(y_i=0\) i cztery porządki \((a,b)\).
+Jeżeli oba świadki leżą na tym samym cyklu zewnętrznym, to
+\(C_5=(c,0,y,5,d)\). Można odwrócić jednocześnie ścieżkę i
+\(C_5\), by \(x_c\ge x_d\). Wyróżniamy dodatkowo \(c\) i
+sprawdzamy cztery porządki \((a,b)\).
+Jeżeli świadki leżą na różnych cyklach zewnętrznych, mamy \(t\ge7\).
+Odwrócenie ścieżki pozwala przyjąć \(a+b\le1\), co daje trzy
+porządki. Dla wspólnego cyklu zewnętrznego stosujemy
+\eqref{blk:plain} z sześcioma cyklami, a w pozostałych przypadkach
+\eqref{blk:charged} z pięcioma cyklami ścieżki oraz \(V=\{5\}\)
+lub \(V=\{0,5\}\). Drugi zestaw 041 sprawdza niedodatniość
+tych celów. Z \eqref{blk:plain} i \eqref{blk:charged} dostajemy
+sprzeczność dla \(t=5\) oraz dla \(6\le t\le9\) przy co najmniej
+jednej blokadzie zewnętrznej.
+
+\subsection{Ścieżka długości siedem z blokadą zewnętrzną}
+
+Niech \(t=8,9\) i co najmniej jeden z wybranych świadków leży
+poza ścieżką. Nieparzysta ścieżka długości co najmniej siedem ma wtedy
+dokładnie siedem krawędzi. Nazwijmy kolejne cykle
+\(B_0,A_1,B_1,A_2,B_2,A_3,B_3\).
+Końce ścieżki \(f,g\) należą do \(B_0,B_3\).
+Dla \(B=(u,j,y,j',v)\) połóżmy
+\(\phi(u,j,y)=p_{uj}+p_{jy}+\ell_u-2\). Trójkąt z bliższym
+końcem średnicy dla \(u,v\) daje
+\[
+ e_B
+ =\phi(u,j,y)+\phi(v,j',y)-(\ell_u+\ell_v-p_{uv})
+ \le\phi(u,j,y)+\phi(v,j',y).
+\]
+Tylko \(B_1,B_2\) rozdzielamy na dwa takie składniki.
+Grupa \(G_i\) zawiera \(e_{A_i}\) oraz składnik od każdego
+sąsiedniego \(B\) przy wspólnym końcu. Dla \(B_0,B_3\) bierzemy
+całe \(e_B\) do sąsiedniej grupy skrajnej. Suma trzech grup
+ogranicza z góry sumę nadwyżek na ścieżce.
+
+Stosujemy dwie funkcje
+\[
+ W(v)=\frac7{10}t_v+\frac14 h_v,\qquad
+ W'(v)=t_v+\frac1{10}h_v .
+\]
+Domyślnie przypisujemy \(W\) obu końcom. Gdy oba świadki są
+na tym samym cyklu zewnętrznym, zajmują \(j,j'\). Odwracamy
+ten cykl, by \(x_c\ge x_d\), i przypisujemy \(W\) końcowi na
+\(j\), a \(W'\) końcowi na \(j'\).
+Odejmujemy odpowiednią funkcję od każdej grupy skrajnej.
+Dodajemy ją w miejscu świadka. Świadek na \(y\) w jednym
+z rozdzielonych \(B_1,B_2\) przekazuje po połowie dwóm sąsiednim
+grupom. Świadek na pełnym cyklu przekazuje mu całą funkcję.
+W sumie tych samych grup i cykli zewnętrznych poprawki się znoszą.
+
+Niech \(K\) będzie wartością \(G_i\) lub \(e_C\) po tych
+poprawkach. Zestaw 039 sprawdza niedodatniość
+\begin{equation}\label{blk:seven}
+ K-bM+a\delta/10\le0
+\end{equation}
+dla następujących obiektów.
+\[
+\begin{array}{llrr}
+\toprule
+ \text{Obiekt i świadek}&\text{Kod}&b&a\\
+\midrule
+ \text{Cykl zewnętrzny, jeden na }j\text{ lub }y&\texttt{j,y}&1&-1\\
+ \text{Cykl zewnętrzny, oba na }j,j'&\texttt{jj}&1&-5\\
+ \text{Grupa środkowa, bez świadka}&\texttt{plain}&2&5\\
+ \text{Grupa środkowa, cały }A\text{ lub połowa }B&\texttt{A,B}&2&3\\
+ \text{Grupa skrajna, bez świadka, }-W\text{ lub }-W'&\texttt{l,lr}&2&0\\
+ \text{Grupa skrajna, cały }A\text{ lub cały }B&\texttt{lA,lB}&2&-4\\
+ \text{Grupa skrajna, połowa }B&\texttt{lC}&2&-2\\
+\bottomrule
+\end{array}
+\]
+W grupie skrajnej ze świadkiem odejmujemy \(W\). Świadek może
+dotyczyć jej końca lub przeciwnego końca ścieżki. Jego pozycję
+można skopiować zgodnie z konwencją z \S\ref{sec:cert}.
+W grupie porównujemy \(x\) na końcach krawędzi jednobarwnej
+\(A\), a w cyklu zewnętrznym na jego krawędzi \(cd\). Dla
+\texttt{plain,A,y,jj} wystarczy jeden kierunek po odwróceniu,
+dla pozostałych sprawdzamy oba. Przy pojedynczym świadku na
+zewnątrz jego pozycja \(j'\) przechodzi na \(j\) przez odwrócenie
+cyklu. W grupie środkowej z połową \(B\) nazywamy końce \(A\)
+tak, by świadek leżał po pierwszej stronie. W każdym przypadku
+wyróżniamy wcześniejszy koniec porównywanej krawędzi.
+Mamy po 18 drzew dla \(t=8,9\).
+
+Gdy oba świadki są zewnętrzne, suma \(a\) wynosi \(5-5\) dla
+wspólnego cyklu lub \(5-2\) dla dwóch cykli. Gdy jeden jest
+zewnętrzny, daje \(-1\). Drugi świadek daje w grupie skrajnej
+na pełnym cyklu \(-4\) i zostawia \(5\) w grupie środkowej.
+W grupie środkowej na pełnym cyklu daje \(3\) i zostawia
+zera w grupach skrajnych. Na rozdzielonym \(B\) daje \(3\)
+w grupie środkowej i \(-2\) w sąsiedniej skrajnej.
+W każdym przypadku suma \(a\) jest nieujemna. Przy \(u\)
+cyklach zewnętrznych ze świadkami suma \(b\) wynosi \(6+u\).
+Zsumowanie \eqref{blk:seven} ogranicza nadwyżki na \(7+u\)
+cyklach przez \((6+u)M\). Każdy pominięty cykl
+wnosi najwyżej \(M\), wbrew \eqref{blk:budget}.
+
+\subsection{Odtworzenie sprawdzeń}
+
+W każdym katalogu dowodu od 027, 031, 034, 037, 039 i 041
+skrypt \texttt{sprawdz.py} odbudowuje cele i listę przypadków
+niezależnie od danych. Weryfikuje pełną zgodność listy drzew,
+sprawdza granice gałęzi i warunki każdego wiersza, a na końcu
+znak reszty. Wystarczy Python od wersji 3.10 z biblioteką
+standardową, uruchomiony bez opcji \texttt{-O}.
+Polecenie dla każdego zestawu ma postać
+\texttt{python -B -X utf8 sprawdz.py} w jego katalogu.
+Poniższe sumy dotyczą kompletnych zestawów, także gdy
+w artykule wykorzystujemy mniejszy zakres \(t\).
+Ostatnia kolumna liczy liście zamknięte testem trzech punktów.
+Jedno drzewo może zawierać kilka takich liści.
+\[
+\begin{array}{lrrr}
+\toprule
+ \text{Zestaw}&\text{Drzewa}&\text{Liście}&\text{Przez trzy punkty}\\
+\midrule
+ 027&12&108&12\\
+ 031&184&2241&184\\
+ 034\ (t=4)&17&218&17\\
+ 034\ (t=5)&26&1251&26\\
+ 034\ (6\le t\le26)&210&1702&211\\
+ 037&63&255&63\\
+ 039&36&1302&36\\
+ 041\ (t=5)&29&337&21\\
+ 041\ (6\le t\le9)&89&1203&66\\
+\bottomrule
+\end{array}
+\]

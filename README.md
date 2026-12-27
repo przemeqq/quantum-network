@@ -4,6 +4,10 @@
 
 ## English
 
+**[Cycle papers for review · proposed release 4.0](paper/v4.0/README.md#english)**
+Two new manuscripts cover [fractional packing of incompatible cycles](paper/v4.0/en/cycles.pdf) and [odd-cycle packing without a length restriction](paper/v4.0/en/odd.pdf).
+The [verification guide](paper/v4.0/VERIFY.md#english) separates finite checks, Lean proofs and written arguments. The published triangle papers below retain their version numbers.
+
 **Version 3.0 · Przemysław Lepiarz · December 2026** · [DOI 10.5281/zenodo.25371984](https://doi.org/10.5281/zenodo.25371984)
 
 **How quickly can AI turn new mathematics into a result we can check?** This repository records that experiment. We reached v2.0 **24 hours and 14 minutes** after the first commit, including an overnight break. The author estimates **under eight hours of human work** for v1 and v2 combined. [Research timeline](#the-research-experiment) · [Why the name](#why-quantum-network)
@@ -84,6 +88,10 @@ Przemysław Lepiarz (2026). *Ptolemaic bounds for graphs with a triangle decompo
 [Version 2.0](https://doi.org/10.5281/zenodo.25166748) proved $3/10$ in general and $11/20$ in special cases. [Version 1.0](https://doi.org/10.5281/zenodo.25150237) proved $5/32$. The [archive](paper/README.md) preserves the original files and Hexagon identifiers. The [v2 verification record](verification/build.txt) applies to that edition.
 
 ## Polski
+
+**[Prace o cyklach do recenzji · proponowane wydanie 4.0](paper/v4.0/README.md#polski)**
+Dwie nowe prace dotyczą [ułamkowego pakowania niezgodnych cykli](paper/v4.0/pl/cycles.pdf) i [pakowania cykli nieparzystych bez ograniczenia długości](paper/v4.0/pl/odd.pdf).
+[Instrukcja weryfikacji](paper/v4.0/VERIFY.md#polski) rozdziela sprawdzenia skończone, dowody w Lean i argumenty pisemne. Wydane prace o trójkątach zachowują swoje numery wersji.
 
 **Wersja 3.0 · Przemysław Lepiarz · grudzień 2026** · [DOI 10.5281/zenodo.25371984](https://doi.org/10.5281/zenodo.25371984)
 

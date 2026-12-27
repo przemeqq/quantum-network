@@ -1,0 +1,295 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=23mm,bottom=23mm,headheight=15pt]{geometry}
+\usepackage{fontspec}
+\setmainfont{lmroman10-regular.otf}[
+ BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf,
+ BoldItalicFont=lmroman10-bolditalic.otf]
+\usepackage[polish]{babel}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\usepackage[expansion=false]{microtype}
+\usepackage{hyperref}
+\definecolor{navy}{HTML}{15334B}
+\definecolor{teal}{HTML}{006C70}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,filecolor=teal,
+ pdfauthor={Przemysław Lepiarz},pdftitle={Nieparzyste wielokąty w pseudometrykach ptolemejskich}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Nieparzyste wielokąty}
+\fancyhead[R]{\small\color{teal}Do recenzji}
+\fancyfoot[C]{\thepage}
+\newtheorem{thm}{Twierdzenie}
+\newtheorem{lem}[thm]{Lemat}
+\newtheorem{cor}[thm]{Wniosek}
+\newcommand{\kP}{\kappa_{\rm P}}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\clubpenalty=10000 \widowpenalty=10000
+\raggedbottom
+\numberwithin{equation}{section}
+\setcounter{tocdepth}{1}
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{navy}Nieparzyste wielokąty\\[4pt]
+w pseudometrykach ptolemejskich\par}
+\vspace{7pt}
+{\large Przemysław Lepiarz\par}
+\vspace{4pt}
+{\small\color{teal}Dodatek G \enspace$\cdot$\enspace Do recenzji \enspace$\cdot$\enspace Grudzień 2026}
+\par{\footnotesize Przekład polski. W razie rozbieżności rozstrzyga tekst angielski.}
+\end{center}
+
+\begin{abstract}
+Niech $Y$ będzie obwodem cyklicznej listy $m$ punktów, gdzie
+$m\ge3$ jest nieparzyste i każdy bok ma długość co najwyżej $D$.
+Dla dwóch punktów odległych od siebie o $r\le D$ suma ich odległości
+do listy jest nie mniejsza niż $Y+\max(0,2r-D)$.
+Obwód listy czytanej co drugą pozycję wynosi co najmniej $Y-(m-3)D$.
+Oba oszacowania nie wymagają ograniczenia wszystkich odległości
+przez $D$. Gdy $D$ jest średnicą, wyprowadzamy też dolną granicę
+sumy odległości między dwiema listami nieparzystymi dowolnych
+długości. Uzyskujemy ostry wynik, gdy jedna lista ma wszystkie
+boki długości $D$. Tę samą nierówność dowodzimy bez warunku
+na boki, gdy krótsza lista ma co najmniej 21 pozycji,
+a dłuższa co najmniej 101.
+\end{abstract}
+\tableofcontents
+
+\section{Wprowadzenie}
+Dla pojedynczego cyklu Wang, Cao, Li i Gao~\cite{wang} wykorzystali
+sumy odległości od końców średnicy oraz sumy po wszystkich parach
+wierzchołków. Twierdzenie~\ref{wr:main} pozwala wybrać dowolną parę
+i ograniczyć tylko długości boków oraz odległość w parze.
+Twierdzenie~\ref{wk:main} dotyczy jednej klasy przekątnych.
+W dowodzie czytamy listę co drugą pozycję. Otrzymujemy drogę par
+punktów, których współrzędne na końcu zamieniają się miejscami.
+Nierówność dla sześciu punktów wiąże długość tej drogi z jej obwodem
+w pierwotnej kolejności.
+
+W sekcji~\ref{wp:section} badamy sumę odległości między dwiema listami.
+W szczególności gdy ich obwody to $X,Y$, długości $2k+1,2l+1$
+i wszystkie boki drugiej listy są średnicowe, suma ta wynosi co najmniej
+$lX+kY-(2kl-k-l)D$. W sekcji~\ref{wd:section} dowodzimy tego
+oszacowania także dla $k\ge10$, $l\ge50$ i zawężamy zakresy długości,
+w których może istnieć najmniejszy kontrprzykład.
+W ostatniej sekcji wyjaśniamy, jak ta nierówność
+wiąże się z pakowaniem cykli o różnych długościach.
+
+\input{polygons-rows}
+\input{polygons-step}
+
+\section{Suma odległości między listami}\label{wp:section}
+
+Rozważmy dwie listy cykliczne $(a_i)$, $(b_u)$ długości
+$m=2k+1$, $n=2l+1$, gdzie $k,l\ge1$. Teraz $D$ oznacza
+średnicę zbioru punktów obu list lub większą liczbę.
+Przy $D=0$ wszystkie rozważane odległości są zerowe. Dzielimy
+więc odległości przez $D>0$ i w tej sekcji pracujemy w skali $D=1$.
+Niech $X,Y$ oznaczają obwody, a $B$ obwód pierwszej listy przy kroku dwa.
+Piszemy
+\[
+ R=\sum_{i,u}d(a_i,b_u),\quad F=R-lX-kY+2kl-k-l,\quad x=m-X,\quad y=n-Y.
+\]
+Liczymy pozycje, także gdy punkty się powtarzają.
+Dla $E=E_1$ z poniższego lematu oznaczmy
+\[
+ \eta_i=1-d(a_{i-1},a_{i+1}),\qquad \tau_{uv}=1-d(b_u,b_v)
+ \quad(\{u,v\}\in E).
+\]
+Zachodzi $\sum_i\eta_i=m-B$ i $\sum_E\tau_{uv}=y$.
+
+\begin{lem}\label{wp:steps}
+Niech $n=2l+1\ge3$, a $E_r$ niech oznacza pary pozycji
+$\{u,u+r\}$ modulo $n$. Dla $q_u\in[0,1]$ i $s_+=\max(s,0)$ zachodzi
+\begin{equation}\label{wp:step-bound}
+ \sum_{\{u,v\}\in E_2}(q_u+q_v-1)_+
+ -\sum_{\{u,v\}\in E_1}(q_u+q_v-1)_+\le l-1.
+\end{equation}
+\end{lem}
+
+\begin{proof}
+Połóżmy $h_u=q_u-1/2$. W rozwinięciu
+$(h_u+h_v)_+=(h_u+h_v+|h_u+h_v|)/2$ składniki liniowe
+znoszą się w różnicy sum, bo oba grafy mają stopnie 2.
+W rozwinięciu $|h_u+h_v|$ wyrazy $|h_u|+|h_v|$ też się znoszą.
+Dla pary o przeciwnych znakach pozostaje odjąć
+$2\min(|h_u|,|h_v|)$. Dla $0<t\le1/2$ nadajmy pozycjom z
+$|h_u|\ge t$ znak $h_u$, a pozostałe zostawmy bez znaku.
+Niech $N_r(t)$ liczy pary z $E_r$ o przeciwnych znakach.
+Lewa strona \eqref{wp:step-bound} to
+$\int_0^{1/2}(N_1(t)-N_2(t))\,dt$.
+
+Dla każdego $t$ mamy $N_1-N_2\le n-3$. Wystarczy rozpatrzyć
+$N_1>n-3$. Przy pełnym oznaczeniu liczba zmian znaku na cyklu
+jest parzysta, więc $N_1=n$ jest niemożliwe. Jeżeli $N_1=n-1$,
+wszystkie pozycje mają znaki, a jedna krawędź ma zgodne znaki.
+Dwie ścieżki długości 2 zawierające tę krawędź mają końce
+o przeciwnych znakach. Stąd $N_2\ge2$. Jeżeli $N_1=n-2$,
+dokładnie jedna pozycja jest bez znaku. Przy pełnym oznaczeniu
+$N_1$ byłoby parzyste, a dwie pozycje bez znaku wyłączają co najmniej
+trzy krawędzie. Pozostałe pozycje tworzą ścieżkę o naprzemiennych
+znakach. Ma ona parzystą liczbę pozycji, a jej końce tworzą parę z $E_2$,
+więc $N_2\ge1$. Całkowanie daje $(n-3)/2=l-1$.
+\end{proof}
+
+\begin{thm}\label{wp:estimate}
+W powyższych oznaczeniach
+\begin{equation}\label{wp:lower}
+ 3F\ge(l-1)(B+x-3)+(k-1)y+xy
+ -\sum_i\sum_{\{u,v\}\in E}\min(\eta_i,\tau_{uv}).
+\end{equation}
+Można również zamienić role list.
+\end{thm}
+
+\begin{proof}
+Niech $c_i(u)=1-d(a_i,b_u)$, $C_i=\sum_u c_i(u)$ oraz $C=\sum_i C_i$.
+Z trójkąta mamy
+$\lambda_i(u)=1+\eta_i-c_{i-1}(u)-c_{i+1}(u)\ge0$.
+Stosujemy Ptolemeusza do każdej pary boków z różnych list. Po rozwinięciu
+iloczynów odległości między listami dostajemy
+\[
+ XY\le 2mn-4C+Q,\quad
+ Q=\sum_{i,\{u,v\}\in E}
+ \bigl(c_i(u)c_{i+1}(v)+c_i(v)c_{i+1}(u)\bigr).
+\]
+Przypisując połowę każdego iloczynu do każdego z jego dwóch czynników,
+otrzymujemy $Q=C+\sum_i L_i$, gdzie
+\[
+ L_i=\sum_u c_i(u)
+ \left(\eta_i-\frac{\lambda_i(u-1)+\lambda_i(u+1)}2\right).
+\]
+Wykażemy, że
+\[
+ L_i\le (l-1)\eta_i+\sum_{\{u,v\}\in E}\min(\eta_i,\tau_{uv}).
+\]
+Gdy $\eta_i=0$, mamy $L_i\le0$. W przeciwnym razie połóżmy
+$q_u=(1-\lambda_i(u)/(2\eta_i))_+$. Zachodzi
+\[
+ L_i/\eta_i\le\sum_{\{u,v\}\in E_2}(q_u+q_v-1)_+,
+\]
+bo $0\le c_i(u)\le1$. Dwa zastosowania trójkąta, raz przez
+$a_{i-1}$ i raz przez $a_{i+1}$, dają
+$\lambda_i(u)+\lambda_i(v)\ge2(\eta_i-\tau_{uv})$ dla
+$\{u,v\}\in E_1$. Wobec tego
+$(q_u+q_v-1)_+\le \min(1,\tau_{uv}/\eta_i)$ na $E_1$.
+Jeżeli jeden z argumentów $q_u,q_v$ jest zerem, lewa strona
+znika. Żądana granica na $L_i$ wynika z lematu~\ref{wp:steps}.
+
+Mamy $F=2kl+1+lx+ky-C$. Po podstawieniu $X=m-x$, $Y=n-y$
+do ograniczenia na $XY$ dostajemy
+\[
+ 3F\ge 2(k-1)(l-1)+(l-1)x+(k-1)y+xy-\sum_i L_i .
+\]
+Używamy oszacowań na $L_i$ oraz $\sum_i\eta_i=m-B$.
+\end{proof}
+
+\begin{cor}\label{wp:diam}
+Jeżeli wszystkie boki jednej z dwóch list mają długość $D$,
+to w pierwotnej skali zachodzi
+\begin{equation}\label{wp:diameter}
+ R\ge lX+kY-(2kl-k-l)D .
+\end{equation}
+Dla każdej pary $k,l\ge1$ równość jest możliwa.
+\end{cor}
+\begin{proof}
+Możemy założyć, że po unormowaniu $y=0$. Wtedy wszystkie $\tau_{uv}$
+są zerowe. Z twierdzenia~\ref{wk:main} mamy $B+x-3\ge0$,
+więc~\eqref{wp:lower} daje $F\ge0$. Przywracamy skalę.
+Równość uzyskujemy na trzech punktach $P,Q,S$ odległych od siebie
+o $D$. Obie listy mają postać $S,P,Q,\ldots,P,Q$. Suma odległości
+między listami wynosi $(2kl+2k+2l)D$.
+\end{proof}
+
+\begin{cor}\label{wp:defect}
+Przy $D=1$ dla dowolnych list mamy
+\[
+ F\ge (l-1)(x-1)-\frac y2
+     +\frac12\sum_i(1-2d(a_i,a_{i+1}))_+,
+\]
+oraz oszacowanie symetryczne po zamianie list. W szczególności
+nierówność~\eqref{wp:diameter} zachodzi przy $l>1$ oraz
+$x\ge1+y/(2l-2)$.
+\end{cor}
+\begin{proof}
+Stosujemy twierdzenie~\ref{wr:main} dla każdego boku pierwszej listy
+i całej drugiej. Otrzymujemy
+\[
+ 2R\ge mY+2X-m+\sum_i(1-2d(a_i,a_{i+1}))_+ .
+\]
+Po podstawieniu definicji $F,x,y$ otrzymujemy tezę.
+\end{proof}
+
+\input{polygons-long}
+
+\section{Związek z pakowaniem cykli}
+
+Nie rozstrzygamy tutaj, czy~\eqref{wp:diameter} obowiązuje dla dwóch
+dowolnych list. Wyjaśniamy, dlaczego byłoby to użyteczne. Wynik
+dla pakowań poniżej jest znany bez dodatkowego założenia o parach
+z osobnego dowodu~\cite{wagi}. Tam do porównania wystarcza szczególny
+przypadek nierówności między trójkątem a cyklem nieparzystym.
+Tutaj dostajemy jeden test mas dla wszystkich cykli.
+
+Rozważmy skończony graf prosty z nieujemnymi wagami krawędzi
+o sumie $W$ i pseudometryką ptolemejską na jego wierzchołkach.
+Zakładamy dodatkowo, że dla każdych mas $m_i\ge0$
+pseudometryka spełnia test
+\[
+  \sum_{i<j}m_im_jd(i,j)\le\tfrac14\left(\sum_i m_i\right)^2.
+\]
+Niech $D$ będzie średnicą pełnej tabeli. Proste cykle nieparzyste $C_j$
+o długościach $2k_j+1$ i obwodach $X_j$ mają wagi $\lambda_j>0$
+o sumie $b>0$. Suma wag cykli zawierających każdą ustaloną krawędź
+nie przekracza wagi tej krawędzi.
+
+\begin{thm}\label{wp:packing}
+Załóżmy, że dla każdej pary różnych cykli pakowania spełniona jest
+nierówność~\eqref{wp:diameter} z podanym $D$. Wówczas
+\[
+ \sum_e w_e d(e)\le W-b+\frac{b^2}{4(W-2b)}.
+\]
+\end{thm}
+\begin{proof}
+Dla dwóch kopii tego samego cyklu nierówność~\eqref{wp:diameter}
+wynika z twierdzenia~11 w~\cite{wang}. Istotnie, po lewej mamy
+dwukrotną sumę odległości po wszystkich parach pozycji jednego cyklu.
+Połóżmy $p_j=\lambda_j/b$, $K=\sum_jp_j k_j$,
+$\bar X=\sum_jp_jX_j$ i $z=W/b-2$. Ponieważ $W\ge b(2K+1)$,
+mamy $z\ge 2K-1\ge K$. Nadajemy każdej pozycji cyklu $C_j$ masę $p_j$,
+dodając masy pokrywających się pozycji. Po uśrednieniu
+\eqref{wp:diameter} z wagami $p_ip_j/2$ po parach uporządkowanych
+lewa strona testu mas jest co najmniej $K\bar X-K(K-1)D$.
+
+Na obu końcach średnicy kładziemy dodatkowo po $z-K$.
+Z twierdzenia~\ref{wr:main} zyskujemy co najmniej
+$(z-K)(\bar X+D)+(z-K)^2D$. Suma mas wynosi $2z+1$. Wobec tego
+\[
+  z\bigl(\bar X+(z+1-2K)D\bigr)\le(z+1/2)^2.
+\]
+Waga pozostała po odjęciu pakowania wynosi $b(z+1-2K)$, a każda
+odległość jest co najwyżej $D$. Pomnożenie nierówności przez $b/z$
+daje tezę.
+\end{proof}
+
+Taki dowód wymaga oszacowań między listami dla rozważanej tabeli.
+W szczególności wystarcza warunek z wniosku~\ref{wp:diam} dla każdej
+pary różnych cykli. Gdy para go nie spełnia, można skorzystać
+z wniosku~\ref{wp:defect} lub bezpośrednio z~\eqref{wp:lower},
+jeżeli dają $F\ge0$. Przy długościach obu list co najmniej $21$,
+w tym jednej co najmniej $101$, stosujemy twierdzenie~\ref{wd:main}.
+
+\begin{thebibliography}{9}
+\bibitem{wang}
+Z.~Wang, Y.~Cao, H.~Li i X.-S.~Gao,
+\emph{Three-Block Bounds for the Asymptotic Rank of Weighted Graph Tensors},
+2026. \href{https://arxiv.org/abs/2611.37796v1}{arXiv:2611.37796v1}.
+\bibitem{tomar} T.~S.~Tomar.
+\emph{Ptolemaic and CAT(0) Metric Relaxations of Clique-Decomposed
+Graphs: Aspect-Ratio Thresholds, Sharp Phase Transition, Uniform
+Stability, and Johnson Graphs}.
+\href{https://hexagonmath.org/pdf/2612.05119v2}{Hexagon 2612.05119v2}, 2026.
+\bibitem{wagi}
+\emph{Pakowania cykli nieparzystych bez ograniczenia długości}.
+\href{odd.pdf}{Do recenzji z tego projektu}.
+\end{thebibliography}
+\end{document}

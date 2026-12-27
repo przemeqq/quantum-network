@@ -1,0 +1,937 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=23mm,bottom=23mm,headheight=15pt]{geometry}
+\usepackage{fontspec}
+\setmainfont{lmroman10-regular.otf}[
+ BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf,
+ BoldItalicFont=lmroman10-bolditalic.otf]
+\usepackage[english]{babel}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\usepackage[expansion=false]{microtype}
+\usepackage{hyperref}
+\definecolor{navy}{HTML}{15334B}
+\definecolor{teal}{HTML}{006C70}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,filecolor=teal,
+ pdfauthor={Przemysław Lepiarz},pdftitle={Cycle decompositions -- Proof of the upper bound}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Cycle decompositions}
+\fancyhead[R]{\small\color{teal}Technical supplement}
+\fancyfoot[C]{\thepage}
+\newtheorem{thm}{Theorem}
+\newcommand{\pos}[1]{\left[#1\right]_+}
+\newcommand{\cs}{\mathcal C}
+\newcommand{\bs}{\mathcal B}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\clubpenalty=10000 \widowpenalty=10000
+\raggedbottom
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{navy}Cycle decompositions\\[4pt]
+Proof of the upper bound\par}
+\vspace{7pt}
+{\large Przemysław Lepiarz\par}
+\vspace{4pt}
+{\small\color{teal}Supplement B \enspace$\cdot$\enspace Review draft \enspace$\cdot$\enspace December 2026}
+\end{center}
+
+\begin{abstract}
+We prove the Ptolemaic upper bound for incompatible decompositions
+into cycles of a common odd length at least seven. Exceeding the
+bound forces a common colouring. The proof first rules out an odd
+cycle of monochromatic edges, then an odd path with two blocked
+endpoints. We give the inequalities checked by four rational
+certificates and the commands to reproduce the checks.
+\end{abstract}
+
+\section{The threshold and the two-colour assignment}
+
+Let \(\cs\) be a decomposition of a simple graph into \(t\ge2\)
+edge-disjoint cycles of the same odd length \(n\ge7\).
+The decomposition is compatible if a common colouring \(A,B,S\)
+gives each cycle one vertex of colour \(S\) and an alternating
+\(A,B\) path after its removal. A pseudometric \(d\) is admissible
+if it satisfies Ptolemy's inequality and the mass test
+\[
+ 4\sum_{i<j}a_i a_j d(i,j)\le \Big(\sum_i a_i\Big)^2
+ \qquad(a_i\ge0).
+\]
+A site can appear more than once in the test. Its occurrences
+are at distance zero from one another, and their masses add.
+
+\begin{thm}\label{thm:main}
+If \(\cs\) is incompatible, then in every admissible pseudometric
+the sum of perimeters \(Y_C\) satisfies
+\[
+ \sum_{C\in\cs}Y_C\le T=t(n-1)+\frac{(t-1)^2}{4(t(n-2)+1)}.
+\]
+\end{thm}
+
+Assume throughout the proof that \(\sum_CY_C>T\). Write
+\[
+ x=n-2,\quad L=\frac{tx+1}{t-1},\quad
+ D=d(P,Q)=\max_{i,j}d(i,j),\quad s=\sqrt{1-D},\quad
+ p_{ij}=\frac{d(i,j)}D.
+\]
+Two equal masses give \(D\le1\), and the assumption on the
+perimeters gives \(D>0\). Let \(n=2\nu+1\), let \(S_0\) be the
+sum of distances over all pairs on the cycle, and let \(R_0\)
+be the sum of distances from \(P,Q\) to its vertices. By
+Lemma 10 and Theorem 11 of Wang et al.~\cite{wang},
+\(g=R_0-Y_C-D\ge0\) and \(\Phi=S_0-\nu Y_C+\nu(\nu-1)D\ge0\).
+Place unit mass on every cycle vertex and additional mass \(y-\nu\)
+on each of \(P,Q\), where \(y\ge\nu\). Substituting \(S_0,R_0\)
+into the mass test gives
+\(y[Y_C+(y+2-n)D]+\Phi+(y-\nu)g\le(y+1/2)^2\).
+Hence for every \(y\ge(x+1)/2\),
+\begin{equation}\label{eq:cycle}
+ Y_C\le n-1+\frac1{4y}-(x-y)s^2.
+\end{equation}
+At \(y=L\), let \(e_C=Y_C/D-(n-1)\) and
+\(M=((L+1)s^2+1/(4L))/D\). We have \(e_C\le M\) and
+\(t(n-1)D+(t-1)DM=T\). Thus
+\begin{equation}\label{eq:budget}
+ 0<e_C\le M,\qquad \sum_C(M-e_C)<M.
+\end{equation}
+It suffices to find a subfamily \(\mathcal U\subseteq\cs\) with
+\(\sum_{C\in\mathcal U} e_C\le (|\mathcal U|-1)M\).
+From \eqref{eq:cycle} and \(T/t=n-1+(x+1)/(4L(L+1))\),
+with \(y=(x+1)/2\) and \(L\le2x+1\), we have
+\begin{equation}\label{eq:s-bound}
+ s^2<\frac{7x+3}{4(2x+1)(x^2-1)}<\frac1{x^2}.
+\end{equation}
+Taking \(x=5\) and \(y=3\) gives
+\begin{equation}\label{eq:s-seven}
+ s^2<\frac1{24}-\frac3{4L(L+1)}.
+\end{equation}
+If the right-hand side is at most \(1/36\) and \(s>0\),
+we may take \(y=1/(2s)\). Solving
+\(3/[2L(L+1)]<s-5s^2\) gives
+\begin{equation}\label{eq:s-sharp}
+ s\le \frac{1+\sqrt{1-30/[L(L+1)]}}{10}.
+\end{equation}
+The bound also holds when \(s=0\).
+
+The nearer diameter endpoint determines the colour \(A\) or \(B\).
+Use one tie-breaking rule throughout the graph. Write \(l_i,w_i\)
+for the smaller and larger distances from a point to \(P,Q\) in
+the normalised table \(p\), and define
+\[
+ h_i=l_i+w_i-1,\qquad m_i=l_i-h_i/2,\qquad t_i=l_i-h_i=1-w_i.
+\]
+We have \(0\le h_i\le l_i\), \(0\le m_i\le1/2\).
+For \(l_i w_i>0\), place masses on the nearer endpoint, the farther
+endpoint and the point \(i\) proportional to
+\(w_i(1+l_i-w_i),\,l_i(1+w_i-l_i),\,h_i\).
+After normalising the total mass to 1, the left-hand side of the
+test for \(p\) equals \(4l_i w_i/(4l_i w_i-h_i^2)\).
+The test for \(d\) gives \(h_i^2\le4s^2 l_i w_i\). When \(l_i w_i=0\),
+we have \(h_i=0\). Using \(w_i\le1\) and \(2\sqrt{l_iw_i}\le1+h_i\)
+gives
+\[
+ h_i\le 2s\sqrt{l_i},\qquad h_i\le s/(1-s).
+\]
+Any bound \(H\ge s/(1-s)\) used below gives \(l_i\le u=(1+H)/2\).
+
+For pairs of the same and different colours, respectively, use
+\begin{align}
+ R_{ij}&=l_i+l_j-p_{ij},&
+ 0\le 2m_i m_j-\tfrac12 h_i h_j&\le R_{ij}\le 2\min(l_i,l_j),
+ \label{eq:R}\\
+ K_{ij}&=w_i+w_j-1-p_{ij},&
+ K_{ij}&\le\min(h_i,h_j).
+ \label{eq:K}
+\end{align}
+The lower bound on \(R_{ij}\) follows from Ptolemy's inequality
+\(p_{ij}\le l_i w_j+w_i l_j\). The other bounds follow from the
+triangle inequality. For three sites of the same colour, the
+triangle inequality also gives \(R_{iJ}+R_{jJ}\le2l_J+R_{ij}\).
+If the site is repeated, then \(R_{JJ}=2l_J\).
+
+Each cycle has one monochromatic edge. To see this, consider a
+monochromatic pair with \(p_{ij}\ge2/3\). Use masses \(3/2,3/2,1/2,1/2\)
+on \(P,Q,i,j\), then apply Ptolemy's inequality to get
+\[
+ \bar h=\tfrac12(h_i+h_j)
+ \le\frac{4s^2/D+(1-p_{ij})/4}{3/2},\qquad
+ p_{ij}\le(1+\bar h)^2/2.
+\]
+When \(s^2\le1/32\), we have \(\bar h<.142\), ruling out \(p_{ij}\ge2/3\).
+By \eqref{eq:s-bound} and \eqref{eq:s-seven}, \(s^2>1/32\) is possible
+only for \(x=5,t=2\). Then \(s^2<38/1056\) and \(\bar h<.156\),
+so \(p_{ij}<.669\).
+Three monochromatic edges in the usual range contradict \(e_C>0\).
+In the other range they would give \(Y_C\le6D+.007\), while the second
+cycle has \(Y\le6.05\) by \eqref{eq:cycle} with \(y=5\). The sum
+would be below 12. The number of monochromatic edges is odd, so it is one.
+
+\section{Losses and mass transfers}
+
+When \(i,J\) have different colours, let
+\(\xi_{iJ}=\pos{p_{iJ}-w_i}\). Ptolemy's inequality gives
+\begin{equation}\label{eq:xi}
+ p_{iJ}-w_i\le l_i h_J-(1-2m_i)t_J,\qquad
+ 0\le\xi_{iJ}\le\min(l_i h_J,t_i).
+\end{equation}
+If \(\xi_{iJ}>0\), then \(K_{iJ}=-\xi_{iJ}-t_J\).
+Let \(cd\) be the unique monochromatic edge of cycle \(C\).
+After removing it, write \(J_i\) for the neighbour of the endpoint
+\(i=c,d\) on the remaining path, and let \(\xi_i=\xi_{iJ_i}\).
+Summing the edge bounds gives
+\begin{equation}\label{eq:ec}
+ e_C\le h_c+h_d-R_{cd}+\xi_c+\xi_d-\bs.
+\end{equation}
+Here \(\bs\) is the sum of losses \(1-p_{ij}\) over any selection
+of path edges other than the two end edges. The loss on the edge
+at \(i\) is at least \(t_i-Hl_i\). On the next edge at \(J\),
+write \(b_J\) for the loss and use
+\begin{equation}\label{eq:loss}
+ b_J\ge\max(0,(1-H)t_J-Hh_J),\qquad
+ Lb_J-\alpha t_J\ge-\frac{\alpha H}{1-H}h_J
+ \quad(0\le\alpha\le L(1-H)).
+\end{equation}
+The second bound follows by multiplying the first by
+\(\alpha/(1-H)\le L\).
+After removing the end edges, the path has \(n-2\ge5\) vertices.
+To assign distinct edges to at most four vertices, orient the path
+towards a vertex outside the assignment and take the outgoing edges.
+Each of \(J_c,J_d\) is an endpoint of this shorter path and is
+therefore assigned the next edge.
+
+In the normalised table \(p\), the mass energy is \(\sum_{i<j}a_i a_j p_{ij}\).
+Starting with masses \(U,V\) on \(P,Q\), move \(b_i\) from the
+nearer endpoint to \(i\). Let \(U_i\) be the initial mass on this
+endpoint and \(V_i\) the initial mass on the other. The energy
+increment expands as
+\begin{equation}\label{eq:transfers}
+ \sum_i b_i[V_i h_i+(U_i-V_i)l_i-b_i l_i]
+ -\sum_{i<j} b_i b_j
+ \begin{cases}
+ R_{ij},&\text{same colour},\\
+ K_{ij},&\text{different colours}.
+ \end{cases}
+\end{equation}
+In particular, for initial masses \(k(L+1),kL\), the energy can
+increase by at most \(k^2 LM\). This follows by subtracting
+\(k^2 L(L+1)\) from \(k^2(2L+1)^2/(4D)\).
+
+\section{Ruling out an odd monochromatic cycle}\label{sec:rim}
+
+Let \(F\) be the graph of monochromatic edges. Suppose it contains
+a simple odd cycle of \(2k+1\) edges, which we call a rim.
+Its edges come from distinct cycles of the decomposition. All
+sites on the rim have the same colour. Denote the nearer
+diameter endpoint for this colour by \(P\).
+Let \(\mathcal H=\sum_i h_i\), \(U=\sum_i l_i\),
+\(R=\sum_{ij\text{ on the rim}}R_{ij}\), and let \(S_0\) be the
+sum of \(p_{ij}\) over all pairs on the rim.
+The triangle inequalities give \(2S_0\ge(k+1)(2U-R)\).
+In the distance row for \(i\), take both edges incident with \(i\). Pair
+the other \(2k-2\) vertices along the rim. The distance within
+each pair is at most the sum of the distances from its endpoints
+to \(i\). Summing the rows counts each edge \(k+1\) times because
+the rule for choosing the \(k+1\) edges in each row is invariant
+under rotations.
+
+From masses \(k(L+1),kL\), move 1 unit from \(P\) to each rim
+site. The resulting energy is
+\(k^2L(L+1)+kL\mathcal H-(k+1)U+S_0\).
+If further transfers change the energy by \(G\), the test gives
+\begin{equation}\label{eq:rim}
+ 2\mathcal H-R+\frac{2G}{kL}\le
+ 2kM-\left(1-\frac{k+1}{kL}\right)R.
+\end{equation}
+In \eqref{eq:ec}, take the losses \(b_J\) at both neighbours
+\(J\) of each rim cycle. It suffices to cover the sum of the
+corrections \(\xi\) using \(2G/(kL)\), these losses, and the last
+term on the right-hand side of \eqref{eq:rim}.
+
+\subsection{A common calculation for rims and paths}
+
+Let \(L_0\le L\), \(\lambda=1-2/L_0\) and
+\begin{equation}\label{eq:Cij}
+ C_{ij}=\pos{l_i+l_j-\lambda R_{ij}/H}.
+\end{equation}
+On edge \(ij\), assign the endpoint \(i\) the coefficient
+\(q_i=l_i C_{ij}/(l_i+l_j)\), setting it to 0 if the denominator
+vanishes. This notation is for occurrences of endpoints on edges.
+By \eqref{eq:xi},
+\begin{equation}\label{eq:split}
+ \sum_{\text{endpoints }i,j}
+ \big(\xi_i-\min(\xi_i,q_i h_{J_i})\big)
+ \le H(l_i+l_j-C_{ij})\le\lambda R_{ij}.
+\end{equation}
+For each occurrence with \(q_i,\xi_i>0\), move mass \(b=\tau q_i\)
+from \(Q\) to \(J_i\), where \(\tau=79/50\). Let \(a\) be the
+total mass transferred this way and \(a_i\) the total at endpoint \(i\).
+We check \(a\le kL\) and \(a_i\le2\tau u\le2\) below.
+
+Before the transfers from \(Q\), the sites of the same colour as
+\(P\) have total transferred mass \(2k+1+\zeta\). For rims,
+\(\zeta=0\). In the path application, the site that prompts a
+transfer to \(J\) still has weight 1. Write \(\mu_i\) for the
+weights of these sites. Expanding \eqref{eq:transfers} gives
+\[
+ G=\sum_J b_J^{\rm m}\left(kL h_J-k t_J-\sum_i\mu_i K_{iJ}\right)
+   -\tfrac12\sum_{J,Z} b_J^{\rm m} b_Z^{\rm m} R_{JZ},
+\]
+where \(b_J^{\rm m}=\tau q_i\) is the mass, and the double sum
+includes the diagonal. For an occurrence of \(J\) chosen at \(i\),
+the triangle through \(i\) gives \(R_{JZ}\le l_J+h_Z-\xi_i-K_{iZ}\).
+For fixed \(J\), the coefficient of \(-K_{iJ}\) after this substitution
+is \(\mu_i-a_i/2\). It is non-negative since \(a_i>0\) only when
+\(\mu_i=1\). Using \(K_{iJ}=-\xi_i-t_J\) for the corresponding
+\(i\), and \(K_{iJ}\le h_J\) for the others, gives
+\begin{equation}\label{eq:G}
+ G\ge\sum_J b_J^{\rm m}
+ \left[\left(k(L-2)-\zeta-\frac{a+a_i}2\right)h_J
+ +\left(1+\frac{a-a_i}2\right)\xi_i
+ -\left(k-1+\frac{a+a_i}2\right)t_J\right].
+\end{equation}
+
+Choose \(\rho,\theta\ge0\) so that \(b_J\ge\rho(t_J-\theta h_J)\).
+For \(L_0\ge5.6\), \(\rho=1-H,\theta=H/(1-H)\) from
+\eqref{eq:loss} suffices. For \(L_0<5.6\), the checks use
+\[
+ \eta=\tfrac92(H/(1+H))^2,\qquad
+ \rho=\min\!\left(1-\eta,\,1-\frac H{1-5H/2}\right),
+ \qquad\theta=\eta/(1-\eta).
+\]
+Indeed, for \(l_J\le.4\), we have \(1-2m_J\ge l_J/2\).
+On the next edge \(JJ'\), \eqref{eq:xi} gives
+\(p_{JJ'}-w_J\le l_J(3h_{J'}-l_{J'})/2\le\tfrac92s^2 l_J\).
+Hence \(b_J\ge(1-\eta)t_J-\eta h_J\).
+For \(l_J>.4\), we have \(t_J\ge(1-5H/2)l_J\) and use
+\(b_J\ge t_J-Hl_J\). Both cases also use \(b_J\ge0\).
+
+Let \(y=1/k\), \(v=a/k\), \(w=a_i/k\) and
+\begin{equation}\label{eq:normalized}
+ d'=1-y+(v+w)/2,\quad
+ A'=L-2-\zeta y-(v+w)/2-\theta d',\quad
+ B'=y+(v-w)/2 .
+\end{equation}
+The transfers and the coverage of the corrections follow from
+\begin{equation}\label{eq:cover}
+ v\le L,\qquad 2\tau u\le2,\qquad
+ A'\ge0,\quad 2\tau u d'\le L\rho,\quad
+ \tau(A'+q_i B')\ge L/2 .
+\end{equation}
+Indeed, the second and fourth conditions allow \((2\tau q_i/L)d't_J\)
+to be covered by the loss \(b_J\) at a cost of
+\((2\tau q_i/L)d'\theta h_J\). This leaves
+\((2\tau q_i/L)(A'h_J+B'\xi_i)\ge\min(\xi_i,q_i h_J)\)
+because \(A'\ge0\), \(B'\ge0\), and the last condition holds.
+Here \(B'\ge0\) for the actual masses, since \(a\ge a_i\).
+
+\subsection{The rim certificate}
+
+For \(q\in[0,u]\), bound \(w\) by \(\tau y(q+u)\). To bound
+\(v\), use \eqref{eq:Cij}. For \(m_i=g,m_j=z\), \(g'=\min(g,H/2)\),
+\(z'=\min(z,H/2)\), we have \(C_{ij}\le F_\lambda(g,z)\), where
+\begin{equation}\label{eq:F}
+ F_\lambda(g,z)=
+ \pos{g+z+g'+z'-2\lambda(gz-g'z')/H}.
+\end{equation}
+The function is convex in each variable separately on the intervals
+with endpoints \(0,H/2,1/2\). Maximise the rim sum by moving each
+variable in turn to one of these three points. Let \(P_*\) be the
+maximum over the 9 pairs and \(T_*\) the maximum sum of the three
+values on a triangle over the 27 triples. If \(T_*\ge6H\) and
+\(T_*\ge2P_*+F_\lambda(1/2,1/2)\), then
+\begin{equation}\label{eq:caps}
+ v\le\tau[2(1-y)P_*+yT_*].
+\end{equation}
+If an edge has both endpoints equal to \(1/2\), use the second
+bound on \(T_*\). Otherwise the number of edges with both endpoints
+in \(\{0,H/2\}\) is odd. If there are at least three, each costs at
+most \(2H\). If there is one, it and its two neighbouring edges give
+a triangle sum because both outer endpoints equal \(1/2\).
+
+In \eqref{eq:cover}, we may use the upper bounds on \(v,w\).
+The expression \(A'+qB'\) decreases as \(v\) or \(w\) increases,
+since \(q\le u<1\). For fixed \(H,\lambda,\rho,\theta\), increasing
+\(L\) improves every condition, including the last one because
+\(\tau>1/2\). Thus it suffices to substitute \(L_0\). For \(q\),
+the endpoints \(0,u\) suffice because \(A'+qB'\) is concave in
+\(q\) and the other expressions are linear. For fixed \(q\), every
+test is affine in \(y\), so the endpoints \(0,1\) suffice.
+
+The certificate \texttt{014-obrecz/check\_rim.py} checks 120 intervals
+of length \(.01\) covering \(5\le L<6.2\), and the intervals
+\([6.2,7)\) and \([7,\infty)\). If \(L<7\), then \(x=5\).
+On the short intervals, \eqref{eq:s-seven} gives \(s<1/6\).
+The right endpoint \(L_1\) in \eqref{eq:s-sharp} determines
+an upper bound \(H\), rounded up to a multiple of \(10^{-4}\).
+To check the rounding, verify both
+\((10H/(1+H)-1)^2\ge1-30/[L_1(L_1+1)]\) and \(10H/(1+H)\ge1\).
+In the last two ranges, take \(H=.21,1/4\), respectively, from
+\eqref{eq:s-seven} and \eqref{eq:s-bound}.
+The program checks \(T_*\ge6H\), \(T_*\ge2P_*+F_\lambda(1/2,1/2)\)
+and 488 sets of endpoints in \eqref{eq:cover}.
+Since \(\lambda\le1-(k+1)/(kL)\), the calculation in
+\eqref{eq:split}--\eqref{eq:cover} covers all corrections in
+\eqref{eq:rim}. The sum of \(e_C\) over the \(2k+1\) cycles
+is at most \(2kM\), contradicting \eqref{eq:budget}.
+Thus \(F\) is bipartite.
+
+\section{Reduction to blocked endpoints}\label{sec:reduction}
+
+A site is blocked if it lies outside the endpoints of the unique
+monochromatic edge on some cycle. If all blocked sites in each
+component of \(F\) lie on one side of the bipartition, assign
+\(S\) to the other side. Choose either side in a component with
+no blocking. Vertices outside \(F\) retain their colours \(A,B\).
+Then each cycle has exactly one \(S\) on the monochromatic edge
+and the rest is alternating after its removal.
+
+If this choice is impossible, \(F\) contains a simple odd
+path \(f,y_1,\ldots,y_{2k},g\), \(k\ge0\), between blocked
+endpoints. All sites on the path have the same colour. Call
+the cycles of the decomposition corresponding to these edges
+the path cycles. They are distinct, since each has only one
+monochromatic edge. Assign to each of \(f,g\) one cycle that
+blocks it. For cycle \(C\), let \(F_C\subseteq\{f,g\}\) be the
+set of sites assigned to it. Write \(\xi_i^0\) for the correction
+at \(i=f,g\) on its end cycle of the path. Apply the edge assignments
+in \eqref{eq:ec} to \(F_C\) and to the needed \(J\) outside \(F_C\).
+
+\subsection{A common test for paths of length at least three}
+\label{sec:path-test}
+
+Let \(k\ge1\). Use \(P\) as the nearer endpoint for the path
+sites. From masses \(k(L+1),kL\), move 1 unit from \(P\) to each
+internal site and \(a_0=(1+\zeta)/2\) to each of \(f,g\), with
+\(0\le\zeta\le1\). Let \(A=\{y_1y_2,\ldots,y_{2k-1}y_{2k}\}\)
+and let \(B\) consist of the remaining edges. Write \(R_A,R_B\)
+for their sums of \(R_{ij}\). Among internal sites, each distance
+row sums to at least the sum of distances on \(A\) by the triangle
+inequality. In every row, pair the sites according to \(A\), including
+the row site's own pair with \(p_{ii}=0\). Hence
+\(\sum_{i<i'}R_{y_i y_{i'}}\le(k-1)\sum_i l_{y_i}+kR_A\).
+In \eqref{eq:transfers}, this gives an increment of at least
+\(kL\sum_i h_{y_i}-kR_A\) after the transfers to internal sites.
+For the \(R\) costs from \(f,g\), pair \(y_2y_3,\ldots,y_{2k-2}y_{2k-1}\).
+On each pair \(j,j'\) we have
+\(R_{ij}+R_{ij'}\le2l_i+R_{jj'}\) for \(i=f,g\).
+For the unpaired sites, use \(R_{f,y_{2k}}+R_{fg}\le2l_f+R_{g,y_{2k}}\)
+and \(R_{g,y_1}+R_{fg}\le2l_g+R_{f,y_1}\). In total this gives
+\(\sum_i(R_{f,y_i}+R_{g,y_i})\le2k(l_f+l_g)+2R_B-2R_{fg}\).
+Thus the contribution of the two endpoints in \eqref{eq:transfers}
+is at least
+\[
+ a_0 kL(h_f+h_g)-a_0(k+a_0)(l_f+l_g)-2a_0R_B
+ +(2a_0-a_0^2)R_{fg}.
+\]
+
+After dividing the test by \(kL/2\), the coefficients at
+\(R_A,R_B\) available to cover corrections in the sum of
+\eqref{eq:ec} are \(1-2/L\) and \(1-4a_0/(kL)\), respectively.
+The second is non-negative. On internal edges of \(B\), it
+is at least \(1-2/L\), since such edges occur only when \(k\ge2\).
+On internal edges, use \eqref{eq:split} with \(\lambda\le1-2/L\).
+On the end edges, take \(q_i=l_i\) at the internal endpoint
+and reserve \(\xi_f^0,\xi_g^0\) for a separate calculation.
+To bound the total transfers, close the list \(y_1,\ldots,y_{2k}\)
+with the site \(P\), since \(C_{Pi}=l_i\). This gives \eqref{eq:caps}.
+All chosen \(J\) have the opposite colour to \(f,g\), so the losses
+\(b_J\) are available. After checking \eqref{eq:cover} with the
+appropriate \(\zeta\), the calculation in \eqref{eq:G} covers
+the corrections at internal sites. Summing \eqref{eq:ec} over the
+path cycles leaves at most the following, before subtracting the
+losses at \(F_C\).
+\begin{equation}\label{eq:remainder}
+ 2kM+\sum_{i=f,g}
+ \left(-\zeta h_i+\frac{\Gamma}L l_i+\xi_i^0\right)
+ -\frac{2(2a_0-a_0^2)}{kL}R_{fg},\qquad
+ \Gamma=2a_0(1+a_0/k).
+\end{equation}
+
+\section{Odd lengths at least nine}\label{sec:nine}
+
+We have \(L\ge7\), \(H=1/6\) by \eqref{eq:s-bound}, and \(u=7/12\).
+On the grid \(0,1/12,1/2\), the values of \(F_{2/3}\) form the matrix
+\[
+ \begin{pmatrix}0&1/6&u\\1/6&1/3&17/36\\u&17/36&0\end{pmatrix}.
+\]
+In particular, \(C_{cd}\le u\) for \(\lambda\ge2/3\).
+If there is a positive correction, choose the \(J\) with largest
+\(h_J\) among neighbours with a positive correction. Then
+\begin{equation}\label{eq:select-nine}
+ \xi_c+\xi_d-\lambda R_{cd}\le u h_J.
+\end{equation}
+Indeed, \(\xi_c+\xi_d\le(l_c+l_d)h_J\) and \(h_J\le H\).
+If both corrections are zero, omit the transfer.
+
+\subsection{Paths of length at least three}
+
+In Section \ref{sec:path-test}, use \(\zeta=1\),
+\(\lambda=5/7\) and \(\rho=5/6,\theta=1/5\) from \eqref{eq:loss}.
+The matrix for \(F_{5/7}\) has \(19/42\) in place of \(17/36\),
+giving \(P_*=u,\ T_*=26/21\). The conditions preceding
+\eqref{eq:caps} hold. In \eqref{eq:cover}, after substituting
+the upper bounds on \(v,w\), it suffices to take \(L=7\) and
+\((q,y)\in\{0,u\}\times\{0,1\}\).
+The program \texttt{016-dziewiec/sprawdz.py} checks both matrices,
+\(T_*\), and the conditions at these four pairs of endpoints.
+In particular, the smallest checked lower bound for \(A'\) is
+\(1.72\), for \(\tau(A'+q B')-7/2\) it is \(.09\), and for
+\(35/6-2\tau u d'\) it is \(2.29\).
+
+Drop the last, non-positive term of \eqref{eq:remainder}
+and write \(q_i^0=\gamma l_i-h_i+\xi_i^0\),
+\(\gamma=2(k+1)/(kL)\le4/L\). The loss at \(i\) in the assigned
+cycle, after covering \(q_i^0\), gives a surplus of
+\((1-2H-\gamma)l_i\ge(2/3-4/L)l_i\).
+This suffices if the assigned cycle is a path cycle.
+For each assigned cycle \(C\) outside the path, we show that
+\(e_C+\sum_{i\in F_C}q_i^0\le M\).
+Start with masses \(L+1,L\) on \(P,Q\), with \(P\) the nearer
+endpoint for \(c,d\). Moving 1 unit from \(P\) to each of \(c,d\)
+gives \(L(h_c+h_d)-R_{cd}\). If there is a positive correction,
+choose \(J\) as in \eqref{eq:select-nine}. Moving mass \(b\)
+from \(Q\) to \(J\) gives at least
+\[
+ b(L-1-b)h_J-b^2t_J+b\xi,
+\]
+because the linear term in \eqref{eq:transfers} before costs from
+the earlier transfers is \(b(Lh_J-t_J)\), and \(K_{cJ}=-\xi-t_J\),
+\(K_{dJ}\le h_J\), after swapping \(c,d\) if necessary.
+If \(J\notin F_C\), taking \(b=1\) and using \(Lb_J\) from
+\eqref{eq:loss} gives at least \((L-2-1/5)h_J\ge Lu h_J\).
+If \(J\in F_C\), take \(b=.8\). The surplus \((2L/3-4)l_J\)
+covers \(.64t_J\), and \(.8(L-1.8)\ge Lu\).
+The desired bound follows from \eqref{eq:select-nine} with
+\(\lambda=1-1/L\). In total, the path cycles and the \(b_{\rm z}\)
+assigned cycles outside the path give at most \((2k+b_{\rm z})M\)
+over \(2k+1+b_{\rm z}\) cycles. This contradicts \eqref{eq:budget}.
+
+\subsection{A test on a cycle outside the path}\label{sec:local}
+
+For the remaining cases, use a separate test on a cycle \(C\).
+The names \(P,Q\) are local. Swapping the names preserves the
+fixed colours and tie-breaking choices. Place masses \(L+1,L\)
+on the nearer and farther diameter endpoints for \(c,d\).
+Move 1 unit from \(P\) to each of \(c,d\), then move \(r\)
+from the respective nearer endpoints to each of \(f,g\).
+Let \(U_i=Lr h_i-r(1+r)l_i-rh_i\) for \(i=f,g\).
+The resulting increment is at least
+\begin{equation}\label{eq:external}
+ L(h_c+h_d)-(L-D_*)R_{cd}-r^2R_{fg}+\sum_{i=f,g}U_i,\qquad
+ D_*=
+ \begin{cases}
+ L-1-2r,& f,g\text{ on side }P,\\
+ L-1,& f,g\text{ on side }Q.
+ \end{cases}
+\end{equation}
+On the \(P\) side, the costs from \(c,d\) are at most \(r(2l_i+R_{cd})\),
+and the contribution from \(i\) before these costs is
+\(Lr h_i-r(r-1)l_i\). On the \(Q\) side, the term before these costs
+is \(Lr h_i-r(1+r)l_i+rh_i\), and the costs are at most \(2rh_i\).
+If the selected \(J\) with a positive correction equals \(i=f\)
+or \(g\), then one of \(K_{ci},K_{di}\) equals \(-\xi-t_i\).
+Compared with the bound \(h_i\), this returns \(r(l_i+\xi)\).
+
+If we also move mass \(b\) from \(Q\) to \(J\), the gain before
+the costs from \(f,g\) is at least \(b(L-1-b)h_J-b^2t_J+b\xi\)
+as above. The costs from \(f,g\) are at most \(2rbh_J\)
+on the \(P\) side and \(rb(2l_J+R_{fg})\) on the \(Q\) side.
+In both cases the additional increment is therefore at least
+\begin{equation}\label{eq:external-help}
+ b(L-1-2r-b)h_J-b(2r+b)t_J+b\xi-rbR_{fg}.
+\end{equation}
+These bounds include repeated sites since \(R_{JJ}=2l_J\).
+The condition \(L\ge 2+2r+b\) suffices for all transfers.
+
+\subsection{Paths of length one}
+
+Let \(C_0\) have monochromatic edge \(fg\), with \(k=0\).
+Each endpoint is assigned a cycle other than \(C_0\).
+Use all \(t-1\) remaining cycles with \(r=2/(t-1)\) and \(b=1.12\).
+We have \(L\ge7+4r\) and \(r\le2\). If a cycle \(C\ne C_0\)
+has a positive correction, choose \(J\) as in \eqref{eq:select-nine}.
+We use the inequalities
+\begin{align*}
+ 2(r+b)&\le L,& D_*/L&\ge2/3,& b(2r+b)&\le5L/6,\\
+ b[L-1-\tfrac65(2r+b)]&\ge Lu,&
+ (8+5r)/3&\ge \max(2,b(2r+b)).
+\end{align*}
+It suffices to check \(L=7+4r\) and \(r=0,2\), since after clearing
+denominators the differences between the two sides are affine in
+\(r\). The checks are at the end of \texttt{016-dziewiec/sprawdz.py}.
+
+If \(J\notin F_C\), apply \eqref{eq:loss} and \eqref{eq:external-help}
+to obtain at least \(Lu h_J-rbR_{fg}\). If \(J\in F_C\), the first
+term of \eqref{eq:external-help} alone gives \(Lu h_J\). Retain
+the cost \(-b(2r+b)t_J\) and the return \(r l_J\) from
+\eqref{eq:external}. In both cases \(Lu h_J\), together with
+\(D_*R_{cd}\), covers \(L(\xi_c+\xi_d)\) by \eqref{eq:select-nine}.
+If the corrections vanish, \(D_*R_{cd}\) alone is non-negative.
+Comparing \eqref{eq:external} and \eqref{eq:ec} in the test
+with limit \(LM\) gives
+\[
+ L(M-e_C)\ge
+ \sum_{i=f,g}U_i-r(r+b)R_{fg}
+ +L\sum_{i\in F_C}(t_i-Hl_i)
+ +\mathbf1_{J\in F_C}\,[r l_J-b(2r+b)t_J].
+\]
+After summing, the cost of \(R_{fg}\) is at most \(LR_{fg}\),
+which covers the term \(-R_{fg}\) from \eqref{eq:ec} on \(C_0\).
+Use \((t-1)r=2\), \(\xi_i^0\le Hl_i\) and one assignment
+per endpoint. Subtracting \(L(h_i+\xi_i^0)\) leaves
+\[
+ [L(1-2H)-2(1+r)]l_i-2h_i
+ +\varepsilon_i[r l_i-b(2r+b)t_i],
+\]
+where \(\varepsilon_i=1\) if \(i\) was the chosen \(J\) in its
+assigned cycle, and \(\varepsilon_i=0\) otherwise. For
+\(\varepsilon_i=0\), the coefficient of \(l_i\) is at least
+\((8+2r)/3>2\). For \(\varepsilon_i=1\), it is at least
+\((8+5r)/3\). Since \(l_i=h_i+t_i\), all surpluses are
+non-negative. Thus \(\sum_{C\ne C_0}(M-e_C)\ge e_{C_0}\),
+contradicting \eqref{eq:budget}.
+
+\section{Heptagons and paths of length one}\label{sec:short-seven}
+
+We have \(L=5+3r\) with \(r=2/(t-1)\). Let \(C_0\) have
+monochromatic edge \(fg\), with \(k=0\). For a given interval
+of \(r\), set bounds \(s^2\le s_0^2\), \(s^2/D\le S\)
+and \(s/(1-s)\le H<1/4\). Write \(u=(1+H)/2\).
+
+\subsection{Bounds at a blocked site}
+
+For \(l_i\le1/3\), we have \(1-2m_i\ge l_i\), and \eqref{eq:xi}
+gives \(\xi_{iJ}\le4s_0^2 l_i\) by maximising
+\(2h_J-l_J\le4s\sqrt{l_J}-l_J\). For \(l_i>1/3\), start from
+masses \(3,3\) and move one unit to each of \(i,J\) from its
+respective nearer diameter endpoint. If \(\xi_{iJ}>0\), the exact value of \(K_{iJ}\)
+and \eqref{eq:transfers} give \(3h_i-l_i+2h_J+\xi_{iJ}\le9S\).
+Since \(\xi_{iJ}\le l_i h_J\), it follows that
+\begin{equation}\label{eq:eta-bound}
+ \xi_{iJ}\le l_i\,\frac{9S-3h_i+l_i}{2+l_i}.
+\end{equation}
+The bound also applies when the correction vanishes, since
+moving mass just to \(i\) gives \(3h_i-l_i\le9S\).
+Let \(\eta_i\) be a uniform upper bound for
+\(\xi_{iJ}/l_i\) and let
+\(\eta_i^0=\min(\eta_i,4s_0^2/(1-H))\).
+The loss on the assigned edge at \(i\) is at least
+\(t_i-\eta_i l_i\).
+
+On \(C_0\), also use the loss \(b_J\) on the next edge at each
+endpoint. If \(h_J\le 4s_0^2/(1-H)\), the bound
+\(\xi_{iJ}\le l_i h_J\) suffices. For larger \(h_J\) and
+\(s_0^2>0\), \eqref{eq:loss} gives
+\(b_J\ge(1-H)h_J^2/(4s_0^2)-h_J\ge h_J-4s_0^2/(1-H)\).
+Since \(l_i\le1\), both cases give \(\xi_{iJ}-b_J\le\eta_i^0 l_i\).
+For \(s_0^2=0\), all \(h_J\) and corrections vanish.
+Equation \eqref{eq:ec} therefore gives
+\begin{equation}\label{eq:eB-seven}
+ e_{C_0}\le \sum_{i=f,g}(h_i+\eta_i^0 l_i)-R_{fg}.
+\end{equation}
+
+\subsection{Surplus from the remaining cycles}
+
+Apply \eqref{eq:external} to each \(C\ne C_0\).
+Set \(b_0=3/2\) and reserve \(r(r+b_0)R_{fg}\) per cycle.
+The condition \(2(r+b_0)\le L\) suffices for the total to cover
+the term in \eqref{eq:eB-seven}. Comparing \eqref{eq:external}
+with \(L\) times \eqref{eq:ec} leaves the following to cover
+\begin{equation}\label{eq:short-target}
+ L(\xi_c+\xi_d)-D_*R_{cd}.
+\end{equation}
+After covering the contributions at \(f,g\) in \eqref{eq:eB-seven},
+using \((t-1)r=2\) leaves each endpoint with surplus
+\begin{equation}\label{eq:short-V}
+ V_i=[L(1-\eta_i-\eta_i^0)-2(1+r)]l_i-2h_i.
+\end{equation}
+More precisely, this is
+\((t-1)U_i+L(t_i-\eta_i l_i)-L(h_i+\eta_i^0 l_i)\).
+We check \(V_i\ge0\). This surplus can be used on the unique
+cycle assigned to \(i\).
+
+For a positive correction \(\xi\), choose its neighbour \(J\).
+We show how to obtain at least \(A h_J+B_*\xi\).
+We specify the constants \(A,B_*>0\) for each range of \(r\)
+and each side containing \(f,g\).
+
+\paragraph{Endpoints \(f,g\) on the \(P\) side.}
+Take \(b=2\) in the additional transfer to \(J\).
+The cost from \(f,g\) is at most \(2rbh_J\), and \(J\notin F_C\).
+Using \eqref{eq:loss} with \(\alpha=4\) gives at least
+\(2[L-1-2r-2/(1-H)]h_J+2\xi\).
+
+\paragraph{Endpoints \(f,g\) on the \(Q\) side, with \(J\) unassigned.}
+Take \(b=b_0\). Write \(c\) for the endpoint at the chosen \(J\).
+The triangle through \(c\) gives \(K_{ci}+R_{iJ}\le l_J+h_i-\xi\)
+for \(i=f,g\). For one unit of \(b_0\), combine the cost from
+\(i\) with the earlier \(rK_{ci}\) in \eqref{eq:external}.
+The cost beyond \(rh_i\) is at most \(r(l_J-\xi)\).
+For the remaining \(b_0-1\) units, use
+\(R_{fJ}+R_{gJ}\le2l_J+R_{fg}\).
+The whole additional cost is at most
+\(2rb_0 l_J-2r\xi+r(b_0-1)R_{fg}\).
+The last term fits within the reserve for \(R_{fg}\).
+Applying \eqref{eq:loss} with \(\alpha=b_0(2r+b_0)\) gives at least
+\[
+ b_0[L-1-(2r+b_0)/(1-H)]h_J+(b_0+2r)\xi .
+\]
+
+\paragraph{Endpoints \(f,g\) on the \(Q\) side, with \(J\) assigned.}
+For \(0\le b\le b_0\), add the return \(r(l_J+\xi)\)
+from \eqref{eq:external} to the test. Using the surplus
+\eqref{eq:short-V} and the cost \(rb(R_{fJ}+R_{gJ})\le rb(2l_J+R_{fg})\)
+gives at least
+\begin{equation}\label{eq:short-assigned}
+ V_J+r l_J+b(L-1)h_J-b(2r+b)l_J+(r+b)\xi.
+\end{equation}
+It suffices to find one mass \(b\) for which \eqref{eq:short-assigned}
+is at least \(A h_J+B_*\xi\). The initial mass always suffices,
+since \(L=5+3r\) and the largest single additional transfer is 2.
+
+\subsection{Choosing the neighbour and checking the certificate}
+
+Among positive corrections, maximise \(W=A h_{J_i}+B_*\xi_i\).
+If both corrections vanish, the cost in \eqref{eq:short-target}
+is non-positive. Otherwise, \(\xi_i\le l_i h_{J_i}\) gives
+\(\xi_i\le l_i W/(A+B_*l_i)\) for \(i=c,d\), and
+\(W\le H(A+B_*u)\). It therefore suffices to show
+\begin{equation}\label{eq:short-gain}
+ L\left(\frac{l_c}{A+B_*l_c}+\frac{l_d}{A+B_*l_d}\right)
+ -\frac{D_*R_{cd}}{H(A+B_*u)}\le1.
+\end{equation}
+Then \eqref{eq:short-target} is at most \(W\).
+
+The program \texttt{017-siedem-krotka/check\_short.py} takes
+the four values \(r=2/(t-1)\) for \(2\le t\le5\) and eight intervals
+\([r_0,r_1]\) of length \(.05\) on \([0,.4]\).
+It sets \(L_j=5+3r_j\), \(s_0^2=1/24-3/[4L_1(L_1+1)]\),
+\(S=s_0^2/(1-s_0^2)\) and \(H=\widehat s/(1-\widehat s)\),
+where \(\widehat s\) is \(s_0\) rounded up to a multiple of
+\(10^{-5}\), computed with an integer square root.
+It checks \(H<1/4\), \(2(r_1+b_0)\le L_0\) and
+\(\max(4,b_0(b_0+2r_1))\le L_0(1-H)\).
+It uses the constants in the following table. They are lower
+bounds because \(3-2/(1-H)>0\).
+\[
+ \begin{array}{c|c|c|c}
+ \text{Side of } f,g&A&B_*&D_*\text{ at least}\\ \hline
+ P&2(4+r_0-2/(1-H))&2&4+r_0\\
+ Q&b_0(L_0-1-(b_0+2r_0)/(1-H))&b_0+2r_0&L_0-1
+ \end{array}
+\]
+In \eqref{eq:short-gain}, substitute \(L_1\) and the lower bound
+on \(D_*\). For \(g=m_c,z=m_d\), with primes as in \eqref{eq:F},
+substitute \(l_c\le g+g'\), \(l_d\le z+z'\) and
+\(R_{cd}\ge2(gz-g'z')\). The grid for both variables has step
+\(1/16\) and includes the extra point \(H/2\). On each interval,
+bound \(l/(A+B_*l)\) above by its tangent at the value of \(l\)
+for the midpoint. The resulting expression is affine in each
+variable separately, so the rectangle corners suffice.
+
+For \eqref{eq:short-V} and \eqref{eq:short-assigned} with \(l_i>0\),
+divide by \(l_i\) and let \(z=h_i/l_i\).
+In each of the 500 intervals \([z_0,z_1]\) of length \(.002\),
+it suffices to use
+\[
+ \eta=\min(H,1-z_0,\max(4s_0^2,E)),\qquad
+ \eta^0=\min(\eta,4s_0^2/(1-H)),
+\]
+where \(E\) is the maximum of \((9S+(1-3z_0)l)/(2+l)\) over
+\([1/3,\min(1/(2-z_1),H/z_0)]\). For \(z_0=0\), replace \(H/z_0\)
+with \(u\). These bounds follow from \(h_i\le H\),
+\(m_i\le1/2\) and \eqref{eq:eta-bound}.
+For the maximum, the two endpoints suffice because the derivative
+has constant sign. Omit an empty range from the maximum for \(E\).
+The program checks
+\[
+ V=L_0(1-\eta-\eta^0)-2(1+r_1)-2z_1\ge0.
+\]
+For the \(Q\) side, it also checks whether some
+\(b\in\{0,.1,\ldots,1.5\}\) satisfies the following at \(z=z_0,z_1\).
+\[
+ V+r_0+b(L_0-1)z-b(2r_1+b)-Az
+ -\pos{B_*-r_0-b}\,u z\ \ge0 .
+\]
+The expression is affine in \(z\) and bounds from below the
+required difference in \eqref{eq:short-assigned} after division
+by \(l_J\), since \(\xi\le u h_J\). For \(l_i=0\), both
+surpluses are zero. This covers \eqref{eq:short-target} on
+every cycle. Summing yields \(\sum_{C\ne C_0}(M-e_C)\ge e_{C_0}\),
+contradicting \eqref{eq:budget}.
+
+\section{Heptagons and longer paths}\label{sec:long-seven}
+
+Let \(k\ge1\), and write \(j=t-2k-1\) for the number of cycles
+outside the path. Choose \(\zeta\) from the table and take
+\(a_0=(1+\zeta)/2\), \(r=(1-\zeta)/j\) for \(j>0\), and \(r=0\)
+for \(j=0\). Then \(jr=1-\zeta\).
+\begin{center}
+\begin{tabular}{lc}
+\toprule
+Range & \(\zeta\)\\ \midrule
+\(j=0\) or \(k\ge4\) & \(1\)\\
+\(k=1,\ j=1,2,3\) & \(1/2,1/3,1/5\), respectively\\
+\(k=1,\ j\ge4\) & \(0\)\\
+\(k=2,3,\ j=1\) & \(3/4\)\\
+\(k=2,3,\ j\ge2\) & \(7/20\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the test from Section \ref{sec:path-test}, apply \eqref{eq:cover}
+with this \(\zeta\) and with \(\lambda=1-2/L_0\) for a fixed lower
+bound \(L_0\le L\). The certificate below confirms \eqref{eq:caps}
+and \eqref{eq:cover}. It remains to account for \eqref{eq:remainder}
+and the cycles outside the path.
+
+\subsection{Summing the surpluses}
+
+On all \(j\) cycles outside the path, apply \eqref{eq:external}
+and retain the smaller bound \(D_*=L-1-2r\). Choose at most
+one neighbour \(J\) per cycle. Move mass \(b'=b=11/10\) to it
+if \(J\notin F_C\), or \(b'=b_1\) if \(J\in F_C\), where
+\(b_1=7/10\) for \(k\le3,j\le2\) and \(b_1=4/5\) otherwise.
+By \eqref{eq:external-help}, apart from the cost \(rb'R_{fg}\)
+we obtain at least
+\begin{equation}\label{eq:long-help}
+ b'(L-1-2r-b')h_J-b'(2r+b')t_J+b'\xi
+ +\mathbf1_{J\in F_C}\,r(l_J+\xi).
+\end{equation}
+If \(J\in F_C\), it has the same colour as \(f,g\). The last
+term then comes from the exact value of \(K_{cJ}\) or \(K_{dJ}\)
+in \eqref{eq:external}, according to the chosen endpoint.
+
+Multiply \eqref{eq:remainder} by \(L\) and sum the tests outside
+the path. Each site \(i=f,g\) uses one assignment with loss
+\(t_i-Hl_i\). We also have \(\xi_i^0\le Hl_i\).
+The coefficients of \(Lh_i\) sum to zero because
+\(jr=1-\zeta\) and \(t_i=l_i-h_i\).
+The total cost in \(R_{fg}\) on cycles outside the path is at
+most \((1-\zeta)(r+b)R_{fg}\).
+After \eqref{eq:remainder}, any excess is covered by
+\(R_{fg}\le l_f+l_g\).
+More precisely, from \(\sum_C L(M-e_C)\) set aside the \(LM\)
+that arises from the difference between \(2k+1\) and \(2k\)
+in \eqref{eq:remainder}. At endpoint \(i\), at least
+\(S l_i+(1-\zeta)t_i\) remains, where
+\begin{equation}\label{eq:long-S}
+ S=L(1-2H)-\Gamma-(1-\zeta)(2+r)
+ -\pos{(1-\zeta)(r+b)-2(2a_0-a_0^2)/k}.
+\end{equation}
+Indeed, before subtracting the cost in \(R_{fg}\), the contributions
+from \(i\) are \(jU_i+L(t_i-Hl_i)+L\zeta h_i-\Gamma l_i-L\xi_i^0\).
+Substituting the lower bound and \(h_i=l_i-t_i\) gives
+\([L(1-2H)-\Gamma-(1-\zeta)(2+r)]l_i+(1-\zeta)t_i\).
+The certificate gives \(S\ge0\). For \(j=0\), this completes the
+calculation. For \(j>0\), use the surplus for \(i\) only when
+\(J=i\) in its unique assigned cycle.
+
+\subsection{Choosing the neighbour}
+
+If \(J\notin F_C\), apply \eqref{eq:loss} to \eqref{eq:long-help}.
+For \(b(2r+b)\le L(1-H)\), we obtain \(A_0 h_J+b\xi\).
+If \(J\in F_C\), add the surplus from \eqref{eq:long-S} to
+obtain \(A_1 h_J+(b_1+r)\xi\), where
+\begin{align}
+ A_0&=b(L-1-2r-b)-b(2r+b)H/(1-H),\nonumber\\
+ A_1&=b_1(L-1-2r-b_1)+S+r,\nonumber\\
+ S+1-\zeta+r&\ge b_1(2r+b_1).\label{eq:long-A}
+\end{align}
+The last condition covers the term involving \(t_J\).
+
+To cover \(L(\xi_c+\xi_d)\), we also have \(L\lambda_0 R_{cd}\),
+where \(\lambda_0=1-(1+2r)/L\). Order the endpoints so that
+\(m_c\ge m_d\), and let \(q_*=\min(1/2,H/2+H/\lambda_0)\).
+If \(m_c\le q_*\), choose the neighbour with greatest \(h_J\)
+among those with positive corrections. Then
+\(\xi_c+\xi_d-\lambda_0 R_{cd}\le U h_J\), where
+\[
+ U=\max_{v,w\in\{0,H/2,q_*\}}F_{\lambda_0}(v,w).
+\]
+This follows from \eqref{eq:xi} and \eqref{eq:F}, since the maximum
+over \([0,q_*]^2\) occurs on the specified grid.
+It suffices to have \(\min(A_0,A_1)\ge LU\).
+If \(m_c>q_*\), we have
+\(\lambda_0 R_{cd}\ge\lambda_0(2m_c-H)m_d\ge2Hm_d\ge\xi_d\)
+by \eqref{eq:R} and \eqref{eq:xi}. If \(\xi_c>0\), choose \(J\)
+at \(c\). Since \(\xi_c\le u h_J\), it suffices that
+\begin{equation}\label{eq:long-corners}
+ A_0\ge (L-b)u,\qquad A_1\ge(L-b_1-r)u .
+\end{equation}
+If the corrections to be covered vanish, omit the transfer.
+After summing, the perimeters of all \(t\) cycles satisfy
+\(\sum_C e_C\le(2k+j)M=(t-1)M\), contradicting \eqref{eq:budget}.
+
+\subsection{The certificate for longer paths}
+
+The program \texttt{018-siedem-dluga/sprawdz.py} checks 1053
+sets of bounds. For \(k=1,2,3\), it takes \(j=0,\ldots,299\)
+separately. For \(j\ge300\), it keeps \(\zeta,b_1\) constant
+and uses \(5\le L\le 5+6/(2k+300)\) and
+\(0\le r\le(1-\zeta)/300\).
+For \(k\ge4\), we have \(\zeta=1,r=0\) and \(5\le L\le5.75\).
+Split this range into 75 intervals of length \(.01\).
+In each interval, \(y=1/k=0,1/4\) suffices. For fixed
+\(q=0,u\), the tests in \eqref{eq:cover} are affine in \(y\),
+and \(S\) is concave in \(y\) as an affine function minus the
+maximum of two affine functions. The other checked expressions
+depend on \(y\) only through \(S\), with a non-negative coefficient.
+The case \(j=0,k\ge4\) uses the same path bounds and bound for \(S\).
+
+At the right endpoint of each interval in \(L\), take the bound
+\eqref{eq:s-seven}, and if this bound gives \(s^2\le1/36\),
+use \eqref{eq:s-sharp}. Round \(H\) up to a multiple of \(10^{-5}\)
+by comparing squares. Set \(\lambda=1-2/L_0\), choose \(\rho,\theta\)
+according to \(L_0\), and check \(T_*\ge6H\),
+\(T_*\ge2P_*+F_\lambda(1/2,1/2)\) and the conditions of
+\eqref{eq:cover} using \eqref{eq:caps} and \(w\le\tau y(q+u)\),
+as for the rim. Monotonicity in \(L\) and concavity in \(q\)
+justify substituting \(L_0\) and \(q=0,u\).
+
+For the cycles outside the path, the program denotes the upper
+endpoint of \(r\) by \(r_{\max}\) and the lower endpoint by \(r_{\min}\).
+It checks \(L_0\ge2+2r_{\max}+b\),
+\(b(2r_{\max}+b)\le L_0(1-H)\) and \(S\ge0\).
+In \eqref{eq:long-S} and in the negative terms of \eqref{eq:long-A},
+use \(r_{\max}\). In the positive return involving \(r\), use
+\(r_{\min}\). For each interval, \(L_0,r_{\max}\) give a lower
+bound on \(\lambda_0\), hence upper bounds on \(q_*,U\).
+We check \(\max(U,u)\le b_1\le b\), \(\min(A_0,A_1)\ge L_0U\),
+both tests in \eqref{eq:long-corners} with \(L_0\) and \(r_{\min}\)
+on the right, and the last condition of \eqref{eq:long-A} with
+\(r_{\min}\) on the left and \(r_{\max}\) on the right.
+Increasing \(L\) at fixed \(H\) keeps \(S\) non-decreasing and
+\(U\) non-increasing. The terms \(A_0,A_1\) grow at least as
+fast as \(bL,b_1 L\), respectively. The inequalities therefore
+hold throughout the intervals. The smallest strict difference
+between the sides in this certificate exceeds \(.022\).
+
+This covers all possible path and cycle lengths. The graph \(F\)
+is bipartite and has no odd path between blocked endpoints.
+The choice in Section \ref{sec:reduction} gives compatibility,
+completing the proof of Theorem \ref{thm:main}.
+
+\section{Reproducing the checks}
+
+In \texttt{paper/v4.0/data}, run the commands below with
+Python 3.10 or later and assertions enabled.
+\begin{verbatim}
+python -B 014-obrecz/check_rim.py
+python -B 016-dziewiec/sprawdz.py
+python -B 017-siedem-krotka/check_short.py
+python -B 018-siedem-dluga/sprawdz.py
+\end{verbatim}
+The certificates use rational arithmetic for all comparisons.
+Notes \(004\), \(005\), \(012\) and \(015\) give the single-cycle
+test, the three-site test, the mass transfer calculation, and
+the reduction to paths, respectively. Notes \(014\) and
+\(016\)--\(018\) expand the four cases of the proof.
+
+\begin{thebibliography}{1}
+\bibitem{wang}
+Z. Wang, Y. Cao, H. Li, X.-S. Gao,
+\emph{Three-Block Bounds for the Asymptotic Rank of Weighted Graph Tensors},
+arXiv:2611.37796v1, 2026.
+\href{https://arxiv.org/html/2611.37796v1#Thmtheorem10}{Section 5.1}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,310 @@
+\section{Equality cases}\label{p5:eq}
+
+We consider the vertices of cycles with positive weight. A site is
+a class of vertices at distance zero. Retain the notation
+\(p=3\nu-T\), \(r=T-2\nu\) and \(a_*=r/(8p+10r)\)
+from Subsection~\ref{p5:example}.
+
+\begin{thm}\label{p5:eq-main}
+Let \(2\nu<T<3\nu\). Equality \(\kP=P_5(T,\nu)\) holds if and
+only if there is a colouring A, B, S with edge weights between
+classes \((8p+10r,2r,2r)\) for AB, AS, BS, respectively.
+
+Every optimal pseudometric in the equality case has exactly three
+sites with this weight profile. Their distances are
+\[
+ d_{\mathrm{AB}}=1-a_*^2,\qquad
+ d_{\mathrm{AS}}=d_{\mathrm{BS}}=(1+a_*)/2.
+\]
+Every packing of weight \(\nu\) uses all capacities.
+It uses only pairs of total weight \(p\) and triples of total weight \(r\).
+In each pair, eight edges join A and B and two are monochromatic.
+In each triple, two pentagons each have one vertex in S, and removing
+that vertex leaves an alternating path in A and B.
+The third pentagon has four AB edges and one monochromatic edge.
+\end{thm}
+
+\begin{cor}\label{p5:eq-boundary}
+At \(T=2\nu\), equality \(\kP=P_5(T,\nu)\) holds if and only if
+there is a cut of weight \(4T\). In the equality case, every optimal
+pseudometric has exactly two sites at distance \(1\).
+\end{cor}
+
+\subsection{Equality on a single cycle}\label{p5:eq-cycle}
+
+\begin{lem}\label{p5:eq-cycle-lem}
+Suppose \(0<a<1/10\), \(s=a\) and \(D=1-a^2\).
+Let \(e_C=Y_C/D-4\), \(L=1/(2a)\) and \(M=a/(1-a)\).
+Then \(e_C\le M\) for every pentagon. If some cycle has \(e_C=M\),
+then every diameter pair joins the same two sites P, Q.
+Every cycle with \(e_C=M\) has one vertex at a common site S,
+and the remaining vertices form an alternating path in P and Q.
+On the scale of \(d\), both distances from S to P, Q are \((1+a)/2\).
+\end{lem}
+
+\begin{proof}
+At \(\delta=0\) in \eqref{p5:m3}, we have \(M_4=M\). If \(e_C=M\),
+the test with unit mass on each of the five vertices and additional
+mass \(L-2\) at each endpoint of a diameter pair is tight for every
+diameter pair. Since \(L>2\), the term \(g_C\) from Section~\ref{p5:miesz}
+must be zero.
+
+Fix the diameter endpoints \(P,Q\). In this paragraph, divide distances
+by \(D\). Let \(u_i=d(P,i)/D\), \(v_i=d(Q,i)/D\) and
+\(h_i=u_i+v_i-1\). From \(g_C=0\) we get \(\sum_i h_i=M<1\).
+Colour the vertices of the cycle independently with P and Q, with
+probabilities \((1-u_i)/(1-h_i)\) and \((1-v_i)/(1-h_i)\).
+Estimate~(2) in the \href{../data/004-rownosc/README.md}{note on equality
+in the mass test} bounds \(g_C/D\) below by the expected number of
+monochromatic edges minus \(1\), multiplied by \(1-\sum_i h_i\).
+Every possible colouring therefore has exactly one monochromatic edge.
+Changing the colour of a point that admits both colours must move that
+edge to the other edge incident with the point. If two positions
+admitted a change, they would have to be the endpoints of the only
+monochromatic edge. Changing the colour at one end and then at the
+other would give three monochromatic edges. Thus at most one vertex
+of the cycle admits both colours.
+
+Return to the scale of \(d\). For a vertex of fixed colour P,
+\(d(i,Q)=D\). In a tight test of total mass \(m_0\), every row
+\(\sum_j d(i,j)m_j\) is at most \(m_0/2\), with equality at the points
+of positive mass. This follows by adding a small mass at \(i\) and,
+when its mass is positive, also by removing a small mass there.
+Compare row \(i\) in the tests with pairs \(P,Q\) and \(i,Q\).
+In both tests, \(i\) has positive mass and the row difference is
+\((L-2)d(i,P)\). Thus \(d(i,P)=0\). Likewise, the vertices of fixed
+colour Q lie at site Q. If all colours were fixed, we would have
+\(Y_C\le4D\), so exactly one vertex admits both colours. Removing it
+leaves an alternating path, since both choices of its colour give
+exactly one monochromatic edge. Denote its site by S. The total masses
+at P, Q, S are \(L,L,1\). The equalities in rows P and Q give
+\(d(P,S)=d(Q,S)=L+1/2-LD=(1+a)/2\).
+
+For another diameter pair \(P',Q'\), compare rows P and Q in the tight
+tests on the same cycle. This gives
+\[
+ d(P,P')+d(P,Q')=d(Q,P')+d(Q,Q')=D.
+\]
+If \(\alpha=d(P,P')/D\) and \(\beta=d(Q,P')/D\), Ptolemy's inequality
+for the two pairs gives \(1\le\alpha(1-\beta)+(1-\alpha)\beta\le1\).
+Equality requires \((\alpha,\beta)=(0,1)\) or \((1,0)\).
+Thus every diameter pair joins sites P and Q.
+On another cycle with \(e_C=M\), apply the same argument with the
+pair P, Q. Its exceptional site \(S'\) has the same distances to P and Q.
+Row \(S'\) in the first test gives
+\(L(1+a)+d(S,S')\le L+1/2=L(1+a)\), so \(d(S,S')=0\).
+\end{proof}
+
+\subsection{Equality for an incompatible triple}\label{p5:eq-triple}
+
+\begin{lem}\label{p5:eq-triple-lem}
+Suppose \(0<a<1/10\) and an incompatible triple \(I\) attains equality
+in \eqref{p5:m9}. Then \(\delta=0\), two cycles have \(e_C=M_6\), and
+the third has \(e_C=0\). The first two cycles have the form in
+Lemma~\ref{p5:eq-cycle-lem}. The third has four edges of length \(D\)
+between P and Q and one edge of length zero.
+\end{lem}
+
+\begin{proof}
+We have \(\sum_{C\in I}e_C=2M_6\). From \(e_C\le M_4\), we get
+\(e_C\ge2(M_6-M_4)=4\delta/D\) for each \(C\).
+First we show that at least one of these terms is zero.
+For \(5<L\le7\), this follows from the equality analysis in
+Section~\ref{p5:large}.
+
+Let \(L>7\) and suppose all \(e_C>0\). The bound on the number of
+monochromatic edges after \eqref{p5:m9} and the reduction in
+Section~\ref{p5:small} still apply. From here to the end of the
+configuration analysis, we use the distances \(\widehat d_{ij}=d(i,j)/D\)
+and the quantities \(\ell_i,t_i,h_i,R_{ij},g_C,F\) from
+Section~\ref{p5:small}. In particular, \(g_C=\sum_{i\in C}h_i-e_C\).
+We have \(\sum_{C\in I}g_C\le G\). Under this weak inequality,
+the internal sites \(J,Z,y\) still have \(\ell<1/3\), because the
+final geometric bounds in Section~\ref{p5:small} are strict.
+
+In the accounting for the mixed test in Section~\ref{p5:small}, the
+coefficient of \(\delta/D\) in
+\(\tfrac L2H_*+zK_*-(2+3\eta)t_*\) is at least
+\(12L/7+2z>2L\), since \(z=(L-5)/2\) and \(L>7\).
+If \(\delta>0\), every test used would give a strict bound of \(LM_6\)
+on the increase in energy after subtracting \(zF\).
+Adding the two tests (averaging where needed) in the configuration
+with a blocked edge, or using the test with the largest correction in
+the other configurations, would give \(\sum_C e_C<2M_6\).
+Hence \(\delta=0\) and \(M_6=a/(1-a)\). Before mixing, the mass test on
+\(V\) bounds the increase in energy by \(LM_6\).
+Every test used with positive weight must attain that bound after
+subtracting \(zF\), so \(F=0\) and the test on \(V\) itself is tight.
+
+\paragraph{Edge with both endpoints blocked.}
+Let \(fg\) be that edge of cycle \(C_0\).
+In the test with the additional transfer to \(J\), corresponding to the
+chosen correction \(\xi_c>0\), we have
+\[
+ (1+\ell_d)\ell_J-\xi_c\ge (1-\ell_c)\ell_J>0 .
+\]
+This gives \(F>0\). Under averaging, the test with that transfer also
+has positive weight. Thus both tests are base tests, and \(F=0\) gives
+\(R_{cd}=R_{fg}=0\). The rule for choosing a side can omit a positive
+correction only if \(c'=\ell_c\ge0.3\) and \(\xi_c\le0<\xi_d\), after
+exchanging \(c,d\) if necessary. But then
+\(\xi_d\le d'H\le R_{cd}/2=0\), where \(d'=\ell_d\).
+Hence the endpoint accounting after \eqref{p5:s2} leaves an unused
+term \(V_i=v_*\ell_i+B_0t_i\) for \(i=f,g\). Since \(v_*>0\),
+equality requires \(\ell_f=\ell_g=0\). The bound on \(e_{C_0}\) from
+the start of this configuration gives \(e_{C_0}\le0\), contradicting
+the assumption.
+
+\paragraph{Triangle or path of length three.}
+Use the test attaining \(\Gamma=\max(0,\max_J W_J)\) from
+Section~\ref{p5:small}. If \(\Gamma>0\), the selected site \(J\) has
+\(\ell_J>0\), because \(\ell_J=0\) would give \(W_J=0\).
+From \(\xi_i\le\ell_i h_J\), we get \((1+n)\ell_J-\xi_i>0\), and
+therefore \(F>0\). Thus \(\Gamma=0\). Choose the base test, in which
+\(F=0\) forces \(R=R'=0\). By \eqref{p5:s6} and the bound
+\(C_J\le\ell_i\Gamma/a_i\), all \(C_J\) vanish.
+For the path, we also have \(m=\ell_f+\ell_g=0\).
+Indeed, before dropping the term in \(m\) in \eqref{p5:s4}, its
+coefficient is at most \(-1/2+21q/8+6q^2\le-1/392\).
+
+Every main point has mass \(1\) in the base test.
+Any pair of such points satisfies \(R_{ij}=0\).
+After combining the masses at sites P and Q, both retain positive
+mass, and the mass \(m_P\) at P is at least \(L-2\).
+For the path, the endpoint masses return to P because \(m=0\).
+If two main points \(i,j\) had \(\ell_i,\ell_j>0\), the inequality
+\(R_{ij}\ge\ell_i t_j+\ell_j t_i\) would give \(t_i=t_j=0\).
+In a tight test, rows \(i\) and P must be equal, since both points
+have positive mass. Yet the contributions from P and \(i\) to row
+\(i\) minus row P equal \((m_P-1)\ell_i>0\).
+Point Q is at the same distance from \(i\) and P because \(t_i=0\).
+Every remaining main point \(j\) outside P increases the difference
+by \(\widehat d_{ij}-\ell_j=\ell_i\). This is a contradiction.
+Thus at most one main point has \(\ell_i>0\).
+At least one monochromatic edge on the triangle or path remains with
+both endpoints at P. Its pentagon has \(Y_C\le4D\), contradicting
+\(e_C>0\).
+
+In both ranges, there is therefore a cycle with \(e_C=0\).
+The bound \(e_C\ge4\delta/D\) gives \(\delta=0\).
+The other two terms must attain \(M_6=M_4=a/(1-a)\).
+Lemma~\ref{p5:eq-cycle-lem} gives the common sites P, Q, S.
+
+\paragraph{The third cycle.}
+Let \(C\) be the cycle with \(e_C=0\), so \(Y_C=4D\) on the scale of
+\(d\). Colour by the nearer diameter endpoint again.
+The bound after \eqref{p5:m9} applies with \(e_C=0\).
+Its strict sign follows from \(94s^2/9-23/72<0\), since \(s=a<1/10\).
+Thus \(C=(c,J,y,Z,d)\), where \(cd\) is the only monochromatic edge.
+We now use \(\ell_i,t_i,h_i,g_C\) on the scale \(\widehat d=d/D\).
+Let \(M=a/(1-a)\). From the unmixed test after \eqref{p5:m3}, after
+dividing the distances by \(D\), we have
+\[
+ g_C=\sum_{i\in C}h_i\le \frac{LM}{L-2}\le\frac5{27}.
+\]
+Also \(h_i\le M\le1/9\) and \(\ell_i\le(1+h_i)/2\le5/9\).
+With these bounds on \(h_i,\ell_i\), the edge calculation in the
+geometric part of Section~\ref{p5:small} gives
+\[
+ \ell_J,\ell_Z\le g_C+\tfrac59 M,\qquad
+ 2(1-M)\ell_y\le g_C+h_y .
+\]
+It follows that \(\ell_J,\ell_y,\ell_Z<1/3\). On this scale the distance
+from S to either diameter endpoint is \((1+a)/(2D)>1/2\), so S is
+absent from the interior of the path \(c,J,y,Z,d\).
+
+If exactly one endpoint of \(cd\) were at S, we could retain the colours
+P, Q, S on the previous two cycles and assign the other vertices the
+colour of the nearer diameter endpoint. This would give compatibility
+on \(C\) as well. Both endpoints cannot lie at S, because then
+\(d(c,d)=0\) and the other four edges would have length \(D\), while
+no diameter pair uses S. If either endpoint of \(cd\) is absent from
+the previous two cycles, we can colour it S and again obtain
+compatibility. Thus both endpoints occur in those cycles, at the same
+site P or Q. Hence \(d(c,d)=0\). The other four edges have length
+\(D\) and join P to Q.
+\end{proof}
+
+\subsection{Equality for the whole network}\label{p5:eq-global}
+
+\begin{proof}[Proof of Theorem~\ref{p5:eq-main}]
+If there is a colouring with the stated profile, the distance
+construction and mass test from Subsection~\ref{p5:example} give
+the value \(P_5(T,\nu)\). Theorem~\ref{p5:main} gives the upper bound.
+
+Conversely, fix an optimal distance table and any packing of weight
+\(\nu\). Equality in \eqref{p5:goal} forces \(a=a_*\in(0,1/10)\),
+because the function \(2ra-(8p+10r)a^2\) has a unique maximum.
+Every unused unit of capacity incurs a loss of at least
+\(\lambda-(a-3a^2)=a+a^2>0\), where \(\lambda=2a-2a^2\).
+A subfamily of size \(m>4\) incurs a loss of at least
+\((m-4)(a+a^2)\) per unit weight. For \(m=4\), equality requires
+\(e_C=M_4\) on all four cycles. If \(\delta>0\), the stronger bound
+\(M_{249/70}\) after \eqref{p5:m8} rules this out. If \(\delta=0\),
+Lemma~\ref{p5:eq-cycle-lem} gives compatibility of the four cycles,
+contrary to the definition of the packing.
+
+Each subfamily of positive weight must attain its own bound in
+\eqref{p5:m2}, since the weighted sum of the non-negative slacks
+vanishes. Only pairs and triples remain. Their total weight is \(\nu\), and they
+use capacity \(T\), so their weights sum to \(p\) and \(r\), respectively.
+Since \(r>0\), some triple attains equality in \eqref{p5:m9}.
+Lemma~\ref{p5:eq-triple-lem} gives \(\delta=0\) and the form of every
+triple. The sites P, Q, S are common by Lemma~\ref{p5:eq-cycle-lem}.
+
+Every pair attains equality in \eqref{p5:m2}, so the sum of its two
+perimeters is \(8(1-a^2)=8D\). The pair has four common vertices.
+Fewer give compatibility, and five give the bound \(25/4<8D\) from
+Section~\ref{p5:miesz}. Return to the scale of \(d\) for the quantities
+\(K,w,t,H,G\) that describe this pair. The decomposition of the sum
+of perimeters gives \(K=w\), and the test on the clique gives \(w\le a^2\).
+The proof of \eqref{p5:m6} applies under these weak inequalities.
+The bounds on the spokes and the colours of their ends use only
+\(s^2\le 2a^2\), \(w\le 2a^2-s^2\) and \(K\ge0\).
+Apply \eqref{p5:m7} to this pair and a cycle \(C\) from the triple with
+\(e_C=M_4\). The term \(g_C\) on the scale of \(d\) is zero.
+The right-hand side of the test with the term \(G\) omitted equals
+\((L+1/2)^2\), so for \(x=L-2>3\) we have
+\[
+ 0\ge G\ge\frac{x^2}{4}\left(
+ \frac57 w+\left(\frac{12}{7}-\frac4x\right)t\right).
+\]
+Thus \(w=t=0\). All four spokes and all four edges between the groups
+in the clique are diameter pairs. Each vertex of the pair belongs to
+a spoke, so it lies at P or Q. The edges within the two groups are
+monochromatic.
+
+A pair contributes the profile \((8,0,0)\) per unit weight to AB,
+AS, BS, and a triple contributes \((10,2,2)\). The sum accounts for
+all capacities, giving \((8p+10r,2r,2r)\). Every vertex under
+consideration lies at one of these three sites, and all three occur
+because \(r>0\). Lemma~\ref{p5:eq-cycle-lem} gives the distances at
+\(a=a_*\).
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{p5:eq-boundary}]
+A cut of weight \(4T\) gives an admissible distance table with two
+sites at distance \(1\). For their masses \(u,v\), the test is
+\(4uv\le(u+v)^2\). Thus \(\kP=4T\) by Theorem~\ref{p5:main}.
+
+Suppose \(\kP=4T\). In any packing of weight \(\nu\), each subfamily
+used is a pair and all capacities are used, since \(2\nu=T\).
+In an optimal distance table each pair has sum of perimeters \(8\),
+because \(8\) is an upper bound for every pair. The pair has exactly
+four common vertices. Fewer give compatibility, and five common
+vertices give a sum of at most \(25/4\). The bound \(4+4D\) in
+Section~\ref{p5:miesz} gives \(D=1\), with every spoke of length \(1\).
+
+Fix a diameter pair P, Q. The test with unit masses at P and Q is
+tight. Adding a small mass at \(i\) gives \(d(i,P)+d(i,Q)\le1\),
+and the triangle inequality gives the reverse bound. For any other
+diameter pair \(i,j\), let \(u=d(i,P)\), \(v=d(j,P)\).
+Ptolemy's inequality gives
+\[
+ 1\le u(1-v)+v(1-u)\le1 .
+\]
+Thus \(\{u,v\}=\{0,1\}\), so every spoke joins P and Q.
+Each vertex of the pair belongs to a spoke. Since the packing uses
+all capacities, the vertices under consideration lie at the two sites
+P and Q, and the cut between them has weight \(4T\).
+\end{proof}

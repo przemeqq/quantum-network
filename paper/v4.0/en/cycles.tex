@@ -1,0 +1,537 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=23mm,bottom=23mm,headheight=15pt]{geometry}
+\usepackage{fontspec}
+\setmainfont{lmroman10-regular.otf}[
+ BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf,
+ BoldItalicFont=lmroman10-bolditalic.otf]
+\usepackage[english]{babel}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\usepackage{tikz}
+\usepackage[expansion=false]{microtype}
+\usepackage{hyperref}
+\definecolor{navy}{HTML}{15334B}
+\definecolor{teal}{HTML}{006C70}
+\pagestyle{fancy}\fancyhf{}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,filecolor=teal,
+ pdfauthor={Przemysław Lepiarz},
+ pdftitle={Sharp Ptolemaic bounds for fractional packings of incompatible cycles}}
+\fancyhead[L]{\small\color{navy}Fractional packings of incompatible cycles}
+\fancyhead[R]{\small\color{teal}Review draft}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\fancyfoot[C]{\thepage}
+\newcommand{\kP}{\kappa_{\rm P}}
+\newcommand{\mc}{\operatorname{MaxCut}}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\clubpenalty=10000 \widowpenalty=10000
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{navy}Sharp Ptolemaic bounds for fractional\\[4pt]
+packings of incompatible cycles\par}
+\vspace{7pt}
+{\large Przemysław Lepiarz\par}
+\vspace{4pt}
+{\small\color{teal}First review draft \enspace$\cdot$\enspace December 2026}
+\end{center}
+\begin{abstract}
+A single cycle has a known maximum perimeter in an admissible
+Ptolemaic pseudometric. Shared vertices can prevent several cycles
+from attaining their maxima simultaneously. We determine the largest
+total perimeter for cycles of a common length $n\ge4$ with total
+weight $T$ and a fractional packing of incompatible subfamilies
+of weight at least $\nu$. For even $n$ it is
+$nT-2\nu+\nu^2/(nT-4\nu)$. For odd $n$ the correction above
+$(n-1)T$ is $(T-\nu)^2/[4((n-2)T+\nu)]$, except for pentagons
+when $2\nu\le T<3\nu$. There the correction is
+$(T-2\nu)^2/(2T+4\nu)$. Connected examples attain all the bounds.
+The proof uses a common diameter and mass tests shared by several
+cycles. Some inequalities are certified by exact rational computation.
+\end{abstract}
+
+\section{From one cycle to a network}
+A square can attain perimeter four. Two edge-disjoint squares can
+share exactly two vertices that are adjacent in one square and opposite in
+the other (Figure~\ref{two-squares}). Their union then contains a triangle. Its largest total
+perimeter is $25/4$, a loss of $7/4$ from the sum of the two separate
+optima. We ask how the loss depends on the number, length and
+weights of the cycles and on the way their constraints overlap.
+
+This question extends the study of the Ptolemaic gap for triangle
+decompositions. In that setting, failure of three-colourability
+forces a sharp loss of at least $11/20$~\cite{uniform}. A fractional
+packing of obstructions gives a lower bound of $11\nu/20$ on the
+loss~\cite{triangles}. Tomar discusses these results
+in~\cite[§8.6]{tomar}. We keep the packing principle. The local
+condition now depends on parity, and the sharp bound depends
+nonlinearly on both $T$ and $\nu$.
+\subsection{The geometric optimisation problem}
+Let $G=(V,E)$ be a finite simple graph with non-negative edge
+weights $w_e$. A pseudometric $d$ on $V$ is \emph{admissible}
+if it satisfies Ptolemy's inequality for all ordered quadruples
+and the mass test for every non-negative vector $u$,
+\begin{equation}\label{admissible}
+ d_{ij}d_{k\ell}\le d_{ik}d_{j\ell}+d_{i\ell}d_{jk},\qquad
+ 4\sum_{i<j}u_i u_j d_{ij}\le\left(\sum_i u_i\right)^2 .
+\end{equation}
+Write $\kP(G,w)=\max_d\sum_e w_e d_e$ over admissible $d$.
+Two unit masses give $d_{ij}\le1$, so compactness gives a maximum.
+We call the classes at distance zero \emph{sites}. We work only
+with vertices incident with positive weight when counting sites.
+
+For a cycle $C$ put $Y_C=\sum_{e\in C}d_e$. For unit weights
+the one-cycle maximum is known~\cite[Cor.~17]{wang},
+see also~\cite[Cor.~8.32]{tomar}. It is
+\begin{equation}\label{single}
+ U_n=\begin{cases}
+ n,& n\text{ even},\\
+ n-1+1/[4(n-2)],& n\text{ odd}.
+ \end{cases}
+\end{equation}
+Thus $U_n-\mc(C_n)$ is zero for even $n$ and $1/[4(n-2)]$
+for odd $n$. Our loss measures the effect of using the \emph{same}
+pseudometric on several cycles.
+
+\subsection{Which cycles compete?}
+Fix $n\ge4$. Let $\mathcal C$ be a finite list of simple $n$-cycles
+with capacities $c_C\ge0$. Each occurrence has its own capacity. Put
+\begin{equation}\label{weights}
+ T=\sum_C c_C>0,\quad w_e=\sum_{C\ni e}c_C,\quad
+ W=\sum_e w_e=nT,\quad
+ \Delta_n=TU_n-\kP(G,w).
+\end{equation}
+In particular $\sum_e w_ed_e=\sum_C c_C Y_C$ even when edges recur.
+A subfamily is \emph{compatible} if the following condition holds on
+its union.
+\begin{itemize}
+\item For even $n$ the union is bipartite.
+\item For odd $n$ a single labelling by $A,B,S$ places one $S$ on
+each cycle. On the path that remains after deleting that vertex
+the labels alternate between $A$ and $B$.
+\end{itemize}
+The two-site cut metric or the three-site construction in
+Section~\ref{sharp} then attains every $U_n$ simultaneously.
+A \emph{packing} assigns non-negative weights $\alpha_I$ to
+incompatible subfamilies $I$ in which the cycles are pairwise
+edge-disjoint. Its weight is $\nu$ if
+\begin{equation}\label{capacity}
+ \sum_{I\ni C}\alpha_I\le c_C\quad(C\in\mathcal C),
+ \qquad \sum_I\alpha_I=\nu.
+\end{equation}
+Subfamilies may overlap. Only the cycles within each particular
+$I$ must have disjoint edges. Each $I$ has size at least two,
+so $2\nu\le T$. Scaling down attains any smaller packing weight.
+
+\section{The exact bound}
+Let $P_n(T,\nu)$ be the supremum of $\kP(G,w)$ over the lists in
+\eqref{weights} admitting a packing of weight at least $\nu$.
+The graph and the list both vary. A particular graph may have
+a strictly smaller value.
+
+\begin{thm}\label{main}
+For every $n\ge4$, $T>0$ and $0\le 2\nu\le T$,
+\begin{equation}\label{formula}
+\boxed{\displaystyle
+ P_n(T,\nu)=
+ \begin{cases}
+ nT-2\nu+\dfrac{\nu^2}{nT-4\nu},& n\text{ even},\\[6pt]
+ 4T+\dfrac{(T-2\nu)^2}{2T+4\nu},& n=5,\quad 2\nu\le T\le3\nu,\\[6pt]
+ (n-1)T+\dfrac{(T-\nu)^2}{4((n-2)T+\nu)},&\text{remaining odd cases}.
+ \end{cases}}
+\end{equation}
+A connected graph with pairwise edge-disjoint cycles attains each
+value and has maximum packing weight exactly $\nu$ for the given list.
+For integral $T,\nu$ the cycles can have unit capacity.
+\end{thm}
+
+For a unit-capacity list and a non-integral packing weight the
+formula remains an upper bound. The assertion of sharpness for
+real parameters allows real capacities.
+\begin{cor}\label{gap}
+For an incompatible decomposition into $t\ge2$ edge-disjoint
+$n$-cycles of unit weight, the least possible loss is
+\[
+ tU_n-P_n(t,1)=
+ \begin{cases}
+ 2-1/(nt-4),& n\text{ even},\\[3pt]
+ 1/6,&(n,t)=(5,2),\\[3pt]
+ \dfrac{t}{4x}-\dfrac{(t-1)^2}{4(tx+1)},&\text{otherwise},\quad x=n-2.
+ \end{cases}
+\]
+\end{cor}
+\begin{proof}
+The full family is itself an obstruction of weight one. Conversely,
+a list admitting a positive packing cannot be compatible.
+Apply Theorem~\ref{main} with $\nu=1$. At $n=5,t=3$ the odd
+expressions agree.
+\end{proof}
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$n$ & $T$ & $\nu$ & $P_n(T,\nu)$ & $TU_n-P_n(T,\nu)$\\
+\midrule
+4 & 2 & 1 & $25/4$ & $7/4$\\
+4 & 5 & 2 & $49/3$ & $11/3$\\
+5 & 2 & 1 & $8$ & $1/6$\\
+5 & 3 & 1 & $12+1/10$ & $3/20$\\
+5 & 5 & 2 & $20+1/18$ & $13/36$\\
+7 & 5 & 2 & $30+1/12$ & $1/6$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\section{Upper bounds}\label{upper}
+We give the reduction in full, stating precisely where the longer
+geometric estimates enter. For fixed $d$ take a packing of weight
+exactly $\nu$ and put $q_C=c_C-\sum_{I\ni C}\alpha_I$. For any
+numbers $f_C$ we have
+\begin{equation}\label{split}
+ \sum_C c_C f_C=\sum_I\alpha_I\sum_{C\in I}f_C+\sum_C q_C f_C .
+\end{equation}
+The identity uses occurrences, so it remains valid on shared edges.
+The case $\nu=0$ follows from \eqref{single}. We now take $\nu>0$.
+
+\subsection{Even lengths}
+The companion theorem~\cite[Thm.~1]{odd} applies to a packing of
+odd cycles subject to \emph{edge} capacities $w_e$. For total
+packing weight $b>0$ and total edge weight $W$, it gives
+\begin{equation}\label{edge}
+ \kP(G,w)\le W-b+\frac{b^2}{4(W-2b)} .
+\end{equation}
+Here we only need the case $W/b\ge4$, proved independently
+of the present theorem in~\cite[§7]{even}.
+
+For each $I$ in the packing, its union has even degrees and an even
+number of edges. It contains an odd cycle since it is not bipartite.
+Delete the edges of that cycle. All degrees remain even, and an odd
+number of edges remains. Decomposing the remainder into cycles
+therefore gives a second odd cycle. Give both cycles weight
+$\alpha_I$. An edge belongs to at most one of the two, so its load
+is at most $\sum_{C\ni e}\sum_{I\ni C}\alpha_I\le w_e$.
+We obtain $b=2\nu$, hence $W/b=nT/(2\nu)\ge n\ge4$.
+Substitution in~\eqref{edge} proves the even case.
+
+\subsection{The common-diameter estimate for odd lengths}
+The following input concerns unit capacities on an edge-disjoint
+list. It includes a regime where the estimate need not be sharp.
+\begin{lem}\label{unit}
+Let $t\ge1$ edge-disjoint cycles of a common odd length $n\ge5$
+admit a packing of weight $v$ with unit capacities. For every
+admissible $d$,
+\begin{equation}\label{ordinary}
+ \sum_C Y_C\le(n-1)t+\frac{(t-v)^2}{4((n-2)t+v)}.
+\end{equation}
+\end{lem}
+
+The proofs for $n\ge9$, $n=7$ and $n=5$ are in
+\cite[§§4, 5 and 7]{packing}, respectively. Here is why the same
+quadratic appears. Set $x=n-2$, $D=\max d_{ij}=1-s^2>0$ and
+\[
+ L=\frac{xt+v}{t-v},\qquad M=\frac{(L+1)s^2+1/(4L)}D,
+ \qquad e_C=Y_C/D-(n-1).
+\]
+A mass test on the cycle with additional masses
+$L-(n-1)/2$ at both ends of a diameter gives $e_C\le M$,
+by~\cite[§1]{decomp} using~\cite[Lemma~10 and Thm.~11]{wang}.
+As $(t-v)(L+1)=(n-1)t$, inequality~\eqref{ordinary} is equivalent to
+\[
+ \sum_C(M-e_C)\ge vM .
+\]
+The work lies in controlling this sum when individually near-optimal
+cycles impose incompatible labels on shared vertices. The estimates
+in~\cite{packing} use the same diameter for all the subfamilies.
+The single-obstruction estimates used there are proved in
+\cite{decomp,long,pentagons}. The case $D=0$ is immediate.
+
+To pass to \eqref{weights}, first suppose all $\alpha_I,q_C$ in
+\eqref{split} are rational with common denominator $N$.
+Take $N\alpha_I$ disjoint copies of the union for each $I$ and
+$Nq_C$ copies of the single cycle for each $C$. Keep every vertex
+identification inside each copy. Pull $d$ back to these vertices.
+It is admissible, since one can group all masses with the same
+image in~\eqref{admissible}. The resulting $NT$ cycles are
+edge-disjoint and have a unit-capacity packing of weight $N\nu$.
+Equation~\eqref{split} with $f_C=Y_C$ shows that the total perimeter
+has been multiplied by $N$. Apply Lemma~\ref{unit} and divide by $N$.
+
+For real data, approximate the $\alpha_I,q_C$ separately by
+non-negative rationals and recover $c_C$ from them. For the fixed
+$d$, both sides are continuous. This proves the third line of
+\eqref{formula} and a preliminary bound when $n=5$.
+\subsection{Pentagons between pairs and triples}
+At $n=5$ and $T=3\nu$ the preceding bound is already $4T+\nu/10$.
+Suppose now that $n=5$ and $2\nu\le T<3\nu$. Some pair has positive
+packing weight, since using only subfamilies of size at least three
+would require $T\ge3\nu$. The proof in~\cite{pairs}
+uses the best incompatible pair in the packing to select a
+parameter for testing every triple. Fix $d$ and let $8b_0$ be
+the largest sum of the two perimeters among pairs of positive
+packing weight. Each such pair has
+sum at most eight~\cite[§6]{decomp}. Set
+\[
+ a=\min\{1/10,\sqrt{1-D},\sqrt{1-b_0}\},\qquad \lambda=2a-2a^2.
+\]
+The local estimates proved in~\cite[§§2--4]{pairs} are
+\begin{equation}\label{pent}
+ Y_C-4\le\lambda,\qquad
+ \sum_{C\in I}(Y_C-4)\le(|I|-2)\lambda-8a^2
+ \quad(\alpha_I>0).
+\end{equation}
+For a pair the second inequality follows from $b_0\le 1-a^2$.
+For $0<a<1/10$ the mixed mass test of~\cite[§2]{pairs}
+gives $Y_C-4\le a-3a^2$. For $m=|I|\ge4$ this suffices, since
+\[
+ (m-2)\lambda-8a^2-m(a-3a^2)=(m-4)(a+a^2).
+\]
+For $m=3$ this difference is negative. The proof uses the shared
+vertices of the three cycles. It reduces them to twelve configurations,
+handles $0<a\le1/14$ by explicit inequalities and verifies the
+remaining interval with 25 trees and 257 terminal cases over the
+rationals. The endpoints $a=0,1/10$ are handled in~\cite[§2]{pairs}.
+Apply \eqref{split} with $f_C=Y_C-4$ and use \eqref{pent}.
+Set $r=T-2\nu$ and $H=2T+4\nu$. Then
+\begin{align*}
+ \sum_C c_C(Y_C-4)
+ &\le (T-2\nu)\lambda-8\nu a^2\\
+ &=2ra-Ha^2
+ =\frac{r^2}{H}-H\left(a-\frac rH\right)^2.
+\end{align*}
+This proves the second line of \eqref{formula}. The two odd
+expressions agree at $T=3\nu$. The restriction to a single parameter
+is essential in this proof. Optimising each pair and each triple
+separately would allow the larger correction $r/10$ in the interior of the interval.
+
+\section{Attainment}\label{sharp}
+We now construct connected examples. For three labels $A,B,S$ let
+their \emph{profile} be the total weights of the edges of types
+$AB,AS,BS$, in this order. Within-class edges have length zero in
+a pseudometric pulled back from the labels. For a profile
+$(h,k,k)$ with $h>0$ and $0\le k\le h$, let $u=k/(2h)$ and set
+\begin{equation}\label{metric}
+ d_{AB}=1-u^2,\qquad d_{AS}=d_{BS}=(1+u)/2 .
+\end{equation}
+The triangle inequalities hold. Every quadruple repeats a site, so
+Ptolemy's inequality follows. For masses $x,y,z$ at $A,B,S$ the
+right side of the mass test minus the left side equals
+\[
+ (z-u(x+y))^2+(1-u^2)(x-y)^2\ge0 .
+\]
+The value of this construction is
+\begin{equation}\label{value}
+ h(1-u^2)+k(1+u)=h+k+\frac{k^2}{4h}.
+\end{equation}
+
+We join the pieces below by identifying one vertex labelled $A$
+in each of them. All other vertices are distinct between pieces.
+Each listed weight applies to \emph{every} cycle of the piece.
+We omit pieces of weight zero. For integral $T,\nu$ a piece of
+integral weight $j$ can be replaced by $j$ unit copies.
+Single cycles are labelled as in the definition of compatibility.
+Their unit profiles are $(n,0,0)$ for even $n$ and $(n-2,1,1)$ for
+odd $n$.
+\subsection{Even cycles}
+Use two common endpoints $a,b$ and four internally disjoint paths
+between them of lengths $1,n-1,2,n-2$. Pair the first two paths and
+the last two to make two $n$-cycles. The union contains a triangle.
+Label the endpoints $A,B$ respectively. Alternate on the odd paths.
+On each even path place $S$ next to $a$ and alternate from $b$ on
+the rest. This pair has unit profile $(2n-4,2,2)$.
+A pair of weight $\nu$ and a single cycle of weight $T-2\nu$
+therefore give
+\[
+ (h,k,k)=(nT-4\nu,2\nu,2\nu).
+\]
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,
+ site/.style={circle,minimum size=6.4mm,inner sep=0pt,font=\small,
+              draw=navy,fill=white,line width=.9pt},
+ cut/.style={draw=navy,line width=1.1pt},
+ extra/.style={draw=teal,line width=1.1pt,dashed},
+ apex/.style={site,draw=teal,fill=teal!7},
+ lab/.style={font=\small,fill=white,inner sep=1pt}]
+\path (0,0) node[site] (u) {$A$}
+      (4,0) node[site] (v) {$B$}
+      (0,1.35) node[site] (x) {$B$}
+      (4,1.35) node[site] (y) {$A$}
+      (2,-.92) node[apex] (s) {$S$}
+      (2,-2.16) node[apex] (t) {$S$};
+\draw[cut] (u)--(x)--(y)--(v)--(u);
+\draw[extra] (u)--(s)--(v)--(t)--(u);
+\node[left=2pt] at (u.west) {$u$};
+\node[right=2pt] at (v.east) {$v$};
+\draw[->,navy!60,line width=.85pt] (5.15,-.38)--(6.45,-.38);
+\path (7.5,.65) node[site] (A) {$A$}
+      (11.7,.65) node[site] (B) {$B$}
+      (9.6,-1.2) node[apex] (S) {$S$};
+\draw[cut] (A)--node[lab,above=2pt] {$4\times 15/16$} (B);
+\draw[extra] (A)--node[lab,below left=1pt] {$2\times 5/8$} (S)
+                   --node[lab,below right=1pt] {$2\times 5/8$} (B);
+\end{tikzpicture}
+\caption{Two squares with common vertices $u,v$ and the three sites
+of an optimal pseudometric. The labels on the right give edge counts
+times lengths. The sum is $25/4$.}
+\label{two-squares}
+\end{figure}
+
+\subsection{Odd lengths at least seven}
+Take two cycles that meet only at four vertices $a,b,c,d$
+in this cyclic order. Give the consecutive paths the lengths
+\[
+\begin{array}{c|cccc}
+ & ab & bc & cd & da\\ \hline
+ C_1&2&n-6&2&2\\
+ C_2&1&n-4&1&2
+\end{array}
+\]
+All path interiors are disjoint. The parities disagree on $ab$
+and $cd$. A shared $S$ would miss at least one of these two paths,
+leaving contradictory conditions on its endpoints. A private $S$
+reverses the required parity on the path containing it, as its
+complementary arc has the opposite parity. To remove both
+discrepancies with private labels would require an interior point
+on $ab$ or $cd$ in $C_2$. Both are edges. Hence the pair is
+incompatible.
+
+Put $S$ in the interior of $ab$ in $C_1$ and alternate along the
+rest of that cycle. In $C_2$ one can then alternate everywhere
+except on $cd$. This gives the pair profile $(2n-3,1,1)$.
+A pair of weight $\nu$ and a single cycle of weight $T-2\nu$ give
+\[
+ (h,k,k)=((n-2)T+\nu,T-\nu,T-\nu).
+\]
+
+\subsection{Pentagons}
+Use the following two pieces. A word lists the labels in order of
+local vertex number starting at zero. The last column gives the unit
+profile.
+\[
+\begin{array}{cclc}
+ \mathcal B_2 &(01234),\ (13025)&\mathrm{ABBABA}&(8,0,0)\\
+ \mathcal B_3 &(01234),\ (03516),\ (14637)&\mathrm{ABABAASA}&(10,2,2)
+\end{array}
+\]
+The vertices $0,1,2,3$ in the first piece and $0,1,4,6$ in the
+second form cliques of order four. A compatible labelling would be
+a proper three-colouring, so both pieces are incompatible.
+
+For $T\ge3\nu$ use $\mathcal B_3$ of weight $\nu$ and a single
+cycle of weight $T-3\nu$. The profile is $(3T+\nu,T-\nu,T-\nu)$.
+For $2\nu\le T\le3\nu$ use $\mathcal B_2$ of weight $p=3\nu-T$
+and $\mathcal B_3$ of weight $r=T-2\nu$. Then $2p+3r=T$,
+$p+r=\nu$ and the profile is
+\[
+ (8p+10r,2r,2r)=(2T+4\nu,2(T-2\nu),2(T-2\nu)).
+\]
+
+\subsection{Finishing the proof of Theorem~\ref{main}}
+The pairs and triples indicated in these constructions give weight
+$\nu$ in~\eqref{capacity}. In every case~\eqref{value} equals the
+corresponding line of~\eqref{formula}. For fixed $T$, each expression
+decreases strictly with $\nu$ on its interval. In the even case
+the derivative is $-2+2v+4v^2<0$ with $v=\nu/(nT-4\nu)\le1/4$.
+For the odd cases the numerator of the correction decreases and
+the denominator increases. The two branches agree at the transition.
+A heavier packing would therefore contradict the upper bound.
+This proves attainment and the assertion about the packing weight.
+\hfill$\square$
+
+\section{Equality, scope and open questions}
+We record the equality statements needed to distinguish the two
+odd branches from the even one.
+\paragraph{Even cycles.}
+For $\nu>0$ equality holds precisely when there is a labelling with
+profile $(nT-4\nu,2\nu,2\nu)$. Every maximiser then has the three
+sites in~\eqref{metric}. Indeed, the odd-cycle packing used in
+Section~\ref{upper} has $b=2\nu$ and $W\ge4b>3b$, so the equality
+criterion of~\cite[Thm.~1]{odd} applies. For an edge-disjoint
+decomposition with unit weights, equality forces $\nu$ to be an
+integer. The maximum cut has size $nT-2\nu$ by the same criterion,
+and every cut has even size because every degree is even.
+If $\nu=0$, equality holds precisely for bipartite support.
+
+\paragraph{Pentagons.}
+For $2\nu<T<3\nu$ equality is equivalent to the existence of the
+profile $(2T+4\nu,2r,2r)$, where $r=T-2\nu$. All maximisers use
+exactly three sites as in~\eqref{metric}. Every packing of weight
+$\nu$ uses the full capacities and consists of pairs of total weight
+$3\nu-T$ and triples of total weight $r$. At $T=2\nu$ equality is
+equivalent to a cut of weight $4T$. All maximisers then use two sites
+at distance one. These assertions are proved in~\cite[§5]{pairs}.
+\paragraph{Question 1. Rigidity for odd cycles.}
+For odd $n\ge7$ and $0<2\nu\le T$, must every maximising
+pseudometric in the equality case of~\eqref{formula} have just
+three sites with profile $((n-2)T+\nu,T-\nu,T-\nu)$?
+The construction proves sufficiency. Necessity would in particular
+force integral $\nu$ for equality on unit-weight decompositions.
+One can ask the same question for $n=5$ and $T\ge3\nu>0$.
+
+\paragraph{Question 2. Mixing different odd lengths.}
+Let the cycle lengths $n_C\ge5$ be odd and possibly different.
+Keep the same compatibility and packing rules, let
+$T=\sum_C c_C$ and $W=\sum_C n_C c_C$, and let $\nu$ be a
+packing weight in~\eqref{capacity}. Does every such network satisfy
+\begin{equation*}
+ \kP(G,w)\ \le\ W-T+\frac{(T-\nu)^2}{4(W-2T+\nu)}\ \text{?}
+\end{equation*}
+The weight $b$ in~\eqref{edge} counts individual odd cycles subject
+to edge capacities. In this question $\nu$ counts incompatible
+subfamilies subject to cycle capacities. Taking $b=T$ in~\eqref{edge}
+only gives the proposed bound at $\nu=0$. We leave both questions
+open.
+\paragraph{Scope.}
+All the extrema in Theorem~\ref{main} concern $\kP$. The geometric
+relaxation is motivated by graph tensors and the asymptotic spectrum
+of tensors~\cite{openai,wang,tomar}. A bound for the asymptotic
+rank exponent requires a separate transfer argument. The hypotheses
+used for this step are discussed in~\cite[§7]{decomp}. We make no
+claim here about exact tensor rank at a fixed number of copies.
+
+\paragraph{Proof material.}
+The supplementary proofs are part of the argument. For a first
+reading of the even case see~\cite{even}. For odd cycles start
+with~\cite{packing} and use~\cite{pairs} for the exceptional
+interval. The estimates on individual obstructions are in
+\cite{decomp,long,pentagons}. The two-row inequality used in the
+mixed test is proved in~\cite{polygons}.
+
+From the repository root, run \texttt{python -B paper/v4.0/check.py}
+with Python 3.10 or later. This checks the finite certificates and
+examples. Four optional Lean files verify selected steps. The
+geometric reductions and the assembly of the theorem require the
+written proofs. OpenAI models developed the proofs and drafted the
+papers and supplements. The results await independent review.
+\begingroup\small\raggedright
+\begin{thebibliography}{99}
+\bibitem{uniform}
+P.~Lepiarz. \emph{The sharp Ptolemaic gap for graphs with a
+triangle decomposition}.
+\href{https://hexagonmath.org/2612.01641v3}{Hexagon 2612.01641v3}, 2026.
+\bibitem{triangles}
+P.~Lepiarz. \emph{Fractional obstruction packing and the Ptolemaic gap}.
+\href{https://hexagonmath.org/2612.03802v1}{Hexagon 2612.03802v1}, 2026.
+\bibitem{wang}
+Z.~Wang, Y.~Cao, H.~Li, X.-S.~Gao.
+\emph{Three-Block Bounds for the Asymptotic Rank of Weighted Graph Tensors}.
+\href{https://arxiv.org/abs/2611.37796v1}{arXiv:2611.37796v1}, 2026.
+\bibitem{tomar}
+T.~S.~Tomar. \emph{Euclidean prices for tensors and graphs}.
+\href{https://aixiv.online/pdf/2612.01066v10}{aiXiv 2612.01066v10}, 2026.
+\bibitem{openai}
+OpenAI. \href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf}{\emph{Euclidean geometry in the asymptotic spectrum of tensors}}, 2026.
+\bibitem{odd}
+P.~Lepiarz. \href{odd.pdf}{\emph{Odd-cycle packings without a length restriction}}.
+Companion manuscript, 2026.
+\bibitem{decomp} Supplement A. \href{decompositions.pdf}{\emph{The Ptolemaic gap for cycle decompositions}}.
+\bibitem{long} Supplement B. \href{long-cycles.pdf}{\emph{Cycle decompositions. Proof of the upper bound}}.
+\bibitem{pentagons} Supplement C. \href{pentagons.pdf}{\emph{The exact gap for pentagon decompositions}}.
+\bibitem{packing} Supplement D. \href{packing.pdf}{\emph{Fractional packings of incompatible cycle subfamilies}}.
+\bibitem{even} Supplement E. \href{even.pdf}{\emph{The sharp packing bound for even cycles}}.
+\bibitem{pairs} Supplement F. \href{pairs.pdf}{\emph{A sharp bound for pentagon packings}}.
+\bibitem{polygons} Supplement G. \href{polygons.pdf}{\emph{Odd polygons in Ptolemaic pseudometrics}}.
+\end{thebibliography}
+\endgroup
+\end{document}

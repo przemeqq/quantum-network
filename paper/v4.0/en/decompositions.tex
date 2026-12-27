@@ -1,0 +1,792 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=23mm,bottom=23mm,headheight=15pt]{geometry}
+\usepackage{fontspec}
+\setmainfont{lmroman10-regular.otf}[
+ BoldFont=lmroman10-bold.otf,
+ ItalicFont=lmroman10-italic.otf,
+ BoldItalicFont=lmroman10-bolditalic.otf]
+\usepackage[english]{babel}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\usepackage[expansion=false]{microtype}
+\usepackage{hyperref}
+\definecolor{navy}{HTML}{15334B}
+\definecolor{teal}{HTML}{006C70}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,filecolor=teal,
+ pdfauthor={Przemysław Lepiarz},pdftitle={The Ptolemaic gap for cycle decompositions}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}The Ptolemaic gap for cycle decompositions}
+\fancyfoot[C]{\thepage}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newcommand{\kP}{\kappa_{\rm P}}
+\newcommand{\mass}{\mathcal F}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\clubpenalty=10000 \widowpenalty=10000
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{navy}The Ptolemaic gap\\[4pt]
+for cycle decompositions\par}
+\vspace{7pt}
+{\large Przemysław Lepiarz\par}
+\vspace{4pt}
+{\small\color{teal}Supplement A \enspace$\cdot$\enspace Review draft \enspace$\cdot$\enspace December 2026}
+\end{center}
+
+\begin{abstract}
+We study the loss in the sum of cycle perimeters when all cycles
+must share a Ptolemaic pseudometric satisfying the mass test.
+For $t$ cycles of
+even length $n$, the smallest loss in the non-bipartite case is
+$2-1/(nt-4)$. For incompatible decompositions into cycles of odd
+length $n\ge5$, the smallest loss is
+$t/[4(n-2)]-(t-1)^2/[4(t(n-2)+1)]$, with one exception. For two
+pentagons it is $1/6$. Connected graphs attain all these bounds.
+We characterise equality in the bound obtained from a common
+diameter. For distance tables with at most five sites, we also
+obtain a bound in terms of the weight of the cycles that must
+be removed. The proof for pentagons uses computer certificates
+checked in rational arithmetic.
+\end{abstract}
+
+Two supplements develop the results for multiple incompatible
+subfamilies. The first treats \href{packing.pdf}{fractional packings
+of obstructions}. The second gives a \href{even.pdf}{sharp bound for
+mixed even lengths}. We separately prove a
+\href{odd.pdf}{theorem for weighted graphs with unrestricted cycle lengths}.
+
+\section{The model and the single-cycle results}
+
+Let $G=(V,E)$ be a finite simple graph with edge weights $w_e\ge0$.
+A pseudometric $d$ on $V$ is admissible if Ptolemy's inequality
+holds for every four points
+\[
+ d_{ij}d_{k\ell}\le d_{ik}d_{j\ell}+d_{i\ell}d_{jk}
+\]
+and Zhou's mass condition holds for every vector of masses $a_i\ge0$
+\begin{equation}
+ \sum_{i<j}a_i a_j d_{ij}\le \frac{(\sum_i a_i)^2}{4}.
+ \label{eq:mass}
+\end{equation}
+Let $\kP(G,w)=\max_d\sum_{e\in E}w_e d_e$.
+When all weights are $1$, we write $\kP(G)$.
+Two unit masses give $d_{ij}\le1$. The set of distance tables
+is closed and bounded, so the maximum exists. Points at distance
+zero can be identified by adding their masses.
+
+Wang, Cao, Li and Gao \cite[Thm.~13 and Cor.~17]{wang} determine
+the value for every cycle with non-negative weights. Tomar
+\cite[Thm.~8.31 and Cor.~8.32]{tomar} treats odd cycles and points
+to the analytic proof of Wang and coauthors. For unit weights and
+$n\ge4$, the value is $n$ for even $n$ and $n-1+1/[4(n-2)]$ for
+odd $n$. The maximum cut has $n$ and $n-1$ edges, respectively.
+For even $n$, a partition into two classes at distance $1$
+attains $n$. The calculation below recalls the proof for odd
+$n$ and prepares the bounds for multiple cycles.
+
+For $0\le s\le1/2$, use three sites with distances
+\begin{equation}
+ d(A,B)=1-s^2,\qquad d(A,S)=d(B,S)=(1+s)/2 .
+ \label{eq:three}
+\end{equation}
+The triangle inequalities hold, and every quadruple repeats a
+site. For masses $a,b,c$, the difference between the right- and
+left-hand sides of \eqref{eq:mass}, multiplied by~$4$, is
+$(c-s(a+b))^2+(1-s^2)(a-b)^2$. Place one vertex of the cycle at $S$
+and the others alternately at $A,B$. The perimeter is
+$(n-2)(1-s^2)+1+s$. Taking $s=1/[2(n-2)]$ gives the desired value.
+
+For the upper bound, take an odd cycle $C$ of length $m=2k+1$
+in any admissible distance table. Let $Y$ be its perimeter,
+$S_0$ the sum of distances over all pairs of its vertices, $D$
+the diameter of the full table, and $R$ the sum of distances
+from both endpoints $P,Q$ to all cycle vertices. By
+\cite[Lem.~10 and Thm.~11]{wang},
+\[
+ g=R-Y-D\ge0,\qquad \Phi=S_0-kY+k(k-1)D\ge0 .
+\]
+For $z\ge k$, place unit mass on each cycle vertex and $z-k$
+additional units on each diameter endpoint. Expanding \eqref{eq:mass} gives
+\begin{equation}
+ z\bigl(Y+(z+2-m)D\bigr)+\Phi+(z-k)g\le (z+1/2)^2.
+ \label{eq:diam}
+\end{equation}
+Substituting $z=m-2$ gives $Y\le m-1+1/[4(m-2)]$.
+In particular, $\kP(C_5)=49/12$ and $\kP(C_7)=121/20$.
+
+\section{Packing with a common diameter and equality}
+
+The following proof uses the length restriction from \cite[Thm.~23]{wang}.
+The \href{odd.pdf}{full version of the theorem} removes the restriction
+from both the inequality and the equality characterisation.
+
+\begin{thm}\label{thm:packing}
+Let odd cycles $C_j$ of lengths $m_j$ have weights
+$\lambda_j>0$, with $\sum_{j:e\in C_j}\lambda_j\le w_e$ on every edge.
+Let $W=\sum_e w_e$, $b=\sum_j\lambda_j>0$,
+$H=W/b>3$ and $x=H-2$. If every $m_j\le2H-3$, then
+\begin{equation}
+ \kP(G,w)\le W-b+\frac{b^2}{4(W-2b)} .
+ \label{eq:pack}
+\end{equation}
+Equality holds if and only if there is a tripartition $A,B,S$
+with total weights $(W-2b,b,b)$ between the class pairs
+$AB,AS,BS$, respectively. At equality, every optimal pseudometric
+on vertices incident with positive weights has exactly three sites
+after identification, with distances \eqref{eq:three} at $s=1/(2x)$.
+Each packed cycle has one vertex in $S$, with the rest alternating
+between $A,B$. Every edge with positive unused weight joins $A$ to $B$.
+\end{thm}
+
+\begin{proof}
+Take $z=x$ in \eqref{eq:diam}. This gives
+$Y_j+(H-m_j)D\le H-1+1/(4x)$. Sum with weights $\lambda_j$ and
+bound the edges with unused weight $W-\sum_j\lambda_j m_j$ by $D$.
+This gives the bound of \cite[Thm.~23]{wang}.
+The stated tripartition with table \eqref{eq:three} gives equality.
+
+Assume equality. Every packed cycle saturates \eqref{eq:diam} at $z=x$
+for any diameter pair. The remaining positive weight has length $D$.
+The weighted average cycle length is at most $H<2H-3$, so some cycle
+has $k<x$. On this cycle, the function $z+1+1/(4z)-Y-(z+2-m)D$
+has minimum zero at the interior point $z=x$. Its derivative gives
+$D=1-1/(4x^2)$, and each cycle has $Y=(m-2)D+1+1/(2x)$.
+
+If the mass test with vector $a$ and total mass $M$ gives equality,
+then $(da)_v\le M/2$ at every point $v$, with equality when $a_v>0$.
+This follows by adding a small mass at $v$ and by removing one when
+the mass there is positive. For $k<x$, \eqref{eq:diam} gives $g=0$.
+For $k=x$, unit masses on the cycle give $R\le m$ by the row sum
+condition. Since $Y+D=m$ in this case, again $g=0$.
+
+Fix $P,Q$. On the cycle, write $u_i=d(P,i)/D$, $v_i=d(Q,i)/D$,
+$h_i=u_i+v_i-1$ and $J=\sum_i h_i$. At equality,
+$J=1/(2x-1)<1$. When $J<1$, choose colours $A,B$ independently
+with probabilities $(1-u_i)/(1-h_i)$ and $(1-v_i)/(1-h_i)$.
+Let $c_{ij}$ be the probability that edge $ij$ is monochromatic.
+Since the cycle is odd, $E_0=\sum_{ij\in C}c_{ij}-1\ge0$.
+We use the bound
+\begin{equation}
+ \frac{g}{D}\ge (1-J)
+ \left(E_0+\sum_i h_i\sum_{\substack{ab\in C\\ i\notin\{a,b\}}}c_{ab}\right).
+ \label{eq:slack}
+\end{equation}
+Ptolemy's inequality gives
+$d(i,j)/D\le u_i v_j+v_i u_j
+=1+h_ih_j-(1-h_i)(1-h_j)c_{ij}$.
+After summing and subtracting $(1-J)E_0$ from the lower bound
+on $g/D$, we are left with
+\[
+ B_0-\sum_{ij\in C}h_i h_j(1-c_{ij}),\qquad
+ B_0=\sum_{ij\in C}(J-h_i-h_j)c_{ij}.
+\]
+The second sum is at most $JB_0$. For each outcome of the random
+colouring, choose a monochromatic edge $ab$. Every bichromatic
+edge has an endpoint outside $\{a,b\}$. Charge the product of its
+endpoint masses to one such endpoint $i$. Its total charge is at
+most $h_i J$. The sum is therefore at most $J(J-h_a-h_b)$.
+Taking expectations gives the bound by $JB_0$, and reversing the
+order of summation in $B_0$ gives \eqref{eq:slack}.
+
+When $g=0$, every possible outcome has one monochromatic edge.
+At most one vertex can receive both colours with positive probability.
+Changing the colour of such a vertex moves the monochromatic edge to
+its other incident edge. If two changes are possible, the two vertices
+are initially endpoints of the same edge. After the first change, the
+second vertex is outside the new monochromatic edge. Independence still
+allows its colour to change, which would give three monochromatic edges.
+
+On a cycle with $k<x$, a vertex $i$ with fixed colour has one
+of its distances to $P,Q$ equal to $D$. If $d(i,Q)=D$, comparing row $i$
+in the saturated tests for $(P,Q)$ and $(i,Q)$ gives
+$(x-k)d(i,P)=0$. The other case is symmetric. Since $Y>(m-1)D$,
+exactly one vertex $c$ can receive both colours. The other vertices
+form an alternating path, since either choice of colour for $c$
+must leave one monochromatic edge. The total masses at $P,Q,c$
+are $x,x,1$. Equality in rows $P,Q$ gives
+$d(P,c)=d(Q,c)=x+1/2-xD=:d_*$.
+
+For an arbitrary diameter pair $P',Q'$, the same two rows
+of the saturated test on this cycle give
+$d(P,P')+d(P,Q')=d(Q,P')+d(Q,Q')=D$.
+For $\alpha=d(P,P')/D$ and $\eta=d(Q,P')/D$, Ptolemy's inequality gives
+$1\le\alpha(1-\eta)+(1-\alpha)\eta\le1$.
+Equality forces $(\alpha,\eta)=(0,1)$ or $(1,0)$. Thus every
+diameter pair joins the same two classes.
+
+On the remaining cycles, every vertex with fixed colour lies in
+$A$ or $B$ by uniqueness of the diameter pair. Again $Y>(m-1)D$,
+so exactly one point $c'$ can receive both colours, and the rest
+form an alternating path. The rows for masses $x,x,1$ give distance
+$d_*$ from both diameter endpoints. Evaluating the saturated test
+for the first cycle at $c'$ gives $2xd_*+d(c,c')\le x+1/2=2xd_*$.
+Hence $d(c,c')=0$. All cycles share the class $S$. Each uses one
+edge of each type $AS,BS$, and the remaining weight joins $A$ to $B$.
+\end{proof}
+
+\section{Decompositions into even cycles}
+
+\begin{thm}\label{thm:even}
+Suppose a graph decomposes into $t$ edge-disjoint cycles of even
+length $n\ge4$. Let $N=nt$. If the graph is bipartite,
+$\kP(G)=N$. Otherwise, $t\ge2$ and
+\[
+ \kP(G)\le N-2+\frac1{N-4}.
+\]
+In the non-bipartite case, equality holds precisely for graphs
+with a tripartition whose edge counts between classes are
+$(N-4,2,2)$. For every $n,t$ in this range, a connected example
+attains equality.
+\end{thm}
+
+\begin{proof}
+In a bipartite graph, two sites at distance $1$ suffice.
+In a non-bipartite graph, choose an odd cycle. Removing it
+leaves a graph with even degrees and an odd number of edges.
+Those edges decompose into cycles, at least one of which is odd.
+The two chosen cycles are edge-disjoint and each has length at
+most $N-3$. Apply Theorem~\ref{thm:packing} with
+$W=N$, $b=2$, $H=N/2$. The bound and equality criterion follow
+from \eqref{eq:pack}.
+
+Join $u,v$ by four internally disjoint paths of lengths $1,n-1,2,n-2$.
+The first two form one cycle of length $n$, and the last two form
+another. The paths of lengths $1$ and $2$ form an odd cycle.
+Attach the remaining $t-2$ cycles at $u$ alone. Colour $u,v$
+with $A,B$, respectively, and alternate the colours along the odd
+paths and the attached cycles. On each even path, give colour $S$
+to the first vertex after $u$ and alternate colours on the remaining
+vertices from $v$. Each vertex of colour $S$ has one neighbour of
+colour $A$ and one of colour $B$. The tripartition has profile $(N-4,2,2)$.
+\end{proof}
+
+The smallest gap for fixed $n,t$ is $2-1/(nt-4)$.
+For squares it is $2-1/(4t-4)$, with minimum $7/4$ for two squares.
+For fixed $n$, the gap expands as
+$2-1/(nt)-4/(n^2t^2)+O(t^{-3})$.
+
+\section{Decompositions into odd cycles}
+
+A decomposition is compatible if a common colouring $A,B,S$ gives
+each cycle one vertex of colour $S$, with colours alternating
+between $A$ and $B$ on the path left after its removal.
+For a decomposition into $t$ edge-disjoint cycles of the same odd
+length $n\ge5$, let $x=n-2$, $U_n=n-1+1/(4x)$,
+$\Delta=tU_n-\kP(G)$, and let $\beta$ be the smallest number of cycles
+that must be omitted to obtain compatibility.
+
+\begin{thm}\label{thm:odd}
+We have $\Delta\ge\beta/(400x)$, with $\Delta=0$ precisely for
+compatible decompositions. For $t\ge2$ and odd $n\ge5$ with
+$(n,t)\ne(5,2)$, the largest value of $\kP(G)$ among incompatible
+decompositions is
+\begin{equation}
+ T_n(t)=t(n-1)+\frac{(t-1)^2}{4(tx+1)} .
+ \label{eq:T}
+\end{equation}
+The smallest gap in this class is therefore
+\begin{equation}
+ \frac{t}{4x}-\frac{(t-1)^2}{4(tx+1)}
+ =\frac{2x+1}{4x^2}-\frac{(x+1)^2}{4x^2(tx+1)} .
+ \label{eq:gap}
+\end{equation}
+For $(n,t)=(5,2)$, the maximum is $8$ and the gap is $1/6$.
+Connected graphs attain all these values. For fixed $n\ge7$,
+the smallest gap over all $t\ge2$ occurs at $t=2$ and is
+$1/(2x)-1/[4(2x+1)]$. For $n=5$, the minimum is $3/20$
+and occurs at $t=3$.
+\end{thm}
+
+\subsection{The gap in terms of the number of cycles removed}
+
+For a cycle, let $\delta=U_n-Y$. Set $z=x$ in \eqref{eq:diam}.
+Let $a$ be the mass vector used there, $M_a=2x+1$ its total mass,
+and $\mass(a)=M_a^2/4-\sum_{i<j}a_i a_j d_{ij}$ the slack in the test.
+We have $\mass(a)+\Phi+(k-1)g=x\delta$.
+Suppose at least one cycle has $\delta\le1/(400x)$, so $D>0$.
+On any such cycle, $g,\mass(a)\le1/400$.
+Changing the mass at $P$ by $\pm1/10$ gives
+$|M_a/2-(da)_P|\le1/20$, since
+\[
+ 0\le \mass(a\pm \alpha\mathbf1_P)
+   =\mass(a)\pm \alpha(M_a/2-(da)_P)+\alpha^2/4
+ \qquad(\alpha=1/10).
+\]
+The same holds at $Q$. Adding and subtracting the rows gives
+\[
+ |xD+Y+g-M_a|\le1/10,\qquad
+ \left|\sum_i(v_i-u_i)\right|\le 1/(10D).
+\]
+Thus $x(1-D)\le 1/(4x)+g+1/10$. Using $x\ge3$ and
+$J=[Y-(n-1)D+g]/D$, we obtain
+$D>0.93$, $J<0.36$ and $\epsilon:=g/[D(1-J)]<0.0043$.
+
+Let $f_i=(v_i-u_i)/(1-h_i)$ be the difference of the probabilities
+in \eqref{eq:slack}, and let $z_i=1-|f_i|$, $\ell_i=\min(u_i,v_i)$.
+Choose the colour of the nearer diameter endpoint, using one fixed
+colour to break ties. Every monochromatic edge has
+$c_{ij}=(1+f_if_j)/2\ge1/2$. By \eqref{eq:slack}, $E_0\le\epsilon$,
+so there is exactly one monochromatic edge $ab$.
+Removing it leaves an alternating path. For the set $I$ of
+internal vertices of the path,
+\[
+ 2E_0=2\sum_{i\in I}z_i-\sum_{ij\in C\setminus\{ab\}}z_i z_j+z_a z_b
+ \ge \tfrac12\sum_{i\in I}z_i+z_a z_b .
+\]
+On the end edges of the path, bound the product by its internal
+factor, and on the other edges by the average of both factors.
+Thus $\sum_{i\in I}z_i<0.0172$ and $\min(z_a,z_b)<0.093$.
+Since $|f_i-(v_i-u_i)|\le h_i$, we have $|\sum_i f_i|<0.47$.
+The signs of the chosen colours sum to $1$ or $-1$.
+Hence the larger of $z_a,z_b$, denoted by $z_c$, exceeds
+$1-0.47-0.0172-0.093>0.41$.
+
+For $i\ne c$, at least one edge at $c$ avoids $i$. The probability
+that this edge is monochromatic is at least $z_c/2$.
+The second term in \eqref{eq:slack} gives
+$\sum_{i\ne c}h_i\le2\epsilon/z_c<0.021$. By the identity
+$\ell_i=h_i+(1-h_i)z_i/2$, we have $\ell_c>0.205$ and
+$\ell_i<0.068$ for $i\ne c$.
+The rule $\ell_i>1/8$ assigns $S$ to exactly one endpoint
+of the monochromatic edge on each cycle with $\delta\le1/(400x)$.
+It applies across all cycles because it uses the same diameter.
+Omitting the cycles with $\delta>1/(400x)$ leaves a compatible
+decomposition, so there are at least $\beta$ such cycles.
+If no cycle meets the threshold, the result follows from $\beta\le t$.
+For a compatible decomposition, the common table \eqref{eq:three}
+with $s=1/(2x)$ attains $tU_n$.
+
+\subsection{The upper bound for lengths at least seven}
+
+Suppose the perimeter sum exceeds $T_n(t)$. With fixed diameter
+endpoints $P,Q$ and $D>0$, let
+\[
+ L=\frac{tx+1}{t-1},\qquad s=\sqrt{1-D},\qquad
+ M=\frac{(L+1)s^2+1/(4L)}{D},\qquad
+ e_C=Y_C/D-(n-1).
+\]
+In \eqref{eq:diam}, take $z=L$ to get $e_C\le M$.
+The identity $t(n-1)D+(t-1)DM=T_n(t)$ gives
+$\sum_C(M-e_C)<M$ and, in particular, $e_C>0$.
+Give each vertex the colour of the nearer diameter endpoint,
+using a fixed rule for ties.
+
+We use the following statements, proved in the
+\href{long-cycles.pdf}{technical supplement}.
+\begin{enumerate}
+ \item For odd $n\ge7$, every cycle has exactly one monochromatic
+ edge. The graph $F$ of these edges is bipartite
+ (Sections 1--3 of the supplement).
+ \item A vertex is blocked if it lies outside the endpoints of
+ the monochromatic edge on some cycle. For odd $n\ge9$, no
+ simple odd-length path in $F$ joins two blocked vertices.
+ For $n=7$, the same follows from separate bounds for paths of
+ length $1$ and paths of odd length at least $3$
+ (Sections 4--7 of the supplement).
+\end{enumerate}
+In both statements, the decomposition consists of $t\ge2$ simple
+edge-disjoint cycles of a common length, and the assumption that
+the sum exceeds $T_n(t)$ uses one admissible pseudometric.
+The proofs bound the sum of slacks $\sum_C(M-e_C)$ in the
+presence of an obstruction. For rims, they use a common mass
+test on the rim vertices and tests on individual cycles.
+For paths, they split masses between the cycles of the path
+and the cycles that block its endpoints.
+
+In any component of $F$ containing an edge, all blocked vertices
+lie on one side of the bipartition. Otherwise a simple odd-length
+path would join them. Choose the other side for $S$, or either side
+if neither contains a blocked vertex. The remaining vertices retain
+their colours. Exactly one endpoint of the monochromatic edge on
+each cycle receives $S$. The vertices outside this edge are blocked
+and retain their colours, giving an alternating path. This yields
+a compatible decomposition and proves the upper bound for incompatible
+decompositions.
+
+\subsection{A construction attaining the bound}
+
+For odd $n\ge7$, two cycles share only the vertices $a,b,c,d$,
+in that order. Their segments between consecutive shared vertices
+have lengths
+\[
+\begin{array}{c|rrrr}
+ &ab &bc &cd &da\\\hline
+ C_1 & 2 & n-6 & 2 & 2\\
+ C_2 & 1 & n-4 & 1 & 2
+\end{array}
+\]
+and disjoint interiors. The parities differ on $ab$ and $cd$.
+If both cycles assign $S$ to the same shared vertex, one of these
+segments avoids that vertex and imposes conflicting colour conditions
+on its endpoints. If both positions of $S$ are private, each changes
+the parity condition on one segment. After removing $S$, the
+complementary arc joins the segment endpoints and has opposite parity.
+To remove both differences, $C_2$ needs a site of colour $S$ in
+the interior of $ab$ or $cd$, and both segments are single edges.
+This proves incompatibility.
+
+Give colour $S$ to the internal vertex of $ab$ on $C_1$ and alternate
+the colours along the remaining path. Then $C_2$ can use colours
+$A,B$ with a single monochromatic edge $cd$.
+Attach the remaining $t-2$ cycles only at $a$, each with a private $S$.
+The tripartition has profile $(tx+1,t-1,t-1)$ and one edge within a
+class. The table \eqref{eq:three} with $s=(t-1)/[2(tx+1)]$ gives $T_n(t)$.
+Subtracting from $tU_n$ yields \eqref{eq:gap}.
+The gap increases with $t$, so its minimum is at $t=2$.
+For fixed $n$, the first correction to the limit as $t$ grows is
+$-(x+1)^2/(4x^3t)$.
+
+\section{A bound in terms of the weight of the removed cycles}
+
+\begin{thm}\label{thm:three}
+Take a finite non-empty family of simple odd cycles $C_j$ of
+lengths $n_j\ge5$ with weights $\lambda_j>0$. The cycles may
+share edges. An edge has weight equal to the sum of the weights
+of the cycles containing it. Let $t=\sum_j\lambda_j$,
+$W=\sum_j\lambda_j n_j$ and $X=W-2t$. Let $\beta$ be the smallest
+total weight of cycles that must be omitted to obtain compatibility.
+The maximum $L_3$ over tables with at most three sites after
+identifying pairs at distance zero satisfies
+\begin{equation}
+ L_3(G,w)\le W-t+\frac{(t-\beta)^2}{4(X+\beta)} .
+ \label{eq:beta}
+\end{equation}
+The same bound holds for at most five sites, and the two
+restrictions on the number of sites give the same maximum.
+\end{thm}
+
+\begin{proof}
+Wang and coauthors \cite[Thm.~8]{wang} identify the Ptolemaic
+maximum with the three-site maximum for a graph with at most
+five active vertices. Apply this to the quotient of the distance
+table, summing weights between sites. Every tripartition of the
+quotient lifts to a tripartition of the graph, proving that the
+two maxima coincide.
+
+For interclass weights ordered as $p\ge q\ge r\ge0$,
+the maximum is \cite[(2.6)]{wang}
+\[
+ U(p,q,r)=p+q+\frac{[r^2-(p-r)(q-r)]_+^2}{4pqr}\quad(r>0),
+ \qquad U(p,q,0)=p+q ,
+\]
+where $[a]_+=\max(a,0)$. The function is symmetric, convex and
+non-decreasing in each variable as a maximum of linear forms
+with non-negative coefficients. At fixed sum, majorisation
+of the components cannot decrease $U$.
+
+Fix a tripartition and choose $A,B$ so that the weight of $AB$ is $p$.
+Let $b$ be the total weight of cycles with a monochromatic edge,
+$R=t-b$, and $c$ the weight of the remaining cycles with at least
+two vertices of colour $S$. Each properly coloured odd cycle has
+all three types of edges, and each vertex of colour $S$ contributes
+two edges to $AS,BS$. Removing the cycles counted by $b$ and $c$
+gives compatibility. Thus
+\[
+ \beta\le b+c,\quad p+q+r\le W-b,\quad r\ge R,\quad q+r\ge 2R+2c .
+\]
+If $R=0$, we obtain $U\le W-t$. For $R>0$, let $h=\min(c,R/2)$,
+$P=X+b-2h$ and $Q=R+2h$. Since $X\ge3t$, we have $P\ge2R\ge Q\ge R$.
+Increase $p$ to $W-b-q-r$, so the largest component is still at
+most $P$ and the smallest is at least $R$. The triple $(P,Q,R)$
+has sum $W-b$ and majorises the resulting weights.
+Since $P+Q=W-t$, we get
+\[
+ U(p,q,r)\le W-t+\frac{[R^2-2h(P-R)]_+^2}{4PR(R+2h)}.
+\]
+If $h=R/2$, the fraction vanishes. For $h=c<R/2$, use
+$[R^2-2c(P-R)]_+\le R(R-2c)$ and $P(R+2c)\ge R(P+3c)$.
+The fraction is then at most
+\[
+ \frac{(R-2c)^2}{4(P+3c)}
+ \le\frac{(t-b-c)^2}{4(X+b+c)}
+ \le\frac{(t-\beta)^2}{4(X+\beta)}.
+\]
+The last step follows from monotonicity of $(t-z)^2/(X+z)$ on $[0,t]$.
+\end{proof}
+
+For unit cycle weights and a common length $n\ge7$, the bound
+is attainable for $t\ge2\beta$. Take $\beta$ copies of the
+incompatible pair from the preceding section and attach $t-2\beta$
+cycles. The copies can be joined by identifying one vertex of
+colour $A$ from each. At least one cycle must be removed from each
+pair, and removing the second cycle in each pair suffices.
+Before removal the profile is $(X+\beta,t-\beta,t-\beta)$,
+which gives \eqref{eq:beta}. For $\beta=0$, join compatible cycles
+at a vertex of colour $A$. For pentagons, the construction works
+for $t\ge3\beta$ if each pair is replaced by three cycles from
+the core described below for $m=3$. After removing the cycle
+containing the only monochromatic edge, the other two share a
+common pattern.
+
+Incompatible decompositions with unit weights have $\beta\ge1$.
+The value in \eqref{eq:T} is the exact maximum with at most five
+sites for $n\ge7,\ t\ge2$ and for $n=5,\ t\ge3$. Whether
+\eqref{eq:beta} holds for arbitrary weights and arbitrary $\beta$
+in the full relaxation remains open.
+
+\section{Pentagons}
+
+\subsection{Two cycles}
+
+\begin{thm}\label{thm:twofive}
+Two edge-disjoint pentagons with $r$ common vertices satisfy
+\[
+ \begin{array}{c|ccc}
+ r & 0\text{--}3 & 4 & 5\\\hline
+ \kP(G) & 49/6 & 8 & 25/4\\
+ 2U_5-\kP(G) & 0 & 1/6 & 23/12
+ \end{array}
+\]
+The smallest positive gap is $1/6$.
+\end{thm}
+
+\begin{proof}
+For $r=0$, use the same optimal distance table on two separate cycles.
+For $r=1,2$, choose a shared $S$. The alternating colours $A,B$ may
+be swapped along one path to agree at a second shared point.
+For $r=3$, each pair of common vertices determines a segment
+in each cycle that avoids the third. The sum of the three lengths
+is odd in both cycles. At least one segment has matching parities.
+Give the third vertex, which this segment avoids, colour $S$.
+The endpoints of the chosen segment have the same colour constraint
+on both paths. This gives compatibility and the value $49/6$.
+
+For $r=4$, each cycle induces a three-edge path on the common
+vertices. The two paths form $K_4$. Each shared vertex is an
+endpoint of exactly one path, since its degree in $K_4$ is $3$.
+Unit masses on the clique give an upper bound of $4$, and the
+four remaining edges have total length at most $4$.
+Colour the endpoints of the first path $A$ and those of the second
+$B$. Give the private vertices the colour opposite to that of
+their neighbours. The cut crosses four edges of the clique and
+all four edges outside it.
+
+For $r=5$, the union of the cycles is $K_5$. Unit masses give $25/4$.
+Classes of sizes $2,2,1$ have profile $(4,2,2)$.
+The table \eqref{eq:three} with $s=1/4$ attains $25/4$.
+\end{proof}
+
+The maximum for an incompatible decomposition into two pentagons
+is also $8$ with three sites. In particular, $T_5(2)=8+1/28$
+is an upper bound with a strict gap in this case.
+
+\subsection{One monochromatic edge at and above the threshold}
+
+\begin{thm}\label{thm:fiveedge}
+Suppose the sum of perimeters of $t\ge2$ edge-disjoint pentagons
+in one admissible pseudometric is at least $T_5(t)$. Choose any
+diameter pair and colour each vertex by the nearer endpoint.
+Then each cycle has exactly one monochromatic edge. Use a single
+fixed rule to break ties.
+\end{thm}
+
+\begin{proof}
+Let $D>0$ be the diameter, $q=1-D$, $s=\sqrt q$ and
+$L=(3t+1)/(t-1)\le7$. For the cycle under consideration, write
+$e=Y_C/D-4$. Use $u_i,v_i,h_i$ from the proof of
+Theorem~\ref{thm:packing} and $J=\sum_{i\in C}h_i$, so $g=D(J-e)$.
+With $z=4$, \eqref{eq:diam} gives
+\begin{equation}
+ JD\le10q+\tfrac18-eD.
+ \label{eq:fiveJ}
+\end{equation}
+For any $z\ge2$, the same inequality gives
+$Y_C\le4+1/(4z)-(3-z)q$. The average perimeter is at least
+$4+1/[L(L+1)]\ge4+1/56$. Comparison with the bound for $z=2$
+gives $q\le3/28$ and $e\le(1/8+3q)/(1-q)\le1/2$.
+
+Taking $z=1/(2s)$ for $0<s\le1/4$, $z=2$ for $s\ge1/4$, and
+the limit $z\to\infty$ for $s=0$ gives $Y_C\le4+u(q)$, where
+$u(q)=s-3q$ for $s\le1/4$ and $u(q)=1/8-q$ otherwise.
+Let $k=t-1$. Subtracting the bound for the other $k$ cycles from
+$T_5(t)$ gives $eD\ge4q+k(1/(4L)-u(q))$.
+For $s\le1/4$, put $c=3(s-1/6)^2=1/12-u(q)$. The right-hand side is
+\[
+ 4q-\tfrac19-\tfrac43c+(k+\tfrac43)c+\frac4{27(k+\tfrac43)}
+ \ \ge\ \tfrac83\max(0,s-\tfrac16).
+\]
+Apply the arithmetic--geometric mean inequality to the last two
+terms. For $s\ge1/4$, the right-hand side is linear in $q$, with
+slope $4+k\ge5$, and at $s=1/4$ its value is at least $2/9$.
+This gives $eD\ge E_1$, where
+\[
+ E_1=
+ \begin{cases}
+ 0 & 0\le s\le1/6,\\
+ (8/3)(s-1/6) & 1/6\le s\le1/4,\\
+ 5q-13/144 & s\ge1/4.
+ \end{cases}
+\]
+By \eqref{eq:fiveJ},
+$JD-\tfrac89(eD+D/2)\le(94/9)q-23/72-(17/9)E_1$.
+The right-hand side is convex in $s$ on the first two intervals.
+At their endpoints $0,1/6,1/4$, it takes values
+$-23/72,-19/648,-7/81$, respectively. On the last interval, it
+increases linearly in $q$ with slope $1$. It remains negative
+since $q\le3/28$ and $-7/81+3/28-1/16<-19/648$.
+Thus $J<\tfrac89(e+1/2)<1$.
+
+Let $\delta_i=|u_i-v_i|\le1$. Ptolemy's inequality gives
+\[
+ d_{ij}/D\le\tfrac12\big[(1+h_i)(1+h_j)+\sigma_{ij}\delta_i\delta_j\big],
+\]
+where $\sigma_{ij}=1$ for different colours and $-1$ for the
+same colour. If at least three edges are monochromatic, the
+sum of the terms $\sigma_{ij}\delta_i\delta_j$ is at most $2$.
+Also, $\sum_{ij\in C}h_i h_j\le J^2/4$. Indeed, the masses
+at two non-adjacent vertices can be moved to whichever vertex
+has the larger sum of neighbouring masses, without decreasing
+the product sum. Iterating leaves positive masses on a clique
+of at most two vertices. Summing the Ptolemy bounds gives
+\[
+ e\le J-\tfrac12+\tfrac18J^2\le\tfrac98J-\tfrac12<e.
+\]
+The number of monochromatic edges is odd, so it must be one.
+For the unique such edge $ij$, we also have
+\[
+ \delta_i+\delta_j-\delta_i\delta_j\ge \frac{19}{288D}.
+\]
+Indeed, the sum of the signed terms is now at most
+$2+\delta_i+\delta_j-\delta_i\delta_j$. Repeat the last calculation,
+retaining $JD-\tfrac89(eD+D/2)\le-19/648$.
+\end{proof}
+
+\subsection{The exact value for a family with a fixed core}
+
+\begin{thm}\label{thm:fivefamily}
+Let $3\le m\le t$, where $m=2k+1$ is odd. Use vertices
+$b_0,b_1$ and $v_i,z_i$ for $0\le i<m$, with indices modulo $m$.
+Take $m$ pentagons $C_i=(v_i,v_{i+1},b_0,z_i,b_1)$ and add
+any $t-m$ pentagons while keeping the cycles edge-disjoint.
+The decomposition is incompatible and $\kP(G)\le T_5(t)$.
+Equality holds if each new pentagon shares at most one vertex with
+the graph built so far. For $t=m$, the upper bound uses only the
+triangle inequalities and the mass condition.
+\end{thm}
+
+\begin{proof}
+The core is $K_{2,2m}$ with parts $\{b_0,b_1\}$ and $\{v_i,z_i\}_i$,
+with an extra cycle on the $v_i$. Properly colouring the odd
+cycle requires at least three colours. Since $b_0$ is adjacent
+to every vertex of that cycle, the whole graph requires at least
+four colours. A compatible colouring would be a proper
+three-colouring.
+
+Let $D$ be the diameter of the full table, $Y$ the length sum of
+the core edges, and $R$ the perimeter of the cycle on the $v_i$.
+Let $L=(3t+1)/(t-1)$, $a=kL$ and $c=1-[(3m+1)/2-a]/m$.
+We have $3k\le a\le3k+2$ and $1-2/m\le c\le1$.
+Place masses $1$ at the $v_i$ and $c$ at the $z_i$.
+Let $S_1$ be the sum of distances over pairs of these $2m$ points,
+weighted by the products of their masses.
+
+Each row of distances from a $z_i$ to all $v_j$ has sum at
+least $R/2$ by the triangle inequality for every cycle edge.
+The row from $v_i$ includes the two edges incident with $v_i$. Pair the
+remaining $m-3$ points consecutively along the cycle. The distance
+between the points in each pair is at most the sum of their
+distances to $v_i$. Summing over $i$ counts each edge $(m+1)/2$
+times. After dividing the row sum by $2$, the pairs $v_i,v_j$
+contribute at least $(m+1)R/4$. Thus $S_1\ge[(m+1)/4+mc/2]R=aR/2$.
+
+In two mass tests, add mass $a$ at $b_0$ and $b_1$, respectively.
+Each test has total mass $a+m+mc=2a+k$. Add the results and divide
+by $a$. The internal term $2S_1/a$ covers $R$. Edges $v_i b_j$
+have coefficient $1$, and edges $z_i b_j$ have coefficient $c$.
+Bound the rest of their weight by $D$. This gives
+\begin{align*}
+ Y&\le \frac{(2a+k)^2}{2a}+2m(1-c)D\\
+  &=4mD+(m-1)\left((L+1)(1-D)+\frac{1}{4L}\right).
+\end{align*}
+By \eqref{eq:diam} with $z=L$, each additional pentagon has perimeter
+at most $4D+(L+1)(1-D)+1/(4L)$. Summing gives $T_5(t)$, since
+$(t-1)(L+1)=4t$. For $t=m$, the two previous tests suffice.
+
+Give $b_0,b_1$ colour $B$ and all $z_i$ colour $A$. On the cycle
+of the $v_i$, alternate $A,S$, starting and ending at $A$.
+The only monochromatic edge has both endpoints of colour $A$.
+The core has profile $(3m+1,m-1,m-1)$. For each additional cycle
+with at most one fixed vertex, choose one $S$ and colour the
+remaining path alternately. This adds $(3,1,1)$ to the profile.
+The final profile is $(3t+1,t-1,t-1)$, and
+\eqref{eq:three} with $s=1/(2L)$ gives exactly $T_5(t)$.
+\end{proof}
+
+For $m=t=3$, the core has eight vertices and value $121/10$.
+One labelling of its cycles is $(0,1,2,3,4)$, $(0,3,5,1,6)$,
+$(1,4,6,3,7)$. In this labelling, $b_0=1$, $b_1=3$,
+and the cycle on the $v_i$ is $(0,4,6)$.
+
+\subsection{An arbitrary number of pentagons}
+
+We complete the proof of Theorem~\ref{thm:odd}. The case $t=2$
+follows from Theorem~\ref{thm:twofive}. For $t\ge3$,
+Theorem~\ref{thm:fivefamily} with $m=3$ gives a connected
+example attaining $T_5(t)$. It remains to rule out larger values
+for incompatible decompositions.
+
+Theorem~\ref{thm:fiveedge} gives one monochromatic edge per cycle.
+For $3\le t\le9$, consider the graph of these edges. It suffices to
+rule out odd cycles and odd paths between two vertices that lie
+outside the monochromatic edges of other pentagons. Then one side
+of the bipartition in each component contains no such vertex and
+can be chosen for S. For $t\ge10$, a greedy choice in decreasing
+order of the sum of the distances from the diameter endpoints
+suffices. Both proofs and the certificate specifications are in
+Theorem~1 of the \href{pentagons.pdf}{pentagon supplement}.
+Finally, the right-hand side of \eqref{eq:gap} increases strictly
+with $t$ and gives $3/20<1/6$ for three pentagons.
+
+\section{Connection with asymptotic rank}
+
+A graph tensor describes a network in which each edge carries an
+independent index and the incident indices are grouped at each
+vertex. Let $\Gamma_F(G,w)$ be its asymptotic rank exponent over
+the field $F$ in the model of Wang and coauthors. For unit weights
+and common edge dimension $q$, it is the base-$q$ logarithm of
+the asymptotic rank. In \cite[(1.1)]{wang}, the authors obtain
+\[
+ \operatorname{MaxCut}(G,w)\le L_3(G,w)\le\Gamma_F(G,w)
+ \le B_{\rm PZ}(G,w)=\kP(G,w).
+\]
+The upper bound uses spectral geometry and the mass inequality
+\cite{geometry,zhou}. The lower bound comes from grouping the
+vertices into three classes and applying the exponent for
+rectangular matrix multiplication. In Tomar's formulation
+\cite{tomar}, Corollary~8.32 on the exponent $\tau$ uses hypotheses
+(H1), (H3), (H5), (H6) and (H13). The geometric proofs in this
+article use the admissibility of the distance table and the stated
+graph hypotheses.
+
+Under the relations above, the geometric upper bounds give
+upper bounds on the exponent. The exact value carries over
+when the lower bound matches it, for example for bipartite
+graphs, in the equality cases of Theorem~\ref{thm:packing},
+in the construction for \eqref{eq:T}, and in the family of
+Theorem~\ref{thm:fivefamily} under the stated condition on attaching
+cycles. In the network interpretation, unit weights and $q=2$
+correspond to one Bell pair on each edge. The exponent measures the
+cost in GHZ states per copy in the limit of many copies, for exact
+stochastic conversion with any positive probability of success.
+Rank for a fixed number of copies is a separate quantity.
+
+\begin{thebibliography}{9}
+\bibitem{wang}
+Z.~Wang, Y.~Cao, H.~Li and X.-S.~Gao,
+\emph{Three-Block Bounds for the Asymptotic Rank of Weighted Graph Tensors},
+2026. \href{https://arxiv.org/abs/2611.37796v1}{arXiv:2611.37796v1}.
+\bibitem{tomar}
+T.~S.~Tomar, \emph{Euclidean prices for tensors and graphs}, version 10,
+2026. \href{https://aixiv.online/pdf/2612.01066v10}{aiXiv:2612.01066v10}.
+\bibitem{geometry}
+OpenAI, \emph{Euclidean geometry in the asymptotic spectrum of tensors},
+2026. \href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf}{Manuscript}.
+\bibitem{zhou}
+H.~Zhou, \emph{Asymptotic Rank of Weighted Graph Tensors via Completely
+Positive Bounds}, 2026.
+\href{https://arxiv.org/abs/2610.34273v3}{arXiv:2610.34273v3}.
+\end{thebibliography}
+
+\end{document}

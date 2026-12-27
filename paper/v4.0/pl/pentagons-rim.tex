@@ -1,0 +1,812 @@
+\section{Nieparzyste obręcze}\label{sec:rim}
+
+Obręczą nazywamy prosty cykl nieparzysty w grafie krawędzi jednobarwnych.
+Wszystkie jego punkty mają tę samą barwę, którą nazwiemy \(P\).
+Przy przekroczeniu progu każdy pięciokąt ma jedną krawędź
+jednobarwną. Dlatego krawędzie obręczy odpowiadają różnym pięciokątom.
+
+Z testu pojedynczego cyklu mamy dla \(z\ge2\)
+\[
+ Y_C\le D(4+M_z)=4+1/(4z)-(3-z)s^2.
+\]
+Średnia przekracza \(4+1/[L(L+1)]\). Biorąc \(z=2\) oraz, dla
+\(0<s\le1/4\), \(z=1/(2s)\), dostajemy
+\[
+ s>1/[L(L+1)],\qquad s^2<1/8-1/[L(L+1)].
+\]
+Gdy \(s=0\), granica przy \(z\to\infty\) przeczy założeniu.
+Dla \(t\ge4\) mamy \(0.01<s<0.30\), a dla \(t\ge5\)
+mamy \(0.01<s<0.28\).
+
+Na podrodzinie \(\mathcal F\) złożonej z \(m=2k+1\) pięciokątów
+wykorzystamy dwa ograniczenia
+\begin{equation}\label{rim:family}
+ \frac1k\sum_{C\in\mathcal F}e_C>2M+O,\qquad
+ \frac1k\sum_{C\in\mathcal F}g_C\le G .
+\end{equation}
+Istotnie, niech \(\gamma=M-\min_{z\ge2}M_z\). Każde
+\(e_C\le M-\delta\), gdzie \(\delta\ge\gamma\), a suma wszystkich
+\(e_C\) przekracza \((t-1)M\). W pierwszej nierówności wystarcza
+\(0\le O\le(t-m)\delta/k\). Test dla \(g_C\) daje drugą
+przy każdym \(G\ge z((m/k)M_z-2M-O)/(z-2)\) dla pewnego \(z>2\).
+Na przedziale \([a,b]\) zmiennej \(s\) bierzemy \(H=b/(1-b)\),
+\(U=(1+H)/2\) oraz \(M^-=M_L(a)\), \(M^+=M_L(b)\).
+Mamy \(h_i\le H\), \(\ell_i\le U\) i \(M^-\le M\le M^+\).
+Do \(O\) podstawiamy \(\delta\ge\gamma\) i minimum \(\gamma\)
+na tym przedziale. Minimum po \(z\) wypada w \(\max(2,1/(2s))\).
+Dla \(s\le1/4\) mamy \(\gamma=(2Ls-1)^2/(4LD)\), a powyżej
+\(1/4\) różnica \(M_L-M_2\) rośnie. Zatem minimum \(\gamma\)
+jest w punkcie najbliższym \(1/(2L)\). Do \(G\) wystarczą wartości
+na końcach, bo przy ustalonym \(z\) ograniczenie jest ilorazem
+funkcji afinicznych w \(s^2\) z dodatnim mianownikiem.
+
+\subsection{Trójkąt}
+
+\begin{lem}\label{rim:triangle}
+Dla \(t\ge4\) graf krawędzi jednobarwnych nie zawiera trójkąta.
+\end{lem}
+
+\begin{proof}
+Na trójkącie niech \(u=\sum_i\ell_i\), \(v=\sum_i h_i\)
+i \(R=\sum_{ij}R_{ij}\), gdzie sumy obejmują odpowiednio trzy
+punkty i trzy krawędzie. Z Ptolemeusza
+\(R_{ij}\ge t_i\ell_j+t_j\ell_i\), zatem
+\(R\ge(u-v)[u-U]_+\). W teście mas z jednostkami na trójkącie
+i \(L-2,L\) na \(P,Q\) energia w skali \(p\) wynosi
+\(L(L+1)+Lv-R\). Zapas do \((L+1/2)^2/D\) i jego przekształcenie to
+\begin{equation}\label{rim:triangle-mass}
+ \Delta=L(M-v)+R\ge0,\qquad
+ X=2(M-v)+R=2\Delta/L+(1-2/L)R.
+\end{equation}
+
+Pięciokąt zapisujemy jako \((i,J,y,Z,j)\). Sumy po \(J\)
+obejmują też pozycję \(Z\) przy \(j\). Każda krawędź jednobarwna daje
+\begin{align}
+ e_C&=h_i+h_j-R_{ij}+\sum_{J\in C}(\xi_i-b_J),
+ \label{rim:e}\\
+ g_C&=R_{ij}+h_y+\sum_{J\in C}(h_J-\xi_i+b_J).
+ \label{rim:g}
+\end{align}
+Niech \(C_J=[\xi_i-b_J]_+\) oraz \(B_\triangle=\sum_J C_J\).
+Mamy \(C_J\le\ell_i h_J\le Uh_J\). Z \eqref{rim:family}
+dla \(k=1\) wynika
+\begin{equation}\label{rim:triangle-family}
+ B_\triangle>X+(t-3)\delta,\qquad
+ \sum_C h_y\le G-R-\frac{1-U}{U}(X+O).
+\end{equation}
+Pierwsza nierówność daje \(u>0\).
+Niech \(Y\le H\) ogranicza każde \(h_y\). Piszemy
+\(\rho_0=1-Y\), \(\theta=Y/\rho_0\). Mamy
+\(b_J\ge[t_J-h_y\ell_J]_+\ge\rho_0[t_J-\theta h_J]_+\).
+
+Wybierzmy \(0<r\le(L-2)(1-H)/4\). Lemat~\ref{tr:main}
+przy \(z=L\) daje \(\delta\ge r(h_J-a_0\ell_J)\), gdzie
+\(a_0=(1+r)/L\). Jeśli \(a_0(1+U)\le\rho_0\), to dla
+\(c_0=r(1-a_0/\rho_0)>0\) mamy
+\[
+ \delta\ge c_0 h_J-ra_0 b_J/\rho_0,\qquad
+ C_J\le \ell_i\delta/c_0 .
+\]
+Druga granica wynika z \(ra_0\ell_i\le c_0\rho_0\).
+W konsekwencji \(B_\triangle\le2u\delta/c_0\).
+Dla \(t\ge61\) mamy \(s<1/4\). Przy \(H=Y=1/3\), \(r=1/6\)
+dostajemy \(a_0\le7/18\), \(c_0\ge5/72\), więc
+\((t-3)c_0\ge4\ge2u\), wbrew \eqref{rim:triangle-family}.
+
+Dla mniejszych \(t\) stosujemy też drugi test. Niech
+\[
+ A=L-u-v\theta,\qquad
+ A\ge U,\qquad (A+2U)(1-U)\ge2Uv(1+\theta).
+\]
+Przy \(C_J>0\) przenosimy z \(Q\) do \(J\) masę
+\(q=(A+2\ell_i)/(2(1+\theta))\in(0,L]\). Dla punktu \(j\)
+trójkąta niech \(K_{jJ}=w_j-t_J-p_{jJ}\). Z Ptolemeusza
+\(K_{jJ}\le\ell_j h_J+h_jt_J\), a \(K_{iJ}=-\xi_i-t_J\).
+Zmiana energii nie przekracza \(\Delta\). Po wstawieniu tych
+ograniczeń i \(t_J\le\theta h_J+b_J/\rho_0\) dostajemy
+\begin{align*}
+ \Delta&\ge q(Lh_J-t_J-\sum_j K_{jJ})-q^2\ell_J\\
+ &\ge q((L-u+\ell_i-q)h_J+\xi_i-(v+q)t_J)\\
+ &\ge q\big((q(1+\theta)-\ell_i)h_J+
+           C_J+(1-(v+q)/\rho_0)b_J\big).
+\end{align*}
+Ponieważ \(q(1+\theta)-\ell_i=A/2>0\), podstawiamy
+\(h_J\ge(C_J+b_J)/\ell_i\).
+Współczynnik przy \(b_J\) jest nieujemny, bo
+\((A+2x)(1-x)-2xv(1+\theta)\) jest wklęsła i nieujemna
+na końcach \([0,U]\). Otrzymujemy
+\(C_J\le4(1+\theta)\ell_i\Delta/(A+2\ell_i)^2\).
+Funkcja \(x/(A+2x)^2\) jest wklęsła na \([0,U]\).
+Z nierówności Jensena i dwóch wystąpień każdego \(i\) wynika
+\[
+ B_\triangle\le2F\Delta,\qquad
+ F=\frac{4(1+\theta)u}{(A+2u/3)^2}.
+\]
+Niech \(n=t-3\). Obie granice \(B_\triangle\) oraz
+\eqref{rim:triangle-family} wymuszają \(nc_0<2u\) i
+\(X+o<2f\Delta\) dla \((f,o)=(F,O)\) oraz
+\((f,o)=(F(1-nc_0/(2u)),0)\). Z \eqref{rim:triangle-mass}
+dla obu par muszą zachodzić
+\begin{equation}\label{rim:triangle-check}
+ Lf>1,\qquad 2(Lf-1)(M-v)+(2f-1)R>o.
+\end{equation}
+
+Skrypt \path{028-obrecz/sprawdz.py} wyklucza
+\eqref{rim:triangle-check} dla \(4\le t\le60\) na ułamkach.
+Dzieli \(s\) co \(1/100\), pomija przedziały sprzeczne z
+\(s^2<1/8-1/[L(L+1)]\) i bierze \(r=(L-2)(1-H)/4\).
+Do \(G\) używa minimum granic dla \(z=L\) i
+\(z\in\{2.1,2.3,2.5,2.75,3,3.5,4,5,6,8\}\).
+Prostokąty zaczynają się od \(0\le u\le3U\), \(0\le v\le3H\).
+Stosujemy \(v\le\min(u,M+G/L)\), \(R\le G\) i dolne granice
+\(R,X\) z dowodu, a z \eqref{rim:triangle-family} bierzemy
+górną granicę \(Y\). Przy jej użyciu sprawdzamy
+\(a_0(1+U)\le1-H\), a dla dolnej granicy \(A\) oba warunki
+drugiego testu i \(A\ge2\bar u/3\), gdzie \(\bar u\) jest
+górną granicą \(u\). Wtedy \(u/(A+2u/3)^2\) rośnie na
+\([0,\bar u]\). Bierzemy górne granice \(f\) z górnej \(F\)
+i dolnej \(c_0\). Można zwiększyć \(f\), bo \(\Delta\ge0\).
+Jeśli \(Lf>1\), do lewej strony drugiej nierówności
+\eqref{rim:triangle-check} podstawiamy \(M^+-\underline v\)
+oraz dolną lub górną granicę \(R\) według znaku \(2f-1\).
+Jeśli żaden test nie odrzuca pola, skrypt dzieli jego dłuższy bok
+na połowy. Kończy po sprawdzeniu \(7524\) prostokątów.
+\end{proof}
+
+\subsection{Obręcz długości co najmniej pięć}
+
+\begin{lem}\label{rim:long}
+Przy \(5\le m\le t\le9\) nie ma obręczy nieparzystej długości \(m\).
+\end{lem}
+
+\begin{proof}
+Niech \(m=2k+1\), \(k\ge2\), a \(\mathcal F\) obejmuje
+pięciokąty obręczy. Używamy \(H\le2/5\), co zachodzi dla
+\(b\le0.28\). Niech
+\[
+ u=\frac1k\sum_i\ell_i,\quad v=\frac1k\sum_i h_i,\quad
+ R=\frac1k\sum_{ij}R_{ij},\quad
+ \beta=\frac{k+1}{2k},\quad \lambda=1-2\beta/L.
+\]
+Sumy biegną po punktach lub krawędziach obręczy.
+Z \eqref{rim:e} i \eqref{rim:g} oraz
+\(C_J=[\xi_i-b_J]_+\le Uh_J\) dostajemy
+\begin{equation}\label{rim:ring-family}
+ \begin{gathered}
+ X=2(M-v)+R,\qquad \frac1k\sum_J C_J>X+O,\\
+ \frac1k\sum_{C\in\mathcal F}h_y
+ \le G-R-\frac{1-U}{U}(X+O).
+ \end{gathered}
+\end{equation}
+
+W wierszu od \(i\) bierzemy obie krawędzie przy \(i\). Pozostałe
+\(2k-2\) punkty parujemy wzdłuż obręczy. Niech \(R_i^*\)
+będzie sumą \(R_{ab}\) na tych \(k+1\) krawędziach.
+Z trójkątów na każdej z par mamy
+\[
+ \sum_j p_{ij}=ku+\ell_i-R_i^*+k\sigma_i,\qquad
+ \sigma_i\ge0,\qquad \sum_i R_i^*=(k+1)kR.
+\]
+Ostatnia równość liczy każdą krawędź \(k+1\) razy przez
+symetrię obrotową tego parowania. Dajemy masę 1 na wszystkich
+punktach obręczy oraz \(k(z-1)-1,kz\) w \(P,Q\).
+Suma po parach obręczy to połowa sumy wierszy. Po dodaniu
+składników z \(P,Q\) energia podzielona przez \(k^2\) wynosi
+\[
+ z(z+1)+zv-\beta R+\frac1{2k}\sum_i\sigma_i.
+\]
+Z testu dla \(z\ge2\) dostajemy
+\(v\le M_z+\beta R/z\). Przy \(z=L\) kładziemy
+\begin{equation}\label{rim:ring-mass}
+ d_0=L(M-v)+\beta R,\quad
+ d=d_0-\frac1{2k}\sum_i\sigma_i\ge0,\quad
+ X=2d_0/L+\lambda R .
+\end{equation}
+
+Potrzebujemy granic
+\begin{equation}\label{rim:ring-moment}
+ \begin{aligned}
+ u&\le\tfrac12+v/2+R/(1-H),\\
+ \frac1k\sum_i\ell_i^2&\ge
+ \max\left(\frac{u^2}{m/k},(u-v/2)^2+
+                  \frac{v^2}{4(m/k)}-R\right).
+ \end{aligned}
+\end{equation}
+Mamy \(0\le h_i\le x_i\le1\) i
+\(x_ix_j-h_ih_j\le2R_{ij}\). Do pierwszej granicy wystarczy
+\[
+ \sum_i x_i-\sum_{ij}
+ \frac{x_ix_j-\min(x_i,H)\min(x_j,H)}{1-H}\le k.
+\]
+Wyrażenie jest odcinkami afiniczne w każdej zmiennej, więc
+wystarczą \(0,H,1\). Bez jedynek działa \(mH\le k\),
+a dla samych jedynek lewa strona wynosi \(-mH\).
+W pozostałych przypadkach niech \(b\) jedynek tworzy \(a\) bloków.
+Jest \(b-a\) krawędzi z dwoma jedynkami. Każdy punkt \(H\) przy
+jedynce daje wraz z kosztem krawędzi wkład co najwyżej zero.
+Gdy \(j\) liczy miejsca poza blokami bez sąsiada o wartości 1,
+lewa strona jest najwyżej \(a-H(b-a)+Hj\).
+Dla \(b\ge k+1\) mamy \(j\le m-b-a\) i \(a\le k\),
+co daje granicę \(a+H(m-2b)\le k\).
+Dla \(b\le k\) jest co najmniej jedna przerwa długości co najmniej
+dwa, więc \(j\le m-b-a-1\) i granica to \(a+2H(k-b)\le k\).
+
+Pierwszy składnik maksimum w \eqref{rim:ring-moment} to nierówność
+Cauchy'ego. Do drugiego używamy
+\(\sum_i x_i^2+2\sum_{ij}x_ix_j\ge(\sum_i x_i)^2/k\).
+Przy ustalonej sumie dwóch sąsiednich mas lewa strona jest
+afiniczna względem ich podziału, więc można przenieść całą masę
+na jeden z punktów bez jej zwiększenia. Po iteracji pozostaje zbiór
+niezależny wielkości co najwyżej \(k\), gdzie wystarczy nierówność
+Cauchy'ego. Wstawiamy
+\(4\ell_i^2\ge x_i^2+3h_i^2\),
+\(x_ix_j\le2R_{ij}+h_ih_j\),
+\(2\sum_{ij}h_ih_j\le2\sum_i h_i^2\) i znów nierówność
+Cauchy'ego dla \(h_i\).
+
+\paragraph{Przeniesienie do jednego sąsiada.}
+Przy \(C_J>0\) oznaczmy \(l=\ell_i\), \(w=w_i\), \(z=t_J/\ell_J\),
+\(y'=h_y\) i \(x=\xi_i/\ell_J=l-wz-e\), gdzie \(e\ge0\).
+Mamy \(l,\ell_J>0\) oraz
+\begin{equation}\label{rim:ring-one}
+ C_J/\ell_J\le l-wz-e-[z-y']_+,\quad
+ 0\le z\le(l+y')/(1+w),\quad (1-z)\ell_J\le H .
+\end{equation}
+Przenosimy \(kr\) z \(Q\) do \(J\) w teście
+\eqref{rim:ring-mass}. Zmiana energii po podzieleniu przez
+\(k^2\) wynosi \(\ell_J r(F-r)\), gdzie
+\begin{equation}\label{rim:transfer-F}
+ F=L(1-z)-z-\frac1{k\ell_J}\sum_j(w_j-t_J-p_{jJ}).
+\end{equation}
+Trójkąt daje \(w_j-t_J-p_{jJ}\ge-(1+z)\ell_J\), więc
+\(F\le L+m/k\le2L\). Możemy użyć \(r=[F]_+/2\).
+Stąd \(d\ge\ell_J[F]_+^2/4\), a dla \(\alpha\ge0\) i \(f>0\)
+\begin{equation}\label{rim:young}
+ f d/\ell_J\ge\alpha F-\alpha^2/f .
+\end{equation}
+
+Dla \(j\ne i\) używamy \(w_j-t_J-p_{jJ}\le\ell_jh_J+h_jt_J\).
+Przy \(i\) wartość wynosi \(-\xi_i-t_J\). To daje
+\(F\ge L-u+2l/k-D_*z-e/k\), gdzie \(D_*=L+1-u+v\).
+Druga granica wynika z \(p_{iJ}w_j\le w p_{jJ}+p_{ij}\ell_J\).
+Sumujemy po \(j\) i wstawiamy wiersz od \(i\), pomijając
+\(-R_i^*\). Dla \(W=2+1/k-u+v\) otrzymujemy
+\[
+ F\ge L(1-z)+(1+1/k)z+(Wx-u-l/k-\sigma_i)/w.
+\]
+Po zwiększeniu \(u\) do \(\bar u\) obie granice pozostają
+prawdziwe, bo \(z\le1\) i \(x>0\). Rozwijamy \(x=l-wz-e\) i
+ograniczamy \(v\) przez \(\underline v,\bar v\). Kładąc
+\begin{align*}
+ D_*&=L+1-\bar u+\bar v,& W&=2+1/k-\bar u+\bar v,\\
+ A&=L-\bar u+2l/k,&
+ E&=(2-\bar u+\underline v)l-\bar u+w(\bar u-2l/k),
+\end{align*}
+dostajemy granice
+\begin{equation}\label{rim:ring-F}
+ F\ge A-D_*z-e/k,\qquad
+ F\ge A-D_*z+(E-We-\sigma_i)/w .
+\end{equation}
+
+\paragraph{Test lokalny.}
+W polu certyfikatu wybieramy \(B,c,P_0\ge0\) oraz
+\(f(l,y')=Bl-cl^2+P_0y'\). Chcemy otrzymać
+\begin{equation}\label{rim:ring-local-target}
+ f(l,y')\ge0,\qquad C_J\le f(l,y')d+\sigma_i/(2L).
+\end{equation}
+Dla przedziału \([a,b]\) zmiennej \(l\) wprowadzamy
+\begin{align*}
+ w_0&=\max(1/2,a,1-b),& w_1&=\min(1,1+H-a),\\
+ A_0&=L-\bar u+2a/k,\\
+ E_0&=\left[(2-\bar u+\underline v)a-\bar u+
+         \min_{w_0\le w'\le w_1}w'(\bar u-2b/k)\right]_+ .
+\end{align*}
+Mamy \(w_0\le w\le w_1\), \(A_0\le A\),
+\(E_0\le[E]_+\). Dla \(p_0>0\) i \(n>0\) niech
+\begin{equation}\label{rim:q}
+ q_{p_0,n}(z)=\min\left(\frac{p_0}{w_1},
+              \frac{1/n-p_0/k}{W-w_0/k},\frac{1-z}{2LHn}\right).
+\end{equation}
+Skrypt sprawdza dodatni mianownik \(W-w_0/k\) i nieujemność
+składników minimum dla potrzebnego zakresu \(z\).
+Dla \(q=q_{p_0,b}\) łączymy \eqref{rim:ring-F} z wagami
+\(p_0-wq(z),wq(z)\). Przy \(E_0=0\) można użyć wagi \(p_0\)
+tylko na pierwszej granicy. Ponieważ
+\(l(p_0/k+q(z)(W-w/k))\le1\) i \(lq(z)\ell_J\le1/(2L)\), mamy
+\[
+ p_0lF\ge l\big(p_0(A_0-D_*z)+q(z)E_0\big)-e
+                         -\sigma_i/(2L\ell_J).
+\]
+Podstawiamy \(\alpha=p_0l\) w \eqref{rim:young}. Korzystając z
+\eqref{rim:ring-one} i \(f(l,y')/l\ge B-cb+P_0y'/b\), dostajemy
+\eqref{rim:ring-local-target}, jeśli przy dodatnim mianowniku
+\begin{equation}\label{rim:ring-local-full}
+ p_0(A_0-D_*z)+q(z)E_0-1+\frac{w_0z+[z-y']_+}{b}
+ \ge\frac{p_0^2}{B-cb+P_0y'/b}.
+\end{equation}
+Dla \(l=0\) mamy \(C_J=0\), a dla \(l>0\) dodatni mianownik
+zapewnia \(f(l,y')>0\).
+
+Na każdym z dwóch zakresów po obu stronach \(z=y'\) lewa strona
+\eqref{rim:ring-local-full} jest wklęsła w \(z\).
+Wystarczą \(z=0,y',Z\), gdzie \(Z=(b+y')/(1+w_0)\).
+Przy \(z=0\) najtrudniejszy jest przypadek \(y'=0\).
+Przy \(z=Z\) używamy \((1+w_0)Z-y'=b\).
+Jeśli \(Z<y'\), drugi zakres jest pusty. Obie różnice stron
+po podstawieniu \(z=y',Z\) są wklęsłe w \(y'\).
+Po zastąpieniu \(q(y')\) przez \(q(H)\) sprawdzamy zatem
+\begin{equation}\label{rim:four}
+ \begin{aligned}
+ p_0(A_0-D_*y')+q(H)E_0-1+w_0y'/b&\ge\frac{p_0^2}{B-cb+P_0y'/b},\\
+ p_0(A_0-D_*Z)+q(Z)E_0&\ge\frac{p_0^2}{B-cb+P_0y'/b}
+ \end{aligned}
+ \quad (y'=0,H).
+\end{equation}
+
+\paragraph{Suma poprawek.}
+Każdy \(i\) i każde wystąpienie środka \(y\) liczymy dwukrotnie.
+Jeśli dwa pięciokąty mają wspólny środek, jego wystąpienia liczymy
+osobno. Z \eqref{rim:ring-local-target} dostajemy
+\[
+ \frac1k\sum_J C_J\le 2\mathcal B d+2(d_0-d)/L,\qquad
+ \mathcal B=Bu-\frac ck\sum_i\ell_i^2+
+                    \frac{P_0}k\sum_{C\in\mathcal F}h_y .
+\]
+Przy \(d_0=0\) jest to sprzeczne z \eqref{rim:ring-family}.
+Dla \(d_0>0\) wystarcza, z uwagi na \(d\le d_0\),
+\begin{equation}\label{rim:ring-global}
+ \mathcal B\le \frac1L+\frac{\lambda R+O}{2d_0}.
+\end{equation}
+
+\paragraph{Certyfikat obręczy.}
+W katalogu \path{035-obrecz-pelna} skrypt \path{sprawdz.py} weryfikuje
+plik \path{certyfikat.txt} dla \(5\le m\le t\le26\).
+Wymaga nagłówka pary \((t,k)\). Wiersz \texttt{s} dzieli
+przedział \(s\), począwszy od \([0.01,0.28]\), na połowy.
+Wiersz \texttt{z} podaje parametr \(z>2\) do \(G\).
+Ujemne \(G\) wyklucza cały przedział. W pozostałych zaczynamy
+od \(0\le R\le G\) i \(0\le v\le M^++\beta G/L\).
+Na polu \(R_0\le R\le R_1\) zawężamy \(v\) przez
+\begin{align*}
+ v&\ge M^-+\tfrac12\big(R_0+O-U(G-R_0)/(1-U)\big),\\
+ v&\le\min\left(M^++\beta R_1/L,
+              M_{z_*}(b)+\beta R_1/2\right),\\
+ z_*&=\max(2,1/(2b)).
+\end{align*}
+Dolną granicę daje \eqref{rim:ring-family}, górną test mas
+przy \(z=L,z_*\). Dla uzyskanego \([\underline v,\bar v]\) liczymy
+\begin{align*}
+ \bar u&=\tfrac12+\bar v/2+R_1/(1-H),&
+ d^+&=L(M^+-\underline v)+\beta R_1,\\
+ Y&=G-R_0-\frac{1-U}{U}
+               \big(\max(\lambda R_0,2(M^--\bar v)+R_0)+O\big).
+\end{align*}
+Są to górne granice \(u,d_0\) oraz \(\sum_C h_y/k\).
+Skrypt odrzuca puste pola i ujemne \(Y,d^+\). Potwierdza
+\(d^+>0\) na pozostałych polach. Wiersz z minusem oznacza
+podział dłuższego boku w skali \((2R,v)\), z pierwszeństwem
+\(v\) przy remisie. Najpierw sprawdza dolną połowę \(R\)
+lub górną połowę \(v\).
+
+Wiersz końcowy podaje \(B,c,P_0\) i słowo. Weryfikator
+potwierdza \eqref{rim:ring-global}, ograniczając \(\mathcal B\)
+przez \(P_0Y\) i mniejsze z maksimów funkcji
+\[
+ \begin{gathered}
+ Bx-c\big([x-\bar v/2]_+^2+\underline v^2/(4(m/k))-R_1\big),\\
+ Bx-cx^2/(m/k)
+ \end{gathered}
+\]
+na \([0,\bar u]\). Wystarczą wierzchołki parabol ograniczone do
+przedziału albo prawy koniec przy \(c=0\). Prawą stronę
+\eqref{rim:ring-global} ogranicza od dołu przez
+\(1/L+(\lambda R_0+O)/(2d^+)\).
+
+Słowo o \(N\) literach dzieli \([0,U]\) na \(N\) równych
+przedziałów. Litery \texttt{A} do \texttt{Z} i \texttt{a} do
+\texttt{k} oznaczają kolejne \(p_0=0.23,0.26,\ldots,1.31\).
+Sprawdzenia \eqref{rim:four} używają liczb całkowitych w skali
+\(10^7\). Skrypt powiększa \(H,\bar u,\bar v,c\) i krok
+przedziału oraz zmniejsza \(\underline v,B,P_0\).
+Zmianę \(\bar u\) wykonuje przed rozdzieleniem składników
+\eqref{rim:ring-F}. W \(A_0,E_0,q\) używa dolnych granic,
+a w \(D_*,Z\) górnych. Porównuje po przemnożeniu przez
+dodatnią dolną granicę mianownika. Wymaga końca pliku po
+wszystkich \(132\) parach i potwierdza \(9981\) pól ze słowami.
+\end{proof}
+
+\section{Ścieżka z dwiema blokadami wewnętrznymi}\label{sec:internal}
+
+\begin{lem}\label{rim:internal}
+Niech \(6\le t\le9\). W grafie krawędzi jednobarwnych nie ma
+prostej ścieżki długości \(m=2k+1\ge5\), której oba końce są
+środkami pięciokątów odpowiadających krawędziom tej ścieżki.
+\end{lem}
+
+\begin{proof}
+Ścieżka ma punkty \(f,y_1,\ldots,y_{2k},g\) barwy \(P\).
+Do każdego końca \(a\in\{f,g\}\) przypisujemy jeden z pięciokątów
+ścieżki, w którym \(a\) jest środkiem \(y\). Te dwa pięciokąty
+są różne. Nie wyróżniamy innych wystąpień tych punktów jako
+środków. Rodzinę \(\mathcal F\) tworzą wszystkie pięciokąty
+odpowiadające ścieżce. Używamy \eqref{rim:family} i oznaczamy
+\[
+ u=\frac1k\sum_i\ell_i,\quad v=\frac1k\sum_i h_i,\quad
+ V=\frac1k\sum_{ij\ \text{na ścieżce}} R_{ij},\quad
+ r=\frac{\ell_f+\ell_g}k,\quad h=\frac{h_f+h_g}k .
+\]
+Sumy po \(i\) dotyczą tylko punktów wewnętrznych. Niech \(Y\)
+będzie sumą \(h_y/k\) po pięciokątach bez przypisania, a
+\(\Omega=2(M-v)+V+O\).
+W \eqref{rim:e} każdy punkt wewnętrzny liczymy dwa razy,
+a każdy koniec raz. Zatem \(\sum_J(\xi_i-b_J)/k>\Omega-h\).
+
+Na skrajnych pozycjach zmieniamy \(\xi_i\) na \(\xi_i'=0\),
+a wewnątrz zachowujemy \(\xi_i'=\xi_i\). Przy zwykłym pięciokącie
+kładziemy \(C_J=[\xi_i'-b_J]_+\), a przy przypisanym do \(a\) kładziemy
+\[
+ C_J=[\xi_i'-b_J+t_a-[t_a-H\ell_a]_+/2]_+ .
+\]
+Przy końcu \(a\) usunęliśmy najwyżej \(t_a-[t_a-H\ell_a]_+\),
+bo \(\xi_a\le\min(t_a,\ell_a h_J)\). Dodaliśmy
+\(2t_a-[t_a-H\ell_a]_+\) na dwóch pozycjach przypisanego
+pięciokąta. Zatem
+\begin{equation}\label{rim:path-target}
+ \frac1k\sum_J C_J>\Omega+r-2h .
+\end{equation}
+Dla \(0\le q_0\le1\) z \(q_0\ell_a\le1-U\) przy obu końcach
+mamy też
+\begin{equation}\label{rim:path-Y}
+ \begin{aligned}
+ Y&\le G-V-2q_0r+(2q_0-1)h,\\
+ Y&\le G-V-\frac{1-U}{U}\Omega-(2-1/U)h
+                        -\frac2U[(1-H)r-h]_+ .
+ \end{aligned}
+\end{equation}
+Istotnie, w \eqref{rim:g} przy \(y=a\) mamy
+\(h_J-\xi_i+b_J\ge(1-U)h_J+[t_a-\ell_a h_J]_+\ge q_0t_a\).
+To daje pierwszą granicę. Dla drugiej używamy
+\(h_J-\xi_i+b_J\ge(1-U)(\xi_i-b_J)/U+b_J/U\)
+oraz \(b_J\ge[t_a-H\ell_a]_+\) na obu pozycjach przy \(y=a\).
+Suma po końcach tych dodatnich części jest co najmniej
+\(k[(1-H)r-h]_+\).
+
+\paragraph{Dwa testy mas.}
+Niech \(A\) składa się z par \(y_1y_2,\ldots,y_{2k-1}y_{2k}\),
+a \(A'\) z pozostałych krawędzi ścieżki. Niech \(V_A,V_{A'}\)
+będą odpowiednimi sumami \(R_{ij}/k\). Trójkąty z podstawami
+z \(A\) dają wiersze po punktach wewnętrznych
+\[
+ \sum_j p_{ij}=ku-kV_A+k\sigma_i,\qquad \sigma_i\ge0.
+\]
+Masy \(k(z-1),kz\) w \(P,Q\) i jednostki na punktach wewnętrznych
+dają, po podzieleniu energii przez \(k^2\),
+\(z(z+1)+zv-V_A+\sum_i\sigma_i/(2k)\).
+Test mas dla \(z\ge2\) daje \(v\le M_z+V/z\).
+
+Przy \(z=L\) możemy przenieść po jednostce z \(P\) do obu końców.
+Wiersz od \(f\) po punktach wewnętrznych wynosi co najmniej
+\(ku-kV_{A'}+R_{fg}\). Istotnie, na skrajnych pozycjach
+używamy \(p_{f,y_1}\) i \(p_{f,y_{2k}}\ge p_{g,y_{2k}}-p_{fg}\).
+Pozostałe punkty wewnętrzne parujemy wzdłuż \(A'\) i stosujemy
+trójkąty. Tak samo liczymy wiersz od \(g\). Po dodaniu energii
+z \(P,Q\) i pary \(fg\), dodatkowy wzrost po podzieleniu przez
+\(k^2\) jest co najmniej \(Lh-(1+1/k)r-2V_{A'}/k\).
+Ponieważ \(2/k\le1\), przy \(Lh\ge(1+1/k)r\) używamy testu
+z końcami, w pozostałym przypadku testu bez końców. Zapas
+w wybranym teście nie przekracza \(d\), gdzie
+\begin{equation}\label{rim:path-mass}
+ \begin{gathered}
+ \eta=1+1/k,\qquad d_0=L(M-v)+V+\min(0,\eta r-Lh),\\
+ d=d_0-\frac1{2k}\sum_i\sigma_i\ge0 .
+ \end{gathered}
+\end{equation}
+Niech \(\lambda=1-2/L\), \(\rho=1-2\eta/L\).
+Prawa strona \eqref{rim:path-target} jest co najmniej
+\(2d_0/L+\lambda V+\rho r+O\), bo
+\(\min(0,\eta r-Lh)\le\eta r-Lh\).
+
+Z par \(A\) dostajemy
+\begin{equation}\label{rim:path-moment}
+ \begin{aligned}
+ u&\le\tfrac12+v/2+V/(1-H),\\
+ \frac1k\sum_i\ell_i^2&\ge
+             \max\big(u^2/2,(u-v/2)^2+v^2/8-V\big).
+ \end{aligned}
+\end{equation}
+Na parze \(ij\in A\) mamy
+\[
+ x_i+x_j\le1+
+   (x_ix_j-\min(x_i,H)\min(x_j,H))/(1-H).
+\]
+Wystarczy sprawdzić \(x_i,x_j\in\{0,H,1\}\) przez odcinkową
+afiniczność, bo \(2H\le1\). Sumujemy i używamy
+\(x_ix_j-h_ih_j\le2R_{ij}\). Dla drugiego momentu pierwszy
+składnik wynika z nierówności Cauchy'ego. Do drugiego stosujemy
+\(\sum_{ij\in A}(x_i+x_j)^2\ge(\sum_i x_i)^2/k\),
+\(2\sum_{ij\in A}h_ih_j\le\sum_i h_i^2\) i
+\(4\ell_i^2\ge x_i^2+3h_i^2\). Daje to nawet \(v^2/4\)
+w miejscu \(v^2/8\).
+
+\paragraph{Przeniesienie do sąsiada.}
+Przy \(C_J>0\) mamy \(\ell_J>0\). Istotnie, gdy \(\ell_J=0\),
+to \(p_{iJ}=w_i\) dla każdego punktu \(i\) barwy \(P\).
+Wtedy \(\xi_i=0\), a przy przypisaniu także \(t_a-b_J=0\).
+Używamy
+\eqref{rim:transfer-F}, gdzie \(z=t_J/\ell_J\), a suma biegnie
+po punktach objętych wybranym testem. Gdy pozycje oznaczają ten
+sam punkt, w teście sumujemy masy tych pozycji. Z \(F\le L+3\le2L\)
+można przenieść \(k[F]_+/2\) z \(Q\) do \(J\).
+Otrzymujemy \eqref{rim:young} z \(d\) z \eqref{rim:path-mass}.
+
+Przy wewnętrznym \(i\) piszemy \(l=\ell_i\), \(w=w_i\),
+\(x=\xi_i/\ell_J=l-wz-e\), gdzie \(e\ge0\). Na zwykłym
+pięciokącie zachodzi pierwsza nierówność \eqref{rim:ring-one}.
+Na pięciokącie przypisanym do \(a\) piszemy
+\[
+ X=\ell_a,\qquad (t_a-b_J)/\ell_J=X-w_a z-e_a,\qquad e_a\ge0 .
+\]
+Ptolemeusz daje \(e_a\ge0\) tak samo jak \(e\).
+Ponieważ \(t_J\le1/2\), mamy
+\([t_a-HX]_+/2\ge(t_a-HX)t_J\), stąd
+\begin{equation}\label{rim:path-one}
+ C_J/\ell_J\le l+X-(w+1-HX)z-e-e_a .
+\end{equation}
+Przy skrajnej pozycji używamy \(l=w=e=0\) w tej formule.
+Na skrajnej pozycji zwykłego pięciokąta \(C_J=0\).
+
+Przyjmijmy \(\nu=1\) albo \(\nu=2\), z drugą wartością tylko
+gdy \(Lh\ge\eta r\) na całym polu. Oznaczenia dla granic to
+\begin{align*}
+ D_*&=L+1-\bar u+\bar v,& W&=2-\bar u+\bar v,\\
+ A&=L-\bar u-\bar r+2l/k,&
+ E&=(2-\bar u+\underline v)l-\bar u+w(\bar u-2l/k).
+\end{align*}
+Dla zwykłego pięciokąta mamy \(X=e_a=0\).
+Granice na \(F\) są następujące
+\begin{equation}\label{rim:path-F}
+ \begin{aligned}
+ F&\ge A+\nu X/k-D_*z-(e+e_a)/k,\\
+ F&\ge A+\nu X/k-D_*z+(E-We-\sigma_i)/w-e_a/k.
+ \end{aligned}
+\end{equation}
+Przy skrajnej pozycji stosujemy pierwszą z nich.
+
+Zaczynamy od wkładu punktów wewnętrznych do \eqref{rim:transfer-F}.
+Z Ptolemeusza \(w_j-t_J-p_{jJ}\le\ell_j\ell_J-t_jt_J\).
+Dokładna wartość przy \(i\) poprawia granicę \(F\) o \((2l-e)/k\).
+Drugą granicę daje zsumowanie \(p_{iJ}w_j\le w p_{jJ}+p_{ij}\ell_J\)
+i użycie wiersza z \(A\). Po opuszczeniu nieujemnego \(V_A/w\)
+otrzymujemy \(L(1-z)+z+((2-u+v)x-u-\sigma_i)/w\).
+Możemy zwiększyć \(u\) do \(\bar u\), bo \(x\ge-1\) z trójkąta.
+Rozwijamy \(x=l-wz-e\) i ograniczamy \(v\) jak dla obręczy.
+Gdy test obejmuje końce, ich wkład do \(F\) wynosi co najmniej
+\(-r\), a przy przypisaniu użycie dokładnego składnika dla \(a\)
+poprawia granicę o \((2X-e_a)/k\). W teście bez końców ich wkład
+wynosi zero, więc można uwzględnić \(X/k-\bar r\le0\).
+To daje \eqref{rim:path-F}.
+
+\paragraph{Sprawdzenia lokalne.}
+Przy \(B,c,P_0,R_0\ge0\) chcemy uzyskać
+\begin{equation}\label{rim:path-local-target}
+ C_J\le f_*d+\sigma_i/(2L),\qquad f_*\ge0 ,
+\end{equation}
+gdzie \(f_*=Bl-cl^2+P_0h_y\) na zwykłym pięciokącie,
+a \(f_*=Bl-cl^2+R_0X\) na przypisanym. Przy skrajnej pozycji
+przyjmujemy \(\sigma_i=0\).
+
+Na przedziale \([a,b]\) zmiennej \(l\) definiujemy \(w_0,w_1,E_0\)
+jak dla obręczy. Teraz \(A_0=L-\bar u-\bar r+2a/k\).
+W \eqref{rim:q} używamy \(W\) dla ścieżki.
+Połączenie \eqref{rim:path-F} z wagami
+\(\alpha-w\mu,w\mu\) daje
+\[
+ \begin{aligned}
+ \alpha F\ge{}&\alpha(A_0+\nu X/k-D_*z)+\mu E_0\\
+              &-e-e_a-\sigma_i/(2L\ell_J)
+ \end{aligned}
+\]
+pod warunkami
+\begin{equation}\label{rim:weights}
+ \mu\ge0,\quad w_1\mu\le\alpha,\quad
+ \alpha/k+(W-w_0/k)\mu\le1,\quad 2LH\mu\le1-z .
+\end{equation}
+W ostatnim warunku korzystamy z \((1-z)\ell_J\le H\).
+Przy \(E_0=0\) używamy \(\mu=0\).
+Dla \(d'\in[0,n]\) można wziąć \(\alpha=p_0d'\),
+\(\mu=q_{p_0,n}(z)d'\). Na zwykłym pięciokącie
+stawiamy \(d'=l\), \(n=b\). Wystarczą cztery nierówności
+\eqref{rim:four}, jak dla obręczy, z \(A_0,D_*,W\) dla ścieżki.
+
+Przy przypisaniu niech \(X\le T_0\), gdzie \(T_0\) jest podaną
+niżej granicą lokalną. Przy wewnętrznym \(i\) niech
+\(Z(X)=(b+X)/(1+w_0-HX)\). Z \eqref{rim:path-one} mamy
+\(z\le Z(X)\). Dla \(X=T_0\) używamy drugiej litery kodującej
+\(p_1>0\), \(d'=l+T_0\), \(n=b+T_0\), \(q=q_{p_1,n}\).
+Weryfikator sprawdza \(p_1(b+T_0)\ge p_0b\) i przy \(l=a,b\)
+dodatniość \(f_*\) oraz warunek
+\begin{equation}\label{rim:path-local-assigned}
+ \begin{aligned}
+ &\min\big(p_1 A_0+q(0)E_0-1,\\
+ &\qquad p_1(A_0+\nu T_0/k-D_*Z(T_0))+q(Z(T_0))E_0\big)\\
+ &\hspace{10mm}\cdot(Bl-cl^2+R_0T_0)\ \ge\ p_1^2(l+T_0).
+ \end{aligned}
+\end{equation}
+Przez wklęsłość w \(l\) to wystarcza dla \(l\in[a,b]\).
+Pierwszy składnik minimum odpowiada \(z=0\), gdzie pomijamy
+\(\nu T_0/k\). Drugi odpowiada \(z=Z(T_0)\), gdzie
+\((1+w_0-HT_0)Z(T_0)=b+T_0\ge l+T_0\).
+Dla \(X=0\) obie nierówności dają testy zwykłego pięciokąta
+przy \(y'=0\).
+
+Na brzegach \(z=0,Z(X)\) interpolujemy liniowo wagi
+\(\alpha,\mu\) pomiędzy \(X=0\) i \(X=T_0\). Warunki
+\eqref{rim:weights} pozostają prawdziwe, bo \(Z(X)\) jest wypukła.
+Przy \(z=0\) wystarcza
+\(\alpha A_0+\mu E_0-(l+X)\ge\alpha^2/f_*\).
+Lewa strona jest afiniczna, prawa wypukła jako kwadrat funkcji
+afinicznej podzielony przez dodatnią funkcję afiniczną.
+Przy \(z=Z(X)\) wystarcza
+\(\alpha(A_0+\nu X/k-D_*Z(X))+\mu E_0\ge\alpha^2/f_*\).
+Nawias jest wklęsły i nierosnący, bo \(D_*\ge2\),
+\(\nu/k\le1\) i \(Z'(X)\ge1/2\).
+\(\alpha\) jest nieujemna i niemalejąca, bo
+\(p_1(b+T_0)\ge p_0b\) daje \(p_1(l+T_0)\ge p_0l\).
+Iloczyn jest wklęsły. Przy \(l=X=0\) przyjmujemy zerowy
+wkład i \(\alpha^2/f_*=0\) przez granicę.
+Dla ustalonego \(X\) interpolujemy teraz w \(z\). Na obu brzegach
+\(\alpha\) jest ta sama. Zatem
+\[
+ \alpha(A_0+\nu X/k-D_*z)+\mu E_0-l-X+(1+w_0-HX)z
+ \ge\alpha^2/f_*
+\]
+na całym zakresie. Z \eqref{rim:young} i \eqref{rim:path-one}
+dostajemy \eqref{rim:path-local-target}.
+
+Przy skrajnej pozycji przypisanego pięciokąta używamy
+\(\alpha=p_2 X\), \(\mu=0\) z osobnej litery. Wystarcza
+\(p_2T_0\le k\) i przy \(A_0=L-\bar u-\bar r\),
+\(Z=T_0/(1-HT_0)\) sprawdzenie
+\begin{equation}\label{rim:path-local-end}
+ \min\big(p_2 A_0-1,\ p_2(A_0+\nu T_0/k-D_*Z)\big)R_0\ge p_2^2.
+\end{equation}
+Dla \(X>0\) wstawiamy \(\alpha=p_2X\), \(f_*=R_0X\)
+i pierwszą granicę \eqref{rim:path-F} do \eqref{rim:young}.
+Po podzieleniu przez \(X\) wystarcza
+\[
+ p_2(A_0+\nu X/k-D_*z)-p_2^2/R_0\ge1-(1-HX)z/X.
+\]
+Obie strony są afiniczne w \(z\). Przy \(z=0\) pomijamy
+\(\nu X/k\). Przy \(z=X/(1-HX)\) prawa strona wynosi zero,
+a funkcja \(\nu X/k-D_*X/(1-HX)\) maleje, więc wystarcza
+\(X=T_0\). Dla \(X=0\) mamy \(C_J=0\).
+
+\paragraph{Suma poprawek.}
+Sumujemy \eqref{rim:path-local-target}. Każdy punkt wewnętrzny
+liczymy dwa razy, a każdy środek dwa razy na swoim pięciokącie.
+Suma wynosi najwyżej
+\[
+ \frac1k\sum_J C_J\le
+ 2d\left(Bu-\frac ck\sum_i\ell_i^2+P_0Y+R_0r\right)+2(d_0-d)/L.
+\]
+Przy \(d_0=0\) daje to sprzeczność z \eqref{rim:path-target}.
+Przy \(d_0>0\) dostajemy sprzeczność, jeśli
+\begin{equation}\label{rim:path-global}
+ Bu-\frac ck\sum_i\ell_i^2+P_0Y+R_0r
+ \le\frac1L+\frac{\lambda V+\rho r+O}{2d_0}.
+\end{equation}
+
+\paragraph{Pola certyfikatu ścieżki.}
+W katalogu \path{040-sciezka-wewnetrzna} skrypt \path{sprawdz.py}
+czyta plik \path{certyfikat.txt.gz} dla wszystkich ośmiu par \(6\le t\le9\),
+\(2\le k\le(t-1)/2\). Po nagłówku pary zaczyna od 16 równych
+przedziałów \(s\) pokrywających \([0.01,0.28]\). Wiersze
+\texttt{s}, \texttt{z} działają jak dla obręczy. Po wykluczeniu
+przedziałów z \(G<0\) skrypt sprawdza \(G>0\). Pole startowe ma
+\[
+ 0\le V\le G,\quad 0\le v\le M^++G/L,\quad
+ 0\le r\le\min\left(2U/k,\frac{G}{\min(1,2(1-U)/U)}\right).
+\]
+Granice daje test mas i pierwsza nierówność \eqref{rim:path-Y}
+przy \(q_0=(1-U)/U\) oraz \(0\le h\le r\).
+Na polu piszemy \(a_0=2-1/U,\ a_1=(1-U)/U\).
+Druga granica \eqref{rim:path-Y} jest największa po \(h\) przy
+\(h=(1-H)r\). Dostajemy \(Y\le G-V-a_0(1-H)r-a_1\Omega\).
+Z tego i testu mas zawężamy zakres \(v\) przez
+\begin{align*}
+ v&\ge M^-+\frac12\left(\underline V+O-
+       \frac{G-\underline V-a_0(1-H)\underline r}{a_1}\right),\\
+ v&\le\min\left(M^++\bar V/L,M_{z_*}(b)+\bar V/2\right),
+ \qquad z_*=\max(2,1/(2b)).
+\end{align*}
+Z \eqref{rim:path-Y} bierzemy
+\(q_0=\min(1,(1-U)/\min(U,k\bar r))\) i
+\(\Omega_0=2(M^--\bar v)+\underline V+O\). Dolna granica \(h\) to
+\[
+ h_0=\max\left(
+ \begin{gathered}
+ 0,\quad\frac{2q_0\underline r-G+\underline V}{2q_0-1},\\
+ \frac{2(1-H)\underline r+U(\underline V-G)+(1-U)\Omega_0}{3-2U}
+ \end{gathered}
+ \right).
+\]
+Środkowy składnik pomijamy przy \(2q_0\le1\). Z testu i
+\eqref{rim:path-moment} dostajemy górne granice
+\begin{align*}
+ h_1&=M^+-\underline v+(\bar V+\eta\bar r)/L,\\
+ T_0&=\min(U,k\bar r,H+k(\bar r-h_0)),\\
+ d^+&=L(M^+-\underline v)+\bar V+\min(0,\eta\bar r-Lh_0),\\
+ \bar u&=\tfrac12+\bar v/2+\bar V/(1-H).
+\end{align*}
+Do \(T_0\) używamy \(t_f+t_g=k(r-h)\).
+Niech
+\begin{align*}
+ Y_0=\min\big(&G-\underline V-\min(1,2q_0)\underline r,\\
+            &G-\underline V-a_0(1-H)\underline r-a_1\Omega_0\big).
+\end{align*}
+Wiersz \texttt{x} wymaga pustego zakresu \(v\), \(h_0>\bar r\),
+\(Y_0<0\) lub \(d^+<0\). Na pozostałych polach \(d^+>0\)
+i bierzemy górną granicę \(Y\) z \eqref{rim:path-Y}
+\begin{align*}
+ \bar Y=\min\big(&Y_0,\ G-\underline V-a_1\Omega_0
+         -2(1-H)\underline r/U+(3-2U)h_1/U,\\
+        &G-\underline V-2q_0\underline r+[2q_0-1]_+h_1\big).
+\end{align*}
+Wiersze \texttt{0}, \texttt{1}, \texttt{2} znaczą podział na
+połowy w \(V,v,r\) odpowiednio, zaczynając od niższej połowy.
+Wiersz końcowy podaje \(\nu,B,c,P_0,R_0\), dwa słowa i osobną
+literę. Przy \(\nu=2\) wymaga \(Lh_0\ge\eta\bar r\).
+
+Do \eqref{rim:path-global} skrypt stosuje liniowy test.
+Niech \(C_0=\lambda\underline V+\rho\underline r+O\) oraz
+\[
+ g_V=\lambda/(2d^+),\quad g_v=LC_0/(2(d^+)^2),\quad
+ g_r=\rho/(2d^+).
+\]
+Prawa strona \eqref{rim:path-global} wynosi co najmniej
+\[
+ \frac1L+\frac{C_0}{2d^+}
+ +g_V(V-\underline V)+g_v(v-\underline v)+g_r(r-\underline r).
+\]
+Istotnie \(d_0\le d^+-L(v-\underline v)\), więc stosujemy
+styczną do odwrotności w składniku z \(C_0\).
+Z \eqref{rim:path-moment} pierwsze dwa składniki lewej strony
+ograniczamy z góry przez obie wklęsłe funkcje
+\[
+ Bu-c((u-v/2)^2+\underline v^2/8-V),\qquad Bu-cu^2/2.
+\]
+Bierzemy styczne w \((x,\bar v,\bar V)\) i w \(y\), gdzie
+\(x=\min(\bar u,\bar v/2+B/(2c))\), \(y=\min(\bar u,B/c)\).
+Przy \(c=0\) oba punkty to \(\bar u\).
+Współczynnik przy \(u\) jest nieujemny, a gdy \(x\) lub \(y\)
+jest mniejsze od \(\bar u\), odpowiedni współczynnik wynosi zero.
+Po podstawieniu \(u\le1/2+v/2+V/(1-H)\) wartości przy górnym
+rogu pola i nachylenia są następujące
+\[
+ \begin{array}{c|c|c}
+ F_0 & F_V & F_v\\ \hline
+ Bx-c((x-\bar v/2)^2+\underline v^2/8-\bar V)
+ & (B-2c(x-\bar v/2))/(1-H)+c & B/2\\
+ By-cy^2/2 & (B-cy)/(1-H)& (B-cy)/2 .
+ \end{array}
+\]
+Od każdej wartości \(F_0\) odejmujemy
+\(\min(F_V,g_V)(\bar V-\underline V)+
+  \min(F_v,g_v)(\bar v-\underline v)\).
+Do mniejszej z uzyskanych wartości dodajemy
+\(P_0\bar Y+R_0\bar r-\min(R_0,g_r)(\bar r-\underline r)\).
+Skrypt sprawdza, że wynik nie przekracza \(1/L+C_0/(2d^+)\).
+To wystarcza, bo różnicę funkcji afinicznych maksymalizujemy
+na końcach każdego przedziału.
+
+Dwa słowa o wspólnej długości dzielą zakres \(l\) i kodują
+\(p_0,p_1\) tak jak słowo certyfikatu obręczy. Ostatnia litera
+koduje \(p_2\). Weryfikator sprawdza \eqref{rim:four},
+\eqref{rim:path-local-assigned} i \eqref{rim:path-local-end}
+w skali \(10^9\). Zaokrągla \(T_0,H,\bar u,\bar v,\bar r,c\)
+i krok przedziału w górę, a \(\underline v,B,P_0,R_0\) w dół.
+Wyznacza dolne granice \(A_0,E_0\) i górną \(D_*\).
+Wartości \(Z\) zaokrągla w górę, a \(q_{p_0,n}\) i lewe strony
+testów w dół. Sprawdza dodatniość mianowników i warunki
+na wagi. Po \(16748\) polach ze słowami wymaga końca pliku.
+\end{proof}

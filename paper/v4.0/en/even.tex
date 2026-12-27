@@ -1,0 +1,187 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=23mm,bottom=23mm,headheight=15pt]{geometry}
+\usepackage{fontspec}
+\setmainfont{lmroman10-regular.otf}[
+ BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf,
+ BoldItalicFont=lmroman10-bolditalic.otf]
+\usepackage[english]{babel}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\usepackage[expansion=false]{microtype}
+\usepackage{hyperref}
+\definecolor{navy}{HTML}{15334B}
+\definecolor{teal}{HTML}{006C70}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,filecolor=teal,
+ pdfauthor={Przemysław Lepiarz},pdftitle={The sharp packing bound for even cycles}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Packing for even cycles}
+\fancyhead[R]{\small\color{teal}Bound and equality}
+\fancyfoot[C]{\thepage}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\kP}{\kappa_{\rm P}}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\clubpenalty=10000 \widowpenalty=10000
+\raggedbottom
+\numberwithin{equation}{section}
+\setcounter{tocdepth}{1}
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{navy}The sharp packing bound\\[4pt]
+for even cycles\par}
+\vspace{7pt}
+{\large Przemysław Lepiarz\par}
+\vspace{4pt}
+{\small\color{teal}Supplement E \enspace$\cdot$\enspace Review draft \enspace$\cdot$\enspace December 2026}
+\end{center}
+\begin{abstract}
+For $t$ edge-disjoint cycles of arbitrary even lengths, we give the
+sharp bound on the sum of their perimeters in terms of the weight
+of a fractional packing of non-bipartite subfamilies. For every
+feasible integer weight, we give a connected example attaining
+the bound. Equality forces an integer weight and a tripartition with
+specified edge counts between classes. The main step concerns a
+single odd cycle. At diameter at least $15/16$, we remove the length
+restriction from the perimeter bound. At smaller diameters, we bound
+the average over cycles. For any graph with total edge weight $W$
+and a packing of odd cycles of weight $b$, we remove the
+restriction on the longest cycle when $W/b\ge4$.
+A \href{odd.pdf}{separate paper} covers the remaining range.
+We also characterise equality for real weights. A computer verifies
+some of the inequalities using rational arithmetic.
+\end{abstract}
+\tableofcontents
+
+\section{The theorem and proof outline}
+
+Let $G$ be a finite simple graph with a fixed decomposition
+$\mathcal C$ of its edges into $t\ge1$ cycles of even lengths
+$n_1,\ldots,n_t\ge4$. The cycles may share vertices. We consider
+pseudometrics $d$ that satisfy the inequalities below for every
+four points and for all masses $u_i\ge0$.
+\[
+ d_{ij}d_{k\ell}\le d_{ik}d_{j\ell}+d_{i\ell}d_{jk},\qquad
+ 4\sum_{i<j}u_i u_j d_{ij}\le\left(\sum_i u_i\right)^2.
+\]
+Write $\kP(G)$ for the maximum sum of distances over the edges.
+The set of arrays is closed, and the test with two equal masses
+puts each distance in $[0,1]$. Thus the maximum is attained.
+
+A block is a subfamily $I\subseteq\mathcal C$ whose union is
+non-bipartite. A fractional packing assigns weights
+$w_I\ge0$ to blocks with $\sum_{I\ni C}w_I\le1$ for every $C\in\mathcal C$.
+The packing weight $\nu=\sum_I w_I$ is at most $t/2$.
+Write $\nu(\mathcal C)$ for the maximum packing weight.
+
+\begin{thm}\label{even:main}
+With $W=\sum_{j=1}^t n_j$, every packing satisfies
+\begin{equation}\label{even:goal}
+ \kP(G)\le W-2\nu+\frac{\nu^2}{W-4\nu}.
+\end{equation}
+When $\nu=0$, equality is equivalent to bipartiteness.
+When $\nu>0$, equality holds if and only if there is a tripartition A, B, S
+with profile
+\begin{equation}\label{even:profile}
+ (W_{AB},W_{AS},W_{BS})=(W-4\nu,2\nu,2\nu).
+\end{equation}
+At equality, $\nu$ is an integer and
+$\operatorname{MaxCut}(G)=W-2\nu$. At equality with $\nu>0$, every optimal
+array has three sites after we discard isolated vertices and identify
+points at zero distance. After relabelling the classes, it satisfies
+\[
+ d_{AB}=1-u^2,\qquad d_{AS}=d_{BS}=(1+u)/2,\qquad
+ u=\nu/(W-4\nu).
+\]
+For every list of even lengths $n_1,\ldots,n_t\ge4$ and every integer
+$\nu\ge0$ with $2\nu\le t$, there is a connected example with equality
+and $\nu(\mathcal C)=\nu$.
+\end{thm}
+
+For squares, in particular, we have
+\[
+ 4t-\kP(G)\ge 2\nu-\frac{\nu^2}{4(t-\nu)}.
+\]
+For one obstruction this gives $2-1/(4t-4)$,
+and for $\nu=t/2$ it gives $7\nu/4$.
+When the cycles have a common length, the bound strengthens the
+estimate from \cite{pakowania} obtained by summing the losses in the
+individual blocks. Section~\ref{even:proof} gives the proof of the bound
+and the equality analysis. Sections 2--6 establish bounds
+at fixed diameter. Theorem~\ref{len:main} applies to arbitrary weights
+and arbitrary odd cycle lengths in the packing.
+
+\input{even-diameter}
+\input{even-lengths}
+\input{even-four}
+
+\section{Proof for decompositions into even cycles}\label{even:proof}
+\begin{proof}[Proof of Theorem~\ref{even:main}]
+If $\nu=0$, the bound $d_{ij}\le1$ gives the inequality. In the bipartite
+case, the array with two classes at distance 1 attains equality.
+Otherwise, there is an odd cycle. At equality all its edges would
+have length $1$, which contradicts Theorem~\ref{dia:high} for $s=0$.
+
+\paragraph{Two cycles in each block.}
+Let $\nu>0$. In each block of positive weight we choose a simple
+odd cycle. After removing its edges, the remaining graph has even
+degrees and an odd number of edges, since all cycles in the
+decomposition have even lengths. The remaining graph decomposes
+into simple cycles, at least one of which is odd. We choose it
+as the second cycle and assign the weight of the block to both
+cycles. Within each block their edges are disjoint. Thus an edge
+of an original cycle $C$ receives total weight at most
+$\sum_{I\ni C}w_I\le1$.
+
+This gives a packing of odd cycles of weight $b=2\nu\le t$.
+Since $W\ge4t$, we have $W/b\ge4$. Substituting $b=2\nu$
+in Theorem~\ref{len:main} gives \eqref{even:goal} and all the equality
+conditions, including \eqref{even:profile} and
+$\operatorname{MaxCut}(G)=W-2\nu$.
+In a graph of even degrees, each cut has even size. Indeed, the cut
+size is the sum of the degrees on one side minus twice the number
+of edges within that side. Since $W$ is also even, equality forces
+$2\nu$ to be an even integer.
+
+\paragraph{Sharpness for every list of lengths.}
+Fix $\nu\in\mathbb Z_{\ge0}$ with $2\nu\le t$. Divide
+$2\nu$ cycles into pairs. For a pair of lengths $n,n'$, construct paths
+of lengths $1,n-1,2,n'-2$ with two common endpoints and disjoint
+interiors. The first two form one cycle, and the last two form the
+other. Their union is non-bipartite because the paths of lengths
+$1,2$ form an odd cycle. Put the endpoints of each pair in A and B.
+Colour both odd paths alternately. On each even path, put the first
+internal vertex from A in S and colour the remaining vertices
+alternately from B. Identify the A endpoints of all pairs and
+attach $t-2\nu$ alternating cycles at that vertex alone.
+When $\nu=0$, a common vertex with the cycles attached suffices.
+
+The graph is simple and connected. Each pair contributes two edges
+of type AS and two of type BS. All remaining edges are of type AB.
+This gives \eqref{even:profile}. Each pair is a block, and deleting
+one cycle from each pair makes the graph bipartite. Every block
+must therefore contain at least one deleted cycle. The capacity
+constraints give $\nu(\mathcal C)=\nu$.
+\end{proof}
+
+\paragraph{Comparison with the linear bound.}
+The right-hand side of~\eqref{even:goal} decreases strictly with~$\nu$,
+since its derivative $-2+2u+4u^2$ is negative for $u\le1/4$.
+One can also maximise the weight over different decompositions.
+If every cycle has length $n$ and $\nu>0$, the lower bound on
+the loss is $\nu g_n(t/\nu)$, where $g_n(m)=2-1/(nm-4)$.
+By concavity, monotonicity and $\sum_I w_I|I|\le t$, we have
+$\sum_I w_I g_n(|I|)\le\nu g_n(t/\nu)$.
+The left-hand side is the bound from \cite{pakowania} based on block sizes.
+
+\begin{thebibliography}{9}
+\bibitem{cykle}\emph{The Ptolemaic gap for cycle decompositions}.
+\href{decompositions.pdf}{Supplement on a single obstruction}.
+\bibitem{dodatek}\emph{Cycle decompositions. Proof of the upper bound}.
+\href{long-cycles.pdf}{Technical supplement}.
+\bibitem{pakowania}\emph{Fractional packings of incompatible cycle subfamilies}.
+\href{packing.pdf}{Packing theorems}.
+\end{thebibliography}
+\end{document}

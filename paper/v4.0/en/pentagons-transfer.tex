@@ -1,0 +1,338 @@
+\section{Mass transfer}\label{sec:transfer}
+
+Let \(C\) maximise \(e_C\). This choice is the same for every parameter \(z\), so
+\(\delta_z=M_z-e_C\). Write \(e=e_C\) and \(g=g_C\). In the cycle \(C=(c,j,y,j',d)\),
+denote the side containing \(c,d,y\) by \(P\) and the side containing \(j,j'\) by \(Q\).
+Reverse the cycle if necessary so that \(m_c\ge m_d\). Set
+\[
+ X=\ell_c,\quad Y=\ell_d,\quad S=X+Y,\quad
+ V=\ell_j+\ell_{j'},\quad R=R_{cd},\quad B_0=b_j+b_{j'}.
+\]
+In sums over \(i\in\{j,j'\}\), write \(a(j)=c\) and \(a(j')=d\). Summing over the edges
+of the cycle gives
+\begin{equation}\label{tr:g}
+ g=R+h_y+\sum_{i=j,j'}(h_i-\xi_i+b_i).
+\end{equation}
+Every term on the right is non-negative. If \(h_i\le H\), \(\ell_i\le U<1\) and
+\(g\le G<1\), then \eqref{intro:pt} gives
+\begin{align}
+ g&\ge R+(1-H)\ell_y,\qquad
+ g\ge R+(1-U)V+h_y/2, \label{tr:glow}\\
+ g&\ge R+(1-V)h_y+V-\xi_j-\xi_{j'}, \label{tr:gopp}\\
+ (1-G)t_i&\le b_i+G h_i\qquad (i=j,j'). \label{tr:ti}
+\end{align}
+The first bound follows from \(h_y+b_i\ge(1-h_i)\ell_y\). The second uses
+\((1-U)h_i+b_i\ge(1-U)(1-h_y)\ell_i\) and \((1-U)V\le2(1-U)U\le1/2\). In \eqref{tr:gopp}
+we sum \(h_i+b_i\ge(1-h_y)\ell_i\). For \eqref{tr:ti} we use \(h_y\le g\le G\) and
+\((1-h_y)t_i\le b_i+h_y h_i\).
+
+\begin{lem}\label{tr:main}
+Let \(t\ge4\) and \(Z>2\). For every vertex \(x\) we have
+\begin{equation}\label{tr:claim}
+ h_x\le\frac{1+r}{Z}\ell_x+\frac{\delta_Z}{r},
+ \qquad
+ 0<r\le
+ \begin{cases}
+ 2(Z-2)/5 & \text{for }t=4,\\
+ (Z-2)/2 & \text{for }t\ge5.
+ \end{cases}
+\end{equation}
+\end{lem}
+
+\begin{proof}
+First we derive a mass test for both ranges. Let \(A\) be the endpoint of the diameter
+pair of the same colour as \(x\), and set \(B(v)=\sum_{i\in C}p_{vi}\). In the test from
+\eqref{intro:main}, assign mass 1 to each vertex of \(C\) and mass \(Z-2\) to each of
+\(P,Q\). The slack on the \(p\) scale is \(Z\delta_Z-(Z-2)g-\Phi_C\). Transfer \(r\)
+from \(A\) to \(x\). The increase in energy is
+\[
+ r\big((Z-2)h_x+B(x)-B(A)\big)-r^2\ell_x.
+\]
+The quadratic term comes from the distance \(p_{Ax}=\ell_x\). The total mass is fixed,
+so the increase is at most the slack. Since \(\delta_Z\ge0\), it suffices to consider
+\(h_x>(1+r)\ell_x/Z\). Write
+\[
+ a=\frac{Z-2}{r},\qquad E=2h_x-\ell_x-B(x)+B(A).
+\]
+If \(E\le ag\), the increase is at least \(r[Zh_x-(1+r)\ell_x]-(Z-2)g\). Comparing with
+the slack gives \eqref{tr:claim}. In both ranges we have \(a\ge2\) and
+\((1+r)/Z\ge1/a\), since the latter inequality is equivalent to \(2r\le Z-2\). A site
+may occur more than once.
+
+\paragraph{Change in the distance row.}
+For \(i\) of colour opposite to \(x\), write \(\eta_i=w_i-t_x-p_{xi}\). The triangle
+inequalities through \(P,Q\) and the Ptolemy inequality
+\(p_{xi}\ge w_i w_x-\ell_i\ell_x\) give
+\begin{equation}\label{tr:eta}
+ \eta_i\le\min(h_x,h_i,\ell_xh_i+h_xt_i)
+ \le\ell_x\ell_i.
+\end{equation}
+If \(A=P\), the changes in the distance row at \(c,d\) sum to at least \(-R\). The
+contribution at \(y\) is at least \(\ell_x-2\ell_y\) and at each of \(j,j'\) is exactly
+\(-t_x-\eta_i\). Hence
+\begin{equation}\label{tr:pside}
+ E\le R+2\ell_y+\eta_j+\eta_{j'}.
+\end{equation}
+
+If \(A=Q\), then \(E=R_{xj}+R_{xj'}+\eta_c+\eta_d-h_x+\eta_y\). For \(i=j,j'\) the
+triangle inequality gives \(R_{xi}\le2\ell_i\) and
+\(R_{xi}+\eta_{a(i)}\le\ell_i+h_x-\xi_i\). The second bound uses
+\(p_{xi}\ge p_{a(i)i}-p_{a(i)x}\). The Ptolemy inequality
+\(p_{cd}w_x\le Yp_{cx}+Xp_{dx}\) gives \(Y\eta_c+X\eta_d\le w_xR-Yt_c-Xt_d\le R\).
+
+Set \(\beta=1/\max(S,1/a)\) and \(\lambda_i=\beta\ell_{a(i)}\). Combine the two bounds
+on \(R_{xi}\), giving the second weight \(\lambda_i\). Using \(\eta_y\le h_y\) gives
+\begin{multline}\label{tr:comb}
+ E\le h_y+\sum_{i=j,j'}\big((2-\lambda_i)\ell_i-\lambda_i\xi_i\big)\\
+ {}+\beta(Y\eta_c+X\eta_d)+(1-\beta S)(\eta_c+\eta_d-h_x).
+\end{multline}
+If \(\beta S<1\), then \(S<1/a\) and \(\eta_c+\eta_d\le S\ell_x\le h_x\) by
+\eqref{tr:eta} and \((1+r)/Z\ge1/a\). Thus
+\[
+ E\le h_y+\sum_{i=j,j'}\big((2-\lambda_i)\ell_i-\lambda_i\xi_i\big)
+ +\beta R .
+\]
+Subtract \(ag\) using \eqref{tr:gopp} and use \(a-\lambda_i\ge0\) and
+\(\xi_i\le\ell_{a(i)}\ell_i\). The resulting bound is
+\begin{align}
+ E-ag &\le -(a-\beta)R+(1-a+aV)h_y
+             +F(X)\ell_j+F(Y)\ell_{j'}, \label{tr:qside}\\
+ F(w)&=2-a+(a-\beta)w-\beta w^2. \notag
+\end{align}
+
+\paragraph{The range \(a\ge5/2\) for \(t\ge4\).}
+Let \(q=s^2\). The mean perimeter exceeds \(4+1/[L(L+1)]\). The bound
+\(2e_C\le(5/2)^2\kappa+1/4\) gives \(Y_C\le4+1/8-q\) for each cycle. Thus \(3<L\le13/3\)
+and
+\[
+ q<\frac18-\frac1{L(L+1)}\le\frac{17}{208}.
+\]
+By \(h_i\le s/(1-s)\) and \(\ell_i\le(1+h_i)/2\) we can take \(H=0.401\) and
+\(U=0.701\). We have \(M<0.539\), since after substituting \(q=17/208\) the function
+\(((L+1)q+1/(4L))/(1-q)\) is increasing for \(L\ge3\). By \eqref{intro:sum} we have
+\(\delta<M/t\). Hence
+\[
+ g\le\frac{L\delta}{L-2}<\frac{3t+1}{t(t+3)}M<0.251.
+\]
+The last quotient is decreasing for \(t\ge4\) and equals \(13/28\) at \(t=4\). Take
+\(G=0.251\). By \eqref{tr:glow} we have \(V<0.84\). Also, for \(m=\min(X,Y)\) we have
+\begin{equation}\label{tr:Rbasic}
+ R\ge Yt_c+Xt_d\ge m(S-h_c-h_d)\ge2m(m-H),
+\end{equation}
+so \(m<0.608\).
+
+\emph{Site \(x\) on side \(P\).}
+Let \(u=h_y\), \(W=h_j+h_{j'}\) and \(z=\min(h_j,h_{j'})\). From
+\(\xi_i\le\ell_{a(i)}h_i\) and \(m<0.608\) we obtain
+\[
+ g\ge R+u+0.299W+0.093z+B_0,\qquad
+ u\le v(W)=G-0.299W.
+\]
+By \eqref{tr:eta} we have \(\eta_i\le Uh_i+Ht_i\). The lower bound
+\(b_i\ge(1-u)\ell_i-h_i\) gives \((1-u)t_i\le b_i+u h_i\). Sum the bounds
+\((1-h_i)\ell_y\le u+b_i\) with weight \(0.58\) for the smaller \(h_i\) and weight
+\(0.42\) for the larger. Let \(T_0=0.42W+0.16z\le H\). Substituting into
+\eqref{tr:pside} gives
+\[
+ E\le R+\frac{2(u+0.58 B_0)}{1-T_0}
+         +UW+\frac{H(B_0+uW)}{1-u}.
+\]
+The coefficient of \(B_0\) is less than \(5/2\) because \(1.16/(1-H)+H/(1-G)<5/2\).
+Moreover,
+\[
+ \frac{2}{1-T_0}\le\frac{2}{1-0.42W}+\frac{0.32z}{(1-H)^2}
+ \le\frac{2}{1-0.42W}+0.892z.
+\]
+Write \([u]_+=\max(u,0)\). After subtracting \((5/2)g\) we use \(u\le v(W)\),
+\(z\ge[W-H]_+\) and \(0.2325-0.892G>0\) to obtain
+\begin{align*}
+ E-\tfrac52 g\le{}&
+ v(W)\left[\frac{2}{1-0.42W}+\frac{HW}{1-v(W)}-\frac52\right]_+\\
+ &{}-0.0465W-(0.2325-0.892v(W))[W-H]_+.
+\end{align*}
+The right-hand side is non-positive for \(0\le W\le2H\). To check this, take \(l=i/100\)
+and \(u'=(i+1)/100\) for \(i=0,\ldots,80\). The expression in square brackets is
+increasing, and \(v\) is decreasing and stays positive up to \(0.81\). It therefore
+suffices to check the following 81 rational inequalities.
+\begin{align}
+ v(l)\left[\frac{2}{1-0.42u'}+\frac{Hu'}{1-v(u')}-\frac52\right]_+
+ &\le 0.0465l \notag\\
+ &\quad{} +(0.2325-0.892v(l))[l-H]_+ . \label{tr:gridp}
+\end{align}
+
+\emph{Site \(x\) on side \(Q\).}
+For fixed \(\beta\), the coefficient of \(h_y\) in \eqref{tr:qside} and the function
+\(F(w)\) decrease with \(a\), since \(V<1\) and \(w<1\). Replace \(a\) by \(5/2\) in
+both. By \eqref{tr:glow} we have \(h_y\le2(G-0.299V)\), so
+\[
+ (\tfrac52 V-\tfrac32)h_y
+ \le 5[V-0.6]_+(G-0.299V)<0.022.
+\]
+For \(V\ge0.6\), the quadratic \(5(V-0.6)(G-0.299V)\) is at most
+\(5(G-0.6\cdot0.299)^2/(4\cdot0.299)<0.022\).
+If \(S\le0.4\), then \(\beta\ge5/2\), so both coefficients satisfy
+\(F(w)\le-0.5\). For \(V\le0.6\) every term is non-positive. For \(V>0.6\) the term
+\(-0.5V\) offsets \(0.022\).
+
+If \(S\ge0.4\), then \(\beta=1/S\) and
+\[
+ R\ge R_0(S)=[S-U]_+[S-2H]_+,\qquad
+ V\le V_0(S)=\frac{G-R_0(S)}{0.299}.
+\]
+The first bound follows from \eqref{tr:Rbasic} and the second from \eqref{tr:glow}.
+Divide the range into intervals \([l,u']\), where \(l=i/100\), \(u'=(i+1)/100\) and
+\(i=40,\ldots,140\). Omit intervals with \(V_0(l)<0\). On the remaining intervals both
+coefficients \(F\) are at most
+\[
+ f=-0.5+\tfrac52 w-\frac{w(1+w)}{u'},
+ \qquad w=\min\bigl(U,(\tfrac52u'-1)/2\bigr).
+\]
+This is the maximum of the parabola on \([0,U]\) after substituting \(S=u'\) into the
+upper bound on \(F\). If \(f<0\) and \(V\le0.6\), then \eqref{tr:qside} gives
+\(E\le ag\) directly. In the remaining cases it suffices to check
+\begin{equation}\label{tr:gridq}
+ \left(\tfrac52-\frac1l\right)R_0(l)
+ \ge 0.022+
+ \begin{cases}
+ fV_0(l)& f\ge0,\\
+ 0.6 f& f<0.
+ \end{cases}
+\end{equation}
+The left-hand side is a lower bound on \((a-\beta)R\) because \(R_0\) and \(5/2-1/S\)
+are non-negative and increasing on the range considered. The checker
+\texttt{030-male-t/sprawdz.py} verifies \eqref{tr:gridp} and \eqref{tr:gridq} using
+rational arithmetic. This proves \eqref{tr:claim} over the full range \(a\ge5/2\),
+including when \(t\ge5\).
+
+\paragraph{The range \(a\ge2\) for \(t\ge5\).}
+We have \(L\le4\), hence \(q<3/40\) and \(\kappa<3/37\). The largest perimeter exceeds
+the threshold for the mean, so
+\[
+ e>4\kappa+\frac{1+\kappa}{L(L+1)}
+ \ge e_0=\frac{1+81\kappa}{20}.
+\]
+For \(z>2\) set
+\[
+ G_z=\frac{(z+1/2)^2\kappa+1/4-ze_0}{z-2}.
+\]
+From \((z-2)g\le z(M_z-e)\) we get \(g\le G_z\). For \(z=3\) this gives
+\(g\le G_3<0.109\). For \(z=2.53\) the coefficient of \(e\) in the bound on \(e+2g\) is
+negative, so \(e+2g\le e_0+2G_{2.53}<0.519\). Check both bounds at the endpoints of
+\([0,3/37]\), since the right-hand sides are affine in \(\kappa\).
+
+The table gives \(h_i\le H\), \(\ell_i\le U=(1+H)/2\), \(g\le G_z\le G\) and
+\(HG/(1-G)\le\alpha\). For \(H\) we use \(h_i\le s/(1-s)\) and
+\(s^2=\kappa/(1+\kappa)\). For \(G\) we evaluate \(G_z\) at the two interval endpoints.
+\begin{center}
+\begin{tabular}{ccccc}
+\toprule
+Interval for \(\kappa\) & \(z\) & \(H\) & \(G\) & \(\alpha\) \\
+\midrule
+\([0,0.075]\)     & \(3\)    & \(0.360\) & \(0.109\) & \(0.045\)\\
+\([0.075,0.078]\) & \(2.4\)  & \(0.368\) & \(0.081\) & \(0.033\)\\
+\([0.078,0.080]\) & \(2.25\) & \(0.375\) & \(0.068\) & \(0.028\)\\
+\([0.080,3/37]\)  & \(2.15\) & \(0.378\) & \(0.054\) & \(0.022\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+In particular, \(U\le0.689\), and \eqref{tr:glow} gives \(V<0.351\). Also,
+\(e+g=\sum_{v\in C}h_v\) and \(t_j+t_{j'}\le B_0+h_yV\), so
+\begin{equation}\label{tr:endbudget}
+ h_c+h_d+V\le e+g-(1-V)h_y+B_0\le e+2g<0.519.
+\end{equation}
+Hence \(S\le1\). If \(S>1\), we would have \(m=\min(X,Y)>1-U\) and
+\(R\ge m(S-h_c-h_d)>0.311\cdot0.481>g\).
+
+\emph{Site \(x\) on side \(P\).}
+We prove \(R+2\ell_y+\eta_j+\eta_{j'}\le2g\). First, \(R\ge2m_cm_d-h_ch_d/2\) and
+\eqref{tr:glow} give
+\[
+ 2m_d^2+(1-H)\ell_y\le g+H^2/2<0.181.
+\]
+Hence \(m_d<0.301\). Completing the square in \(2m_d+(0.362-4m_d^2)/0.622\) gives
+\(2m_d+2\ell_y<0.622/4+0.362/0.622<0.738\). Thus
+\(2Y+2\ell_y+\ell_x<0.738+0.378+0.689<2\) and \(4m_d+h_x<2\). Combine the exact bound
+\(\xi_{j'}\le Yh_{j'}-(1-2m_d)t_{j'}\) with \eqref{tr:eta} and
+\(b_{j'}\ge t_y-h_{j'}\ell_y\) to obtain
+\begin{align*}
+ 2(h_{j'}-\xi_{j'}+b_{j'})-\eta_{j'}-2t_y
+ &\ge (2-2Y-\ell_x-2\ell_y)h_{j'}\\
+ &\quad{}+(2-4m_d-h_x)t_{j'}\ge0 .
+\end{align*}
+
+At \(j\) we prove \(2\xi_j+\eta_j\le2h_j+2b_j\). If \(2X+\ell_x\le2-\alpha\), then
+\eqref{tr:eta} and \eqref{tr:ti} give
+\begin{align*}
+ 2\xi_j+\eta_j
+ &\le (2X+\ell_x)h_j+h_xt_j\\
+ &\le (2-\alpha+HG/(1-G))h_j+\frac{H}{1-G}b_j .
+\end{align*}
+Both coefficients are at most 2. In the remaining case \(2X+\ell_x>2-\alpha\), we have
+\(X>(2-\alpha-U)/2>1/2\). Apply the mass test with masses \(2,3,1,1\) at \(P,Q,c,x\).
+The energy on the \(p\) scale is \(12-(X+\ell_x)+3(h_c+h_x)+p_{cx}\). The upper bound
+\((7/2)^2/D\) together with \(h_c+h_x\ge2(X+\ell_x)-2\) gives
+\begin{align*}
+ p_{cx}
+ &\le X+\ell_x-3(h_c+h_x)+0.25+12.25\kappa\\
+ &\le 5X-3.75+5\alpha+12.25\kappa\le 1.175 X.
+\end{align*}
+For the last bound it suffices to check \(3.825U-3.75+5\alpha+12.25\kappa\le0\) at the
+right endpoint of each row of the table. Ptolemy's inequality on \(Q,x,c,j\) gives
+\(w_xp_{cj}\le w_cp_{xj}+\ell_jp_{cx}\). Substituting the definitions yields
+\[
+ w_c\eta_j+w_x\xi_j\le p_{cx}h_j+(p_{cx}-w_c)t_j.
+\]
+Since \(w_c\ge X>1/2\) and \(w_x\le1\), we can use \(\xi_j\le Xh_j\) with multiplier
+\(2-w_x/w_c\ge0\). Use \(p_{cx}/w_c\le1.175X/w_c\). Collecting terms and using
+\(1.175-w_x\ge0\) and \(X/w_c\le1\) gives
+\[
+ 2\xi_j+\eta_j\le(2X+1.175-w_x)h_j+0.175t_j.
+\]
+By \(w_x\ge\ell_x>2-2U-\alpha\) and \eqref{tr:ti}, the right-hand side is at most
+\[
+ \left(4U-2+\alpha+1.175+\frac{0.175G}{1-G}\right)h_j
+ +\frac{0.175}{1-G}b_j .
+\]
+Both coefficients are less than 2 in every row of the table. Combining the bounds for
+\(j,j'\) and using \eqref{tr:g} gives, for \(A=P\) and arbitrary \(h_x\),
+\begin{equation}\label{tr:rowp}
+ B(x)-B(P)\ge 2h_x-\ell_x-2g .
+\end{equation}
+
+\emph{Site \(x\) on side \(Q\).}
+Since \(V<1/2\), the term in \(h_y\) in \eqref{tr:qside} is non-positive. For
+\(S\le1/2\) we have \(\beta\ge2\) and \(F(w)\le (2-a)(1-w)\le0\). For \(S>1/2\) we have
+\(\beta=1/S\). At \(w=X,Y\) the function \(F(w)\) decreases with \(a\), so
+\[
+ F(w)\le\frac{w(2S-1-w)}{S}
+       \le\frac{2S-1}{S}\min(X,Y).
+\]
+For the larger of \(X,Y\), check the second bound when the numerator is positive. Then
+\(w\le2S-1\) and \(2S-1-w\le S-w\) because \(S\le1\). If \(m=\min(X,Y)\ge2S-1\), both
+coefficients are non-positive. In the remaining case \(R\ge mV\) suffices because
+\(a-\beta\ge(2S-1)/S\).
+
+If \(h_c+h_d+V\le S\), then \eqref{tr:Rbasic} gives \(R\ge mV\). Otherwise,
+\eqref{tr:endbudget} gives
+\[
+ S<0.519,\qquad
+ g-B_0\le e+2g-(h_c+h_d+V)<0.019.
+\]
+Use \(g-B_0\ge h_y+(1-U)(h_j+h_{j'})\) and \(V\le h_j+h_{j'}+B_0+h_yV\). Since \(V<1\),
+it follows that
+\[
+ V\le g+\frac{U}{1-U}(g-B_0)<0.152.
+\]
+Choose the site among \(c,d\) for which \(\ell_i=S-m>1-S>0.481\). Apply the case
+\(a\ge5/2\) proved above with \(Z=3\) and \(r=0.4\). Since \(3\delta_3\le G_3<0.109\),
+we obtain
+\[
+ t_i\ge\frac8{15}\ell_i-\frac{\delta_3}{0.4}
+ >\frac8{15}\cdot0.481-\frac{0.109}{1.2}>0.152 .
+\]
+Thus \(R\ge mt_i\ge mV\), which gives \(E\le ag\) on side \(Q\) as well. For \(a=2\) on
+this side, \(h_x\ge\ell_x/2\) lets us omit the last term in \eqref{tr:comb} and obtain
+\(B(x)-B(Q)\ge2h_x-\ell_x-2g\). The checker
+\texttt{036-dlugie-greedy/sprawdz\_dziewiec.py} verifies the numerical bounds for
+\(t\ge5\) using rational arithmetic.
+\end{proof}

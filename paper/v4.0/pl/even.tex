@@ -1,0 +1,191 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=23mm,bottom=23mm,headheight=15pt]{geometry}
+\usepackage{fontspec}
+\setmainfont{lmroman10-regular.otf}[
+ BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf,
+ BoldItalicFont=lmroman10-bolditalic.otf]
+\usepackage[polish]{babel}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\usepackage[expansion=false]{microtype}
+\usepackage{hyperref}
+\definecolor{navy}{HTML}{15334B}
+\definecolor{teal}{HTML}{006C70}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,filecolor=teal,
+ pdfauthor={Przemysław Lepiarz},pdftitle={Ostra granica pakowania dla cykli parzystych}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Pakowanie dla cykli parzystych}
+\fancyhead[R]{\small\color{teal}Granica i równość}
+\fancyfoot[C]{\thepage}
+\newtheorem{thm}{Twierdzenie}
+\newtheorem{lem}[thm]{Lemat}
+\newtheorem{cor}[thm]{Wniosek}
+\newcommand{\kP}{\kappa_{\rm P}}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\clubpenalty=10000 \widowpenalty=10000
+\raggedbottom
+\numberwithin{equation}{section}
+\setcounter{tocdepth}{1}
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{navy}Ostra granica pakowania\\[4pt]
+dla cykli parzystych\par}
+\vspace{7pt}
+{\large Przemysław Lepiarz\par}
+\vspace{4pt}
+{\small\color{teal}Dodatek E \enspace$\cdot$\enspace Do recenzji \enspace$\cdot$\enspace Grudzień 2026}
+\par{\footnotesize Przekład polski. W razie rozbieżności rozstrzyga tekst angielski.}
+\end{center}
+\begin{abstract}
+Dla $t$ rozłącznych krawędziowo cykli dowolnych długości parzystych
+wyznaczamy optymalną granicę sumy obwodów zależną od wagi
+ułamkowego pakowania niedwudzielnych podrodzin. Dla każdej
+dopuszczalnej całkowitej wagi podajemy spójny przykład osiągający
+granicę. Dowodzimy, że każda równość wymusza całkowitą wagę
+i trójpodział o ustalonych liczbach krawędzi między klasami.
+Kluczowy jest wynik dla pojedynczego cyklu nieparzystego. Przy
+średnicy od $15/16$ usuwamy ograniczenie długości w oszacowaniu
+obwodu. Przy mniejszych średnicach szacujemy średnią po cyklach.
+Dla dowolnego grafu z wagami
+krawędzi o sumie $W$ i pakowaniem cykli nieparzystych o wadze $b$
+usuwamy ograniczenie długości najdłuższego cyklu przy $W/b\ge4$.
+Pozostały zakres obejmuje \href{odd.pdf}{osobny artykuł}.
+Opisujemy również równość dla rzeczywistych wag. Część nierówności sprawdzamy
+na komputerze, wykonując rachunki na liczbach wymiernych.
+\end{abstract}
+\tableofcontents
+
+\section{Twierdzenie i układ dowodu}
+
+Niech $G$ będzie skończonym grafem prostym z ustalonym rozkładem
+$\mathcal C$ krawędzi na $t\ge1$ cykli długości parzystych
+$n_1,\ldots,n_t\ge4$. Wierzchołki mogą być wspólne. Rozważamy pseudometryki
+$d$ spełniające dla każdych czterech punktów i dla dowolnych mas $u_i\ge0$
+\[
+ d_{ij}d_{k\ell}\le d_{ik}d_{j\ell}+d_{i\ell}d_{jk},\qquad
+ 4\sum_{i<j}u_i u_j d_{ij}\le\left(\sum_i u_i\right)^2.
+\]
+Przez $\kP(G)$ rozumiemy największą sumę odległości po krawędziach.
+Zbiór tabel jest domknięty i każda odległość leży w $[0,1]$ z testu
+dwóch równych mas. Maksimum jest więc osiągane.
+
+Blok to podrodzina $I\subseteq\mathcal C$, której suma nie jest
+dwudzielna. W pakowaniu ułamkowym przypisujemy blokom wagi
+$w_I\ge0$ przy $\sum_{I\ni C}w_I\le1$ dla każdego $C\in\mathcal C$.
+Waga pakowania $\nu=\sum_I w_I$ wynosi co najwyżej $t/2$.
+Maksimum po pakowaniach oznaczamy przez $\nu(\mathcal C)$.
+
+\begin{thm}\label{even:main}
+Przy $W=\sum_{j=1}^t n_j$ dla każdego pakowania zachodzi
+\begin{equation}\label{even:goal}
+ \kP(G)\le W-2\nu+\frac{\nu^2}{W-4\nu}.
+\end{equation}
+Gdy $\nu=0$, równość jest równoważna dwudzielności. Przy $\nu>0$
+równość zachodzi wtedy i tylko wtedy, gdy istnieje trójpodział A, B, S
+o profilu
+\begin{equation}\label{even:profile}
+ (W_{AB},W_{AS},W_{BS})=(W-4\nu,2\nu,2\nu).
+\end{equation}
+W przypadku równości $\nu$ jest całkowite i
+$\operatorname{MaxCut}(G)=W-2\nu$. Przy równości i $\nu>0$ każda tabela optymalna
+po pominięciu wierzchołków izolowanych i utożsamieniu odległości
+zerowych ma trzy punkty. Po odpowiednim nazwaniu klas osiąga
+\[
+ d_{AB}=1-u^2,\qquad d_{AS}=d_{BS}=(1+u)/2,\qquad
+ u=\nu/(W-4\nu).
+\]
+Dla każdej listy długości parzystych $n_1,\ldots,n_t\ge4$ i każdej
+liczby całkowitej $\nu\ge0$ z $2\nu\le t$ istnieje spójny przykład
+z równością i z $\nu(\mathcal C)=\nu$.
+\end{thm}
+
+Dla kwadratów otrzymujemy w szczególności
+\[
+ 4t-\kP(G)\ge 2\nu-\frac{\nu^2}{4(t-\nu)}.
+\]
+Przy jednej przeszkodzie daje to $2-1/(4t-4)$,
+a przy $\nu=t/2$ otrzymujemy $7\nu/4$.
+Przy wspólnej długości cykli granica wzmacnia oszacowanie przez
+sumę strat w poszczególnych blokach z \cite{pakowania}.
+Dowód nierówności i analiza równości
+znajdują się w sekcji~\ref{even:proof}. W sekcjach 2--6 dowodzimy oszacowań
+przy ustalonej średnicy. Twierdzenie~\ref{len:main} dotyczy
+dowolnych wag i dowolnych nieparzystych długości cykli w pakowaniu.
+
+\input{even-diameter}
+\input{even-lengths}
+\input{even-four}
+
+\section{Dowód dla rozkładów na cykle parzyste}\label{even:proof}
+\begin{proof}[Dowód twierdzenia~\ref{even:main}]
+Jeżeli $\nu=0$, ograniczenie $d_{ij}\le1$ daje tezę. W~przypadku
+dwudzielnym tabela z dwiema klasami w odległości 1 daje równość.
+W przeciwnym razie istnieje cykl nieparzysty. Przy równości
+wszystkie jego krawędzie miałyby długość $1$, czemu przeczy
+twierdzenie~\ref{dia:high} dla $s=0$.
+
+\paragraph{Dwa cykle w bloku.}
+Niech $\nu>0$. W każdym bloku o dodatniej wadze wybieramy
+prosty cykl nieparzysty. Po usunięciu jego krawędzi pozostaje
+graf o stopniach parzystych i nieparzystej liczbie krawędzi,
+bo wszystkie cykle w rozkładzie mają parzyste długości.
+Pozostały graf rozkłada się na cykle proste, wśród których
+co najmniej jeden jest nieparzysty. Wybieramy go jako drugi cykl
+i obu cyklom przypisujemy wagę bloku. W jednym bloku ich krawędzie
+są rozłączne. Krawędź oryginalnego cyklu $C$ dostaje więc łączną
+wagę najwyżej $\sum_{I\ni C}w_I\le1$.
+
+Otrzymujemy pakowanie cykli nieparzystych o wadze $b=2\nu\le t$.
+Ponieważ $W\ge4t$, mamy $W/b\ge4$. Wstawiamy $b=2\nu$
+do twierdzenia~\ref{len:main}. Otrzymujemy \eqref{even:goal}
+oraz opis wszystkich równości włącznie z \eqref{even:profile}
+i~$\operatorname{MaxCut}(G)=W-2\nu$.
+W grafie o stopniach parzystych każde cięcie ma parzystą wielkość.
+Istotnie, po jednej stronie cięcia od sumy stopni odejmujemy
+dwukrotną liczbę krawędzi wewnętrznych. Ponieważ $W$ też jest
+parzyste, przy równości $2\nu$ musi być parzystą liczbą całkowitą.
+
+\paragraph{Ostrość dla każdej listy długości.}
+Ustalmy $\nu\in\mathbb Z_{\ge0}$ oraz $2\nu\le t$. Dzielimy
+$2\nu$ cykli na pary. Dla pary o długościach $n,n'$ tworzymy drogi
+długości $1,n-1,2,n'-2$ o dwóch wspólnych końcach i rozłącznych
+wnętrzach. Pierwsze dwie tworzą jeden cykl, pozostałe dwie drugi.
+Suma jest niedwudzielna, bo drogi długości $1,2$ tworzą cykl
+nieparzysty. Końce każdej pary umieszczamy w A i B.
+Obie drogi nieparzyste kolorujemy naprzemiennie. Na każdej drodze
+parzystej pierwszy punkt wewnętrzny od A dostaje S, a pozostałe
+punkty kolorujemy naprzemiennie od końca B. Utożsamiamy początki
+A wszystkich par i tylko tam dołączamy $t-2\nu$ cykli naprzemiennych.
+Gdy $\nu=0$, wystarcza sam wspólny punkt z dołączonymi cyklami.
+
+Graf jest prosty i spójny. Z każdej pary pochodzą dwie krawędzie
+AS i dwie BS. Wszystkie pozostałe krawędzie są typu AB.
+Daje to \eqref{even:profile}. Każda para jest blokiem, a usunięcie
+jednego cyklu z każdej pary wystarcza do dwudzielności. Każdy blok
+musi więc zawierać co najmniej jeden z tych usuniętych cykli,
+co przez ograniczenia pojemności daje $\nu(\mathcal C)=\nu$.
+\end{proof}
+
+\paragraph{Porównanie z oszacowaniem liniowym.}
+Prawa strona~\eqref{even:goal} maleje ściśle z~$\nu$,
+bo jej pochodna $-2+2u+4u^2$ jest ujemna przy $u\le1/4$.
+Warto wybrać największą wagę także po różnych rozkładach.
+Jeśli wszystkie długości są równe $n$ i $\nu>0$,
+granica dolna na stratę to $\nu g_n(t/\nu)$,
+gdzie $g_n(m)=2-1/(nm-4)$. Z wklęsłości, monotoniczności
+i $\sum_I w_I|I|\le t$ otrzymujemy
+$\sum_I w_I g_n(|I|)\le\nu g_n(t/\nu)$.
+Po lewej występuje granica oparta na rozmiarach bloków
+z~\cite{pakowania}.
+
+\begin{thebibliography}{9}
+\bibitem{cykle}\emph{Luka ptolemejska dla rozkładów na cykle}.
+\href{decompositions.pdf}{Dodatek o pojedynczej przeszkodzie}.
+\bibitem{dodatek}\emph{Rozkłady na cykle. Dowód górnej granicy}.
+\href{long-cycles.pdf}{Dodatek techniczny}.
+\bibitem{pakowania}\emph{Ułamkowe pakowania niezgodnych podrodzin cykli}.
+\href{packing.pdf}{Twierdzenia o pakowaniu}.
+\end{thebibliography}
+\end{document}

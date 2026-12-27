@@ -1,0 +1,443 @@
+\subsection{Small subfamilies for \texorpdfstring{\(s\ge1/7\)}{s ≥ 1/7}}\label{packnew:small}
+
+\newtheorem{small82lemma}[thm]{Lemma}
+\begin{small82lemma}\label{small82:main}
+Let \(s\ge1/7\) and \(u\le115/1444\). Every incompatible subfamily
+\(B\) of size \(3\le m=|B|\le8\) satisfies
+\begin{equation}\label{small82:goal}
+ Z_B=\sum_{C\in B}(Y_C-4)\le\frac{4m-8}{49}.
+\end{equation}
+\end{small82lemma}
+
+\begin{proof}
+Suppose \eqref{small82:goal} fails. The diameter \(D\) is positive.
+We keep the scale and notation of subsection \ref{pack5:geometry}.
+Put \(V=4/49\), \(L=7/2\) and
+\[
+ M=M_L,\qquad W=4k+V(1+k),\qquad
+ \alpha=M-W=\frac{48k-1}{98}\ge0,
+\]
+since \(k\ge1/48\). For any set of \(r\) cycles from \(B\) we have
+\begin{equation}\label{small82:target}
+ \sum_C e_C>T_r,\qquad
+ T_r=rW-2V(1+k)=(r-1)M+(9-r)\alpha.
+\end{equation}
+Indeed, each of the \(m-r\) omitted terms \(Y_C-4\) is less than \(V\).
+Subtracting their contribution leaves \(\sum_C(Y_C-4)>(r-2)V\).
+Dividing by \(D\) and adding \(4rk\) gives the first form of \(T_r\).
+In particular, \(e_C>T_1=8\alpha\ge0\) for each \(C\in B\).
+
+\paragraph{One monochromatic edge.}
+Let \(q=s^2\). The bound \(e_C\le M_2\) gives \(Y_C-4\le1/8-q\).
+The assumed violation and \(m\ge3\) give
+\(q<1/8-V/3<1/10\), so \(e_C\le(1/8+3q)/(1-q)<1/2\).
+For each \(C\in B\), we bound the other \(m-1\) terms
+\(Y_{C'}-4\) by \(\min(V,1/8-q)\). Hence
+\[
+ e_CD>4q-V+(m-1)\pos{V-1/8+q}.
+\]
+By \eqref{pack5:energy} with \(z=4\), we have
+\(J_CD\le10q+1/8-e_CD\). Thus
+\[
+ D\left(J_C-\tfrac89(e_C+\tfrac12)\right)
+ \le \tfrac{94}{9}q-\tfrac{23}{72}-\tfrac{17}{9}e_CD<0.
+\]
+Substituting the lower bound for \(e_CD\), the right-hand side
+increases up to \(q=1/8-V\) and then decreases since \(m-1\ge2\).
+At that point it equals \(-47/1176\). Thus \(J_C<8(e_C+1/2)/9<1\).
+By the argument in \cite[§1, subsection “One monochromatic edge”]{pieciokaty},
+if there are at least three monochromatic edges, Ptolemy's inequality
+gives \(e_C\le J_C-1/2+J_C^2/8\).
+The right-hand side is at most \(9J_C/8-1/2<e_C\).
+The number of monochromatic edges is odd, so it is exactly one.
+
+In the graph of monochromatic edges, a point is blocked if it occurs
+at a site \(j,y,j'\) of some cycle \((c,j,y,j',d)\) in \(B\).
+If the graph is bipartite and all blocked points in each component
+lie on one side of the bipartition, we choose the other side for \(S\).
+In a component with no blocked points we choose either side.
+In each cycle we then choose exactly one end of \(cd\), which gives
+compatibility. Since \(B\) is incompatible, the graph contains an odd
+rim or a simple odd path between two blocked ends.
+On a path we choose one blocking witness for each end.
+All edges of the rim or path have the same colour, and each comes
+from a different cycle. A witness on a path cycle can occur only
+at its site \(y\), since \(j,j'\) have the opposite colour.
+Apart from the identifications required by the configuration,
+we can treat the occurrences of points separately, with distance
+zero between copies of the same point. In each mass test the masses
+of copies add by \eqref{eq:mass}.
+
+\paragraph{Common verifier constraints.}
+Let \(e_* = \max_{C\in B}e_C\), attained at \(C_B\in B\).
+Write \(\varepsilon=W-e_*\), \(\delta=M-e_*=\alpha+\varepsilon\).
+If \(m\ge N\), take \(mW\) and subtract \eqref{small82:target} for \(B\).
+The sum of the losses \(W-e_C\) is less than \(2V(1+k)\),
+and each loss is at least \(\varepsilon\). This gives
+\begin{equation}\label{small82:common}
+\begin{aligned}
+ (V-115/1444)(1+k)&\le\varepsilon,&
+ N\varepsilon&\le2V(1+k),\\
+ 4k-V(1+k)+(N-1)\varepsilon&\le e_C,&
+ e_C&\le W-\varepsilon \qquad(C\in B).
+\end{aligned}
+\end{equation}
+The first bound follows from the assumption on \(u\). For the third bound
+we bound the other \(m-1\) losses from below by \((N-1)\varepsilon\).
+Both \(\varepsilon,\delta\) belong to \([0,2]\) by \eqref{small82:common},
+\(k<115/1061\) and the formula for \(\alpha\).
+
+The mean perimeter in \(B\) and the bound \(Y_C-4\le1/8-q\)
+give \(q<1/8-(N-2)V/N\). The table gives the bounds on \(k\)
+and \(h_i\) for each verifier mode.
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Mode & \(N\) & \(k_{\min}\) & \(k_{\max}\) & \(H\)\\
+\midrule
+full & 3 & \(1/48\) & \(115/1061\) & 0.455\\
+\texttt{sm} & 3 & \(1/48\) & \(1/35\) & 0.200\\
+\texttt{lg} & 3 & \(1/35\) & \(115/1061\) & 0.455\\
+\texttt{cost}, \texttt{ext} & 6 & \(1/48\) & \(3/37\) & 0.378\\
+\texttt{g5} & 5 & \(16/425\) & \(33/400\) & 0.382\\
+\texttt{g7} & 7 & \(16/425\) & \(143/2000\) & 0.350\\
+\texttt{g8} & 8 & \(1/48\) & \(341/5000\) & 0.339\\
+\bottomrule
+\end{tabular}
+\end{center}
+The decimals are exact. The upper bounds on \(k\) outside mode
+\texttt{sm} follow from the bound on \(q\) via \(k=q/(1-q)\).
+For \texttt{sm} and \texttt{lg} we split at \(k=1/35\).
+In \texttt{g5} and \texttt{g7} the lower bound \(16/425\)
+corresponds to \(s=4/21\).
+In every row we check \(k_{\max}(1+2H)\le H^2\).
+This gives \(h_i\le s/(1-s)\le H\), and \(x_i=\ell_i+t_i\le1\)
+gives \(\ell_i\le U=(1+H)/2\).
+
+In all modes with \(N\ge5\) we use \(e_*\le M_z\) for \(z\ge2\)
+and the mass transfer test
+\begin{equation}\label{small82:transfer}
+ M_z-e_*\ge b\left(h_i-\frac{1+b}{z}\ell_i\right)
+ \qquad\bigl(z>2,\quad 0<b\le c_0(z-2)\bigr).
+\end{equation}
+For \(N\ge6\), take \(c_0=1/2\) from
+\href{../data/036-dlugie-greedy/dziewiec.md}{supplement 036}.
+Its argument requires one monochromatic edge on \(C_B\),
+\(k<3/37\) and \(e_*>4k+(1+k)/20\). The last bound follows
+from the mean over \(B\) since \(2V/3>1/20\).
+For \(N=5\), take \(c_0=2/5\) from
+\href{../data/030-male-t/README.md}{030, §4}.
+For the local argument in §1 of that source we have
+\(H\le0.401\), \(U\le0.701\) and \(g_{C_B}<0.251\).
+More precisely, the mean and \eqref{pack5:energy} with \(z=3\) give
+\[
+ g_{C_B}\le3(M_3-e_*)<3(1+k)(1/12-12/245)<0.112.
+\]
+The bounds \(g_{C_B}\ge R_{cd}+0.299(\ell_j+\ell_{j'})+h_y/2\)
+and \(R_{cd}\ge2\min(\ell_c,\ell_d)(\min(\ell_c,\ell_d)-H)\)
+give \(\ell_j+\ell_{j'}<0.84\) and \(\min(\ell_c,\ell_d)<0.608\),
+as required in 030.
+
+\paragraph{Rims of lengths five and seven.}
+We treat the triangle below. For a rim of length \(r=2a+1\),
+\(a\in\{2,3\}\), we use the argument of
+\href{../data/035-obrecz-pelna/README.md}{035, §§1--5} with \(L=7/2\).
+It requires two bounds on the rim cycles,
+\(\sum_C e_C/a>2M+O\) and \(\sum_C g_C/a\le G\), with \(O\ge0\).
+Here both follow directly from \eqref{small82:target}
+and \eqref{pack5:energy}. For an interval \(s\in[s_0,s_1]\)
+and parameter \(z>2\), put
+\[
+ \begin{gathered}
+ A(s)=\frac{T_r}{a}=\frac{4rs^2+(r-2)V}{a(1-s^2)},\\
+ O=\min_{s=s_0,s_1}(A(s)-2M),\qquad
+ G=\frac{z}{z-2}\max_{s=s_0,s_1}\bigl(rM_z/a-A(s)\bigr).
+ \end{gathered}
+\]
+The extrema occur at the endpoints since the expressions are
+affine in \(k\). The non-negativity of \(O\) follows from the
+second form of \(T_r\). An interval with \(G<0\) is empty. On the other intervals
+the verifier \texttt{obrecz} uses the argument of 035, §6, with
+\(H=s_1/(1-s_1)\le2/5\). The first interval starts at \(1/7\),
+and the square of the final endpoint is at least \(1/8-(r-2)V/r\).
+The endpoints are in thousandths and \(z\) in hundredths.
+Nodes 0 and 1 bisect the intervals for the total loss \(R\)
+and total height \(v\) from 035, respectively.
+The mark \texttt{x} denotes an empty cell. The verifier confirms
+this from the retained bounds. In the other cells the constants
+\(B,c,P_0\) at scale \(10^8\) determine the function of 035, §4.
+The local test for that function uses scale \(10^{15}\), rounding
+in the direction that weakens the bounds. All 636 weighted cells
+satisfy the sufficient condition of 035, §4.
+This contradicts \eqref{small82:target} on the rim.
+
+\paragraph{The triangle and paths of length one or three.}
+We take 12 configurations from \href{../data/027-trzy-pieciokaty/README.md}{027, §1}
+and 23 configurations \texttt{joint}, \texttt{middle}, \texttt{far},
+\texttt{outer} from \href{../data/034-sciezka-trzy/README.md}{034, §1}.
+If a configuration uses two cycles, we add any third cycle from \(B\).
+The 12 configurations consist of one triangle, eight single-edge
+configurations and three length-three path configurations with both
+witnesses on the path. Length-three paths with external witnesses add
+two configurations with a shared witness, twelve with one external
+block and nine with two blocks on different external cycles.
+We use the orders of the values \(x_i\) specified in these
+classifications. For the triangle, case \texttt{three} and all 23
+additional configurations we use full mode. For the other ten
+configurations from 027 we use both \texttt{sm} and \texttt{lg}.
+The linear certificates check \(\sum_C e_C\le T_r\) on the \(r\)
+selected cycles, where \(3\le r\le5\). This contradicts \eqref{small82:target}.
+
+\paragraph{Paths of length five with an external witness.}
+Here \(m\ge6\). We use the charge \(Z(i)=t_i/2+6h_i/25\).
+Mode \texttt{cost} checks \(e_C+t_i/2+h_i/4\le M\) for one
+chosen witness \(i\) and \(e_C+Z(i)+Z(i')\le M\) for two
+witnesses on one external cycle \(C\). The first bound gives
+\(e_C+Z(i)\le M\). As in \href{../data/037-oplaty/README.md}{037, §1},
+for \(i=j\) we take both orders on \(c,d\), and for \(i=y\)
+we take one. For two witnesses of the same colour the sites are
+\(j,j'\), and by symmetry we may assume \(x_c\ge x_d\).
+
+Let \(E\) be the set of ends with a chosen external block,
+and \(b\) the number of distinct cycles witnessing those blocks.
+Mode \texttt{ext} confirms on the five path cycles alone that
+\[
+ \sum_{C\text{ on the path}}e_C-\sum_{i\in E}Z(i)\le T_5-|E|\alpha.
+\]
+From \href{../data/041-piec-krawedzi/README.md}{041, §3} we take
+16 cases \texttt{iE} and three cases \texttt{EE}.
+The \texttt{EE} cases also cover a shared external cycle,
+since the path test uses only the charges from the two ends.
+Adding \(b\) bounds from mode \texttt{cost} and cancelling the
+charges gives an upper bound of
+\[
+ T_5-|E|\alpha+bM\le T_5+bW=T_{5+b},
+\]
+since \(b\le |E|\) and \(\alpha\ge0\). This contradicts \eqref{small82:target}.
+
+\paragraph{Two internal blocks for \(s\le4/21\).}
+For \(r=5,7\), we use the argument of
+\href{../data/040-sciezka-wewnetrzna/README.md}{040, §§1--6}
+with the auxiliary value \(t=9\), which sets \(L=7/2\).
+For \(1/7\le s\le4/21\), we have
+\[
+ s-3s^2-V=3(s-1/7)(4/21-s)\ge0.
+\]
+The minimum of \(M_z\) over \(z\ge2\) occurs at \(z=1/(2s)\)
+and equals \((s+s^2)/D\ge W\). Thus
+\(\alpha\ge M-\min_{z\ge2}M_z\), and \eqref{small82:target} gives
+\[
+ \sum_{C\text{ on the path}}e_C>
+ (r-1)M+(9-r)\bigl(M-\min_{z\ge2}M_z\bigr).
+\]
+This is the lower bound on the path sum that 040 uses for
+\(t=9\) to set \(O,G\). On each interval of verifier 040,
+\(O\) bounds the second term from below after division by
+\((r-1)/2\). The quantity \(G\) bounds \(2\sum_C g_C/(r-1)\)
+from above by \eqref{pack5:energy} and the same lower bound on
+the sum of \(e_C\). The remaining conditions of 040 involve only
+sites and distances on the path cycles. The verifier range
+\(0.01\le s\le0.28\) covers the whole interval used here.
+The result for \(t=9\) and \((r-1)/2=2,3\) excludes both cases.
+
+\paragraph{Splitting the remaining long paths.}
+We use the split of \href{../data/039-podzial/README.md}{039, §§1--2}.
+For \(r=2a+1\) list the cycles in path order
+\(B_0,A_1,B_1,\ldots,A_a,B_a\). The group at \(A_i\) receives all
+of \(e_{A_i}\) and contributions from the adjacent
+\(B_{i-1},B_i\). For \(B_0,B_a\) the contribution is all of \(e_B\).
+For any other \(B=(v,j,y,j',v')\), the left and right groups receive
+contributions \(\phi(v,j,y)\) and \(\phi(v',j',y)\), respectively, where
+\[
+ \phi(v,j,y)=p_{vj}+p_{jy}+\ell_v-2,
+ \qquad \phi(v,j,y)+\phi(v',j',y)\ge e_B.
+\]
+The inequality follows from \(p_{vv'}\le\ell_v+\ell_{v'}\).
+In this split the charge for an end \(v\) is \(Z(v)=7t_v/10+h_v/4\).
+We subtract it from the end group that contains \(v\) and add it
+at its chosen witness. If the witness lies on a split \(B_i\),
+each adjacent group receives half the charge. Let \(H_i\) denote
+the group's contribution after these changes.
+
+\paragraph{Length seven with an external witness.}
+Here \(m=8\), and the external witnesses occupy one cycle.
+If this cycle blocks both ends, they lie at sites \(j,j'\).
+We order the cycle so that \(x_c\ge x_d\) and use \(Z\) for \(j\)
+and \(Z'(v)=t_v+h_v/10\) for \(j'\). In mode \texttt{g8}
+we check all 18 cases of 039, §§2--3.
+For each group or external cycle with adjusted contribution \(H'\),
+the target is \(H'-bM+a'\delta/10\le0\) with the coefficients below.
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Code from 039 & \(b\) & \(a'\)\\
+\midrule
+\texttt{j}, \texttt{y} & 1 & \(-1\)\\
+\texttt{jj} & 1 & \(-5\)\\
+\texttt{plain} & 2 & 5\\
+\texttt{A}, \texttt{B} & 2 & 3\\
+\texttt{l}, \texttt{lr} & 2 & 0\\
+\texttt{lA}, \texttt{lB} & 2 & \(-4\)\\
+\texttt{lC} & 2 & \(-2\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Modes \texttt{jj}, \texttt{lr} account for \(Z'\) at the cycle
+with two witnesses and at the corresponding end group.
+The function \texttt{check\_groups(8)} from 039 checks seven locations
+with at least one external witness. The total \(a'\) is non-negative.
+The charges cancel in the sum of the three group contributions and
+the external cycle contribution. Since \(\delta\ge0\), the sum for
+the eight cycles is at most \(7M\le T_8\), contrary to \eqref{small82:target}.
+
+\paragraph{Length five or seven with two internal blocks for \(s\ge4/21\).}
+In modes \texttt{g5}, \texttt{g7} take \(N=r=5,7\), respectively.
+Both blocks occur at site \(y\) on different cycles.
+For an end group, code \texttt{l} means there is no witness,
+and letters A, B, C give the location on \(A_i\), the whole
+end cycle \(B\) or one half of a split \(B\), respectively.
+For a middle group, A means \(A_i\), and B and C mean the left
+and right halves. Code \texttt{plain} denotes a middle group
+with no witness. Let \(w\) count witnesses in the group,
+with weight \(1/2\) for a half. In each case the verifier proves
+\begin{equation}\label{small82:internal}
+ H_i\le 2M+\bigl((9-r)w/2+c_i\bigr)\alpha.
+\end{equation}
+The corrections \(c_i\) depend on the location of the group
+and the witnesses.
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Group & \(r=5\) & \(r=7\)\\
+\midrule
+End, no witness & \(1/2\) & \(1/4\)\\
+End, \texttt{lAB} & \(-1/2\) & 0\\
+Other end groups & 0 & 0\\
+Middle & absent & \(-1/2\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The possible end group codes are \texttt{l}, \texttt{lA},
+\texttt{lB}, \texttt{lC}, \texttt{lAB}, \texttt{lAC}, \texttt{lBC}.
+We check both orders of \(x_i\) on the monochromatic edge of \(A_i\).
+By reversal, the codes \texttt{plain}, \texttt{A}, \texttt{B},
+\texttt{AB}, \texttt{BC} suffice for middle groups.
+In \texttt{B}, \texttt{AB} we check both orders and in the other
+cases we check one. If \(r=5\) and one group has no witnesses,
+both blocks must lie on whole cycles in the other group, giving
+\texttt{lAB}. Thus \(\sum_i c_i\le0\). If \(r=7\), the bound
+\(2\cdot1/4-1/2=0\) suffices. The function \texttt{internal}
+checks the calculation for all distinct index pairs
+\(i\in\{1,\ldots,r-1\}\), \(j\in\{0,\ldots,r-2\}\), where \(i,j\)
+give the witness cycles for the left and right path ends in order
+from 0 to \(r-1\).
+The sum of \(w\) is 2 and the charges cancel. Summing
+\eqref{small82:internal} gives \(\sum_C e_C\le(r-1)M+(9-r)\alpha=T_r\).
+This contradicts \eqref{small82:target} and exhausts all rim and
+path lengths for \(m\le8\).
+\end{proof}
+
+\paragraph{Rows of the linear certificates.}
+Each row has form \(f\le0\). Codes \texttt{m}, \texttt{t},
+\texttt{d}, \texttt{n}, \texttt{c}, \texttt{r}, \texttt{w},
+\texttt{e}, \texttt{g}, \texttt{b}, \texttt{H3} come from
+\href{../data/027-trzy-pieciokaty/README.md}{027, §2},
+\href{../data/031-blokady/README.md}{031} and
+\href{../data/037-oplaty/README.md}{037, §2}.
+In \texttt{m} we use \eqref{eq:mass} at scale \(p=d/D\), so
+\(4\sum_{i<j} w_i w_j p_{ij}\le(1+k)(\sum_i w_i)^2\).
+Codes \texttt{t}, \texttt{d}, \texttt{n} are the triangle
+inequality, \(p_{ij}\le1\) and \(p_{ij}\ge0\), respectively.
+Codes \texttt{c}, \texttt{r}, \texttt{b}, \texttt{H3} give
+\(x_i\le1\), the order \(x_j\le x_i\) from the chosen
+configuration, an interval bound on \(x_i\) and \(h_i\le H\).
+Row \texttt{w} is the cycle inequality
+\(2\sum_{ij\in E(C)}p_{ij}\le2+\sum_{\{i,j\}\subset V(C)}p_{ij}\)
+from \cite[§1, bound \(\Phi\ge0\)]{pieciokaty}.
+Codes \texttt{e} and \texttt{g} express \(e_C\le J_C\) and
+\((z-2)J_C+2e_C\le (z+1/2)^2 k+1/4\) from \eqref{pack5:energy}.
+In \texttt{g} the parameter \(z\) is in halves.
+
+Codes \texttt{k}, \texttt{lo} bound \(k\) from above and below.
+Codes \texttt{dn}, \texttt{du} restrict \texttt{DELTA} to \([0,2]\).
+In modes \texttt{g5}, \texttt{g7}, \texttt{g8} this is \(\delta\).
+In the other modes it is \(\varepsilon\). After subtracting \(\alpha\)
+in the group modes, codes \texttt{dl}, \texttt{tm}, \texttt{cmin},
+\texttt{dd} apply the four inequalities in \eqref{small82:common}
+in order. Codes \texttt{gamma} and \texttt{sup} denote \(e_*\le M_z\)
+and \eqref{small82:transfer}. Both give \(z\) in twentieths.
+In \texttt{sup} the last number \(j\) gives \(b=j/200\)
+in the group modes and \(b=(z-2)j/10\) in the other modes.
+
+A node may impose bounds \(x_i\in[A,B]\). These give
+\begin{equation}\label{small82:bounds}
+ A/2\le\ell_i\le\min(B,(B+H)/2),\qquad
+ 1-B/2\le w_i\le\min(1,1+(H-A)/2).
+\end{equation}
+For different colours Ptolemy's inequality gives
+\(p_{ij}\le1-t_i+\ell_i h_j-(1-x_i)t_j\).
+Codes \texttt{o3}, \texttt{p3} use \(p_{ij}\le1-t_i+Uh_j\)
+and \(p_{ij}\le1-t_i+H\ell_i\), respectively.
+Code \texttt{a3} substitutes both upper bounds on \(x_i,\ell_i\).
+For the same colour we have \(p_{ij}\le\ell_i+\ell_j-x_i t_j-t_i h_j\).
+Code \texttt{l3} uses \(x_i\ge A\) and \(t_i\ge\max(0,(A-H)/2)\).
+For code \texttt{rv1}, Ptolemy's inequality gives
+\(p_{iP_j}-p_{ij}\le p_{iP_j}t_j+p_{iQ_j}\ell_j\),
+where \(P_j\) is the nearer end of the diameter pair for \(j\)
+and \(Q_j\) the farther end. We bound the two distances from \(i\)
+by \eqref{small82:bounds} according to the colour of \(i\).
+For different colours code \texttt{rv2} uses the lower bound
+\(p_{ij}\ge w_i w_j-\ell_i\ell_j\), which gives
+\(w_i-p_{ij}\le(1+h_i)t_j+\ell_i h_j\). We use \(h_i\le\min(B,H)\)
+and the upper bound on \(\ell_i\) from \eqref{small82:bounds}.
+
+In some configurations on three cycles the verifier uses two further rows.
+\begin{itemize}
+\item In \texttt{sp}, points \(i,j\) have the same colour and \(P\)
+is their nearer end. Ptolemy's inequality gives
+\(p_{ci}w_j\le p_{cj}w_i+p_{cQ}p_{ij}\), whence
+\[
+ p_{ci}-p_{cj}\le p_{cQ}p_{ij}+p_{ci}t_j-p_{cj}t_i.
+\]
+On the right we use the upper bound from \eqref{small82:bounds}
+on \(p_{cQ}\), the upper bound \(p_{ci}\le\min(1,p_{cP}+\ell_i)\)
+and the lower bound \(p_{cj}\ge\max(0,p_{cP}-\ell_j)\).
+\item In \texttt{cross}, let \(P\) be the nearer end for \(i\).
+Write \(X=p_{ic}+p_{Pb}-p_{ib}-p_{Pc}\) and
+\(Y=p_{ic}p_{Pb}-p_{ib}p_{Pc}\).
+Two Ptolemy inequalities give \(|Y|\le\ell_i p_{cb}\).
+For \(v=p_{Pb}\) or \(v=p_{Pc}\), the difference \(vX-Y\)
+is the product of \(p_{Pb}-p_{Pc}\) and \(p_{Pb}-p_{ib}\)
+or \(p_{Pc}-p_{ic}\), respectively. The triangle inequality gives
+\(|vX-Y|\le\ell_i p_{cb}\), so \(\max(p_{Pb},p_{Pc})|X|\le2\ell_i p_{cb}\).
+If \(v_0\) is a lower bound for this maximum and \(U_i\)
+an upper bound for \(\ell_i\), the row \(v_0X-2U_i p_{cb}\le0\)
+is valid, including for \(X<0\).
+\end{itemize}
+
+\paragraph{Reproducing the checks.}
+The root of each tree covers the full range of the given configuration
+in the given mode. A node \([i,z,L',R']\) checks the left branch
+with \(x_i\le z/10000\) and the right branch with \(x_i\ge z/10000\).
+At a leaf the verifier constructs the target form from the
+corresponding proof step at scale \(10^{17}\) and subtracts a
+combination of the listed rows. It checks that the rows are valid
+on the branch and that the multipliers are non-negative integers.
+It bounds the residual from above over the intervals for \(k\),
+\texttt{DELTA} and \(p_{ij}\), with the exact value \(p_{PQ}=1\).
+The combination is non-positive, so a non-positive residual proves
+the target. The multipliers were found by linear programming in HiGHS.
+The verifier uses the stored certificate and performs integer and
+rational arithmetic.
+
+From the repository root, run the following commands with
+Python 3.10 or later and the standard library.
+\begin{verbatim}
+python -B -X utf8 paper/v4.0/data/082-piec-duze/sprawdz_duze.py
+python -B -X utf8 paper/v4.0/data/040-sciezka-wewnetrzna/sprawdz.py
+\end{verbatim}
+The first verifier reads \texttt{duze.json.gz} and confirms
+121 trees, 5156 leaves and 636 rim cells. The second reads
+\texttt{certyfikat.txt.gz} and confirms 16\,748 cells for eight
+parameter pairs. These include the pairs \((9,2)\) and \((9,3)\)
+used for two internal blocks with \(s\le4/21\).

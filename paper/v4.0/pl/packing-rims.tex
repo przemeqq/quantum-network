@@ -1,0 +1,787 @@
+\subsection{Obręcze i długie ścieżki}\label{packnew:long}
+
+Przyjmijmy \(s\le1/7\), \(a=\max(s,1/10)\), \(L=1/(2a)\) i
+\(M=M_L\). Poniższe oszacowania wykorzystują tylko \(7/2\le L\le5\).
+W grafie krawędzi jednobarwnych wykluczymy każdą prostą nieparzystą
+obręcz oraz każdą prostą nieparzystą ścieżkę długości co najmniej pięć
+z blokadą na obu końcach. Blokada końca to jego wystąpienie poza
+krawędzią jednobarwną pewnego pięciokąta. Do cykli obręczy lub ścieżki
+dobieramy cykle świadczące o blokadach i każdy cykl liczymy raz.
+Jeżeli łącznie wybraliśmy \(N\) cykli, wykażemy
+\(\sum_C e_C\le(N-1)M\), wbrew \eqref{packnew:subset}.
+
+\paragraph{Geometria i reguły testu mas.}
+Zachowujemy skalę i oznaczenia z §\ref{pack5:geometry}.
+W dowodzie przez sprzeczność \eqref{pack5:energy} daje
+\begin{equation}\label{long77:budget}
+ \sum_C g_C<\frac{LM}{L-2}\le\frac7{18}<\frac12 .
+\end{equation}
+Istotnie \(M\le(L+1+49/(4L))/48\) przy \(s\le1/7\).
+Po usunięciu mianowników nierówność \(LM/(L-2)\le7/18\)
+wystarczy sprawdzić w \(L=7/2,5\), gdyż różnica stron jest wypukła.
+W rachunku dla obręczy i w głównym rachunku dla ścieżki
+użyjemy \(H=1/5\), \(U=3/5\), \(E=1/9\).
+Są to granice wynikające już z \(s\le1/6\).
+Mamy \(h_i\le H\), \(\ell_i\le U\) oraz \(2\ell_i-h_i\le1\).
+Trzypunktowy test mas daje \(h_i^2\le4s^2\ell_i w_i\).
+Można użyć mas proporcjonalnych do
+\(w_i(1+\ell_i-w_i),\ell_i(1+w_i-\ell_i),h_i\) na bliższym
+i dalszym końcu średnicy oraz w \(i\). Dla \(\ell_i w_i>0\)
+wartość lewej strony \eqref{eq:mass} po normalizacji mas
+do sumy \(1\) wynosi \(4D\ell_iw_i/(4\ell_iw_i-h_i^2)\).
+Przy \(\ell_i w_i=0\) zachodzi \(h_i=0\).
+
+Dla punktów tej samej barwy i punktów różnych barw stosujemy
+odpowiednio \(R_{ij}=\ell_i+\ell_j-p_{ij}\) i
+\(K_{iJ}=w_i+w_J-1-p_{iJ}\). Z trójkąta \(R_{ij}\ge0\).
+Z Ptolemeusza dla \(i,j,P,Q\) oraz \(i,J,P,Q\) mamy
+\begin{equation}\label{long77:ptolemy}
+ \begin{split}
+ R_{ij}&\ge\ell_i t_j+\ell_j t_i,\qquad
+ K_{iJ}\le\ell_i\ell_J-t_it_J=\ell_i h_J+h_it_J,\\
+ \xi_i:=p_{iJ}-w_i&\le\min(t_i,\ell_i\ell_J-w_i t_J)
+                 \le\ell_i h_J,\\
+ b_J:=1-p_{Jy}
+ &\ge\max\{0,t_J-\ell_J h_y,\,
+                 t_y-\ell_y h_J+(1-\ell_y-t_y)t_J\}.
+ \end{split}
+\end{equation}
+W ostatniej linii \(y\) ma barwę przeciwną do \(J\).
+Pierwsze dwa oszacowania wynikają odpowiednio z
+\(p_{ij}\le\ell_i w_j+\ell_j w_i\) i
+\(p_{iJ}\ge w_i w_J-\ell_i\ell_J\).
+Dla \(b_J\) stosujemy \(p_{Jy}\le w_Jw_y+\ell_J\ell_y\)
+w obu porządkach.
+W pięciokącie \((i,J,y,Z,j)\) zapis przy \(j,Z\) jest symetryczny.
+Bezpośrednio z definicji, z sumą po obu wystąpieniach \(J,Z\),
+\begin{equation}\label{long77:cycle}
+ e_C=h_i+h_j-R_{ij}+\sum_J(\xi_i-b_J),\qquad
+ g_C=R_{ij}+h_y+\sum_J(h_J-\xi_i+b_J).
+\end{equation}
+Wszystkie składniki drugiego wzoru są nieujemne.
+
+Zapiszmy energię jako \(\sum_{i<j}m_i m_j p_{ij}\) i zapas
+jako prawą stronę \eqref{eq:mass} po podzieleniu przez \(4D\)
+pomniejszoną o energię. Z masami \(Z_0+B,Z_0\) na \(P,Q\)
+przeniesienie masy \(q\) z bliższego końca do \(i\) wnosi
+\(q(Z_0h_i+B\ell_i)-q^2\ell_i\) po stronie \(P\), a
+\(q(Z_0h_i-Bt_i)-q^2\ell_i\) po stronie \(Q\).
+Przy kilku przeniesieniach odejmujemy iloczyn mas razy \(R_{ij}\)
+dla tej samej barwy albo razy \(K_{iJ}\) dla różnych barw.
+Te wzory są rozwinięciem iloczynów w energii. Jeżeli pozycje
+oznaczają ten sam punkt, dodajemy ich masy.
+Przy masach \(k(z+1),kz\) na \(P,Q\) początkowy zapas
+wynosi \(k^2 zM_z\).
+
+Przyda się oszacowanie \(\xi_i\le E\ell_i\) w dwóch sytuacjach.
+Jeżeli \(\ell_i\le1/3\), to \(w_i-\ell_i\ge\ell_i\)
+i z \eqref{long77:ptolemy} mamy
+\(\xi_i\le\ell_i(h_J-t_J)\le E\ell_i\).
+W ostatnim kroku używamy
+\(h_J-t_J=2h_J-\ell_J\le4s\sqrt{\ell_J}-\ell_J\le4s^2\le E\).
+Gdy \(\xi_i>0\), test z masami \(3,3\) i przeniesieniem po
+jednostce do \(i,J\) daje
+\(3h_i-\ell_i+2h_J+\xi_i\le9s^2/D\).
+W połączeniu z \(\xi_i\le\ell_i h_J\) daje
+\begin{equation}\label{long77:eta-core}
+ \frac{\xi_i}{\ell_i}\le
+ \frac{9s^2/D-3h_i+\ell_i}{2+\ell_i}.
+\end{equation}
+Jeżeli \(\ell_i>1/3\) i \(h_i\ge\ell_i/2\), prawa strona
+jest mniejsza niż \(1/9\), bo \(9s^2/D\le9/35\).
+
+\paragraph{Nieparzysta obręcz.}
+Niech obręcz ma \(2k+1\) krawędzi, \(k\ge1\). W tej części
+i w dowodzie dla ścieżki \(k\) oznacza połowę długości
+pomniejszonej o jeden. Wszystkie wierzchołki obręczy mają tę
+samą barwę. Lokalnie nazywamy jej koniec średnicy \(P\).
+Kładziemy \(K=1/k\), \(\beta=(1+K)/2\), \(\lambda=1-2\beta/L\)
+i wprowadzamy
+\[
+ u=K\sum_i\ell_i,\qquad v=K\sum_i h_i,\qquad
+ R=K\sum_{ij\text{ na obręczy}}R_{ij}.
+\]
+Dla każdego wierzchołka \(i\) liczymy dwie krawędzie przy \(i\).
+Pozostałe \(2k-2\) punktów parujemy kolejno wzdłuż obręczy.
+Niech \(R_i^*\) będzie sumą \(R_{ab}\) na tych \(k+1\)
+krawędziach. Trójkąty z podstawami na sparowanych krawędziach
+dają \(\sum_j p_{ij}=ku+\ell_i-R_i^*+k\sigma_i\)
+z \(\sigma_i\ge0\). Przez symetrię obrotową
+\(\sum_i R_i^*=(k+1)kR\).
+Przenosimy po jednostce z \(P\) do wszystkich punktów obręczy,
+zaczynając od \(k(z+1),kz\) na \(P,Q\). Zsumowanie wierszy
+daje zapas podzielony przez \(k^2\) równy
+\(z(M_z-v)+\beta R-(K/2)\sum_i\sigma_i\).
+Dla \(z=L\) oznaczamy
+\begin{equation}\label{long77:ring-bank}
+ d_0=L(M-v)+\beta R,\qquad d=d_0-(K/2)\sum_i\sigma_i\ge0 .
+\end{equation}
+Przy \(z=3\) mamy \(M_3\le1/5\), więc \(v\le1/5+\beta R/3\).
+Z \eqref{long77:budget} i \eqref{long77:cycle} mamy \(R\le K/2\).
+
+Potrzebujemy \(u\le1/2+v/2+5R/4\).
+Dla \(x_i=2\ell_i-h_i\) mamy \(h_i\le\min(x_i,H)\), \(0\le x_i\le1\)
+i \(2R_{ij}\ge x_i x_j-h_i h_j\) z \eqref{long77:ptolemy}.
+Wystarczy więc oszacować przez \(k\) wyrażenie
+\[
+ \sum_i x_i-
+ \sum_{ij}\frac{x_i x_j-\min(x_i,H)\min(x_j,H)}{1-H}.
+\]
+Jest ono odcinkami afiniczne w każdej zmiennej. Sprawdzamy
+\(x_i\in\{0,H,1\}\). Bez jedynek wystarcza \((2k+1)H\le k\),
+a przy samych jedynkach wyrażenie jest ujemne. Gdy \(b\) jedynek
+tworzy \(c\) bloków, krawędzie \(11\) wnoszą koszt \((b-c)(1+H)\).
+Punkty o wartości \(H\) przy jedynce są pokryte kosztem krawędzi.
+Jeżeli \(j_0\) pozostałych punktów nie sąsiaduje z jedynką,
+wyrażenie jest najwyżej \(c-H(b-c)+Hj_0\).
+Przy \(b\ge k+1\) mamy \(j_0\le2k+1-b-c\) i \(c\le k\).
+Przy \(b\le k\) przynajmniej jedna przerwa między blokami ma
+długość co najmniej dwa. Wtedy \(j_0\le2k-b-c\), a górna
+granica \(c+2H(k-b)\) jest najwyżej \(k\).
+Otrzymujemy zatem \(u\le3/5+(5/4+\beta/6)R\).
+Do dalszych testów wystarczą zakresy
+\[
+ \begin{array}{c@{\qquad}ccc}
+ \toprule
+ k& \text{górna granica }v & \text{górna granica }u &\mu\\
+ \midrule
+ 1&2/5&131/100&0\\
+ 2&3/10&19/20&0\\
+ \ge3&1/4&3/5+7K/10&3/4\\
+ \bottomrule
+ \end{array}
+\]
+Obie dolne granice są zerem. Dla \(k\ge3\) w szczególności \(u\le5/6\).
+Niech \(C_J=\pos{\xi_i-b_J}\) dla wystąpienia \(J\) przy \(i\).
+Przekroczenie budżetu \(2kM\) i \eqref{long77:cycle} dają
+\begin{equation}\label{long77:ring-lower}
+ K\sum_J C_J>2(M-v)+R=2d_0/L+\lambda R.
+\end{equation}
+
+Ustalmy \(C_J>0\) i piszmy \(l=\ell_i\), \(w=w_i\),
+\(z=t_J/\ell_J\), \(\xi_i/\ell_J=l-wz-e\) z \(e\ge0\).
+Wtedy \(l,\ell_J>0\), a z \(b_J\ge\ell_J\pos{z-H}\)
+wynika \(z\le(l+H)/(1+w)\le1/2\).
+Zatem \(h_J\ge\ell_J/2\) i poprzednie oszacowania poprawki
+przy \(J\) dają \(b_J\ge\ell_J\pos{z-E}\). W konsekwencji
+\begin{equation}\label{long77:ring-occ}
+ C_J/\ell_J\le l-wz-e-\pos{z-E},\quad
+ z\le Z=\frac{l+E}{1+w}\le\frac49,\quad
+ \ell_J\le\frac{E}{(1-z)^2}\le\frac9{25}.
+\end{equation}
+Użyliśmy \(w\ge l\), \(l\le3/5\) oraz \(h_J^2\le E\ell_J\).
+Mamy też \(C_J\le l/8\), gdyż funkcja
+\((l(1-z)-\pos{z-E})/(1-z)^2\) rośnie do \(E\) i potem
+maleje w rozważanym zakresie.
+
+Przeniesienie z \(Q\) do \(J\) masy \(kq\), \(0\le q\le L\),
+zmienia energię podzieloną przez \(k^2\) o \(\ell_Jq(F-q)\), gdzie
+\[
+ F=L(1-z)-z-\frac K{\ell_J}\sum_j K_{jJ}.
+\]
+Tu \(F\le L+2+K\le2L\), bo \(K_{jJ}\ge-(1+z)\ell_J\)
+z trójkąta przez \(Q\). Dobór \(q=\pos{F}/2\) daje
+\begin{equation}\label{long77:dual}
+ fd/\ell_J\ge\alpha F-\alpha^2/f\qquad(\alpha\ge0,\ f>0).
+\end{equation}
+Dla \(D_*=L+1-u+v\), \(W=2+K-u+v\) dwie dolne granice to
+\begin{equation}\label{long77:ring-rows}
+ F\ge L-u+2Kl-D_*z-Ke,\qquad
+ F\ge L+\frac{(2-u+v)l-u}{w}-D_*z-\frac{We+\sigma_i}{w}.
+\end{equation}
+Pierwsza korzysta z dokładnego \(K_{iJ}=-\xi_i-t_J\)
+i z \eqref{long77:ptolemy} w reszcie wiersza.
+Druga wynika ze zsumowania
+\(p_{iJ}w_j\le w p_{jJ}+p_{ij}\ell_J\) po \(j\),
+z użyciem \(K\sum_j w_j=W\) i opuszczeniem \(-R_i^*\)
+w górnej granicy sumy \(\sum_j p_{ij}\).
+
+Niech \(T=(L+7/2)/2-u+\mathbf1_{k=1}l\).
+Łączymy \eqref{long77:ring-rows} z wagami \(1-\mu w,\mu w\).
+Z \eqref{long77:dual} dla \(\alpha=2l/T\), \(f=4l/T^2\)
+otrzymujemy
+\begin{equation}\label{long77:ring-local}
+ C_J\le\frac{4l}{T^2}d+\frac{\sigma_i}{2L}.
+\end{equation}
+Podajemy szczegóły kontroli. Po połączeniu granic \(F\ge
+T+c-D_*z-[K+\mu(W-Kw)]e-\mu\sigma_i\), gdzie
+\[
+ c=L-u-T+2lK(1-\mu w)+\mu[(2-u+v)l-u(1-w)].
+\]
+Mamy \(\alpha[K+\mu(W-Kw)]\le1\) i
+\(\alpha\mu\ell_J\le1/(2L)\). Przy \(k=1,2\) wystarcza
+\(T\ge7/2-131/100\). Przy \(k\ge3\) korzystamy z \(T\ge8/3\),
+\(W-Kw\le2+1/6+1/4\) oraz
+\(4L(3/5)(3/4)(9/25)\le (L+7/2)/2-5/6\), sprawdzonej na końcach.
+Po zastosowaniu \eqref{long77:ring-occ} wystarczy
+\[
+ c-D_*z+\frac{T}{2l}(wz+\pos{z-E})\ge0 .
+\]
+Współczynnik przy \(L\) jest co najmniej \(1/2-z>0\),
+więc wystarczy \(L=7/2\). Sprawdzamy \(z=0,E,Z\).
+Przy \(z=0\) mamy \(c=l\) dla \(k=1,2\).
+Przy \(k\ge3\) mamy \(c\ge0\) dzięki \(1-w\le l\) i \(u\le5/6\).
+Po przemnożeniu dwa pozostałe testy mają postać
+\begin{equation}\label{long77:ring-poly}
+ 2l(c-D_*E)+TwE\ge0,\qquad
+ (1+w)(c+T/2)-D_*(l+E)\ge0 .
+\end{equation}
+W drugim wolno użyć \(Z-E\) zamiast dodatniej części
+także gdy \(Z<E\). W obu testach wystarcza \(w=\max(l,1-l)\).
+Dla \(k=1,2\) pochodne przed przemnożeniem są nieujemne.
+Dla \(k\ge3\) pochodna pierwszego po przemnożeniu przez \(2l\)
+jest co najmniej \(-l^2+3lu/2+(7/2-u)/9\), dodatnia
+na końcach \(l=0,3/5\) i wklęsła w \(l\).
+Pochodna drugiego przed przemnożeniem jest co najmniej
+\(-l/2+D_*(l+E)/(1+w)^2\ge0\).
+W \eqref{long77:ring-poly} po podstawieniu \(w\) wystarczą końce
+zakresów \(u,v\) i, dla \(k\ge3\), wartości \(K=0,1/3\).
+Nierówności są afiniczne w tych parametrach, a granica \(u\)
+jest afiniczna w \(K\).
+Na przedziałach o końcach \(0,1/4,1/2,3/5\) zostają
+wielomiany stopnia co najwyżej trzy w \(l\).
+Sprawdzian \texttt{obrecze.py} potwierdza nieujemność wszystkich
+współczynników po podstawieniu \(l=(a_0+b_0X)/(1+X)\)
+i pomnożeniu przez \((1+X)^3\), gdzie \(a_0,b_0\) to końce
+danego przedziału. To dowodzi \eqref{long77:ring-local}.
+Dla \(C_J=0\) nierówność zachodzi bez testu.
+
+Niech \(A=d_0/L\), \(\theta=2/3\) dla \(k=1\) i \(\theta=1\)
+dla \(k\ge2\). Sumując \eqref{long77:ring-local} po dwóch
+wystąpieniach na \(i\) otrzymujemy
+\[
+ \frac K2\sum_J C_J\le \frac{P_* d}{L}+\frac{d_0-d}{L},
+ \qquad P_*=\frac{4Lu}{((L+7/2)/2-\theta u)^2}.
+\]
+Przy \(k=1\) używamy wklęsłości \(l/(b+l)^2\) dla
+\(b=(L+7/2)/2-u\) i \(0\le l\le3/5\), ze średnią \(u/3\).
+Lewa strona jest również najwyżej \(u/8\).
+Gdy \(P_*\le1\), suma po odjęciu \(A\) jest niedodatnia.
+Gdy \(P_*>1\), korzystamy z
+\(\min(P_*A,u/8)-A\le(u/8)(1-1/P_*)\).
+Ponieważ \(P_*\) jest nierosnące w \(L\), w obu wypadkach mamy
+\begin{equation}\label{long77:ring-final}
+ \frac K2\sum_J C_J-A\le
+ \frac18\pos{u-\frac{(7/2-\theta u)^2}{14}} .
+\end{equation}
+Wyrażenie pod dodatnią częścią jest ujemne dla \(u\le3/5\).
+Powyżej \(3/5\) stosujemy styczną w \(3/5\).
+Dla \(k\ge2\) prawa strona \eqref{long77:ring-final} jest
+najwyżej \((1+29/70)(11/8)R/8<2R/7\) przy \(R>0\),
+bo \(u-3/5\le(11/8)R\). Mamy \(\lambda/2\ge2/7\).
+Dla \(k=1\), przy \(3/5\le u\le131/100\), na obu końcach
+przedziału zachodzi nierówność afiniczna
+\[
+ \frac18\left(u-\frac{(31/10)^2}{14}
+            +\frac{31}{105}(u-3/5)\right)
+ \le\frac3{14}\frac{12}{17}(u-3/5).
+\]
+Z \(u-3/5\le(17/12)R\) i \(\lambda/2\ge3/14\)
+otrzymujemy górną granicę \(\lambda R/2\).
+W każdym przypadku przeczy to \eqref{long77:ring-lower}.
+
+\paragraph{Ścieżka i przypisania końców.}
+Przyjmijmy, że prosta ścieżka \(f,y_1,\ldots,y_{2k},g\) ma
+\(2k+1\) krawędzi oraz \(k\ge2\). Na obu końcach wybieramy po
+jednej blokadzie. Cykle związane z krawędziami ścieżki są różne.
+Mają jednobarwne krawędzie po stronie \(P\), tak jak oba końce.
+Na cyklu ścieżki blokada może więc leżeć tylko na pozycji \(y\)
+w zapisie \((i,J,y,Z,j)\). Świadek zewnętrzny może blokować
+koniec na pozycji środkowej \(y\) albo bocznej \(J,Z\).
+Jeśli ten sam świadek blokuje oba końce, leżą one na pozycjach
+\(J,Z\), bo mają tę samą barwę. Wtedy świadek jest zewnętrzny.
+
+Niech \(\mathcal A=\{y_1y_2,\ldots,y_{2k-1}y_{2k}\}\),
+a \(\mathcal A'\) niech zawiera pozostałe krawędzie ścieżki.
+Kładziemy \(K=1/k\) oraz
+\[
+ u=K\sum_{j=1}^{2k}\ell_{y_j},\qquad v=K\sum_{j=1}^{2k}h_{y_j},
+ \qquad B=K\sum_{ij\in\mathcal A}R_{ij},\quad
+ B'=K\sum_{ij\in\mathcal A'}R_{ij}.
+\]
+Na wewnętrznych punktach ścieżki trójkąty z podstawami z
+\(\mathcal A\) dają wiersze
+\(\sum_j p_{ij}=ku-kB+k\sigma_i\), \(\sigma_i\ge0\).
+W teście z masami \(k(z+1),kz\) przenosimy z \(P\) po jednostce
+do punktów wewnętrznych. Zapas podzielony przez \(k^2\)
+wynosi \(z(M_z-v)+B-(K/2)\sum_i\sigma_i\).
+Test dla \(z=3\) daje \(v\le1/5+B/3\).
+Na każdej parze z \(\mathcal A\) dla \(x_i=2\ell_i-h_i\)
+stosujemy
+\[
+ x_i+x_j\le1+\frac{x_ix_j-\min(x_i,H)\min(x_j,H)}{1-H}.
+\]
+Wystarczy sprawdzić \(x_i,x_j\in\{0,H,1\}\) dzięki odcinkowej
+afiniczności. Z \eqref{long77:ptolemy} wnioskujemy
+\begin{equation}\label{long77:path-box}
+ 0\le v\le1/5+B/3,\qquad
+ 0\le u\le1/2+v/2+5B/4\le3/5+17B/12 .
+\end{equation}
+
+Na cyklu ze środkową blokadą \(y\), z
+\eqref{long77:ptolemy} i \eqref{long77:cycle}, mamy
+\[
+ g_C\ge R_{ij}+h_y+
+ 2\min\left(1,\frac{1-U}{\ell_y}\right)t_y ,
+\]
+z mnożnikiem \(1\) przy zerowej \(\ell_y\).
+Istotnie każda z dwóch poprawek w \(g_C\) jest co najmniej
+\((1-U)h_J+\pos{t_y-\ell_y h_J}\).
+Gdy \(\ell_y\ge2/5\), dwa ostatnie składniki granicy na \(g_C\)
+mają sumę co najmniej \(h_y+(4/5)(1-5h_y/2)\ge3/5\),
+co przeczy \eqref{long77:budget}. Zatem na takim cyklu
+\begin{equation}\label{long77:mid-budget}
+ g_C\ge R_{ij}+\ell_y+t_y,\qquad \ell_y+t_y\le1/2 .
+\end{equation}
+Przy \(\ell_y>1/3\) wynika stąd \(h_y=2\ell_y-(\ell_y+t_y)
+\ge\ell_y/2\), więc poprawka na skraju ścieżki przy końcu
+\(y\) wynosi co najwyżej \(\min(t_y,E\ell_y)\).
+
+Oznaczmy przez \(a_*\), \(\mu\), \(t_0\), \(\gamma\) stałe
+z tabeli. Są niezależne od \(a\) wyznaczającego \(L\).
+\[
+ \begin{array}{c@{\qquad}cccc}
+ \toprule
+ k&a_*&\mu&t_0&\gamma\\
+ \midrule
+ 2&5/4&13/20&5/8&3/50\\
+ \ge3&3/2&17/20&1/2&63/400\\
+ \bottomrule
+ \end{array}
+\]
+Każdemu końcowi \(i\in\{f,g\}\) przypiszemy masę \(a_i\),
+\(0\le a_i\le a_*\), oraz koszt \(P_i\). Przy środkowej blokadzie
+kładziemy \(a_i=a_*\). Dla środkowej pozycji \(y\) piszemy
+\(z_y=h_y/\ell_y\), z wartością zero przy \(\ell_y=0\).
+Niech \(\theta_y=0\) dla \(k\ge3\), a dla \(k=2\) niech
+\(\theta_y=\min(1,\pos{5(z_y-53/100)})\).
+Stosujemy \(H_y=H-(H-E)\theta_y\).
+Mamy \(\theta_y\ell_y\le1/2-\ell_y-t_y\), bo dla \(\theta_y>0\)
+\[
+ \frac{1/2-\ell_y-t_y}{\ell_y}\ge\frac{9z_y^2+z_y-3}{2}
+ \ge5(z_y-53/100).
+\]
+Pierwszy krok wynika z \(h_y^2\le E\ell_y w_y\), a drugi
+z wartości i pochodnych w \(53/100\).
+W \eqref{long77:ptolemy} używamy
+\(1-\ell_y-t_y\ge1/2+\theta_y\ell_y\),
+\(h_J-t_J\le E\) i \(h_J\le H\). Dostajemy
+\begin{equation}\label{long77:mid-edge}
+ b_J\ge t_y-H_y\ell_y+t_J/2 .
+\end{equation}
+Wobec tego dla środkowej blokady ustawiamy
+\(P_y=h_y+\min(t_y,E\ell_y)-2(t_y-H_y\ell_y)\).
+Zachodzi
+\begin{equation}\label{long77:charge}
+ 2a_y\bigl(h_y-(1+a_yK)\ell_y/L\bigr)-P_y
+ \ge\gamma(a_y/a_*)\ell_y.
+\end{equation}
+Dla \(k\ge3\) wystarcza \(8/5-E-9/7\ge1/5\),
+co daje nawet \(1/5\) w miejscu \(\gamma\). Dla \(k=2\)
+po podzieleniu przez \(\ell_y>0\) i podstawieniu \(L=7/2\)
+różnica stron jest odcinkami afiniczna w \(z_y\).
+\texttt{wewnetrzne.py} sprawdza końce \(0,53/100,73/100,8/9,1\).
+
+Potrzebujemy takiego samego kosztu przy środkowej blokadzie
+zewnętrznej. Na jej cyklu wykażemy
+\begin{equation}\label{long77:mid-outer}
+ e_C\le M-2(t_y-H_y\ell_y).
+\end{equation}
+Niech \(x=\ell_i\), \(x'=\ell_j\), \(S=x+x'\), \(R=R_{ij}\)
+i \(\epsilon_i=\pos{p_{iJ}-w_i-t_J/2}\), analogicznie
+\(\epsilon_j\) przy \(Z\). Z \eqref{long77:mid-edge} wystarcza
+\(h_i+h_j-R+\epsilon_i+\epsilon_j\le M\).
+Po przeniesieniu po jednostce z \(P\) do \(i,j\) przy masach
+początkowych \(L+1,L\) zapas wynosi \(LD_0\), gdzie
+\(D_0=M-h_i-h_j+R/L\ge0\).
+Jeżeli \(\epsilon_i>0\), kładziemy \(z=t_J/\ell_J\),
+\(v_0=(p_{iJ}-w_i)/\ell_J\). Wtedy \(z/2<v_0\le x(1-z)\),
+czyli \(z\le6/11\). Ponieważ \(x\le3/5\),
+\[
+ v_0-z/2\le x(1-11z/6)\le(9/8)x(1-z)^2 .
+\]
+Druga nierówność wynika z ujemnego wyróżnika różnicy.
+Stąd \(\epsilon_i\le x/8\) z \(\ell_J\le E/(1-z)^2\).
+Przeniesienie jeszcze masy \(q\) z \(Q\) do \(J\) wnosi
+co najmniej \(\ell_J q(F-q)\), gdzie
+\(F=L(1-z)+v_0-x'+t_j z\), bo
+\(K_{jJ}\le x'\ell_J-t_j t_J\).
+Mamy \(0<F<2L\), więc \(LD_0\ge\ell_J F^2/4\).
+Iloraz \((v_0-z/2)/F^2\) rośnie aż do \(v_0=x(1-z)\),
+gdyż \(F-2(v_0-z/2)\ge (L-x)(1-z)-x'>0\).
+Przy tej wartości \(F\ge(L+x-x')(1-z)-Hz
+\ge (L-1/4+x-x')(1-z)\). Z \(B_0=L-1/4\) dostajemy
+\[
+ \epsilon_i\le\frac{9Lx}{2(B_0+x-x')^2}D_0 .
+\]
+Stosujemy symetryczną granicę dla \(\epsilon_j\).
+Jeżeli \(\Delta=x-x'\), to
+\(x/(B_0+\Delta)^2+x'/(B_0-\Delta)^2\le S/B_0^2\).
+Po usunięciu mianowników wystarcza \(3S\le2B_0\).
+Łącząc sumę z granicą \(S/8\) jak w \eqref{long77:ring-final}
+otrzymujemy
+\[
+ \epsilon_i+\epsilon_j-D_0\le
+ \frac18\pos{S-\frac{2B_0^2}{9L}}\le(1-1/L)R .
+\]
+W ostatniej nierówności wystarcza \(L=7/2\), bo \(B_0^2/L\)
+rośnie, a \(R\ge x\pos{x'-H}+x'\pos{x-H}\).
+Przed wzięciem dodatniej części test jest odcinkami afiniczny
+w każdej zmiennej. \texttt{wewnetrzne.py} sprawdza
+\(x,x'\in\{0,1/5,3/5\}\). To dowodzi \eqref{long77:mid-outer}.
+
+\paragraph{Boczna blokada zewnętrzna.}
+Tylko w tym rachunku przyjmujemy
+\(H_1=1/6\), \(U_1=7/12\), \(E_1=4/49\) i \(L_0=7/2\),
+korzystając z \(s\le1/7\). Niech
+\[
+ \eta(z)=
+ \begin{cases}
+ H_1 & z<17/50,\\ E_1 & z\ge17/50 .
+ \end{cases}
+\]
+Poprawka na krawędzi do punktu przeciwnej barwy przy
+\(i\), z \(z=h_i/\ell_i\), jest co najwyżej
+\(\min(t_i,\ell_i\eta(z))\). Przy \(\ell_i=0\) bierzemy \(z=0\).
+Do wykazania granicy \(E_1\) przy \(\ell_i\le1/3\)
+stosujemy \(w_i-\ell_i\ge\ell_i\) oraz
+\(\xi_i\le\ell_i(h_J-t_J)\le4s^2\ell_i\le E_1\ell_i\).
+Jeżeli \(\ell_i>1/3\) i \(z\ge17/50\), to w \eqref{long77:eta-core}
+wystarcza \((9/48-\ell_i/50)/(2+\ell_i)\le E_1\).
+Niech
+\[
+ G(z)=(1-U_1)z+\pos{1-z-\eta(z)},\qquad D_1(z)=1-z+z^2/E_1.
+\]
+Jeżeli \(i\) występuje na bocznej pozycji \(J\) lub \(Z\)
+cyklu, to odpowiadający mu składnik \(h_i-\xi+b_i\)
+w \eqref{long77:cycle} jest co najmniej \(G(z)\ell_i\).
+Istotnie \(b_i=1-p_{iy}\ge\pos{t_i-\ell_i\eta(z)}\) i
+\(\xi\le U_1h_i\). Mamy też \(\ell_i D_1(z)\le1\)
+z \(h_i^2\le E_1\ell_iw_i\).
+
+Dla \(n=2,3\) niech \(a_2=5/4\), \(a_3=3/2\),
+\(o_2=1/20\), \(o_3=21/200\) i
+\[
+ A_n(z)=\min\left(a_n,\tfrac n2\pos{L_0(z-o_n/2)-1}\right).
+\]
+Sprawdzian \texttt{blokady\_j.py}, opisany poniżej, daje
+\begin{equation}\label{long77:side-budget}
+ 2-z\le3G(z),\qquad
+ A_n(z)/a_n-G(z)\le\tfrac9{100}D_1(z).
+\end{equation}
+Wobec \eqref{long77:budget} i pierwszej nierówności
+\(X_J+X_Z\le7/6\) na cyklu, gdzie \(X_i=\ell_i+t_i\).
+Zdefiniujmy
+\[
+ Z_1(z)=\max\left(0,\max_{n=2,3}\left\{
+ \min(1,z+\eta(z))-
+ 2A_n(z)\Big(z-\frac{1+A_n(z)/n}{L_0}\Big)+o_n A_n(z)
+ \right\}\right).
+\]
+Dla cyklu \(C=(c,J,y,Z,d)\) wykażemy
+\begin{equation}\label{long77:side-outer}
+ M-e_C\ge \ell_J Z_1(h_J/\ell_J)+\ell_Z Z_1(h_Z/\ell_Z).
+\end{equation}
+Dzięki temu jeden świadek może rozliczyć dwa końce ścieżki.
+Przy tylko jednym końcu pomijamy drugi nieujemny składnik.
+
+Piszemy \(x=\ell_c\), \(x'=\ell_d\), \(R=R_{cd}\), \(h=h_y\).
+Nazwy \(P,Q\) są lokalne dla tego testu według barwy \(c,d\).
+Od mas \(L+1,L\) przenosimy po jednostce z \(P\) do \(c,d\)
+oraz \(q=6/5\) z \(P\) do \(y\). W osobnych próbach
+przenosimy dodatkowo z \(Q\) masę \(b\) do \(J\)
+lub masę \(b'\) do \(Z\), obie w przedziale \([0,49/24]\).
+Uśredniamy granice wzrostu energii z wagami \(p_*,1-p_*\).
+Wzrost po pierwszych dwóch przeniesieniach wynosi
+\(L(h_c+h_d)-R\).
+Przeniesienie do \(y\) daje poza kosztem wzajemnym z
+boczną pozycją co najmniej \(q(Lh-(1+q)\ell_y-R)\),
+gdyż \(R_{cy}+R_{dy}\le2\ell_y+R\) z trójkąta.
+Przeniesienie do \(J\) wnosi poza kosztem z \(y\) co najmniej
+\(b(Lh_J+\xi_c-x'\ell_J-b\ell_J)\) z \(K_{dJ}\le x'\ell_J\).
+Koszt z \(y\) wynosi \(qbK_{Jy}=qb(b_J-t_J-t_y)\).
+Przy \(Z\) zamieniamy role \(c,d\).
+
+Odejmujemy od zapasu \(LM\) wartość \(Le_C\) z
+\eqref{long77:cycle}. Dolna granica na udział pierwszej
+strony cyklu w \(L(M-e_C)\) wynosi wtedy
+\[
+ (L-p_*qb)b_J-(L-p_*b)\xi_c
+       +p_*b(Lz-x'-b)\ell_J+p_*qb(t_J+t_y),\qquad z=h_J/\ell_J .
+\]
+Współczynniki w nawiasach przed \(b_J,\xi_c\) są nieujemne.
+Podstawiamy \(b_J\ge t_J-\ell_J h+(1-X_J)t_y\)
+i \(\xi_c\le xz\ell_J\). Po dodaniu drugiej strony
+i wkładu środka współczynnik przy \(t_y\) wynosi co najmniej
+\(L(2-X_J-X_Z)-q(1+q)>0\), więc pomijamy ten składnik.
+Po podzieleniu przez \(L\) otrzymujemy
+\begin{equation}\label{long77:side-lower}
+ M-e_C\ge \frac{L-1-q}{L}(R+qh)
+ +\sum_{i=J,Z}\ell_i
+ \left[1-(1+x)z-h+
+       \frac{p_* b}{L}\big((L+x)z-x'-b+qh\big)\right].
+\end{equation}
+W nawiasie przy \(Z\) zamieniamy \(x,x'\) i \(p_*,b\)
+na \(1-p_*,b'\), a \(z\) obliczamy dla \(Z\).
+
+Przez odwrócenie cyklu możemy założyć \(x\ge x'\).
+Dzielimy dziedzinę na prostokąty
+\(x\in[A,B_1]\), \(x'\in[A',B_2]\).
+Mamy \(R\ge R_0=A\pos{A'-H_1}+A'\pos{A-H_1}\)
+z \eqref{long77:ptolemy}. W nawiasach
+\eqref{long77:side-lower} wystarczy \(x=B_1,\ x'=B_2\),
+bo \(p_*b\le L\) i \((1-p_*)b'\le L\).
+W pierwszym nawiasie kładziemy \(b=\pos{(L_0+B_1)z-B_2}/2\),
+w drugim stosujemy analogiczny wybór.
+Tak wybrane \(b,b'\) są najwyżej \(49/24\).
+Teraz wystarczy \(L=L_0\).
+Istotnie \(b(B_1z-B_2-b)\le0\), a dodatni wkład obu
+nawiasów ze współczynnikiem \(qh/L\) jest najwyżej
+\((49/24)U_1 qh/L\) i pokrywa go
+\(-(1+q)qh/L\) spoza sumy.
+Współczynnik przy \(1/L\) jest więc niedodatni.
+
+Pozostałe wyrażenie jest afiniczne w \(h\), więc wystarczą
+\(h=0,H_1\). Dla każdego z tych końców dzielimy
+\((L_0-1-q)(R_0+qh)/L_0\) na dwie nieujemne części \(d_1,d_2\).
+Dla pierwszego nawiasu wystarcza
+\begin{equation}\label{long77:side-poly}
+ 1-(1+B_1)z-h+\frac{p_*b(b+qh)}{L_0}+d_1 D_1(z)\ge Z_1(z),
+\end{equation}
+gdyż \(\ell_i D_1(z)\le1\). Drugi nawias sprawdzamy
+po zamianie \(B_1,B_2\) i \(p_*,d_1\) na \(1-p_*,d_2\).
+
+\texttt{blokady\_j.py} zawiera trzy drzewa podziałów.
+Ich korzenie to \([0,H_1]^2\), \([H_1,U_1]\times[0,H_1]\)
+i \([H_1,U_1]^2\). Znaki \texttt{x}, \texttt{y} dzielą
+odpowiedni przedział w połowie, a \texttt{*} oznacza prostokąt
+w \(x\le x'\) objęty symetrią. Liść podaje \(100p_*\)
+oraz \(10^6d_1\) dla \(h=0,H_1\). Sprawdzian bada
+obie strony \eqref{long77:side-poly} względem każdej z trzech
+gałęzi maksimum \(Z_1\). Dzieli \(0\le z\le1\) w progach
+\(\eta\), minimum z \(1\), \(b\) i \(A_n\).
+Sprawdza obie jednostronne wartości na progu \(17/50\).
+Do \eqref{long77:side-budget} stosuje ten sam podział bez progu \(b\).
+Po podstawieniu \(z=(l_0+r_0X)/(1+X)\) na przedziale
+\([l_0,r_0]\) i pomnożeniu przez \((1+X)^2\) kontroluje
+współczynniki \(a_0,2a_1,a_2\). Wymaga
+\(a_0,a_2\ge0\) oraz \(a_1\ge0\) lub \(a_1^2\le a_0a_2\),
+co gwarantuje nieujemność dla \(X\ge0\).
+Sprawdzenie \(75\) prostokątów korzysta wyłącznie z ułamków.
+To dowodzi \eqref{long77:side-outer} i \eqref{long77:side-budget}.
+
+Przy \(k=2\) wybieramy \(n=2\), a przy \(k\ge3\) wybieramy \(n=3\).
+Na końcu \(i\) z boczną blokadą przyjmujemy
+\[
+ a_i=A_n(z),\qquad
+ P_i=\ell_i(\min(1,z+\eta(z))-Z_1(z)),\qquad z=h_i/\ell_i.
+\]
+Na skraju ścieżki mamy \(h_i+\xi_i\le\ell_i\min(1,z+\eta(z))\).
+Zaś \eqref{long77:side-outer} obniża ograniczenie
+sumy obwodów na świadkach o \(\ell_iZ_1(z)\) dla każdego
+takiego końca, z dwoma składnikami na wspólnym świadku.
+Wobec \(K\le1/n\), \(L\ge L_0\) i \(\gamma\le a_*o_n\)
+z definicji \(Z_1\) otrzymujemy \eqref{long77:charge}
+również dla końca z boczną blokadą.
+
+\paragraph{Wspólny test dla ścieżki.}
+Niech \(r=K\sum_{i=f,g}(a_i/a_*)\ell_i\).
+Ze \eqref{long77:mid-budget} dla środkowych blokad oraz
+\eqref{long77:side-budget} dla bocznych dostajemy
+\begin{equation}\label{long77:path-triangle}
+ B+r\le K(7/18+18/100)\le (57/100)K .
+\end{equation}
+Przy środkowej blokadzie używamy jej wkładu \(\ell_i+t_i\)
+do \(g_C\) obok kosztu \(R_{cd}\) na cyklu ścieżki.
+Przy bocznej używamy \((a_i/a_*)\ell_i\le G(z)\ell_i+9/100\),
+wobec \(\ell_iD_1(z)\le1\). Dwa boczne składniki wspólnego
+świadka są rozłączne w \eqref{long77:cycle}.
+Przy samych blokadach środkowych wystarcza też \(B+r\le K/2\).
+
+Dla wystąpienia \(J\) przy wewnętrznym \(i\) piszemy
+\(z=t_J/\ell_J\), \(b_*(z)=\min(z/2,\pos{z-E})\) i
+\(C_J=\pos{\xi_i-\ell_J b_*(z)}\).
+Przy \(\ell_J=0\) lub skrajnym \(i\) bierzemy \(C_J=0\).
+Sumujemy te poprawki wyłącznie po cyklach ścieżki.
+Na cyklu bez przypisanej blokady środkowej, gdy
+\(\xi_i-b_J>0\), stosujemy \(b_J\ge\ell_J\pos{z-E}\)
+jak w \eqref{long77:ring-occ}. Gdy \(\xi_i-b_J\le0\),
+wystarcza \(C_J\ge0\). Na cyklu z przypisaną blokadą
+środkową odejmujemy \(t_y-H_y\ell_y\) przy każdej z dwóch
+pozycji w \eqref{long77:mid-edge}. Pozostałe \(t_J/2\)
+wystarcza do ograniczenia poprawki przez \(C_J\)
+przy wewnętrznym \(i\). Na pozycjach skrajnych zachowujemy
+oszacowania \(h_i+\xi_i\) z definicji \(P_i\).
+Wreszcie \eqref{long77:mid-outer} i \eqref{long77:side-outer}
+rozliczają cykle spoza ścieżki.
+Z \eqref{long77:cycle} i przekroczenia budżetu
+\((2k+N_{\mathrm{zew}})M\), gdzie \(N_{\mathrm{zew}}\)
+to liczba różnych świadków zewnętrznych, wynika
+\begin{equation}\label{long77:path-C}
+ K\sum_J C_J>2(M-v)+B+B'-K\sum_{i=f,g}P_i .
+\end{equation}
+
+W teście z masami \(k(L+1),kL\) i przeniesieniem
+po jednostce z \(P\) do punktów wewnętrznych przenosimy
+z \(P\) dodatkowo \(a_f,a_g\) do \(f,g\).
+Jest dość masy, bo \(2a_*\le k(L-1)\).
+Wiersz od \(f\) do punktów wewnętrznych ma sumę
+co najmniej \(ku-kB'+R_{fg}\).
+W tym oszacowaniu zachowujemy \(p_{f,y_1}\), przy
+\(y_{2k}\) używamy \(p_{f,y_{2k}}\ge p_{g,y_{2k}}-p_{fg}\),
+a na pozostałych parach z \(\mathcal A'\) stosujemy trójkąty.
+Wiersz od \(g\) liczymy symetrycznie.
+Dodatkowy przyrost energii po podzieleniu przez \(k^2\)
+jest zatem co najmniej
+\[
+ K\sum_{i=f,g}a_i[Lh_i-(1+a_iK)\ell_i]-(a_f+a_g)KB'.
+\]
+Pominęliśmy nieujemny wkład \(K^2(a_f+a_g-a_fa_g)R_{fg}\),
+bo \(0\le a_f,a_g\le3/2\).
+Zapas podzielony przez \(k^2\) jest najwyżej
+\begin{equation}\label{long77:path-bank}
+ \begin{split}
+ d&=d_0-(K/2)\sum_i\sigma_i\ge0,\\
+ d_0&=L(M-v)+B+2a_*KB'-
+       K\sum_{i=f,g}a_i[Lh_i-(1+a_iK)\ell_i].
+ \end{split}
+\end{equation}
+Z \eqref{long77:path-C}, \eqref{long77:charge} i \(4a_*K\le L\)
+otrzymujemy
+\begin{equation}\label{long77:path-lower}
+ \frac K2\sum_J C_J>d_0/L+3B/14+\gamma r/2 .
+\end{equation}
+Istotnie nadwyżka przy \(B,B'\) po odjęciu \(d_0/L\)
+ma współczynniki \(1/2-1/L\) i \(1/2-2a_*K/L\),
+odpowiednio co najmniej \(3/14\) i \(0\).
+
+Ustalmy \(C_J>0\) i piszmy \(l=\ell_i\), \(w=w_i\),
+\(\xi_i/\ell_J=l-wz-e\) z \(e\ge0\).
+Mamy \(C_J/\ell_J=l-wz-e-b_*(z)>0\).
+Jeżeli \(z\le2E\), to \(\ell_J\le E/(1-z)^2\le9/49\).
+Jeżeli \(z\ge2E\), mamy \(b_*(z)=z/2\), więc
+\(z\le Z=l/(w+1/2)\le6/11\) i
+\(\ell_J\le H/(1-z)\le11/25\).
+W obu przypadkach \(C_J\le l/8\).
+Do \(2E\) stosujemy rachunek z \eqref{long77:ring-occ}.
+Powyżej \(2E\) wciąż mamy \(\ell_J\le E/(1-z)^2\),
+a \((l(1-z)-z/2)/(1-z)^2\) jest malejące.
+
+Niech
+\[
+ T(l)=\frac{L+7/2}{2}-a_*r+
+ \begin{cases}
+ -u+\mu l,& k=2,\\
+ -3/5-57B/100,& k\ge3 .
+ \end{cases}
+\]
+Przy dalszym przeniesieniu do \(J\) jak w \eqref{long77:dual}
+używamy sumy po punktach wewnętrznych i końcach o wagach \(a_f,a_g\),
+\[
+ F=L(1-z)-z-\frac K{\ell_J}
+   \left(\sum_{j=1}^{2k}K_{y_jJ}+a_f K_{fJ}+a_g K_{gJ}\right).
+\]
+Mamy \(F\le L+2+2a_*K\le2L\), więc znów zachodzi
+\eqref{long77:dual}, teraz dla zapasu \(d\) z
+\eqref{long77:path-bank}. Wkład końców do dolnej granicy
+na \(F\) wynosi co najmniej \(-a_*r\), bo
+\(K_{jJ}\le\ell_j\ell_J\). Dla punktów wewnętrznych
+stosujemy te same dwa oszacowania co w \eqref{long77:ring-rows}.
+Pierwsze to \(L-u+2Kl-D_*z-Ke\).
+W drugim podstawiamy wiersz \(ku-kB+k\sigma_i\)
+i \(K\sum_j w_j=2-u+v\), zatem otrzymujemy
+\[
+ L+\frac{(2-u+v)l-u+B}{w}
+      -D_*z-\frac{(2-u+v)e+\sigma_i}{w},\qquad D_*=L+1-u+v .
+\]
+Łączymy obie granice z wagami \(1-\mu w,\mu w\).
+Z wkładem końców daje to
+\[
+ \begin{split}
+ F&\ge T+c-D_*z-[K+\mu(2-u+v-Kw)]e-\mu\sigma_i,\\
+ c&=L-u-a_*r+2Kl+\mu[(2-u+v)l-u(1-w)-2wKl+B]-T ,
+ \end{split}
+\]
+gdzie \(T=T(l)\).
+W \eqref{long77:dual} wybieramy \(f=4l/T^2\), \(\alpha=2tl/T\),
+z \(t=1\) poniżej \(2E\) i \(t=t_0\) powyżej \(2E\).
+Sprawdziany potwierdzają
+\(\alpha[K+\mu(2-u+v-Kw)]\le1\) i \(2L\alpha\mu\ell_J\le1\).
+Wystarczy użyć \(w\ge1/2\), \(l\le3/5\), \(T\ge T(0)>0\)
+i odpowiednich granic \(\ell_J\) zależnych od \(z\).
+Aby z \eqref{long77:dual} otrzymać
+\begin{equation}\label{long77:path-local}
+ C_J\le 4l d/T^2+\sigma_i/(2L),
+\end{equation}
+wystarcza więc
+\begin{equation}\label{long77:path-poly}
+ 2tl(c-D_*z)+T\big(wz+b_*(z)-(1-t)^2l\big)\ge0 .
+\end{equation}
+Sprawdzamy \(z=0,E,2E\) przy \(t=1\)
+i \(z=2E,Z\) przy \(t=t_0\), dzięki odcinkowej afiniczności w \(z\).
+Przy \(Z\) używamy \(b_*(Z)=Z/2\) w teście dla drugiego zakresu.
+Jeśli \(Z<2E\), tego zakresu nie ma.
+Test przy \(Z\) po podzieleniu przez \(2t_0l\) i pomnożeniu
+przez \(w+1/2\) to
+\[
+ (c+(1-t_0/2)T)(w+1/2)-D_*l\ge0 .
+\]
+Wystarcza \(w=\max(l,1-l)\), ponieważ pochodna po \(w\)
+przed ostatnim przemnożeniem to
+\(\mu(u-2Kl)+D_*l/(w+1/2)^2\ge0\).
+W pozostałych testach \eqref{long77:path-poly} jest
+afiniczne w \(w\), więc sprawdzamy też \(w=\min(1,6/5-l)\).
+
+W tych testach i granicach na współczynniki przy \(e,\sigma_i\)
+wystarczają końce \(L\) oraz kolejno końce zakresów \(u,v\)
+z \eqref{long77:path-box} i wierzchołki dziedziny
+\eqref{long77:path-triangle} w \((K,B,r)\).
+Dla \(k=2\) są to \(K=1/2\) oraz
+\((B,r)=(0,0),(57/200,0),(0,57/200)\).
+Dla \(k\ge3\) dochodzą \(K=0,B=r=0\) oraz \(K=1/3\)
+z \((B,r)=(0,0),(19/100,0),(0,19/100)\).
+Redukcje są możliwe dzięki afiniczności i temu, że granice
+podstawiane kolejno zależą afinicznie od pozostałych parametrów.
+W \(l\) pozostają wielomiany stopnia co najwyżej trzy.
+\texttt{rozszerzenie.py} potwierdza nieujemność współczynników
+po podstawieniu \(l=(a_0+b_0X)/(1+X)\) i pomnożeniu przez
+\((1+X)^3\), na przedziałach o końcach
+\(0,1/5,7/20,1/2,3/5\). \texttt{wewnetrzne.py} wykonuje
+ten sam rachunek dla \(B+r\le K/2\).
+Każdy z tych dwóch sprawdzianów obejmuje \(2016\)
+testów wielomianowych dla pojedynczych wystąpień.
+To dowodzi \eqref{long77:path-local}, która dla \(C_J=0\)
+jest bezpośrednia.
+
+Każdy wewnętrzny punkt ścieżki występuje dwa razy.
+Niech \(\overline T=T(u/2)\). Przy \(k=2\) stosujemy
+wklęsłość \(l/T(l)^2\) na \(0\le l\le3/5\),
+bo \(\mu l<2T(0)\). Dla \(k\ge3\) wielkość \(T\) nie zależy od \(l\).
+Z \eqref{long77:path-local} i \(C_J\le l/8\)
+otrzymujemy jak w \eqref{long77:ring-final}
+\[
+ \frac K2\sum_J C_J-\frac{d_0}{L}
+ \le\frac18\pos{u-\overline T^2/(4L)} .
+\]
+Wystarczy \(L=7/2\), bo \(\overline T\le L\) i
+\(\overline T^2/L\) jest niemalejące w \(L\).
+Przy \(k\ge3\) używamy \(u\le3/5+17B/12\) i
+\[
+ \overline T^2\ge (29/10)^2-2(29/10)(57B/100+3r/2).
+\]
+Współczynniki przy \(B,r\) w górnej granicy po podzieleniu
+przez \(8\) są najwyżej \(3/14\) i \(63/800\), a stała
+jest ujemna. Przy \(k=2\) stosujemy
+\(\overline T^2\ge 2(14/5)\overline T-(14/5)^2\)
+i tę samą granicę \(u\). Pozostałą nierówność afiniczną
+sprawdza \texttt{rozszerzenie.py} na trzech wierzchołkach
+\(B,r\ge0,\ B+r\le57/200\).
+W obu przypadkach lewa strona jest najwyżej \(3B/14+\gamma r/2\),
+wbrew \eqref{long77:path-lower}. To wyklucza długą
+nieparzystą ścieżkę z blokadami.
+
+Sprawdziany są w katalogu
+\href{../data/077-piec-srednica/README.md}{\texttt{paper/v4.0/data/077-piec-srednica}}
+repozytorium i korzystają wyłącznie z biblioteki standardowej Pythona.
+Każdy uruchamia się z tego katalogu poleceniem
+\texttt{python -B -X utf8} z nazwą odpowiedniego pliku.

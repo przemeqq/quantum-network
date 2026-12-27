@@ -1,0 +1,457 @@
+\subsection{Short paths at large diameter}\label{packnew:short}
+
+After \S\ref{packnew:long}, it remains to exclude paths of lengths \(1\) and \(3\).
+We select the pentagons of these edges and a pentagon witnessing the
+blocking of each of the two ends of the path. If this gives two cycles
+in total, we add any third cycle from the subfamily in question.
+The number \(r\) of selected cycles belongs to \(\{3,4,5\}\), so
+\eqref{packnew:subset} applies.
+We retain shared sites only on the path and at the assigned blocking
+sites. Other occurrences of the same vertex may have distinct indices
+and distance zero. The masses at such sites add.
+We label the diameter pair so that the path vertices have colour \(P\),
+retaining any colours already assigned at a tie.
+
+\subsubsection{List of configurations}\label{short79:cases}
+
+Write \(x_i=\ell_i+t_i\) for the quantity \(2m_i\) of
+\S\ref{pack5:geometry}. Recall that in the notation
+\((c,j,y,j',d)\) the monochromatic edge is \(cd\), and \(y\) is
+the only internal site with the colour of \(c,d\).
+Reversing the cycle notation turns a block at \(j'\) into a block at \(j\).
+In directories \texttt{027} and \texttt{034}, the digit \(0\)
+for an ordered pair of sites means that \(x\) at the first site is
+at least as large as \(x\) at the second. The digit \(1\) denotes the
+reverse inequality.
+
+For a single edge \(01\), the first cycle is \((0,2,3,4,1)\).
+With a common witness the second cycle is \((5,0,6,1,7)\).
+Both blocked sites occupy \(j,j'\), since they have the same colour.
+The third cycle is \((8,9,10,11,12)\). Its monochromatic edge has
+colour \(Q\) in case \texttt{jj1} and colour \(P\) in case \texttt{jj2}.
+We reverse the third cycle as needed, and reverse the second with
+\(0,1\) interchanged as needed, to obtain suffix \texttt{00} for the
+orders at the ends of these two edges.
+With distinct witnesses we consider \texttt{jj0}, \texttt{jy0}
+and \texttt{yy0}, with the first block at \(j\) in the mixed case.
+The witness for \(0\) is \((5,0,6,7,8)\) or \((5,6,0,7,8)\),
+according as the block is at \(j\) or \(y\).
+The corresponding cycles for \(1\) are \((9,1,10,11,12)\)
+and \((9,10,1,11,12)\). At \(y\) we can always arrange order \(0\)
+by reversing the cycle. With both blocks at \(j\), symmetry reduces
+the digit pairs to \(00,01,11\). When the block types and digits agree,
+we may also assume \(x_0\ge x_1\).
+This gives eight keys
+\[
+\begin{gathered}
+\texttt{jj1\_00},\ \texttt{jj2\_00},\
+\texttt{jj0\_00},\ \texttt{jj0\_01},\ \texttt{jj0\_11},\\
+\texttt{jy0\_00},\ \texttt{jy0\_10},\ \texttt{yy0\_00}.
+\end{gathered}
+\]
+
+For three edges \(01,12,23\), write \(C_0,C_1,C_2\) for the
+corresponding cycles in path order.
+Each can act as a witness only at \(y\).
+Cycle \(C_0\) can block \(3\), \(C_2\) can block \(0\), and
+\(C_1\) can block either end.
+Reversing the path if necessary gives the following list.
+\begin{center}
+\begin{tabular}{@{}llllr@{}}
+\toprule
+Case & Block at \(0\) & Block at \(3\) & Order on \(12\) & Count\\
+\midrule
+\texttt{three} & \(C_2\) & \(C_0\) & \(x_1\ge x_2\) & 1\\
+\texttt{threea}, \texttt{threeb} & \(C_1\) & \(C_0\) & both & 2\\
+\texttt{joint} & \(C_3\) at \(j\) & \(C_3\) at \(j'\) & \(x_1\ge x_2\) & 2\\
+\texttt{middle} & \(C_1\) & \(C_3\) at \(j\) or \(y\) & both & 6\\
+\texttt{far} & \(C_2\) & \(C_3\) at \(j\) or \(y\) & both & 6\\
+\texttt{outer} & \(C_3\) at \(j\) or \(y\) & \(C_4\) at \(j\) or \(y\)
+ & depends on blocks & 9\\
+\bottomrule
+\end{tabular}
+\end{center}
+In \texttt{threea} we impose \(x_1\ge x_2\), and in \texttt{threeb}
+we impose \(x_2\ge x_1\). In \texttt{joint} the sole digit gives
+the order of the ends of the monochromatic edge of \(C_3\).
+In \texttt{middle} and \texttt{far} the first digit gives the
+order on \(12\), and the suffixes \texttt{j0}, \texttt{j1}, \texttt{y0}
+give the blocking site and the order of the edge ends in \(C_3\).
+In \texttt{outer} the first digit also gives the order on \(12\).
+Two suffixes follow, for \(C_3,C_4\) in that order.
+With both blocks at \(j\), reversing the path lets us impose
+\(x_1\ge x_2\), leaving four digit pairs for \(C_3,C_4\).
+With both blocks at \(y\), the same argument leaves one pair.
+In the mixed case we arrange the block for \(0\) at \(j\) and for \(3\)
+at \(y\). Both order digits on \(12\) and both digits for \(C_3\)
+give four cases.
+
+For the three rows from directory \texttt{027}, the cycles are
+\((0,4,3,5,1)\), \((1,6,9,7,2)\), \((2,8,0,10,3)\)
+in \texttt{three}, and in \texttt{threea} and \texttt{threeb}
+the last two cycles are \((1,6,0,7,2)\), \((2,8,9,10,3)\).
+For the configurations from directory \texttt{034}, we begin with
+indices \(0,1,2,3\) on the path. We fill the internal sites \(j,y,j'\)
+of \(C_0,C_1,C_2\) in order, using the specified path end at \(y\)
+for a prescribed block and the next free index at each other site.
+We fill the external cycles from \(c\) to \(d\) in the same way.
+A block at \(j\) or \(y\) occupies the second or third site, respectively.
+In \texttt{joint} the sites \(j,j'\) have indices \(0,3\), respectively.
+The colours of all sites follow from the colours on the path and
+alternation along \(c,j,y,j',d\). For a single edge, the key gives
+the colour of the monochromatic edge of the third, free cycle.
+There are \(34\) configurations in total. We use both directories
+only to define the sites and their orders.
+
+\subsubsection{Parameter intervals and mass tests}\label{short79:mass}
+
+Write \(\theta=L-7/2\). We partition \([0,3/2]\) at
+\(0,1/5,9/20,4/5,3/2\). Let \([A,B]\) be the chosen interval for \(L\) and put
+\[
+ \alpha=A-7/2,\qquad \beta=B-7/2,\qquad
+ H=\frac1{2A-1},\qquad U=\frac{1+H}{2}.
+\]
+Write \(P_i\) for the end of the diameter pair with the colour of \(i\),
+and \(Q_i\) for the other end. We have
+\(\ell_i=p_{iP_i}\), \(t_i=1-p_{iQ_i}\), \(h_i=\ell_i-t_i\),
+\(0\le t_i\le\ell_i\) and \(x_i=\ell_i+t_i\le1\).
+We use new coordinates \(z_i=\theta h_i\), \(V=\theta M\),
+with \(h_P=h_Q=z_P=z_Q=0\).
+The mass test \(L,L,1\) at \(P,Q,i\) gives
+\[
+ L^2+L(1+h_i)\le (L+1/2)^2(1+k)=L^2+L+LM,
+\]
+so \(h_i\le M\).
+For \(L<5\), we have \(s=1/(2L)\), \(M=1/(2L-1)\) and
+\(V=1/2-3M\). For \(L=5\), we have \(0\le s\le1/10\),
+\(1/20\le M\le1/9\) and \(V=3M/2\le1/2-3M\).
+In particular, \(M\le H\le1/6\) and \(\ell_i\le U\).
+The pair \((M,V)\) lies on the segment with endpoints
+\begin{equation}\label{short79:vertices}
+ \left(\frac1{2T-1},\frac{T-7/2}{2T-1}\right),\qquad T=A,B,
+\end{equation}
+or, if \(B=5\), on the segment from the second endpoint to \((1/20,3/40)\).
+
+For any mass vector \(w_i\ge0\) with sum \(8\), including sites \(P,Q\),
+we add mass \(\theta\) at each of \(P,Q\).
+The energy \(\sum_{i<j} w_i w_jp_{ij}\) increases by
+\(\theta^2+8\theta+\sum_iw_i z_i\).
+By \eqref{eq:mass} the new energy is at most
+\((L+1/2)^2(1+k)=L^2+L+LM\). Subtracting the increase gives
+row \texttt{m}
+\begin{equation}\label{short79:shift}
+ \sum_{i<j}w_i w_jp_{ij}+\sum_iw_i z_i
+ \le 63/4+(7/2)M+V .
+\end{equation}
+
+The second test, \texttt{aM}, for total mass \(1\), is
+\begin{equation}\label{short79:unit}
+ 4\sum_{i<j}w_iw_j p_{ij}\le 1+(M-c_0)/b_0 .
+\end{equation}
+By the mass condition it suffices to show \(k\le(M-c_0)/b_0\).
+For \(B<5\), we use the secant of \(k=M^2/(1+2M)\) on
+\([1/(2B-1),H]\). Its coefficients are
+\[
+ b_0=1+\frac{4AB+1}{2(A+B)},\qquad c_0=\frac1{2(A+B)}.
+\]
+The curve is convex since its second derivative is
+\(2/(1+2M)^3\). For \(B=5\), on \([1/20,1/9]\)
+we have the segment \(k=(M-1/20)/(121/20)\), and on \([1/9,H]\)
+we have the same curve. Both derivatives at the join equal
+\(20/121\), so we again use the secant on the whole interval.
+This gives \(c_0=1/20\) and \(b_0=(2A+1)(1-(2A-1)/20)\).
+
+\subsubsection{Common rows and branch-dependent rows}\label{short79:rows}
+
+Codes \texttt{min} and \texttt{max} record lower bound \(0\)
+and upper bound \(1\) for \(p_{ij},z_i,V\) and bounds \(0,H\)
+for \(M\). Indeed, \(0\le z_i\le V\le (3/2)H\le1/4\).
+Rows \texttt{t}, \texttt{c} and \texttt{h} record the triangle
+inequality, \(x_i\le1\) and \(h_i\le M\). Code \texttt{r} for a pair
+\((i,j)\) in the list of orders records \(x_j\le x_i\).
+Code \texttt{s} records \(x_1\le x_0\) in configurations
+\texttt{jj0\_00}, \texttt{jj0\_11} and \texttt{yy0\_00}.
+From the definitions of \(z_i,V\) and non-negativity of the factors,
+\begin{align*}
+ &z_i\le(3/2)h_i,\quad z_i\le V,\quad
+   V-z_i\le(3/2)(M-h_i),\quad V\le(3/2)M
+   &&\texttt{b1--b4},\\
+ &V+3M\le1/2,\quad V+3M\ge1/2\ \ (B<5)
+   &&\texttt{b5},\ \texttt{b6},\\
+ &\alpha h_i\le z_i\le\beta h_i
+   &&\texttt{zl},\ \texttt{zh},\\
+ &\alpha(M-h_i)\le V-z_i\le\beta(M-h_i)
+   &&\texttt{vl},\ \texttt{vh},\\
+ &\alpha M\le V\le\beta M
+   &&\texttt{Vl},\ \texttt{Vh}.
+\end{align*}
+Also \(z_i-z_j\le2\beta p_{ij}\) (\texttt{ll}), since
+\(h_i=p_{iP}+p_{iQ}-1\) and each of the two distances changes
+by at most \(p_{ij}\).
+
+By \cite[§1, equations (1.1)--(1.2)]{pieciokaty} and
+\eqref{pack5:energy}, with \(J_C=\sum_{i\in C}h_i\)
+and \(g_C=J_C-e_C\), we have
+\begin{align*}
+ e_C&\le J_C &&\texttt{e},\\
+ 2e_C+6&\le\sum_{\{i,j\}\subset C}p_{ij} &&\texttt{w},\\
+ 2e_C+\tfrac32 J_C+\sum_{i\in C}z_i&\le\tfrac72 M+V
+   &&\texttt{j}.
+\end{align*}
+The last row comes from multiplying \(e_C+(1-2/L)g_C\le M\)
+by \(L\) and expanding \(L=7/2+\theta\).
+Since \(g_C\ge0\) and \(L\ge7/2\), we also have
+\[
+ 2e_C+\tfrac32 J_C\le\tfrac72 M \quad(\texttt{a}),
+ \qquad
+ \sum_C g_C\le\tfrac73\sum_C(M-e_C)<\tfrac73 M
+ \quad(\texttt{G}).
+\]
+In addition, \eqref{packnew:subset} gives \(e_C>0\), which we
+record in the weaker form \(e_C\ge0\) (\texttt{nE}).
+
+Let \(u_i=\ell_i\), \(v_i=1-t_i\). For \(u_iv_i>0\),
+the test at \(P_i,Q_i,i\) with masses proportional to
+\(v_i(1+u_i-v_i),u_i(1+v_i-u_i),h_i\) gives
+\(h_i^2\le 4s^2u_iv_i\). Indeed, after normalising the total mass
+to \(1\), the energy in the \(p\) scale multiplied by \(4\) is
+\(4u_iv_i/(4u_iv_i-h_i^2)\). For \(u_iv_i=0\), the triangle
+inequality and the diameter bound give \(h_i=0\).
+For any \(\rho>0\) it follows that
+\begin{equation}\label{short79:C}
+ 7h_i\le 2\sqrt{\ell_i(1-t_i)}
+ \le \ell_i/\rho+\rho(1-t_i).
+\end{equation}
+Code \texttt{C} uses \(\rho\) equal to a positive multiple of \(1/14\).
+At \(s=0\), the same three-point test gives \(h_i=0\),
+so \(e_C\le J_C=0\), contrary to \eqref{packnew:subset}.
+
+On each branch we allow intervals \(a_i\le x_i\le b_i\).
+Code \texttt{b} refers to one of the bounds fixed on the path
+to the leaf. At each site we have
+\begin{equation}\label{short79:bounds}
+ \frac{a_i}{2}\le\ell_i\le L_i=\min\{b_i,(b_i+H)/2\},
+ \qquad
+ 1-\frac{b_i}{2}\le 1-t_i\le W_i=\min\{1,1-(a_i-H)/2\}.
+\end{equation}
+This follows from \(2\ell_i=x_i+h_i\), \(2t_i=x_i-h_i\) and
+\(0\le h_i\le\min\{H,x_i\}\).
+
+Ptolemy's inequality on \(i,j,P,Q\) gives \(p_{ij}\le p_{iP}p_{jQ}
++p_{iQ}p_{jP}\). Expanding gives
+\begin{align}
+ p_{ij}&\le \ell_i+\ell_j-x_it_j-t_ih_j
+   && (P_i=P_j),\label{short79:same}\\
+ p_{ij}&\le 1-t_i-(1-x_i)t_j+\ell_i h_j
+   && (P_i\ne P_j).\label{short79:opp}
+\end{align}
+Row \texttt{l3} in \eqref{short79:same} uses lower bounds
+\(a_i\) for \(x_i\) and \(\max(0,(a_i-H)/2)\) for \(t_i\).
+In \texttt{a3}, upper bounds \(b_i,L_i\) replace \(x_i,\ell_i\)
+respectively in \eqref{short79:opp}.
+In the latter case the excess \(p_{ij}-(1-t_i)\) is at most
+\(Uh_j\) (\texttt{o3}) and \(H\ell_i\) (\texttt{p3}).
+If \(x_i\le1/2\), then \(1-x_i\ge\ell_i\) and the excess is at
+most \(4\ell_i/49\). Indeed,
+\[
+ h_j-t_j=2h_j-\ell_j
+ \le4s\sqrt{\ell_j}-\ell_j\le 4s^2\le4/49 .
+\]
+This gives code \texttt{px1} with branch bound \(b_i\le1/2\).
+
+For the middle site \(y\), we show that \(x_y\le g_C\).
+Let \(R_{cd}=\ell_c+\ell_d-p_{cd}\ge0\).
+For each pair \((i,J)=(c,j),(d,j')\), write
+\(\xi_i=p_{iJ}-(1-t_i)\), \(\eta_J=1-p_{Jy}\). Expanding the perimeter gives
+\[
+ g_C=R_{cd}+h_y+\sum_{(i,J)}(h_J-\xi_i+\eta_J).
+\]
+By \eqref{short79:opp} and the diameter bound,
+\(\xi_i\le U h_J\) and \(\eta_J\ge\max(0,t_y-\ell_y h_J)\).
+For \(q=\min\{1,(1-U)/\ell_y\}\), with \(q=1\) if \(\ell_y=0\),
+this gives \(h_J-\xi_i+\eta_J\ge q t_y\), since \(q\ell_y\le1-U\).
+If \(\ell_y>1-U\), we would have
+\[
+ g_C\ge h_y+2qt_y=2(1-U)+(1-2q)h_y
+ \ge 2(1-U)-h_y\ge2/3 .
+\]
+But \(g_C\le\sum_{C'} g_{C'}<7M/3\le7/18\).
+Thus \(\ell_y\le1-U\) and \(q=1\), giving \(x_y=h_y+2t_y\le g_C\).
+Row \texttt{y} records \(x_y\le7M/3\). In particular, in
+\eqref{short79:opp} we may use \(p_{ij}-(1-t_i)\le4\ell_i/49\) for \(i=y\),
+which gives code \texttt{px}.
+
+A different ordering of \(i,j,P,Q\) in Ptolemy's inequality gives
+\begin{equation}\label{short79:reverse}
+ p_{iP_j}-p_{ij}\le p_{iP_j}t_j+p_{iQ_j}\ell_j.
+\end{equation}
+Row \texttt{rv1} replaces \(p_{iP_j},p_{iQ_j}\) by upper bounds
+\(L_i,W_i\) in the order determined by the colours.
+For different colours the right-hand side is
+\((1+h_i)t_j+\ell_i h_j\). Row \texttt{rv2} substitutes
+\(\min(b_i,H)\) for \(h_i\) and \(L_i\) for \(\ell_i\).
+
+Two further rows come from quadruples containing only one end
+of the diameter pair.
+\begin{itemize}
+\item For a site \(j\) and two points \(c,f\), let \(O=P_j\).
+Ptolemy's inequality gives
+\[
+ |p_{Oc}p_{jf}-p_{Of}p_{jc}|\le\ell_jp_{cf}.
+\]
+Also \(|p_{jc}-p_{Oc}|\le\ell_j\) and
+\(|p_{Of}-p_{Oc}|\le p_{cf}\). Adding the product of these two
+signed differences gives
+\[
+ p_{Oc}|p_{jf}-p_{Of}-p_{jc}+p_{Oc}|\le2\ell_jp_{cf}.
+\]
+Interchanging \(c,f\) lets us take \(\max(p_{Oc},p_{Of})\) as
+the factor. In \texttt{pp}, the verifier takes one sign of the
+difference inside the absolute value, uses \(L_j\) in place of
+\(\ell_j\) and divides by a positive lower bound for this
+maximum, obtained from \eqref{short79:bounds}.
+\item If \(P_i=P_j\), Ptolemy's inequality on \(c,i,j,Q_i\) gives
+\[
+ p_{ci}-p_{cj}\le p_{cQ_i}p_{ij}+p_{ci}t_j-p_{cj}t_i.
+\]
+Let \([l,u]\) be the interval for \(p_{cP_i}\) from
+\eqref{short79:bounds}. The triangle inequality and diameter bound give
+\(p_{ci}\le\min(1,u+L_i)\) and \(p_{cj}\ge\max(0,l-L_j)\).
+Row \texttt{pp2} substitutes these bounds and the upper bound
+for \(p_{cQ_i}\) from \eqref{short79:bounds}.
+\end{itemize}
+
+\subsubsection{Reproducing the certificate}\label{short79:certificate}
+
+Each entry in the combination lists an integer weight, a row code
+and its arguments, in that order. Site indices start at zero.
+Codes \texttt{min}, \texttt{max} take a name
+\texttt{d}, \texttt{z}, \texttt{M} or \texttt{v}, followed by
+the indices of \(p_{ij},z_i,M,V\), respectively.
+Code \texttt{b} takes \((i,r,u)\), where \(u=1\) means \(x_i\le r/10^4\)
+and \(u=0\) means the reverse inequality. The interval bounds
+in the following rows use the same scale
+\[
+ \begin{aligned}
+  \texttt{pp}&\colon(f,c,j,\varepsilon,
+       r_f^-,r_f^+,r_c^-,r_c^+,r_j^+),\\
+  \texttt{pp2}&\colon(c,i,j,r_c^-,r_c^+,r_i^+,r_j^+).
+ \end{aligned}
+\]
+The indices marked \(+\) and \(-\) denote upper and lower bounds.
+The sign \(\varepsilon\) multiplies the difference in the order
+\(p_{jf}-p_{Of}-p_{jc}+p_{Oc}\).
+
+For each of the \(34\) keys in \S\ref{short79:cases}, the
+certificate contains four trees, one for each interval of \(\theta\)
+from \S\ref{short79:mass}, in increasing order.
+The verifier assigns \(P,Q\) the next two indices after the ordinary sites.
+An internal node has form \([i,q,T_-,T_+]\) with \(0\le q\le10^4\).
+The children cover \(x_i\le q/10^4\) and \(x_i\ge q/10^4\), respectively.
+Initially \(0\le x_i\le1\). The verifier checks each additional
+bound used by a row on the path from the root to the leaf.
+The branches cover the whole interval, including values of the
+coordinate that belong to both children. The values \(x_i\) may be
+any real numbers in these intervals.
+
+A leaf is a list of rows of the form
+\([\lambda,\text{code},\text{arguments}\ldots]\).
+The arguments specify sites, cycles, branch bounds, a parameter
+from \eqref{short79:C} or a mass vector. In \texttt{m} the verifier
+normalises the given mass vector to total \(8\), and in \texttt{aM}
+to total \(1\), checking non-negativity and a positive sum.
+We write each row from the preceding two subsubsections as an
+affine form \(B_j\le0\), moving the right-hand side to the left.
+By symmetry of \(p\), we store one coordinate per unordered pair
+of distinct sites. We substitute \(p_{PQ}=1\), \(p_{ii}=0\), \(z_P=z_Q=0\)
+and expand \(\ell_i,t_i,h_i,x_i,e_C,J_C\) by their definitions.
+The verifier checks that the weights \(\lambda_j\) are positive
+integers and computes the following residual over the rationals
+\begin{equation}\label{short79:residual}
+ R=10^{14}\left(\sum_C e_C-(r-1)M\right)-\sum_j\lambda_j B_j .
+\end{equation}
+The inequality \(R\le0\) suffices to contradict \eqref{packnew:subset}.
+
+The first residual test uses bounds \(0\) and \(1\) for every
+variable except \(M\), for which it uses \([0,H]\).
+We substitute the upper endpoint for a positive coefficient and
+the lower endpoint for a negative one. A non-positive result
+after retaining the constant term verifies the leaf.
+
+The second test uses a non-empty list of sites \(S\).
+For length \(1\) configurations these are the first sites of the
+two ordered pairs of ends in the second and third cycles.
+In \texttt{three}, \texttt{threea}, \texttt{threeb} the list
+contains only the first site of the ordered pair \(12\).
+In the configurations from directory \texttt{034}, we take
+that site of pair \(12\) first, then the first site of the ordered
+pair of ends of each external cycle, in cycle order.
+The additional order \(x_0\ge x_1\) from row \texttt{s}
+leaves \(S\) unchanged. The sites \(P,Q\) lie outside \(S\).
+For the first site \(c\) of \(S\), put
+\begin{equation}\label{short79:F}
+ E=\sum_{i\notin S}\ell_i+\sum_{i\in S}(M-h_i)
+    +\sum_{i\in S}p_{ic}\ge0,
+ \qquad R'=R+10^{10}E .
+\end{equation}
+
+We move sites outside \(S\) to \(P_i\) and sites in \(S\) to \(c\).
+By the triangle inequality each distance changes by at most \(2E\).
+We then set the new distances from \(c\) to \(P,Q\) to
+\((1+M+\delta)/2\) and \((1+M-\delta)/2\), respectively.
+If all sites of \(S\) have the same colour, we take \(\delta\) to
+be the difference \(p_{cP}-p_{cQ}\) clipped to \([-(1-M),1-M]\).
+The difference changes by at most \(M-h_c\), since the initial
+distances are at most \(1\) and sum to \(1+h_c\).
+If both colours occur in \(S\), we take \(\delta=0\).
+For a site \(i\in S\) of colour opposite to \(c\), the differences
+\(p_{cP}-p_{cQ}\) and \(p_{iP}-p_{iQ}\) have opposite weak signs.
+Two triangle inequalities then give \(|p_{cP}-p_{cQ}|\le2p_{ci}\).
+In both cases the sum of the distances from \(c\) to \(P,Q\)
+changes by \(M-h_c\), so each distance changes by at most \(5E\)
+after both operations. Distances within \(S\) and between sites
+moved to the same end of the diameter pair are now \(0\).
+Those between sites moved to different ends are \(1\).
+
+We also substitute \(z_i=0\) outside \(S\) and \(z_i=V\) on \(S\).
+The change is at most \(3E/2\), since \(h_i\le\ell_i\) and
+\(\theta\le3/2\). The parameters \(M,V\) retain their values.
+The verifier checks that the sum of the absolute values of
+the coefficients in \(R'\) at \(p_{ij}\) and \(z_i\),
+multiplied by \(5\), is at most \(10^{10}\). Thus the value of \(R'\) before the
+substitutions is at most its value after the substitutions plus \(10^{10}E\).
+
+After substitution, \(R'\) is affine in \(M,V,\delta\).
+With both colours in \(S\), we check only \(\delta=0\).
+With a common colour we check the endpoints of the interval for
+\(\delta\), namely \(0\) and \(-(1-M)\) for \(P\) or \(1-M\) for \(Q\).
+With either endpoint fixed the value is affine in \(M,V\).
+It suffices to check the segment endpoints in \eqref{short79:vertices},
+with the additional point \((1/20,3/40)\) for \(B=5\).
+At all these points the verifier confirms \(R'\le0\) after the
+substitutions. By \eqref{short79:F}, before the substitutions
+we have \(R=R'-10^{10}E\le0\).
+
+From the repository root, the command
+\begin{verbatim}
+python -B -X utf8 paper/v4.0/data/079-piec-krotkie/sprawdz.py
+\end{verbatim}
+reads \texttt{certyfikat.json.gz} from the verifier directory.
+It imports the definitions of the sites, colours, orders and \(S\)
+from the verifiers in directories \texttt{027-trzy-pieciokaty}
+and \texttt{034-sciezka-trzy}. It runs with the Python standard
+library from version 3.10 onwards, with assertions enabled.
+It checks \(136\) trees and \(1568\) leaves. The first residual
+test settles \(1375\) leaves and the second settles \(193\).
+Linear programming found the weights. Verification uses exact arithmetic.
+
+Each of the \(34\) configurations contradicts \eqref{packnew:subset}.
+This excludes both short path lengths. Together with \S\ref{packnew:long}
+it gives \(\sum_{C\in B} e_C\le (|B|-1)M\) for every incompatible
+subfamily \(B\) of at least three cycles when \(s\le1/7\).
+Applying the reduction and summing with the packing weights gives
+\[
+ \sum_{C\in\mathcal C}Y_C\le
+ 4t+\frac{(t-\nu)^2}{4(3t+\nu)}
+ \qquad (D\ge48/49).
+\]

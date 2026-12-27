@@ -1,0 +1,322 @@
+\section{Przypadki równości}\label{p5:eq}
+
+Rozpatrujemy wierzchołki cykli o dodatniej wadze. Przez pozycję
+rozumiemy klasę wierzchołków w odległości zero. Zachowujemy oznaczenia
+\(p=3\nu-T\), \(r=T-2\nu\) oraz \(a_*=r/(8p+10r)\)
+z podsekcji~\ref{p5:example}.
+
+\begin{thm}\label{p5:eq-main}
+Niech \(2\nu<T<3\nu\). Równość \(\kP=P_5(T,\nu)\) zachodzi
+wtedy i tylko wtedy, gdy istnieje kolorowanie A, B, S o wagach
+krawędzi między klasami \((8p+10r,2r,2r)\), odpowiednio dla AB, AS, BS.
+
+Każda optymalna pseudometryka w przypadku równości ma dokładnie trzy
+pozycje o tym profilu wag. Ich odległości wynoszą
+\[
+ d_{\mathrm{AB}}=1-a_*^2,\qquad
+ d_{\mathrm{AS}}=d_{\mathrm{BS}}=(1+a_*)/2.
+\]
+Każde pakowanie wagi \(\nu\) wykorzystuje wszystkie pojemności.
+Używa tylko par o łącznej wadze \(p\) i trójek o łącznej wadze \(r\).
+W każdej parze osiem krawędzi łączy A i B, a dwie są jednobarwne.
+W każdej trójce dwa pięciokąty mają po jednym wierzchołku S,
+a po jego usunięciu pozostaje naprzemienna ścieżka w A i B.
+Trzeci pięciokąt ma cztery krawędzie AB i jedną jednobarwną.
+\end{thm}
+
+\begin{cor}\label{p5:eq-boundary}
+Przy \(T=2\nu\) równość \(\kP=P_5(T,\nu)\) zachodzi wtedy
+i tylko wtedy, gdy istnieje cięcie wagi \(4T\). W przypadku
+równości każda optymalna pseudometryka ma dokładnie dwie pozycje
+w odległości \(1\).
+\end{cor}
+
+\subsection{Równość na pojedynczym cyklu}\label{p5:eq-cycle}
+
+\begin{lem}\label{p5:eq-cycle-lem}
+Załóżmy, że \(0<a<1/10\), \(s=a\) i \(D=1-a^2\).
+Niech \(e_C=Y_C/D-4\), \(L=1/(2a)\) i \(M=a/(1-a)\).
+Wtedy \(e_C\le M\) dla każdego pięciokąta. Jeżeli istnieje cykl
+o \(e_C=M\), to każda para średnicowa łączy te same dwie
+pozycje P, Q. Na każdym cyklu o \(e_C=M\) występuje jeden
+wierzchołek we wspólnej pozycji S, a pozostałe tworzą naprzemienną
+ścieżkę w P i Q. W skali \(d\) obie odległości od S do P, Q
+wynoszą \((1+a)/2\).
+\end{lem}
+
+\begin{proof}
+Przy \(\delta=0\) w \eqref{p5:m3} mamy \(M_4=M\). Jeżeli
+\(e_C=M\), test z masą jednostkową na każdym z pięciu wierzchołków
+i dodatkową masą \(L-2\) na każdym końcu średnicy jest nasycony
+dla dowolnej pary średnicowej. Ponieważ \(L>2\), składnik \(g_C\)
+z sekcji~\ref{p5:miesz} musi być zerem.
+
+Ustalmy końce średnicy \(P,Q\). W tym akapicie odległości dzielimy
+przez \(D\). Niech \(u_i=d(P,i)/D\), \(v_i=d(Q,i)/D\)
+oraz \(h_i=u_i+v_i-1\). Z \(g_C=0\) wynika \(\sum_i h_i=M<1\).
+Przypisujemy wierzchołkom cyklu niezależnie barwy P, Q
+z prawdopodobieństwami \((1-u_i)/(1-h_i)\) i \((1-v_i)/(1-h_i)\).
+Oszacowanie~(2) z \href{../data/004-rownosc/README.md}{notatki o równości
+w teście mas} ogranicza \(g_C/D\) od dołu przez różnicę między
+oczekiwaną liczbą krawędzi jednobarwnych a \(1\), pomnożoną przez
+\(1-\sum_i h_i\). Każde możliwe kolorowanie ma więc dokładnie jedną
+krawędź jednobarwną. Zmiana barwy w punkcie, który dopuszcza obie
+barwy, musi przenieść tę krawędź na drugą krawędź przy tym punkcie.
+Gdyby dwie pozycje dopuszczały zmianę, musiałyby być końcami jedynej
+krawędzi jednobarwnej. Po zmianie na jednym końcu zmiana na drugim
+dałaby trzy krawędzie jednobarwne. Stąd co najwyżej jeden
+wierzchołek cyklu dopuszcza obie barwy.
+
+Wracamy do skali \(d\). Przy ustalonej barwie P mamy \(d(i,Q)=D\).
+W nasyconym teście o całkowitej masie \(m_0\) każdy wiersz
+\(\sum_j d(i,j)m_j\) jest co najwyżej \(m_0/2\), z równością w punktach
+o dodatniej masie. Wynika to z dodania małej masy w \(i\), a przy
+dodatniej masie także z jej odjęcia. Porównujemy wiersz \(i\)
+w testach z parami \(P,Q\) oraz \(i,Q\). W obu \(i\) ma dodatnią
+masę, a różnica wierszy to \((L-2)d(i,P)\). Stąd \(d(i,P)=0\).
+Tak samo wierzchołki o ustalonej barwie Q leżą w pozycji Q.
+Przy samych ustalonych barwach mielibyśmy \(Y_C\le4D\), więc
+jest dokładnie jeden wierzchołek z obiema barwami. Po jego
+usunięciu ścieżka jest naprzemienna, bo oba wybory jego barwy
+dają dokładnie jedną krawędź jednobarwną. Oznaczamy jego pozycję
+przez S. Łączne masy na P, Q, S to \(L,L,1\). Równości
+w wierszach P i Q dają
+\(d(P,S)=d(Q,S)=L+1/2-LD=(1+a)/2\).
+
+Dla innej pary średnicowej \(P',Q'\) porównujemy wiersze P i Q
+w nasyconych testach na tym samym cyklu. Dostajemy
+\[
+ d(P,P')+d(P,Q')=d(Q,P')+d(Q,Q')=D.
+\]
+Jeżeli \(\alpha=d(P,P')/D\) i \(\beta=d(Q,P')/D\),
+nierówność Ptolemeusza dla obu par daje
+\(1\le\alpha(1-\beta)+(1-\alpha)\beta\le1\).
+Równość wymaga \((\alpha,\beta)=(0,1)\) albo \((1,0)\).
+Zatem każda para średnicowa łączy pozycje P, Q.
+Na kolejnym cyklu o \(e_C=M\) stosujemy ten sam argument z parą P, Q.
+Jego wyjątkowa pozycja \(S'\) ma te same odległości do P i Q.
+Wiersz \(S'\) w pierwszym teście daje
+\(L(1+a)+d(S,S')\le L+1/2=L(1+a)\), więc \(d(S,S')=0\).
+\end{proof}
+
+\subsection{Równość dla niezgodnej trójki}\label{p5:eq-triple}
+
+\begin{lem}\label{p5:eq-triple-lem}
+Załóżmy, że \(0<a<1/10\) i niezgodna trójka \(I\) nasyca
+\eqref{p5:m9}. Wtedy \(\delta=0\), dwa cykle mają \(e_C=M_6\),
+a trzeci ma \(e_C=0\). Dwa pierwsze cykle mają postać
+z lematu~\ref{p5:eq-cycle-lem}. Trzeci ma cztery krawędzie długości \(D\)
+między P i Q i jedną krawędź długości zero.
+\end{lem}
+
+\begin{proof}
+Mamy \(\sum_{C\in I}e_C=2M_6\). Z \(e_C\le M_4\)
+dostajemy \(e_C\ge2(M_6-M_4)=4\delta/D\) dla każdego \(C\).
+Najpierw wykażemy, że co najmniej jeden z tych wyrazów jest zerem.
+Dla \(5<L\le7\) wynika to z analizy równości w sekcji~\ref{p5:large}.
+
+Przyjmijmy \(L>7\) i przypuśćmy, że wszystkie \(e_C>0\).
+Oszacowanie liczby krawędzi jednobarwnych po \eqref{p5:m9}
+i redukcja w sekcji~\ref{p5:small} nadal obowiązują.
+Od tego miejsca do końca analizy układów używamy odległości
+\(\widehat d_{ij}=d(i,j)/D\) oraz wielkości
+\(\ell_i,t_i,h_i,R_{ij},g_C,F\) z sekcji~\ref{p5:small}.
+W szczególności \(g_C=\sum_{i\in C}h_i-e_C\).
+Mamy \(\sum_{C\in I}g_C\le G\). Przy tej słabej granicy
+wewnętrzne pozycje \(J,Z,y\) nadal mają \(\ell<1/3\), ponieważ
+końcowe oszacowania z geometrii w sekcji~\ref{p5:small} są ścisłe.
+
+W rozliczeniu mieszanego testu w sekcji~\ref{p5:small}
+współczynnik przy \(\delta/D\) w nawiasie
+\(\tfrac L2H_*+zK_*-(2+3\eta)t_*\) wynosi co najmniej
+\(12L/7+2z>2L\), bo \(z=(L-5)/2\) i \(L>7\).
+Gdyby \(\delta>0\), każdy użyty test dawałby ścisłą granicę \(LM_6\)
+na przyrost energii pomniejszony o \(zF\).
+Zsumowanie dwóch testów (w razie potrzeby po uśrednieniu)
+w układzie z zablokowaną krawędzią lub użycie testu o największej
+poprawce w pozostałych układach dałoby \(\sum_C e_C<2M_6\).
+Tak więc \(\delta=0\) i \(M_6=a/(1-a)\). Przed mieszaniem
+test mas na \(V\) ogranicza przyrost energii przez \(LM_6\).
+Każdy test użyty z dodatnią wagą musi osiągać granicę po odjęciu
+\(zF\), więc \(F=0\) i sam test na \(V\) jest nasycony.
+
+\paragraph{Krawędź z dwoma zablokowanymi końcami.}
+Niech \(fg\) będzie tą krawędzią cyklu \(C_0\).
+W teście z dodatkowym przeniesieniem do \(J\), które odpowiada
+wybranej poprawce \(\xi_c>0\), mamy
+\[
+ (1+\ell_d)\ell_J-\xi_c\ge (1-\ell_c)\ell_J>0 .
+\]
+Daje to \(F>0\). Także przy uśrednieniu test z tym
+przeniesieniem ma dodatnią wagę. Zatem oba testy są bazowe,
+a \(F=0\) daje \(R_{cd}=R_{fg}=0\). Dodatnia poprawka
+pominięta przez regułę wyboru strony jest możliwa tylko przy
+\(c'=\ell_c\ge0{,}3\) i \(\xi_c\le0<\xi_d\), po ewentualnej
+zamianie \(c,d\). Tam jednak \(\xi_d\le d'H\le R_{cd}/2=0\),
+gdzie \(d'=\ell_d\). W rozliczeniu końców po \eqref{p5:s2}
+pozostaje zatem niewykorzystany składnik
+\(V_i=v_*\ell_i+B_0t_i\) dla \(i=f,g\). Ponieważ \(v_*>0\),
+równość wymaga \(\ell_f=\ell_g=0\). Granica na \(e_{C_0}\)
+z początku tego układu daje \(e_{C_0}\le0\), sprzecznie
+z założeniem.
+
+\paragraph{Trójkąt albo ścieżka długości trzy.}
+Stosujemy test osiągający \(\Gamma=\max(0,\max_J W_J)\)
+z sekcji~\ref{p5:small}. Przy \(\Gamma>0\) wybrana pozycja
+\(J\) ma \(\ell_J>0\), bo \(\ell_J=0\) dawałoby \(W_J=0\).
+Z \(\xi_i\le\ell_i h_J\) wynika
+\((1+n)\ell_J-\xi_i>0\), a więc \(F>0\).
+Stąd \(\Gamma=0\). Wybieramy test bazowy, w którym \(F=0\)
+wymusza \(R=R'=0\). Z \eqref{p5:s6} i oszacowania
+\(C_J\le\ell_i\Gamma/a_i\) wszystkie \(C_J\) są zerem.
+Na ścieżce także \(m=\ell_f+\ell_g=0\). Istotnie, przed pominięciem
+składnika przy \(m\) w \eqref{p5:s4} jego współczynnik jest
+najwyżej \(-1/2+21q/8+6q^2\le-1/392\).
+
+Każdy punkt główny ma w teście bazowym masę \(1\).
+Dowolna para takich punktów ma \(R_{ij}=0\). Po zsumowaniu
+mas w pozycjach P i Q w obu pozostaje dodatnia masa, przy czym
+masa \(m_P\) w P wynosi co najmniej \(L-2\). Na ścieżce
+masy końców wracają do P, ponieważ \(m=0\).
+Gdyby dwa punkty główne \(i,j\) miały \(\ell_i,\ell_j>0\),
+z \(R_{ij}\ge\ell_i t_j+\ell_j t_i\) wynikałoby \(t_i=t_j=0\).
+W nasyconym teście wiersze \(i\) i P muszą być równe, bo oba
+punkty mają dodatnią masę. Tymczasem różnica wkładów z P i \(i\)
+do wiersza \(i\) względem wiersza P wynosi \((m_P-1)\ell_i>0\).
+Punkt Q daje tę samą odległość do \(i\) i P, gdyż \(t_i=0\).
+Każdy pozostały punkt główny \(j\) poza P zwiększa różnicę
+o \(\widehat d_{ij}-\ell_j=\ell_i\). Otrzymujemy sprzeczność.
+Co najwyżej jeden punkt główny ma więc \(\ell_i>0\).
+Na trójkącie albo na ścieżce pozostaje co najmniej jedna krawędź
+jednobarwna, której oba końce leżą w P. Jej pięciokąt ma
+\(Y_C\le4D\), sprzecznie z \(e_C>0\).
+
+W obu przedziałach istnieje zatem cykl o \(e_C=0\).
+Granica \(e_C\ge4\delta/D\) daje \(\delta=0\).
+Dwa pozostałe wyrazy muszą osiągać \(M_6=M_4=a/(1-a)\).
+Lemat~\ref{p5:eq-cycle-lem} ustala wspólne pozycje P, Q, S.
+
+\paragraph{Trzeci cykl.}
+Niech \(C\) będzie cyklem o \(e_C=0\), czyli \(Y_C=4D\) w skali
+\(d\). Ponownie kolorujemy według bliższego końca średnicy.
+Oszacowanie po \eqref{p5:m9} stosuje się przy \(e_C=0\):
+jego ścisły znak wynika z \(94s^2/9-23/72<0\), bo \(s=a<1/10\).
+Zatem \(C=(c,J,y,Z,d)\), gdzie \(cd\) jest jedyną krawędzią
+jednobarwną. Używamy teraz \(\ell_i,t_i,h_i,g_C\) w skali
+\(\widehat d=d/D\). Niech \(M=a/(1-a)\). Z niemieszanego testu
+po \eqref{p5:m3}, po podzieleniu odległości przez \(D\), mamy
+\[
+ g_C=\sum_{i\in C}h_i\le \frac{LM}{L-2}\le\frac5{27}.
+\]
+Ponadto \(h_i\le M\le1/9\) i \(\ell_i\le(1+h_i)/2\le5/9\).
+Rachunek krawędzi w części geometrycznej sekcji~\ref{p5:small},
+z tymi granicami na \(h_i,\ell_i\), daje
+\[
+ \ell_J,\ell_Z\le g_C+\tfrac59 M,\qquad
+ 2(1-M)\ell_y\le g_C+h_y .
+\]
+Wynika stąd \(\ell_J,\ell_y,\ell_Z<1/3\). W tej skali
+odległość S od każdego z końców średnicy wynosi
+\((1+a)/(2D)>1/2\), więc S nie występuje wewnątrz ścieżki
+\(c,J,y,Z,d\).
+
+Gdyby dokładnie jeden koniec \(cd\) był w S, zachowalibyśmy
+barwy P, Q, S na dwóch poprzednich cyklach, a pozostałym
+wierzchołkom nadalibyśmy barwę bliższego końca średnicy.
+Dałoby to zgodność także na \(C\). Oba końce nie mogą leżeć
+w S, bo wtedy \(d(c,d)=0\) i pozostałe cztery krawędzie
+musiałyby mieć długość \(D\), a żadna krawędź średnicowa
+nie ma końca w S. Jeżeli któryś koniec \(cd\) nie występuje
+na dwóch poprzednich cyklach, możemy mu nadać barwę S
+i znów uzyskać zgodność. Oba końce występują więc na tamtych
+cyklach, w tej samej pozycji P albo Q. Stąd \(d(c,d)=0\).
+Pozostałe cztery krawędzie mają długość \(D\) i łączą P z Q.
+\end{proof}
+
+\subsection{Równość w całej sieci}\label{p5:eq-global}
+
+\begin{proof}[Dowód twierdzenia~\ref{p5:eq-main}]
+Jeżeli istnieje kolorowanie o podanym profilu, konstrukcja
+odległości i test mas z podsekcji~\ref{p5:example} dają wartość
+\(P_5(T,\nu)\). Twierdzenie~\ref{p5:main} daje górną granicę.
+
+W drugą stronę ustalmy optymalną tabelę i dowolne pakowanie
+wagi \(\nu\). Równość w \eqref{p5:goal} wymusza
+\(a=a_*\in(0,1/10)\), ponieważ funkcja
+\(2ra-(8p+10r)a^2\) ma jedno maksimum. Każda niewykorzystana
+jednostka pojemności daje stratę co najmniej
+\(\lambda-(a-3a^2)=a+a^2>0\), gdzie \(\lambda=2a-2a^2\).
+Podrodzina rozmiaru \(m>4\) daje stratę co najmniej
+\((m-4)(a+a^2)\) na jednostkę wagi. Przy \(m=4\) równość
+wymaga \(e_C=M_4\) na wszystkich czterech cyklach.
+Jeżeli \(\delta>0\), wyklucza to wzmocnienie do \(M_{249/70}\)
+po \eqref{p5:m8}. Przy \(\delta=0\) lemat~\ref{p5:eq-cycle-lem}
+daje zgodność tych czterech cykli, sprzecznie z definicją pakowania.
+
+Każda podrodzina o dodatniej wadze musi osiągnąć swoją granicę
+w \eqref{p5:m2}, bo ważona suma nieujemnych zapasów jest równa
+zero. Pozostają pary i trójki. Ich łączna waga to \(\nu\), a zużyta
+pojemność to \(T\), więc sumy ich wag wynoszą odpowiednio
+\(p\) i \(r\). Ponieważ \(r>0\), istnieje trójka nasycająca
+\eqref{p5:m9}. Lemat~\ref{p5:eq-triple-lem} daje \(\delta=0\)
+i postać każdej trójki. Pozycje P, Q, S są wspólne dzięki
+lematowi~\ref{p5:eq-cycle-lem}.
+
+Każda para nasyca \eqref{p5:m2}, więc suma dwóch obwodów
+wynosi \(8(1-a^2)=8D\). Para ma cztery wierzchołki wspólne:
+mniejsza liczba daje zgodność, a pięć daje granicę
+\(25/4<8D\) z sekcji~\ref{p5:miesz}. Wracamy do skali \(d\)
+dla wielkości \(K,w,t,H,G\) opisujących tę parę. Rozkład sumy
+obwodów daje \(K=w\), a test na klice daje \(w\le a^2\).
+Dowód \eqref{p5:m6} obowiązuje przy tych słabych granicach:
+szacunki na szprychy i na barwy ich końców używają tylko
+\(s^2\le 2a^2\), \(w\le 2a^2-s^2\) oraz \(K\ge0\).
+Stosujemy \eqref{p5:m7} z tą parą i z cyklem \(C\)
+z trójki, który ma \(e_C=M_4\). Wyraz \(g_C\) w skali \(d\)
+jest zerem. Prawa strona testu bez wyrazu \(G\) jest równa
+\((L+1/2)^2\), dlatego dla \(x=L-2>3\) mamy
+\[
+ 0\ge G\ge\frac{x^2}{4}\left(
+ \frac57 w+\left(\frac{12}{7}-\frac4x\right)t\right).
+\]
+Stąd \(w=t=0\). Wszystkie cztery szprychy i wszystkie cztery
+krawędzie między grupami w klice są średnicowe. Każdy
+wierzchołek pary należy do szprychy, więc leży w P lub Q.
+Krawędzie wewnątrz obu grup są jednobarwne.
+
+Para wnosi do wag AB, AS, BS profil \((8,0,0)\) na jednostkę
+wagi, a trójka \((10,2,2)\). Sumowanie uwzględnia wszystkie
+pojemności, więc daje \((8p+10r,2r,2r)\). Każdy rozpatrywany
+wierzchołek leży w jednej z tych trzech pozycji, a wszystkie
+trzy występują, bo \(r>0\). Lemat~\ref{p5:eq-cycle-lem}
+ustala odległości przy \(a=a_*\).
+\end{proof}
+
+\begin{proof}[Dowód wniosku~\ref{p5:eq-boundary}]
+Cięcie wagi \(4T\) daje dopuszczalną tabelę o dwóch pozycjach
+w odległości \(1\). Dla ich mas \(u,v\) test ma postać
+\(4uv\le(u+v)^2\). Stąd \(\kP=4T\) na mocy
+twierdzenia~\ref{p5:main}.
+
+Załóżmy, że \(\kP=4T\). W dowolnym pakowaniu wagi \(\nu\)
+każda użyta podrodzina jest parą i wszystkie pojemności są
+wykorzystane, bo \(2\nu=T\). W optymalnej tabeli każda para
+ma sumę obwodów \(8\), gdyż \(8\) jest granicą każdej pary.
+Para ma dokładnie cztery wspólne wierzchołki. Mniejsza liczba
+daje zgodność, a pięć wspólnych wierzchołków daje sumę co
+najwyżej \(25/4\). Z oszacowania \(4+4D\) w sekcji~\ref{p5:miesz}
+wynika \(D=1\) i każda szprycha ma długość \(1\).
+
+Ustalmy parę średnicową P, Q. Test z jednostkowymi masami
+na P, Q jest nasycony. Dodanie małej masy w \(i\) daje
+\(d(i,P)+d(i,Q)\le1\), a nierówność trójkąta daje przeciwną
+granicę. Dla dowolnej innej pary średnicowej \(i,j\) niech
+\(u=d(i,P)\), \(v=d(j,P)\). Z Ptolemeusza mamy
+\[
+ 1\le u(1-v)+v(1-u)\le1 .
+\]
+Stąd \(\{u,v\}=\{0,1\}\), więc każda szprycha łączy P i Q.
+Każdy wierzchołek pary należy do szprychy. Ponieważ pakowanie
+wykorzystuje wszystkie pojemności, rozpatrywane wierzchołki
+leżą w dwóch pozycjach P, Q, a cięcie między nimi ma wagę \(4T\).
+\end{proof}

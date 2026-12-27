@@ -1,0 +1,197 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=23mm,bottom=23mm,headheight=15pt]{geometry}
+\usepackage{fontspec}
+\setmainfont{lmroman10-regular.otf}[
+ BoldFont=lmroman10-bold.otf,
+ ItalicFont=lmroman10-italic.otf,
+ BoldItalicFont=lmroman10-bolditalic.otf]
+\usepackage[english]{babel}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\usepackage[expansion=false]{microtype}
+\usepackage{hyperref}
+\definecolor{navy}{HTML}{15334B}
+\definecolor{teal}{HTML}{006C70}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,filecolor=teal,
+ pdfauthor={Przemysław Lepiarz},pdftitle={A sharp bound for pentagon packings}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Pentagon packings}
+\fancyhead[R]{\small\color{teal}Incompatible pairs and triples}
+\fancyfoot[C]{\thepage}
+\newtheorem{thm}{Theorem}
+\newcommand{\kP}{\kappa_{\rm P}}
+\newcommand{\pos}[1]{\left[#1\right]_+}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\clubpenalty=10000 \widowpenalty=10000
+\raggedbottom
+\setcounter{tocdepth}{1}
+
+\numberwithin{equation}{section}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{navy} A sharp bound for pentagon packings\par}
+\vspace{7pt}
+{\large Przemysław Lepiarz\par}
+\vspace{4pt}
+{\small\color{teal}Supplement F \enspace$\cdot$\enspace Review draft \enspace$\cdot$\enspace December 2026}
+\end{center}
+
+\begin{abstract}
+We determine the maximum Ptolemaic length sum of the edges in
+networks made up of pentagons of total weight $T$ in which
+incompatible subfamilies admit a packing of weight $\nu$.
+In the range $2\nu\le T\le3\nu$, the excess over $4T$ is
+$(T-2\nu)^2/(2T+4\nu)$. We give connected examples for arbitrary
+real weights. The proof links the best pair to each triple
+through a common mass test. Algebraic estimates suffice for
+small values of the parameter. For the remaining values we
+use 25 trees of inequalities with rational coefficients.
+\end{abstract}
+\tableofcontents
+
+\section{Result and construction}
+
+\subsection{Model}
+Let $G$ be a finite simple graph. An admissible Ptolemaic
+pseudometric $d$ on its vertices satisfies
+\[
+ d_{ij}d_{kl}\le d_{ik}d_{jl}+d_{il}d_{jk},\qquad
+ 4\sum_{i<j}u_i u_j d_{ij}\le\left(\sum_i u_i\right)^2
+ \quad(u_i\ge0).
+\]
+The first inequality holds for every ordered quadruple and the
+second for every mass vector. Two unit masses give $d_{ij}\le1$.
+Write $D=\max d_{ij}=1-s^2$, where $0\le s\le1$.
+For edge weights $w_e\ge0$, let
+$\kP(G,w)=\max_d\sum_e w_e d_e$. The maximum exists by compactness.
+We study this geometric quantity. A bound for asymptotic tensor
+rank requires a separate argument.
+
+In the combinatorial arguments, including the blocking graph, we use
+the original vertices. Two vertices at distance zero remain distinct
+for the incidence and colouring conditions. For the mass test we
+add the masses at all vertices occupying the same site.
+
+We are given a finite list of pentagons $C$ with weights $c_C\ge0$
+of sum $T>0$. Repetitions are allowed. Set $w_e=\sum_{C\ni e}c_C$.
+A subfamily is \emph{compatible} if its vertices can be labelled
+A, B, S so that S occurs exactly once in each cycle and the
+remaining path alternates between A and B. Otherwise the subfamily
+is \emph{incompatible}. A fractional packing assigns nonnegative
+weights $\alpha_I$ to incompatible subfamilies $I$ whose cycles
+are pairwise edge-disjoint. Cycles in different subfamilies may
+share edges. We require
+\[
+ \sum_{I\ni C}\alpha_I\le c_C,\qquad
+ \sum_I\alpha_I=\nu.
+\]
+A single cycle is compatible, so $2\nu\le T$.
+A packing of higher weight can be scaled down proportionally.
+
+\subsection{Main theorem}
+\begin{thm}\label{p5:main}
+Let $2\nu\le T\le3\nu$. The maximum of $\kP(G,w)$ over all
+networks as above with given $T,\nu$ is
+\begin{equation}\label{p5:goal}
+ \boxed{\displaystyle P_5(T,\nu)=4T+\frac{(T-2\nu)^2}{2T+4\nu}.}
+\end{equation}
+For each such pair of parameters there is a connected example
+with edge-disjoint cycles whose maximum packing weight equals
+$\nu$. For integral $T,\nu$ all cycle weights can be one.
+\end{thm}
+
+For unit weights and non-integral $\nu$, \eqref{p5:goal} still
+gives an upper bound. Sharpness for real parameters allows real
+cycle weights.
+
+For $T\ge3\nu$ the exact value from~\cite{pakowania} is
+$4T+(T-\nu)^2/[4(3T+\nu)]$. At $T=3\nu$ both formulae give
+$4T+\nu/10$. At $T=2\nu$ the excess vanishes. In the interior
+of the range the previous linear bound $4T+(T-2\nu)/10$ is
+strictly larger than \eqref{p5:goal}. For example, five unit
+cycles with $\nu=2$ give $20+1/18$. The sum of the five
+individual maxima is $20+5/12$, so the loss is $13/36$.
+
+\subsection{Examples attaining the bound}\label{p5:example}
+Set
+\[
+ p=3\nu-T,\quad r=T-2\nu,\qquad T=2p+3r,\quad \nu=p+r.
+\]
+We use the following two families from~\cite{cykle,pakowania}.
+Vertex numbers are local to each family. We also give the labels
+in order, starting at vertex 0.
+\[
+\begin{array}{ccl}
+ \toprule
+ & \text{Cycles} & \text{Labels}\\
+ \midrule
+ \mathcal B_2 &(01234),\ (13025)&\mathrm{ABBABA}\\
+ \mathcal B_3 &(01234),\ (03516),\ (14637)&\mathrm{ABABAASA}\\
+ \bottomrule
+\end{array}
+\]
+In each family the cycles are edge-disjoint. The vertices
+$0,1,2,3$ form a clique in the first family and $0,1,4,6$
+form a clique in the second. Compatibility requires different
+labels at the ends of every edge, so these cliques rule out
+compatibility with three labels.
+
+Give each cycle in the first family weight $p$ and each cycle
+in the second weight $r$. Omit families of weight zero and
+identify the vertices numbered 0. This gives a packing of
+weight $p+r$. For integral parameters we can use $p$ pairs
+and $r$ triples of unit weight instead. The edge weights between
+classes AB, AS, BS are
+\[
+ (8p+10r,2r,2r).
+\]
+Indeed, the pair contributes $(8,0,0)$ and the triple
+$(10,2,2)$ before multiplication by the weights. With
+$a_*=r/(8p+10r)$, take
+\[
+ d_{\mathrm{AB}}=1-a_*^2,\qquad
+ d_{\mathrm{AS}}=d_{\mathrm{BS}}=(1+a_*)/2 .
+\]
+These are the sides of a triangle. Ptolemy's inequality holds
+automatically on three sites. For masses $u,v,w$, the right-hand
+side of the mass test minus the left-hand side is
+$(w-a_*(u+v))^2+(1-a_*^2)(u-v)^2$.
+The construction gives the value
+\[
+ (8p+10r)(1-a_*^2)+2r(1+a_*)
+ =4T+\frac{r^2}{8p+10r}=P_5(T,\nu).
+\]
+For fixed $T$ in the range under consideration, the upper bound
+from the following sections strictly decreases with $\nu$.
+This rules out a larger packing in any of these constructions.
+
+\subsection{Proof of the upper bound}
+Take an arbitrary admissible distance table. In
+Section~\ref{p5:miesz} we choose a single parameter $a$ for the
+entire table and reduce the problem to an inequality for triples.
+Section~\ref{p5:small} proves it for $0<a\le1/14$.
+Section~\ref{p5:large} covers the rest of the open interval
+$0<a<1/10$ using a certificate. Together with the boundary cases
+in Section~\ref{p5:miesz}, this gives Theorem~\ref{p5:main}.
+
+\input{pairs-mixing}
+\input{pairs-small}
+\input{pairs-large}
+\input{pairs-equality}
+
+\begin{thebibliography}{9}
+\bibitem{wang}
+Z.~Wang, Y.~Cao, H.~Li and X.-S.~Gao,
+\emph{Three-Block Bounds for the Asymptotic Rank of Weighted Graph Tensors},
+2026. \href{https://arxiv.org/abs/2611.37796v1}{arXiv:2611.37796v1}.
+\bibitem{cykle}\emph{The Ptolemaic gap for cycle decompositions}.
+\href{decompositions.pdf}{Basic bounds and constructions}.
+\bibitem{pakowania}\emph{Fractional packings of incompatible cycle subfamilies}.
+\href{packing.pdf}{Other parameter ranges}.
+\bibitem{wielokaty}\emph{Odd polygons in Ptolemaic pseudometrics}.
+\href{polygons.pdf}{Proof of the two-row inequality}.
+\end{thebibliography}
+\end{document}

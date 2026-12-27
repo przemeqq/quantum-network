@@ -1,0 +1,447 @@
+\section{Odd cycles at diameter at least \texorpdfstring{$15/16$}{15/16}}
+\label{dia:high-section}
+
+Let $d$ be an admissible Ptolemaic pseudometric on a finite set of points.
+For all masses $u_i\ge0$ it satisfies the mass test
+\begin{equation}\label{dia:mass}
+  \sum_{i<j}u_i u_j d(i,j)\le \frac14\left(\sum_i u_i\right)^2.
+\end{equation}
+Two equal masses give $D=\max d\le1$. Assume $D>0$ and write
+$s=\sqrt{1-D}$. For an odd cycle $C$ of length $m=2k+1$, let
+$Y_C$ be its perimeter and let $e=Y_C/D-(m-1)$ be its excess in
+diameter units. We use the function
+\begin{equation}\label{dia:Mz}
+  M_z(s)=\frac{(z+1)s^2+1/(4z)}{D},\qquad
+  M_z(s)-\frac{s}{1-s}=\frac{(2zs-1)^2}{4zD}.
+\end{equation}
+
+Recall the single-cycle test from \cite[\S 1]{cykle}.
+Let $P,Q$ be a diameter pair, $S_0$ the sum of distances over all
+pairs of cycle vertices, and $R_0$ the sum of distances from $P,Q$ to
+the cycle vertices. The inequalities of Wang et al. give
+$g=R_0-Y_C-D\ge0$ and $\Phi=S_0-kY_C+k(k-1)D\ge0$.
+Put unit masses on the cycle and an additional mass on each of
+$P,Q$ of size $z-k$, where $z\ge k$. The mass test \eqref{dia:mass} gives
+\begin{equation}\label{dia:cycle-mass}
+  z\bigl(Y_C+(z+2-m)D\bigr)+\Phi+(z-k)g\le (z+1/2)^2.
+\end{equation}
+In particular, $e\le M_z(s)$ if $z\ge k$.
+In each test we add the masses assigned to the same point.
+
+\begin{thm}\label{dia:high}
+If $0\le s\le1/4$, every odd cycle satisfies
+\[
+  e\le H=\frac{s}{1-s},\qquad Y_C\le(m-2)D+1+s.
+\]
+The bound is sharp for every odd length and every $s$ in this interval.
+\end{thm}
+
+\begin{proof}
+Three sites at distances $D,(1+s)/2,(1+s)/2$ are admissible.
+The triangle inequalities hold, and every quadruple repeats a point.
+For masses $a,b,c$, with $a,b$ at the diameter pair, the slack in \eqref{dia:mass}
+multiplied by $4$ is $(c-s(a+b))^2+D(a-b)^2$. Place one
+cycle vertex at the third site and alternate the others between
+the diameter pair. This gives the stated perimeter.
+If $s=0$, let $z$ tend to infinity in \eqref{dia:cycle-mass}.
+For a triangle with $s>0$, take $z=1/(2s)$ in \eqref{dia:cycle-mass}.
+We now assume $s>0$, $m\ge5$ and $e\ge H$.
+
+\paragraph{The monochromatic edge.}
+Write $p=d/D$ and choose $p_{PQ}=1$. Let $\ell_i,w_i$ be the smaller
+and larger distances to $P,Q$ in the scale $p$. Set
+$h_i=\ell_i+w_i-1$ and $t_i=1-w_i$, so $\ell_i=h_i+t_i$.
+Colour each point by the nearer endpoint of the diameter pair.
+Break all ties in favour of $P$. The three-point test of \cite{dodatek}
+gives
+\begin{equation}\label{dia:tri-test}
+  0\le h_i,\qquad h_i^2\le4s^2\ell_iw_i,\qquad
+  h_i\le\min\!\left(\frac{s}{1-s},2s\sqrt{\ell_i}\right),\qquad
+  \ell_i\le (1+H)/2.
+\end{equation}
+Indeed, if $\ell_iw_i>0$, put masses at the nearer endpoint, farther endpoint
+and $i$, proportional to $w_i(1+\ell_i-w_i),\ell_i(1+w_i-\ell_i),h_i$.
+After normalising the total mass to one, the energy in the scale $p$
+multiplied by $4$ is
+$4\ell_iw_i/(4\ell_iw_i-h_i^2)$. When $\ell_iw_i=0$, the triangle
+inequality gives $h_i=0$. Otherwise, apply \eqref{dia:mass}, then use
+$w_i\le1$ and $2\sqrt{\ell_iw_i}\le1+h_i$.
+
+Unit masses on $P,Q,i,j$ give
+\begin{equation}\label{dia:four-mass}
+  h_i+h_j\le 4s^2/D+1-p_{ij},\qquad
+  4s^2/D=\frac{4H^2}{1+2H}\le4/15 .
+\end{equation}
+On a monochromatic edge, Ptolemy's inequality gives
+\[
+  p_{ij}\le\ell_iw_j+w_i\ell_j\le
+  \frac12\left(1+\frac{h_i+h_j}{2}\right)^2.
+\]
+The second inequality follows from $(w_i-\ell_i)(w_j-\ell_j)\ge0$
+and the arithmetic-geometric mean inequality. We show
+$p_{ij}<(2+H)/3$. For $0\le H\le1/5$, it is enough to check
+$(1+H)^2/2<(2+H)/3$ at the endpoints by convexity.
+For $1/5\le H\le1/3$, the assumption $p_{ij}\ge(2+H)/3$ and
+\eqref{dia:four-mass} would give
+\[
+  (2+H)/3\le\frac12\left(1+\frac{2H^2}{1+2H}+\frac{1-H}{6}\right)^2.
+\]
+The right-hand side is convex and is smaller than the left-hand side
+at both endpoints. Thus each monochromatic edge contributes a loss
+$1-p_{ij}$ greater than $(1-H)/3$. The sum of the losses on the cycle
+is $1-e\le1-H$. The number of monochromatic edges is odd, so there is
+exactly one, denoted by $ab$.
+
+\paragraph{Two edges on each side.}
+From now on $P$ denotes the endpoint of the diameter pair that
+determines the colour of $a,b$. If necessary, interchange $P,Q$
+after colouring and keep the assigned colours. Write
+$X=\ell_a\ge Y=\ell_b$ and $R=X+Y-p_{ab}$.
+Ptolemy's inequality gives $R\ge Yt_a+Xt_b$. Let $z=1/(2s)\ge2$.
+Put masses on $P,Q,a,b$ of sizes $z-1,z,1,1$. Their energy in the scale $p$ satisfies
+\begin{equation}\label{dia:base-mass}
+  z(z+1)+z(h_a+h_b)-R\le (z+1/2)^2/D=z(z+1)+zH .
+\end{equation}
+In particular, $h_a+h_b\le H+R/z\le1/3+R/2$.
+
+After deleting $ab$, take the first two edges $iJ,JJ'$ from each
+end of the remaining path, for $i=a,b$. These are four distinct edges.
+For a given $i$, write $x=\ell_i$, let $y$ be the other of $X,Y$,
+and set $h=h_J$, $t=t_J$, $\xi=p_{iJ}-w_i$, $\beta=1-p_{JJ'}$.
+The diameter bound and Ptolemy's inequality for a pair of different
+colours give
+\begin{equation}\label{dia:xi}
+  \xi\le t_i,\qquad
+  \xi\le xh-(w_i-x)t\le xh-[1-2x]_+t,
+\end{equation}
+where $[v]_+=\max(v,0)$. We use a side when
+\begin{equation}\label{dia:active}
+  \xi\ge\beta\quad\text{and}\quad \xi>0 .
+\end{equation}
+On the other sides, set $h=t=\xi=\beta=0$ in the estimates below.
+Their actual contribution $\xi-\beta$ is nonpositive.
+Bound the other edges by $1$. Since
+$p_{ab}+w_a+w_b=2+h_a+h_b-R$, we obtain
+\begin{equation}\label{dia:path}
+  e\le h_a+h_b-R+\sum_{i=a,b}(\xi_i-\beta_i).
+\end{equation}
+By \eqref{dia:base-mass}, $t_a+t_b\ge[X+Y-1/3-R/2]_+$.
+Then $R\ge Y(t_a+t_b)+(X-Y)t_b$, $t_b\ge\xi_b$ and
+$[v-b]_+\ge[v]_+-b$ for $b\ge0$ give
+\begin{equation}\label{dia:R-high}
+  NR\ge Y[X+Y-1/3]_++(X-Y)\xi_b,\qquad N=1+Y/2.
+\end{equation}
+
+\paragraph{Constraints at the neighbour.}
+On both sides, the triple $(h,t,\beta)$ belongs to the polyhedron
+\begin{equation}\label{dia:poly-high}
+\begin{gathered}
+  0\le h\le1/3,\quad t\ge0,\quad 0\le\beta\le2h/3,\\
+  h+3t/2\le4/15+5\beta/2,\qquad
+  3t\le h+4\beta,\qquad t\le1/45+25\beta/11 .
+\end{gathered}
+\end{equation}
+It suffices to consider a side in use. The first line follows from
+\eqref{dia:tri-test}, \eqref{dia:xi} and \eqref{dia:active}.
+For $L=h+t$, $h'=h_{J'}$, $t'=t_{J'}$, Ptolemy's inequality and
+\eqref{dia:four-mass} give
+\begin{equation}\label{dia:neighbor}
+  t-\beta\le Lh'-(w_J-L)t'\le Lh',\qquad h+h'\le4/15+\beta .
+\end{equation}
+Since $L\le2/3$, we have $h+3t/2\le4/15+5\beta/2$.
+If $L\le1/3$, then $w_J-L\ge L$ and \eqref{dia:tri-test}
+gives $\ell_{J'}\ge4(h')^2$. Thus
+$t-\beta\le L(h'-t')\le L(2h'-4(h')^2)\le L/4$.
+If $L>1/3$, then $h+\beta\ge(1-h')L\ge2L/3$, and $\beta\le2h/3$
+gives $h>2/15$. Then $h'\le4/15-h/3<1/4$ and again
+$t-\beta\le L/4$. Rearranging gives $3t\le h+4\beta$.
+Finally, \eqref{dia:neighbor} gives
+\[
+  (11/15+h)t\le h(4/15-h)+(1+L)\beta.
+\]
+Here $45h(4/15-h)\le11/15+h$ and $(1+L)/(11/15+h)\le25/11$,
+which give the last inequality.
+
+\paragraph{Transferring mass.}
+Set $\tau=3/2$ for $X+Y\le3/4$ and $\tau=13/10$ otherwise.
+On each side in use, transfer mass from $Q$ to $J$ of size $r=\tau x$.
+Write $q=\tau y$ for the other side, even when it is out of use.
+We have $r,q\le1$, so the total mass transferred is at most $2\le z$.
+The change in energy in the scale $p$ satisfies
+\begin{equation}\label{dia:energy-high}
+  G\ge G_0=\sum_{i=a,b}r\bigl[
+   (z-r-q)h-(r+q/2)t-(1-q/2)y(h+t)+(1+q/2)\xi\bigr].
+\end{equation}
+At $i=a$, let $K_{bJ}=w_b+w_J-1-p_{bJ}$. Ptolemy's inequality gives
+$p_{bJ}\ge w_bw_J-y\ell_J$, so $K_{bJ}\le y\ell_J$.
+The change in energy from the transfer to $J$ alone is
+$r(zh+\xi-K_{bJ})-r^2\ell_J$. The same calculation applies with
+$a,b$ interchanged. When both sides are in use, denote the other
+neighbour by $V$. The mixed term is $-rq(\ell_J+\ell_V-p_{JV})$.
+By the triangle inequality $p_{JV}\ge p_{aJ}-p_{aV}$ we have
+\begin{equation}\label{dia:mixed}
+  \ell_J+\ell_V-p_{JV}\le \ell_J+h_V-\xi_a-K_{aV}.
+\end{equation}
+Average this bound with the corresponding bound from $b$.
+The coefficient of $K_{bJ}$ is $-r(1-q/2)\le0$, so we may substitute
+the upper bound $y(h+t)$. Collecting terms gives \eqref{dia:energy-high}.
+When only one side is in use, start with $q=0$. Increasing the formal
+$q$ cannot increase the right-hand side, since \eqref{dia:xi} gives
+$-2h-t+y(h+t)+\xi\le0$. The other side contributes zero.
+
+\paragraph{Polynomial verification.}
+The mass test after the transfer and \eqref{dia:path} give
+\begin{equation}\label{dia:gap-high}
+  z(e-H)\le z\sum_i(\xi_i-\beta_i)-(z-1)R-G.
+\end{equation}
+After substituting $G_0$ from \eqref{dia:energy-high}, the right-hand
+side is affine in $z$ with all other data fixed. The coefficient of $z$ is
+\begin{equation}\label{dia:slope}
+  -R+\sum_{i=a,b}(\xi_i-\beta_i-r_i h_i^*),
+\end{equation}
+where $h_i^*$ denotes $h$ at the neighbour $J$ on side $i$.
+The coefficient is nonpositive because $R\ge0$, $\xi_i\le x_i h_i^*$
+and $r_i\ge x_i$. If $R>0$ or some side is in use, the coefficient
+is negative. Indeed, on a side in use, $x_i h_i^*\ge\xi_i>0$ and $\tau>1$.
+
+Substitute $z=2$ on the right-hand side with $G_0$, multiply by $N$
+and use \eqref{dia:R-high}. On side $a$ take $M_i=0$, and on
+side $b$ take $M_i=X-Y$. The coefficient of $\xi$ is
+$T=N(2-r(1+q/2))-M_i$. On side $a$, we have $r,q\le1$.
+On side $b$, we have $2-r(1+q/2)-(X-Y)\ge2-9Y/4-(X-Y)\ge1/2$.
+Thus $T\ge0$ and we may use \eqref{dia:xi}. Write
+\begin{align*}
+  A&=Tx-Nr\bigl(2-r-q-(1-q/2)y\bigr),\\
+  B&=Nr\bigl(r+q/2+(1-q/2)y\bigr)-T[1-2x]_+,\\
+  F_i&=Ah+Bt-2N\beta.
+\end{align*}
+It therefore suffices to prove
+\begin{equation}\label{dia:high-cert}
+  F_a+F_b\le Y[X+Y-1/3]_+ .
+\end{equation}
+
+The certificate \texttt{051-srednica/sprawdz.py} checks
+\eqref{dia:high-cert} by rational arithmetic. For fixed $X,Y$,
+it suffices to use the nine vertices of the polyhedron
+\eqref{dia:poly-high} on each side, since $F_i$ is linear in
+$(h,t,\beta)$. We find the vertices by solving all systems of three
+linearly independent face equations and discarding solutions outside
+the polyhedron. Cut the region $0\le Y\le X\le2/3$ along $X=1/2$,
+$Y=1/2$, $X+Y=1/3$ and $X+Y=3/4$. Triangulate each resulting polygon
+from a common vertex. At the boundary $X+Y=3/4$ we check both
+values of $\tau$ on the corresponding triangles.
+
+On each triangle, the right-hand side of \eqref{dia:high-cert} minus
+the left-hand side is a polynomial $f$ of degree at most four.
+For vertices $P_1,P_2,P_3$ we use barycentric coordinates and the
+homogeneous polynomial $g(u)=v^4 f(\sum_j u_jP_j/v)$, where
+$v=\sum_j u_j$, and $g(0)=0$. For $\alpha\in\mathbb{N}^3$ with sum
+$4$, we check
+\begin{equation}\label{dia:coeff}
+  \mathcal B_\alpha(f)=\sum_{0\le b\le\alpha}(-1)^{\sum_j b_j}
+      \left(\prod_j\binom{\alpha_j}{b_j}\right)g(b)\ge0 .
+\end{equation}
+This is the finite difference of order $\alpha$ at zero, since
+$\sum_j\alpha_j$ is even. Of the monomials of degree four, only
+$u^\alpha$ survives, multiplied by $\prod_j\alpha_j!$. So the
+coefficients of $g$ are nonnegative, giving $f\ge0$ on the whole
+triangle. The calculation covers $10$ triangles, $81$ vertex pairs
+and $15$ coefficients per pair. For each coefficient, the code
+compares the right-hand side with the sum of the independent
+maxima from sides $a,b$. Equation~\eqref{dia:gap-high} gives $e\le H$.
+\end{proof}
+
+\section{Further diameter ranges}
+\label{dia:ranges-section}
+
+\begin{thm}\label{dia:ranges}
+Every odd cycle satisfies $e\le M_z(s)$ in each of the ranges below.
+Each row specifies a range $z\ge z_0$ and $0\le s\le s_0$.
+\[
+\begin{array}{c|c}
+  z_0 & s_0\\ \hline
+  2 & 277/1000\\
+  41/20 & 2831/10000\\
+  21/10 & 287/1000
+\end{array}
+\]
+\end{thm}
+
+\begin{proof}
+For $s\le1/4$, apply Theorem~\ref{dia:high} and \eqref{dia:Mz}.
+For $s\ge1/4$, the function $M_z(s)$ is nondecreasing in $z\ge2$,
+since $s^2-1/(4z^2)\ge0$. Thus in each row it suffices to take
+$z=z_0$ and $1/4\le s\le s_0$. For a triangle apply
+\eqref{dia:cycle-mass}. We now assume $m\ge5$ and $e>M_z(s)$.
+
+\paragraph{The monochromatic edge and its neighbours.}
+Use the notation $p,P,Q,\ell_i,w_i,h_i,t_i$ and the colouring rule
+from the proof of Theorem~\ref{dia:high}. Write
+\[
+  \kappa=s^2/D,\qquad H=\frac{s_0}{1-s_0},\qquad U=\frac{1+H}{2},
+  \qquad C=\frac{4s_0^2}{1-s_0^2},\qquad M=M_z(s_0).
+\]
+The three-point test gives $h_i\le H$ and $\ell_i\le U$.
+For a monochromatic edge $ij$, the mass test with $2,2,1,1$ on
+$P,Q,i,j$ in the scale $p$ and Ptolemy's inequality give
+\[
+  2(h_i+h_j)\le9\kappa+1-p_{ij},\qquad
+  p_{ij}\le\tfrac12(1+(h_i+h_j)/2)^2.
+\]
+Let $u=(2+M_2(s))/3=(17+25\kappa)/24$. If $p_{ij}\ge u$, then
+$u\le (1+(9\kappa+1-u)/4)^2/2$. The reverse strict inequality holds
+at both endpoints of $1/15\le\kappa\le9/100$, which contains the
+range under consideration. It holds throughout by convexity of
+the square. Thus $p_{ij}<u$. Three monochromatic edges would give a loss
+greater than $1-M_2(s)\ge1-M_z(s)$. Their number is odd, so there is
+exactly one monochromatic edge $ab$.
+
+Keep the notation $X,Y,R$ and the data for the two sides. We still
+have $R\ge Yt_a+Xt_b$ as well as \eqref{dia:xi} and \eqref{dia:path}.
+Use rule \eqref{dia:active} and set the data on the other sides to zero.
+With masses $z-1,z,1,1$ on $P,Q,a,b$, the energy in the scale $p$ is
+$z(z+1)+z(h_a+h_b)-R$. Its upper bound is
+$(z+1/2)^2/D=z(z+1)+zM_z(s)$. Since $M_z(s)\le M$, we have
+$h_a+h_b\le M+R/z$ and $t_a+t_b\ge[X+Y-M-R/z]_+$. As in
+\eqref{dia:R-high}, we obtain
+\begin{equation}\label{dia:R-ranges}
+  NR\ge Y[X+Y-M]_++(X-Y)\xi_b,\qquad N=1+Y/z .
+\end{equation}
+Let $G$ be the change in energy when we transfer mass at fixed total
+mass. The mass test after the transfer and \eqref{dia:path} give
+\begin{equation}\label{dia:gap-ranges}
+  z(e-M_z(s))\le z\sum_i(\xi_i-\beta_i)-(z-1)R-G .
+\end{equation}
+
+\paragraph{Constraints at $J$.}
+Divide the range of $L=h+t$ into intervals $[l,u]$ with endpoints
+\[
+  0,\ \tfrac1{20},\ \tfrac2{20},\ \tfrac3{20},\ \tfrac4{20},\
+  \tfrac5{20},\ \tfrac6{20},\ \tfrac13,\ \tfrac25,\ \tfrac12,\ \tfrac35,\ U .
+\]
+On each interval the triple $(h,t,\beta)$ satisfies
+\begin{equation}\label{dia:poly-ranges}
+\begin{gathered}
+  0\le h\le H,\quad t\ge0,\quad 0\le\beta\le Uh,\quad l\le h+t\le u,\quad
+  h+2t\le1,\quad h-t\le4s_0^2,\\
+  t-\beta\le u(C+\beta-h),\qquad t-\beta\le E(h+t),\qquad
+  E=\begin{cases}4s_0^2 & u\le1/3,\\ H & u>1/3.\end{cases}
+\end{gathered}
+\end{equation}
+For a side in use, the first line follows from \eqref{dia:xi},
+$\ell_J\le w_J$ and the bound
+$h-t=2h-\ell_J\le 2h-h^2/(4s_0^2)\le4s_0^2$ from the three-point test.
+Ptolemy's inequality and the unit mass test on $P,Q,J,J'$ give,
+as in \eqref{dia:neighbor},
+\[
+  t-\beta\le Lh'-(w_J-L)t'\le Lh',\qquad h+h'\le C+\beta .
+\]
+Thus $t-\beta\le u(C+\beta-h)$ and $t-\beta\le HL$.
+If $u\le1/3$, then $w_J-L\ge L$ and $t-\beta\le L(h'-t')\le4s_0^2L$.
+A side out of use corresponds to the point $(0,0,0)$ of the first
+polyhedron.
+
+\paragraph{Change in energy.}
+Choose $r=p_*X$, $q=o_*Y$ in $[0,1]$ and $\lambda\in[0,1]$.
+At $a$, transfer mass from $Q$ to $J$ of size $r$. At $b$, transfer mass $q$
+in the same way. Transfer mass only on sides in use. The total mass
+transferred is at most $2\le z$. In the local formula for $b$,
+interchange $r,q$ and replace $\lambda$ by $1-\lambda$. The change
+in energy is at least
+\begin{equation}\label{dia:energy-ranges}
+  G_0=\sum_{i=a,b}r\bigl[(z-r-q)h-(r+\lambda q)t
+    -(1-(1-\lambda)q)y(h+t)+(1+\lambda q)\xi\bigr].
+\end{equation}
+As in \eqref{dia:energy-high}, the change from the transfer at $a$ alone
+is $r(zh+\xi-K_{bJ})-r^2\ell_J$. When both sides are in use, the mixed
+term is $-rq(\ell_J+\ell_V-p_{JV})$. Take the weighted average of
+\eqref{dia:mixed} and its version with the sides interchanged,
+with weights $\lambda,1-\lambda$. If side $a$ is in use and side $b$ is out of use, introducing
+the formal $q$ changes the lower bound before estimating $K_{bJ}$ by
+\[
+  rq[-h-\lambda t+(1-\lambda)K_{bJ}+\lambda\xi]\le0.
+\]
+Indeed, $K_{bJ}\le h$ by the triangle inequality and $\xi\le h$ by
+\eqref{dia:xi}. The same calculation applies with the sides interchanged.
+Substitute $K_{bJ}\le y(h+t)$ and the analogous bound for the other
+side to obtain \eqref{dia:energy-ranges}.
+
+\paragraph{Extra mass at endpoint $a$.}
+Here $r,q,\lambda$ refer to side $a$. We may take $\alpha=0$,
+or, if $u\le1/3$ and $2\alpha+q\le r$, choose $\alpha\in\{1/20,1/10,1/5\}$.
+We prove
+\begin{equation}\label{dia:extra}
+  G\ge G_0+\alpha\left[\left(\frac{1-\alpha-q}{u}+r\right)(t-\beta)-2Y\right].
+\end{equation}
+If side $a$ is out of use or $t\le\beta$, the second term is
+nonpositive and \eqref{dia:energy-ranges} suffices.
+Otherwise, when $\alpha>0$, transfer mass from $P$ to $J'$ of size $\alpha\le z-1$. Let $R_{iJ'}=\ell_i+\ell_{J'}-p_{iJ'}$.
+The change in energy from this additional transfer is
+\[
+  \alpha\bigl[zh'+(1-\alpha)\ell_{J'}-R_{aJ'}-R_{bJ'}
+                +r(t+t'-\beta)-qK_{J'V}\bigr],
+\]
+where the term with $q$ is omitted when side $b$ is out of use.
+The mixed terms with the transfers from $Q$ are $-\alpha rK_{J'J}$
+and $-\alpha qK_{J'V}$, and $K_{J'J}=\beta-t-t'$.
+The triangle inequality gives $K_{J'V}\le h'$, $R_{aJ'}\le2\ell_{J'}$
+and $R_{bJ'}\le2Y$. Since $z\ge2$, the bracket is at least
+\[
+  (1-\alpha-q)h'-(1+\alpha-r)t'+r(t-\beta)-2Y .
+\]
+The condition $2\alpha+q\le r\le1$ gives
+$1-\alpha-q\ge1+\alpha-r\ge0$. The constraint at $J$ for
+$L\le1/3$ gives $h'-t'\ge(t-\beta)/L\ge(t-\beta)/u$.
+This proves \eqref{dia:extra}.
+
+\paragraph{Verification by rational arithmetic.}
+Multiply \eqref{dia:gap-ranges} by $N$ and use \eqref{dia:R-ranges},
+\eqref{dia:energy-ranges} and \eqref{dia:extra}. Set
+$m_a=0$, $m_b=(z-1)(X-Y)$. At $b$ apply the interchange from
+\eqref{dia:energy-ranges}. Define
+\begin{align*}
+  T_i&=N(z-r(1+\lambda q))-m_i,\\
+  A_i&=T_i x-Nr\bigl(z-r-q-(1-(1-\lambda)q)y\bigr),\\
+  B_i&=Nr\bigl(r+\lambda q+(1-(1-\lambda)q)y\bigr)-T_i[1-2x]_+,\\
+  F_i&=A_i h+B_i t-Nz\beta .
+\end{align*}
+If $T_i\ge0$, we may apply \eqref{dia:xi} to $\xi_i$. It then
+suffices to prove
+\begin{equation}\label{dia:ranges-cert}
+  F_a+F_b-N\alpha\left[\left(\frac{1-\alpha-q}{u}+r\right)(t-\beta)-2Y\right]
+    \le (z-1)Y[X+Y-M]_+ .
+\end{equation}
+The data in the bracket are from side $a$.
+
+The certificate \texttt{054-dalsza-srednica/sprawdz.py} checks
+\eqref{dia:ranges-cert} throughout $0\le Y\le X\le U$.
+For each pair $(z,s_0)$, cut the region along $X=1/2$, $Y=1/2$
+and $X+Y=M$. Triangulate the resulting polygons to obtain six
+triangles in total. On each triangle, try the following triples
+$(100p_*,100o_*,2\lambda)$ in order.
+\[
+\begin{gathered}
+  (130,140,2),\ (120,120,1),\ (110,140,2),\ (110,105,1),\ (140,140,0),\\
+  (110,120,1),\ (120,140,2),\ (110,105,2),\ (140,160,0).
+\end{gathered}
+\]
+If no triple passes the test, join the side midpoints and repeat
+on the four smaller triangles. Two levels of subdivision suffice.
+
+For each triple, $r,q$ are affine. Check their bounds at the vertices
+of the triangle. Check $r-q\ge2\alpha$ for $\alpha>0$ in the same way.
+The polynomials $T_i$ and the difference between the sides of
+\eqref{dia:ranges-cert} have degree at most four, so use \eqref{dia:coeff}.
+For each of the $15$ coefficients, subtract from the coefficient on
+the right the largest coefficient of $F_b$ at the vertices of all
+polyhedra \eqref{dia:poly-ranges}. For each polyhedron solve systems of
+three linearly independent face equations and retain the vertices
+satisfying all constraints. Then for each polyhedron on side $a$,
+choose one admissible $\alpha$ that works for all its vertices and all
+$15$ coefficients. Check that the reduced right-hand side is at least
+the coefficient of the expression on the left with $F_b$ removed.
+The vertices suffice because this expression is affine in
+$(h,t,\beta)$. The calculation also checks that all coefficients of both
+$T_i$ are nonnegative. It gives $42$, $45$ and $39$ final triangles,
+respectively. This proves \eqref{dia:ranges-cert} and contradicts $e>M_z(s)$.
+\end{proof}

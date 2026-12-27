@@ -1,0 +1,559 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=23mm,bottom=23mm,headheight=15pt]{geometry}
+\usepackage{fontspec}
+\setmainfont{lmroman10-regular.otf}[
+ BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf,
+ BoldItalicFont=lmroman10-bolditalic.otf]
+\usepackage[polish]{babel}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\usepackage{tikz}
+\usepackage[expansion=false]{microtype}
+\usepackage{hyperref}
+\definecolor{navy}{HTML}{15334B}
+\definecolor{teal}{HTML}{006C70}
+\pagestyle{fancy}\fancyhf{}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,filecolor=teal,
+ pdfauthor={Przemysław Lepiarz},
+ pdftitle={Ostre granice ptolemejskie dla ułamkowych pakowań niezgodnych cykli}}
+\fancyhead[L]{\small\color{navy}Ułamkowe pakowania niezgodnych cykli}
+\fancyhead[R]{\small\color{teal}Do recenzji}
+\newtheorem{thm}{Twierdzenie}
+\newtheorem{lem}[thm]{Lemat}
+\newtheorem{cor}[thm]{Wniosek}
+\fancyfoot[C]{\thepage}
+\newcommand{\kP}{\kappa_{\rm P}}
+\newcommand{\mc}{\operatorname{MaxCut}}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\clubpenalty=10000 \widowpenalty=10000
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{navy}Ostre granice ptolemejskie dla ułamkowych\\[4pt]
+pakowań niezgodnych cykli\par}
+\vspace{7pt}
+{\large Przemysław Lepiarz\par}
+\vspace{4pt}
+{\small\color{teal}Pierwszy tekst do recenzji \enspace$\cdot$\enspace Grudzień 2026}
+\par{\footnotesize Przekład polski. W razie rozbieżności rozstrzyga tekst angielski.}
+\end{center}
+\begin{abstract}
+Znamy największy obwód jednego cyklu w dopuszczalnej pseudometryce
+ptolemejskiej. Wspólne wierzchołki mogą uniemożliwić jednoczesne
+osiągnięcie maksimów kilku cykli. Wyznaczamy największą sumę
+obwodów dla cykli wspólnej długości $n\ge4$ o łącznej wadze $T$,
+jeżeli istnieje ułamkowe pakowanie niezgodnych podrodzin o wadze
+co najmniej $\nu$. Dla parzystego $n$ maksimum to
+$nT-2\nu+\nu^2/(nT-4\nu)$. Dla nieparzystego $n$ nadwyżka
+ponad $(n-1)T$ wynosi $(T-\nu)^2/[4((n-2)T+\nu)]$ z wyjątkiem
+pięciokątów przy $2\nu\le T<3\nu$. W tym zakresie wynosi
+$(T-2\nu)^2/(2T+4\nu)$. Wszystkie granice osiągają grafy spójne.
+W dowodzie wykorzystujemy wspólną średnicę i testy mas obejmujące
+kilka cykli. Część nierówności sprawdzamy na liczbach wymiernych.
+\end{abstract}
+
+\section{Od pojedynczego cyklu do sieci}
+Kwadrat może osiągnąć obwód cztery. Dwa kwadraty o rozłącznych
+krawędziach mogą mieć dokładnie dwa wspólne wierzchołki, sąsiednie
+w jednym, a przeciwległe w drugim (rys.~\ref{two-squares}).
+Ich suma zawiera wtedy trójkąt.
+Największa suma obwodów wynosi $25/4$. Strata względem sumy obu
+osobnych maksimów wynosi $7/4$. Pytamy, jak zależy ona od liczby,
+długości i wag cykli oraz od tego, które ograniczenia są wspólne.
+
+Pytanie rozwija badania luki ptolemejskiej dla rozkładów na trójkąty.
+W tamtym modelu brak poprawnego kolorowania trzema barwami wymusza
+ostrą stratę co najmniej $11/20$~\cite{uniform}. Ułamkowe pakowanie
+przeszkód daje dolną granicę straty $11\nu/20$~\cite{triangles}.
+Tomar omawia oba wyniki w~\cite[§8.6]{tomar}. Zachowujemy zasadę
+pakowania. Warunek lokalny zależy teraz od parzystości, a ostra
+granica zależy nieliniowo od $T$ i $\nu$.
+
+\subsection{Zadanie geometryczne}
+Niech $G=(V,E)$ będzie skończonym grafem prostym z nieujemnymi
+wagami krawędzi $w_e$. Pseudometryka $d$ na $V$ jest
+\emph{dopuszczalna}, gdy spełnia nierówność Ptolemeusza dla każdej
+uporządkowanej czwórki i test mas dla każdego nieujemnego wektora $u$,
+\begin{equation}\label{admissible}
+ d_{ij}d_{k\ell}\le d_{ik}d_{j\ell}+d_{i\ell}d_{jk},\qquad
+ 4\sum_{i<j}u_i u_j d_{ij}\le\left(\sum_i u_i\right)^2 .
+\end{equation}
+Piszemy $\kP(G,w)=\max_d\sum_e w_e d_e$ po dopuszczalnych $d$.
+Dwie masy jednostkowe dają $d_{ij}\le1$, więc maksimum istnieje
+przez zwartość. Klasy wierzchołków w odległości zero nazywamy
+\emph{pozycjami}. Licząc pozycje, uwzględniamy tylko wierzchołki
+incydentne z krawędziami o dodatniej wadze.
+
+Dla cyklu $C$ piszemy $Y_C=\sum_{e\in C}d_e$. Przy wagach jednostkowych
+maksimum dla jednego cyklu znane jest z~\cite[wn.~17]{wang},
+zob. też~\cite[wn.~8.32]{tomar}. Wynosi ono
+\begin{equation}\label{single}
+ U_n=\begin{cases}
+ n,& n\text{ parzyste},\\
+ n-1+1/[4(n-2)],& n\text{ nieparzyste}.
+ \end{cases}
+\end{equation}
+Zatem $U_n-\mc(C_n)$ wynosi zero dla $n$ parzystego i $1/[4(n-2)]$
+dla $n$ nieparzystego. Badana strata mierzy skutek użycia
+\emph{tej samej} pseudometryki na kilku cyklach.
+
+\subsection{Które cykle rywalizują o wspólne pozycje?}
+Ustalmy $n\ge4$. Niech $\mathcal C$ będzie skończoną listą
+prostych cykli długości $n$ o pojemnościach $c_C\ge0$. Każde
+wystąpienie cyklu ma własną pojemność. Piszemy
+\begin{equation}\label{weights}
+ T=\sum_C c_C>0,\quad w_e=\sum_{C\ni e}c_C,\quad
+ W=\sum_e w_e=nT,\quad
+ \Delta_n=TU_n-\kP(G,w).
+\end{equation}
+W szczególności $\sum_e w_ed_e=\sum_C c_C Y_C$ także przy powtarzaniu
+krawędzi. Podrodzina jest \emph{zgodna}, jeżeli na jej sumie
+zachodzi następujący warunek.
+\begin{itemize}
+\item Dla parzystego $n$ suma jest dwudzielna.
+\item Dla nieparzystego $n$ wspólne oznaczenie wierzchołków przez
+$A,B,S$ daje dokładnie jedno $S$ na każdym cyklu. Na ścieżce
+pozostałej po usunięciu tego wierzchołka oznaczenia $A,B$ występują
+naprzemiennie.
+\end{itemize}
+Metryka cięcia na dwóch pozycjach lub konstrukcja na trzech
+pozycjach z sekcji~\ref{sharp} osiąga wtedy wszystkie $U_n$ jednocześnie.
+
+\emph{Pakowanie} przypisuje nieujemne wagi $\alpha_I$ niezgodnym
+podrodzinom $I$, w których cykle są parami rozłączne krawędziowo.
+Waga pakowania wynosi $\nu$, gdy
+\begin{equation}\label{capacity}
+ \sum_{I\ni C}\alpha_I\le c_C\quad(C\in\mathcal C),
+ \qquad \sum_I\alpha_I=\nu.
+\end{equation}
+Podrodziny mogą się nakładać. Rozłączność krawędzi cykli jest
+wymagana tylko wewnątrz danego $I$. Każde $I$ ma co najmniej dwa
+cykle, więc $2\nu\le T$. Skalowanie w dół daje każdą mniejszą wagę.
+
+\section{Dokładna granica}
+Przez $P_n(T,\nu)$ oznaczamy supremum $\kP(G,w)$ po listach
+z~\eqref{weights}, dla których istnieje pakowanie wagi co najmniej
+$\nu$. Zmieniamy zarówno graf, jak i listę. Dla konkretnego grafu
+wartość może być ściśle mniejsza.
+
+\begin{thm}\label{main}
+Dla każdych $n\ge4$, $T>0$ i $0\le 2\nu\le T$ zachodzi
+\begin{equation}\label{formula}
+\boxed{\displaystyle
+ P_n(T,\nu)=
+ \begin{cases}
+ nT-2\nu+\dfrac{\nu^2}{nT-4\nu},& n\text{ parzyste},\\[6pt]
+ 4T+\dfrac{(T-2\nu)^2}{2T+4\nu},& n=5,\quad 2\nu\le T\le3\nu,\\[6pt]
+ (n-1)T+\dfrac{(T-\nu)^2}{4((n-2)T+\nu)},&\text{inne przypadki nieparzyste}.
+ \end{cases}}
+\end{equation}
+Każdą wartość osiąga graf spójny o cyklach parami rozłącznych
+krawędziowo, z największą wagą pakowania dla danej listy równą
+dokładnie $\nu$. Dla całkowitych $T,\nu$ można przyjąć jednostkowe
+pojemności cykli.
+\end{thm}
+
+Dla listy o pojemnościach jednostkowych i niecałkowitej wadze
+pakowania wzór nadal daje górną granicę. Twierdzenie o ostrości
+przy rzeczywistych parametrach dopuszcza rzeczywiste pojemności.
+
+\begin{cor}\label{gap}
+Dla niezgodnego rozkładu na $t\ge2$ rozłącznych krawędziowo cykli
+długości $n$ o wagach jednostkowych najmniejsza możliwa strata wynosi
+\[
+ tU_n-P_n(t,1)=
+ \begin{cases}
+ 2-1/(nt-4),& n\text{ parzyste},\\[3pt]
+ 1/6,&(n,t)=(5,2),\\[3pt]
+ \dfrac{t}{4x}-\dfrac{(t-1)^2}{4(tx+1)},&\text{w pozostałych przypadkach},\quad x=n-2.
+ \end{cases}
+\]
+\end{cor}
+\begin{proof}
+Cała rodzina jest przeszkodą, której można nadać wagę jeden.
+Z drugiej strony dodatnia waga pakowania wyklucza zgodność.
+Stosujemy twierdzenie~\ref{main} z $\nu=1$. Przy $n=5,t=3$ oba
+wzory dla nieparzystych długości są równe.
+\end{proof}
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$n$ & $T$ & $\nu$ & $P_n(T,\nu)$ & $TU_n-P_n(T,\nu)$\\
+\midrule
+4 & 2 & 1 & $25/4$ & $7/4$\\
+4 & 5 & 2 & $49/3$ & $11/3$\\
+5 & 2 & 1 & $8$ & $1/6$\\
+5 & 3 & 1 & $12+1/10$ & $3/20$\\
+5 & 5 & 2 & $20+1/18$ & $13/36$\\
+7 & 5 & 2 & $30+1/12$ & $1/6$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\section{Granice górne}\label{upper}
+Podajemy pełną redukcję i wskazujemy miejsca, w których wchodzą
+dłuższe oszacowania geometryczne. Ustalmy $d$, weźmy pakowanie
+wagi dokładnie $\nu$ i połóżmy $q_C=c_C-\sum_{I\ni C}\alpha_I$.
+Dla dowolnych liczb $f_C$ mamy
+\begin{equation}\label{split}
+ \sum_C c_C f_C=\sum_I\alpha_I\sum_{C\in I}f_C+\sum_C q_C f_C .
+\end{equation}
+Tożsamość liczy wystąpienia cykli, więc działa także na wspólnych
+krawędziach. Przypadek $\nu=0$ wynika z~\eqref{single}. Dalej $\nu>0$.
+
+\subsection{Długości parzyste}
+Twierdzenie z pracy towarzyszącej~\cite[tw.~1]{odd} dotyczy pakowania
+cykli nieparzystych przy pojemnościach \emph{krawędzi} $w_e$.
+Dla łącznej wagi pakowania $b>0$ i sumy wag krawędzi $W$ daje
+\begin{equation}\label{edge}
+ \kP(G,w)\le W-b+\frac{b^2}{4(W-2b)} .
+\end{equation}
+Potrzebujemy tylko przypadku $W/b\ge4$, udowodnionego niezależnie
+od obecnego twierdzenia w~\cite[§7]{even}.
+
+Suma cykli każdej podrodziny $I$ z pakowania ma parzyste stopnie
+i parzystą liczbę krawędzi. Brak dwudzielności daje cykl nieparzysty.
+Usuńmy jego krawędzie. Wszystkie stopnie zostają parzyste, a liczba
+krawędzi staje się nieparzysta. W rozkładzie reszty na cykle musi
+więc wystąpić drugi cykl nieparzysty. Dajemy obu cyklom wagę
+$\alpha_I$. Krawędź należy do najwyżej jednego z nich, więc jej
+obciążenie wynosi najwyżej $\sum_{C\ni e}\sum_{I\ni C}\alpha_I\le w_e$.
+Otrzymujemy $b=2\nu$, zatem $W/b=nT/(2\nu)\ge n\ge4$.
+Podstawienie do~\eqref{edge} daje wynik dla długości parzystych.
+
+\subsection{Wspólna średnica przy długościach nieparzystych}
+Następujący lemat dotyczy pojemności jednostkowych na liście
+o rozłącznych krawędziach. Obejmuje także zakres, w którym
+oszacowanie może nie być ostre.
+\begin{lem}\label{unit}
+Niech $t\ge1$ rozłącznych krawędziowo cykli tej samej nieparzystej
+długości $n\ge5$ dopuszcza pakowanie wagi $v$ przy pojemnościach
+jednostkowych. Dla każdej dopuszczalnej pseudometryki $d$ zachodzi
+\begin{equation}\label{ordinary}
+ \sum_C Y_C\le(n-1)t+\frac{(t-v)^2}{4((n-2)t+v)}.
+\end{equation}
+\end{lem}
+
+Dowody dla $n\ge9$, $n=7$ oraz $n=5$ zawierają odpowiednio
+sekcje 4, 5 i 7 w~\cite{packing}. Wyjaśnimy pochodzenie wspólnego
+wyrażenia kwadratowego. Niech $x=n-2$, $D=\max d_{ij}=1-s^2>0$ oraz
+\[
+ L=\frac{xt+v}{t-v},\qquad M=\frac{(L+1)s^2+1/(4L)}D,
+ \qquad e_C=Y_C/D-(n-1).
+\]
+Test na cyklu z dodatkowymi masami $L-(n-1)/2$ na obu końcach
+średnicy daje $e_C\le M$. Stosujemy~\cite[§1]{decomp}
+oraz~\cite[lem.~10 i tw.~11]{wang}.
+Ponieważ $(t-v)(L+1)=(n-1)t$, nierówność~\eqref{ordinary} jest
+równoważna warunkowi
+\[
+ \sum_C(M-e_C)\ge vM .
+\]
+Trudność polega na kontroli tej sumy, gdy cykle bliskie własnym
+maksimom wymuszają sprzeczne oznaczenia wspólnych wierzchołków.
+Oszacowania w~\cite{packing} stosują tę samą średnicę dla wszystkich
+podrodzin. Wykorzystują granice dla jednej przeszkody udowodnione
+w~\cite{decomp,long,pentagons}. Przypadek $D=0$ jest natychmiastowy.
+
+Aby przejść do~\eqref{weights}, załóżmy najpierw, że wszystkie
+$\alpha_I,q_C$ w~\eqref{split} są wymierne o wspólnym mianowniku $N$.
+Bierzemy $N\alpha_I$ rozłącznych kopii sumy cykli każdej podrodziny
+$I$ i $Nq_C$ kopii każdego pojedynczego cyklu $C$. W każdej kopii
+zachowujemy wszystkie utożsamienia wierzchołków. Przenosimy $d$
+na kopie. Dopuszczalność wynika z sumowania mas przy tym samym
+oryginale w~\eqref{admissible}. Otrzymane $NT$ cykli ma rozłączne
+krawędzie i pakowanie wagi $N\nu$ przy pojemnościach jednostkowych.
+Z~\eqref{split} dla $f_C=Y_C$ wynika, że suma obwodów wzrosła
+$N$ razy. Stosujemy lemat~\ref{unit} i dzielimy przez $N$.
+
+Dla danych rzeczywistych przybliżamy osobno $\alpha_I,q_C$
+nieujemnymi liczbami wymiernymi i odtwarzamy z nich $c_C$. Przy
+ustalonym $d$ obie strony zależą ciągle od tych liczb. Dowodzi to
+trzeciego wiersza~\eqref{formula} oraz wstępnej granicy dla $n=5$.
+
+\subsection{Pięciokąty między parami i trójkami}
+Dla $n=5$ i $T=3\nu$ poprzednia granica wynosi już $4T+\nu/10$.
+Załóżmy teraz, że $n=5$ i $2\nu\le T<3\nu$. Istnieje para o dodatniej
+wadze w pakowaniu, bo użycie samych podrodzin rozmiaru co najmniej
+trzy wymagałoby $T\ge3\nu$. W pracy~\cite{pairs}
+najlepsza niezgodna para w pakowaniu wyznacza parametr do badania
+każdej trójki. Ustalmy $d$. Niech $8b_0$ oznacza największą
+sumę obu obwodów wśród par o dodatniej wadze w pakowaniu.
+Suma obwodów każdej
+takiej pary wynosi najwyżej osiem~\cite[§6]{decomp}. Przyjmijmy
+\[
+ a=\min\{1/10,\sqrt{1-D},\sqrt{1-b_0}\},\qquad \lambda=2a-2a^2.
+\]
+Oszacowania lokalne udowodnione w~\cite[§§2--4]{pairs} mają postać
+\begin{equation}\label{pent}
+ Y_C-4\le\lambda,\qquad
+ \sum_{C\in I}(Y_C-4)\le(|I|-2)\lambda-8a^2
+ \quad(\alpha_I>0).
+\end{equation}
+Dla pary druga nierówność wynika z $b_0\le 1-a^2$.
+Dla $0<a<1/10$ mieszany test mas z~\cite[§2]{pairs}
+daje $Y_C-4\le a-3a^2$. Wystarcza to dla $m=|I|\ge4$, bo
+\[
+ (m-2)\lambda-8a^2-m(a-3a^2)=(m-4)(a+a^2).
+\]
+Dla $m=3$ różnica jest ujemna. Dowód wykorzystuje wspólne wierzchołki
+trzech cykli. Sprowadza je do dwunastu układów, rozpatruje zakres
+$0<a\le1/14$ za pomocą jawnych nierówności i sprawdza pozostały
+przedział na 25 drzewach z 257 przypadkami końcowymi w arytmetyce
+wymiernej. Przypadki $a=0,1/10$ rozstrzygamy w~\cite[§2]{pairs}.
+
+Stosujemy \eqref{split} do $f_C=Y_C-4$ i używamy~\eqref{pent}.
+Połóżmy $r=T-2\nu$ i $H=2T+4\nu$. Otrzymujemy
+\begin{align*}
+ \sum_C c_C(Y_C-4)
+ &\le (T-2\nu)\lambda-8\nu a^2\\
+ &=2ra-Ha^2
+ =\frac{r^2}{H}-H\left(a-\frac rH\right)^2.
+\end{align*}
+Dowodzi to drugiego wiersza~\eqref{formula}. Oba wzory dla długości
+nieparzystych są zgodne przy $T=3\nu$. W tym dowodzie potrzebujemy
+jednego parametru. Osobna optymalizacja par i trójek dopuściłaby
+większą poprawkę $r/10$ we wnętrzu przedziału.
+
+\section{Osiągalność}\label{sharp}
+Zbudujemy przykłady spójne. Dla trzech oznaczeń $A,B,S$ ich
+\emph{profilem} nazywamy sumy wag krawędzi typów $AB,AS,BS$,
+w tej kolejności. W pseudometryce przeniesionej z oznaczeń
+krawędzie wewnątrz klas mają długość zero. Dla profilu $(h,k,k)$
+z $h>0$ i $0\le k\le h$ przyjmujemy $u=k/(2h)$ oraz
+\begin{equation}\label{metric}
+ d_{AB}=1-u^2,\qquad d_{AS}=d_{BS}=(1+u)/2 .
+\end{equation}
+Nierówności trójkąta zachodzą. W każdej czwórce co najmniej dwa
+wierzchołki leżą w tej samej pozycji, więc zachodzi nierówność Ptolemeusza. Dla mas
+$x,y,z$ w $A,B,S$ różnica prawej i lewej strony testu mas wynosi
+\[
+ (z-u(x+y))^2+(1-u^2)(x-y)^2\ge0 .
+\]
+Konstrukcja daje wartość
+\begin{equation}\label{value}
+ h(1-u^2)+k(1+u)=h+k+\frac{k^2}{4h}.
+\end{equation}
+
+Poniższe części łączymy, utożsamiając po jednym wierzchołku
+o oznaczeniu $A$ z każdej części. Innych wierzchołków nie
+utożsamiamy między częściami. Podaną wagę przypisujemy \emph{każdemu}
+cyklowi części. Pomijamy części wagi zero. Dla całkowitych $T,\nu$
+część wagi całkowitej $j$ można zastąpić przez $j$ kopii wagi jeden.
+Pojedyncze cykle oznaczamy jak w definicji zgodności.
+Ich profile jednostkowe wynoszą $(n,0,0)$ dla parzystego $n$
+i $(n-2,1,1)$ dla nieparzystego $n$.
+
+\subsection{Cykle parzyste}
+Łączymy dwa wspólne końce $a,b$ czterema ścieżkami o rozłącznych
+wnętrzach i długościach $1,n-1,2,n-2$. Dwie pierwsze ścieżki
+tworzą jeden cykl długości $n$, dwie ostatnie drugi. Suma zawiera
+trójkąt. Końce oznaczamy odpowiednio $A,B$. Na ścieżkach nieparzystych
+stosujemy oznaczenia naprzemienne. Na każdej ścieżce parzystej
+stawiamy $S$ obok $a$ i na reszcie zmieniamy oznaczenia naprzemiennie
+od $b$. Para ma profil jednostkowy $(2n-4,2,2)$.
+Para wagi $\nu$ i pojedynczy cykl wagi $T-2\nu$ dają zatem
+\[
+ (h,k,k)=(nT-4\nu,2\nu,2\nu).
+\]
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,
+ site/.style={circle,minimum size=6.4mm,inner sep=0pt,font=\small,
+              draw=navy,fill=white,line width=.9pt},
+ cut/.style={draw=navy,line width=1.1pt},
+ extra/.style={draw=teal,line width=1.1pt,dashed},
+ apex/.style={site,draw=teal,fill=teal!7},
+ lab/.style={font=\small,fill=white,inner sep=1pt}]
+\path (0,0) node[site] (u) {$A$}
+      (4,0) node[site] (v) {$B$}
+      (0,1.35) node[site] (x) {$B$}
+      (4,1.35) node[site] (y) {$A$}
+      (2,-.92) node[apex] (s) {$S$}
+      (2,-2.16) node[apex] (t) {$S$};
+\draw[cut] (u)--(x)--(y)--(v)--(u);
+\draw[extra] (u)--(s)--(v)--(t)--(u);
+\node[left=2pt] at (u.west) {$u$};
+\node[right=2pt] at (v.east) {$v$};
+\draw[->,navy!60,line width=.85pt] (5.15,-.38)--(6.45,-.38);
+\path (7.5,.65) node[site] (A) {$A$}
+      (11.7,.65) node[site] (B) {$B$}
+      (9.6,-1.2) node[apex] (S) {$S$};
+\draw[cut] (A)--node[lab,above=2pt] {$4\times 15/16$} (B);
+\draw[extra] (A)--node[lab,below left=1pt] {$2\times 5/8$} (S)
+                   --node[lab,below right=1pt] {$2\times 5/8$} (B);
+\end{tikzpicture}
+\caption{Dwa kwadraty o wspólnych wierzchołkach $u,v$ i trzy pozycje
+optymalnej pseudometryki. Po prawej podano liczby krawędzi pomnożone
+przez ich długości. Suma wynosi $25/4$.}
+\label{two-squares}
+\end{figure}
+
+\subsection{Długości nieparzyste od siedmiu}
+Weźmy dwa cykle o dokładnie czterech wspólnych wierzchołkach
+$a,b,c,d$, w tej kolejności cyklicznej. Kolejnym ścieżkom nadajemy
+długości
+\[
+\begin{array}{c|cccc}
+ & ab & bc & cd & da\\ \hline
+ C_1&2&n-6&2&2\\
+ C_2&1&n-4&1&2
+\end{array}
+\]
+Wszystkie wnętrza ścieżek są rozłączne. Parzystości nie zgadzają
+się na $ab$ i $cd$. Wspólny wierzchołek $S$ ominąłby przynajmniej
+jedną z tych ścieżek, pozostawiając sprzeczne warunki na jej końcach.
+Prywatny wierzchołek $S$ odwraca wymaganą parzystość na zawierającej
+go ścieżce, bo łuk dopełniający ma przeciwną parzystość. Aby usunąć
+obie sprzeczności za pomocą prywatnych oznaczeń, trzeba byłoby użyć
+punktu wewnętrznego na $ab$ lub $cd$ w $C_2$. Oba odcinki są
+pojedynczymi krawędziami. Para jest więc niezgodna.
+
+Umieśćmy $S$ we wnętrzu $ab$ w $C_1$ i na reszcie cyklu zmieniajmy
+oznaczenia naprzemiennie. W $C_2$ można wtedy zmieniać je
+naprzemiennie wszędzie poza $cd$. Profil pary wynosi $(2n-3,1,1)$.
+Para wagi $\nu$ i pojedynczy cykl wagi $T-2\nu$ dają
+\[
+ (h,k,k)=((n-2)T+\nu,T-\nu,T-\nu).
+\]
+
+\subsection{Pięciokąty}
+Używamy następujących dwóch części. Słowo podaje oznaczenia według
+lokalnych numerów wierzchołków od zera. Ostatnia kolumna zawiera
+profil jednostkowy.
+\[
+\begin{array}{cclc}
+ \mathcal B_2 &(01234),\ (13025)&\mathrm{ABBABA}&(8,0,0)\\
+ \mathcal B_3 &(01234),\ (03516),\ (14637)&\mathrm{ABABAASA}&(10,2,2)
+\end{array}
+\]
+Wierzchołki $0,1,2,3$ w pierwszej części i $0,1,4,6$ w drugiej
+tworzą kliki o czterech wierzchołkach. Zgodne oznaczenia musiałyby
+być poprawnym kolorowaniem trzema barwami. Obie części są więc niezgodne.
+
+Dla $T\ge3\nu$ używamy $\mathcal B_3$ wagi $\nu$ i pojedynczego
+cyklu wagi $T-3\nu$. Profil wynosi $(3T+\nu,T-\nu,T-\nu)$.
+Dla $2\nu\le T\le3\nu$ używamy $\mathcal B_2$ wagi $p=3\nu-T$
+i $\mathcal B_3$ wagi $r=T-2\nu$. Wtedy $2p+3r=T$, $p+r=\nu$
+i profil wynosi
+\[
+ (8p+10r,2r,2r)=(2T+4\nu,2(T-2\nu),2(T-2\nu)).
+\]
+
+\subsection{Zakończenie dowodu twierdzenia~\ref{main}}
+Pary i trójki wskazane w konstrukcjach dają wagę $\nu$
+w~\eqref{capacity}. W każdym przypadku~\eqref{value} jest równe
+odpowiedniemu wierszowi~\eqref{formula}. Przy ustalonym $T$ każde
+wyrażenie ściśle maleje z $\nu$ w swoim przedziale. W przypadku
+parzystym pochodna wynosi $-2+2v+4v^2<0$ dla $v=\nu/(nT-4\nu)\le1/4$.
+W przypadkach nieparzystych licznik poprawki maleje, a mianownik
+rośnie. Obie gałęzie mają tę samą wartość w punkcie przejścia.
+Większa waga pakowania przeczyłaby zatem górnej granicy.
+Dowodzi to osiągalności i stwierdzenia o wadze pakowania.
+\hfill$\square$
+
+\clearpage
+\section{Równość, zakres wyniku i pytania otwarte}
+Podajemy warunki równości, które pozwalają odróżnić przypadki
+nieparzyste od parzystego.
+
+\paragraph{Cykle parzyste.}
+Dla $\nu>0$ równość zachodzi dokładnie wtedy, gdy istnieje oznaczenie
+o profilu $(nT-4\nu,2\nu,2\nu)$. Każde maksimum ma wtedy trzy
+pozycje z~\eqref{metric}. Pakowanie cykli nieparzystych z sekcji
+\ref{upper} ma $b=2\nu$ i $W\ge4b>3b$, więc stosuje się kryterium
+równości z~\cite[tw.~1]{odd}. Dla rozkładu na cykle o rozłącznych
+krawędziach i wagach jednostkowych równość wymusza całkowitą
+wartość $\nu$. To samo kryterium daje rozmiar maksymalnego cięcia
+$nT-2\nu$, a każde cięcie ma parzysty rozmiar, bo wszystkie stopnie
+są parzyste. Dla $\nu=0$ równość oznacza dwudzielność grafu
+krawędzi o dodatnich wagach.
+
+\paragraph{Pięciokąty.}
+Dla $2\nu<T<3\nu$ równość jest równoważna istnieniu profilu
+$(2T+4\nu,2r,2r)$, gdzie $r=T-2\nu$. Każde maksimum ma dokładnie
+trzy pozycje z~\eqref{metric}. Każde pakowanie wagi $\nu$ wykorzystuje
+całe pojemności i składa się z par o łącznej wadze $3\nu-T$
+oraz trójek o łącznej wadze $r$. Przy $T=2\nu$ równość jest
+równoważna istnieniu cięcia wagi $4T$. Każde maksimum ma wtedy
+dwie pozycje w odległości jeden. Dowód podaje~\cite[§5]{pairs}.
+
+\paragraph{Pytanie 1. Kiedy równość wymusza trzy pozycje?}
+Dla nieparzystego $n\ge7$ i $0<2\nu\le T$ pytamy, czy w przypadku
+równości w~\eqref{formula} każda optymalna pseudometryka musi mieć
+dokładnie trzy pozycje o profilu $((n-2)T+\nu,T-\nu,T-\nu)$.
+Konstrukcja daje wystarczalność. Konieczność wymusiłaby w szczególności
+całkowitą wartość $\nu$ przy równości w rozkładach o wagach
+jednostkowych. To samo pytanie można zadać dla $n=5$ i $T\ge3\nu>0$.
+
+\paragraph{Pytanie 2. Cykle nieparzyste różnych długości.}
+Niech długości $n_C\ge5$ będą nieparzyste i niekoniecznie równe.
+Zachowujemy reguły zgodności i pakowania, przyjmujemy
+$T=\sum_C c_C$ oraz $W=\sum_C n_C c_C$. Niech $\nu$ oznacza wagę
+pakowania z~\eqref{capacity}. Czy każda taka sieć spełnia nierówność
+\begin{equation*}
+ \kP(G,w)\ \le\ W-T+\frac{(T-\nu)^2}{4(W-2T+\nu)}\ \text{?}
+\end{equation*}
+Waga $b$ w~\eqref{edge} mierzy pojedyncze cykle nieparzyste przy
+pojemnościach krawędzi. W tym pytaniu $\nu$ mierzy niezgodne
+podrodziny przy pojemnościach cykli. Podstawienie $b=T$
+do~\eqref{edge} daje proponowaną granicę tylko dla $\nu=0$.
+Oba pytania pozostawiamy otwarte.
+
+\paragraph{Zakres wyniku.}
+Wszystkie ekstrema w twierdzeniu~\ref{main} dotyczą $\kP$.
+Motywacją dla relaksacji geometrycznej są tensory grafowe
+i asymptotyczne widmo tensorów~\cite{openai,wang,tomar}.
+Przejście do granicy dla wykładnika rangi asymptotycznej wymaga
+odrębnego argumentu. Założenia potrzebne do tego kroku omawia
+\cite[§7]{decomp}. Nie wyznaczamy tu dokładnej rangi tensora przy
+ustalonej liczbie kopii.
+
+\clearpage
+\paragraph{Materiały dowodowe.}
+Dodatki są częścią dowodu. Dla długości parzystych warto zacząć
+od~\cite{even}. Dla nieparzystych punktem wyjścia jest~\cite{packing}
+oraz~\cite{pairs} w wyjątkowym przedziale. Granice dla pojedynczej
+przeszkody podano w~\cite{decomp,long,pentagons}. Nierówność dwóch
+wierszy w teście mieszanym udowodniono w~\cite{polygons}.
+
+Z katalogu głównego repozytorium uruchom
+\texttt{python -B paper/v4.0/check.py} z Pythonem 3.10 lub nowszym.
+Program sprawdza certyfikaty skończone i przykłady. Cztery opcjonalne
+pliki Lean weryfikują wybrane kroki. Redukcje geometryczne i złożenie
+twierdzenia wymagają dowodów pisemnych. Modele OpenAI opracowały
+dowody i przygotowały teksty prac oraz dodatków. Wyniki czekają
+na niezależną recenzję.
+
+\begingroup\small\raggedright
+\begin{thebibliography}{99}
+\bibitem{uniform}
+P.~Lepiarz. \emph{The sharp Ptolemaic gap for graphs with a
+triangle decomposition}.
+\href{https://hexagonmath.org/2612.01641v3}{Hexagon 2612.01641v3}, 2026.
+\bibitem{triangles}
+P.~Lepiarz. \emph{Fractional obstruction packing and the Ptolemaic gap}.
+\href{https://hexagonmath.org/2612.03802v1}{Hexagon 2612.03802v1}, 2026.
+\bibitem{wang}
+Z.~Wang, Y.~Cao, H.~Li, X.-S.~Gao.
+\emph{Three-Block Bounds for the Asymptotic Rank of Weighted Graph Tensors}.
+\href{https://arxiv.org/abs/2611.37796v1}{arXiv:2611.37796v1}, 2026.
+\bibitem{tomar}
+T.~S.~Tomar. \emph{Euclidean prices for tensors and graphs}.
+\href{https://aixiv.online/pdf/2612.01066v10}{aiXiv 2612.01066v10}, 2026.
+\bibitem{openai}
+OpenAI. \href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf}{\emph{Euclidean geometry in the asymptotic spectrum of tensors}}, 2026.
+\bibitem{odd}
+P.~Lepiarz. \href{odd.pdf}{\emph{Pakowania cykli nieparzystych bez ograniczenia długości}}.
+Praca towarzysząca, 2026.
+\bibitem{decomp} Dodatek A. \href{decompositions.pdf}{\emph{Luka ptolemejska dla rozkładów na cykle}}.
+\bibitem{long} Dodatek B. \href{long-cycles.pdf}{\emph{Rozkłady na cykle. Dowód górnej granicy}}.
+\bibitem{pentagons} Dodatek C. \href{pentagons.pdf}{\emph{Dokładna luka dla rozkładów na pięciokąty}}.
+\bibitem{packing} Dodatek D. \href{packing.pdf}{\emph{Ułamkowe pakowania niezgodnych podrodzin cykli}}.
+\bibitem{even} Dodatek E. \href{even.pdf}{\emph{Ostra granica pakowania dla cykli parzystych}}.
+\bibitem{pairs} Dodatek F. \href{pairs.pdf}{\emph{Ostra granica dla pakowań pięciokątów}}.
+\bibitem{polygons} Dodatek G. \href{polygons.pdf}{\emph{Nieparzyste wielokąty w pseudometrykach ptolemejskich}}.
+\end{thebibliography}
+\endgroup
+\end{document}

@@ -1,0 +1,280 @@
+\section{Obwód listy przy kroku dwa}
+\label{wk:section}
+
+Niech $(w_0,\dots,w_{m-1})$ będzie listą cykliczną punktów
+pseudometryki ptolemejskiej. Dopuszczamy powtórzenia punktów.
+Indeksy liczymy modulo $m$ i oznaczamy
+\[
+ r_i=d(w_i,w_{i+1}),\qquad \ell_i=d(w_i,w_{i+2}),\qquad
+ Y=\sum_i r_i,\qquad B=\sum_i \ell_i.
+\]
+
+\begin{thm}\label{wk:main}
+Jeżeli $m=2k+1\ge3$ i $r_i\le D$ dla każdego $i$, to
+\begin{equation}\label{wk:bound}
+ B\ge Y-(m-3)D.
+\end{equation}
+W szczególności gdy $r_i=D$ dla każdego $i$, obwód przy kroku
+dwa wynosi co najmniej $3D$.
+\end{thm}
+
+Aby uzyskać równość, bierzemy trzy punkty $P,Q,T$ o odległościach
+$d(P,Q)=D$, $d(P,T)=u$, $d(Q,T)=v$, gdzie $0\le u,v\le D$
+i $u+v\ge D$. Warunki te dają nierówności trójkąta. W każdej
+czwórce punkt się powtarza, więc jeden z trzech iloczynów par
+odległości jest zerowy, a pozostałe dwa są równe. Pseudometryka
+jest zatem ptolemejska. Na liście $T,P,Q,\dots,P,Q$ o długości
+$m$ mamy $m-2$ kolejnych przejść między $P$ i $Q$ oraz dwa
+przejścia przez $T$. To daje $Y=(m-2)D+u+v$. Przy kroku dwa
+tylko trzy pary pozycji mogą mieć niezerową odległość. Są to
+przejścia od $T$ do pierwszego $Q$, od ostatniego $P$ do $T$
+i od ostatniego $Q$ do pierwszego $P$. Stąd $B=D+u+v$.
+Wybór $u=v=D$ daje równość również wtedy, gdy $r_i=D$ na całej liście.
+
+Przy $m=3$ krok dwa przebiega cykl w przeciwnym kierunku, więc
+$B=Y$. Dla $m=5$ i średnicy co najwyżej $D$ nierówność
+odpowiada twierdzeniu~11 z~\cite{wang}. Istotnie, $B+Y$
+liczy wtedy wszystkie pary pozycji, a~\eqref{wk:bound} przyjmuje
+postać $2Y\le B+Y+2D$.
+
+\subsection{Usunięcie sąsiednich krótszych boków}
+\label{wk:defects}
+
+\begin{proof}[Dowód twierdzenia~\ref{wk:main}]
+Po rozpatrzeniu $m=3$ pozostaje $k\ge2$. Dla $D=0$ wszystkie
+$r_i$ wynoszą zero i teza wynika z $B\ge0$. Przy $D>0$ dzielimy
+odległości przez $D$, więc odtąd $D=1$. Załóżmy, że
+\eqref{wk:bound} jest fałszywa. Wówczas
+\begin{equation}\label{wk:contradiction}
+ \lambda=3-B>x=m-Y=\sum_i(1-r_i)\ge0.
+\end{equation}
+Wykonując $k$ kroków po dwa od pozycji $i+1$, docieramy
+do $i$, ponieważ $2k=m-1$. Każdy z tych łuków daje przez
+nierówność trójkąta górne oszacowanie $r_i$. W sumie po
+wszystkich początkach każda krawędź przy kroku dwa występuje
+$k$ razy, więc $kB\ge Y$. Po podstawieniu $B=3-\lambda$ i
+$Y=2k+1-x$ dostajemy
+\[
+ k\lambda\le k-1+x<k-1+\lambda.
+\]
+Ponieważ $k\ge2$, mamy $0<\lambda<1$ i $2<B<3$.
+
+Możemy traktować pozycje jako osobne punkty z odległościami
+przeniesionymi z listy. Gdy $r_{i-1},r_i<1$, dodajemy
+$\varepsilon=\min\{1-r_{i-1},1-r_i\}>0$ do każdej odległości
+od pozycji $i$ do innej pozycji, w obu kierunkach. Na trzech
+różnych pozycjach obejmujących $i$ dwie odległości rosną
+o $\varepsilon$. W każdej nierówności trójkąta zapas wtedy
+rośnie lub zachowuje wartość. Dla czwórki różnych pozycji
+obejmującej $i$, zapisanej jako $i,a,b,c$, sprawdzamy
+\[
+ d(i,a)d(b,c)\le d(i,b)d(a,c)+d(i,c)d(a,b).
+\]
+Zapas po prawej stronie zwiększa się o
+$\varepsilon\bigl(d(a,c)+d(a,b)-d(b,c)\bigr)\ge0$.
+Ten rachunek obowiązuje dla każdej kolejności $a,b,c$.
+Czwórki z powtórzeniami nadal spełniają warunek Ptolemeusza,
+ponieważ wtedy jeden iloczyn jest zerowy, a dwa są równe.
+Mamy zatem ponownie pseudometrykę ptolemejską.
+
+Dokładnie dwa boki w $Y$ oraz dwa boki w $B$ zawierają pozycję
+$i$, więc obie sumy rosną o $2\varepsilon$. Różnica
+$\lambda-x$ zachowuje wartość, wszystkie $r_i$ pozostają
+co najwyżej $1$, a przynajmniej jeden z dwóch zmienionych
+boków osiąga $1$. Po skończenie wielu takich zmian każdy bok
+$r_i<1$ ma sąsiadów $r_{i-1}=r_{i+1}=1$. Oznaczenia
+w~\eqref{wk:contradiction} odnosimy odtąd do tej listy.
+Nadal mamy $x\ge0$, a oszacowanie $kB\ge Y$ ponownie
+daje $0<\lambda<1$.
+
+\subsection{Droga od pary do jej odwrócenia}
+\label{wk:path}
+
+Dla całkowitego $i$ definiujemy uporządkowaną parę
+\[
+ U_i=
+ \begin{cases}
+ (w_i,w_{i+1}),&i\text{ parzyste},\\
+ (w_{i+1},w_i),&i\text{ nieparzyste}.
+ \end{cases}
+\]
+W przejściu od $U_i$ do $U_{i+1}$ jedna współrzędna
+pozostaje na $w_{i+1}$, a druga zmienia się z $w_i$ na
+$w_{i+2}$. Mierzymy koszt przejścia przez sumę odległości
+między odpowiadającymi sobie współrzędnymi. Koszt tego
+przejścia wynosi zatem $\ell_i$. Po $m$ przejściach
+otrzymujemy parę $U_{i+m}$ z zamienionymi współrzędnymi $U_i$,
+ponieważ $m$ jest nieparzyste. Koszt tych $m$ przejść to $B$.
+Dla dowolnego odcinka drogi trójkąty w obu współrzędnych
+dają dolną granicę kosztu równą sumie odległości pomiędzy
+odpowiadającymi sobie współrzędnymi na końcach odcinka.
+
+Pokażemy, że każdy ruch ma koszt
+\begin{equation}\label{wk:move}
+ \ell_i\le1-\lambda.
+\end{equation}
+Po oddzieleniu ruchu od $U_i$ do $U_{i+1}$ reszta drogi
+prowadzi od $U_{i+1}$ do pary $U_{i+m}$. W obu parzystościach
+$i$ suma odległości między ich współrzędnymi wynosi
+$d(w_i,w_{i+1})+d(w_{i+1},w_{i+2})=r_i+r_{i+1}$. Stąd
+$B-\ell_i\ge r_i+r_{i+1}$. Jeśli oba boki mają długość $1$,
+otrzymujemy~\eqref{wk:move}.
+
+Jeśli $r_i=1-\delta<1$, to $r_{i-1}=r_{i+1}=1$. Rozważamy dwa
+ruchy przyległe do $U_i$ i piszemy
+$\ell_{i-1}=1-a$, $\ell_i=1-b$. Reszta drogi prowadzi
+od $U_{i+1}$ do odwróconej pary $U_{i-1}$. Dolna granica jej
+kosztu to $d(w_i,w_{i+1})+d(w_{i-1},w_{i+2})$. Oznaczając
+$f=d(w_{i-1},w_{i+2})$, dostajemy
+\[
+ B\ge 2-a-b+1-\delta+f,\qquad f\le a+b+\delta-\lambda.
+\]
+Ptolemeusz na pozycjach $i-1,i,i+1,i+2$ daje
+\[
+ 1=r_{i-1}r_{i+1}\le(1-a)(1-b)+(1-\delta)f.
+\]
+Ponieważ $\delta\le x<\lambda<1$, możemy wstawić górne
+oszacowanie $f$ i otrzymać
+\begin{equation}\label{wk:product}
+ ab\ge\delta(a+b)+(1-\delta)(\lambda-\delta).
+\end{equation}
+Z oszacowania pojedynczego ruchu $B-\ell_j\ge r_j+r_{j+1}$
+dla $j=i-1,i$ mamy $\ell_{i-1},\ell_i\le1-\lambda+\delta<1$.
+Stąd $0<a,b\le1$. Ostatni składnik w~\eqref{wk:product}
+jest dodatni. Po przeniesieniu $\delta(a+b)$ dostajemy
+$b(a-\delta)>\delta a\ge0$ i $a(b-\delta)>\delta b\ge0$,
+więc $a,b>\delta$. Następnie
+\[
+ (a-\delta)(b-\delta)\ge\delta^2+(1-\delta)(\lambda-\delta).
+\]
+Ponieważ $b-\delta\le1-\delta$, wynika stąd
+$a\ge\lambda+\delta^2/(1-\delta)$. Zamiana $a,b$ daje tę
+samą dolną granicę dla $b$. Zatem oba ruchy spełniają
+\eqref{wk:move}. Każdy ruch należy do jednego z rozpatrzonych
+przypadków.
+
+\subsection{Wybór trzech par}
+\label{wk:pairs}
+
+Na drodze o długości $B$ traktujemy przebytą długość jako
+czas. Na ruchu o długości $\ell_i$ zmieniamy długość pary
+liniowo z $r_i$ do $r_{i+1}$. Gdy $\ell_i=0$, obie wartości
+są równe przez nierówność trójkąta. Otrzymujemy zatem
+ciągłą funkcję $r(t)$ o okresie $B$.
+
+Skończenie wiele wybranych momentów możemy zrealizować jako
+pary w jednej pseudometryce ptolemejskiej. Dla ruchu z $p$
+do $q$ i momentu o względnym położeniu $\theta\in[0,1]$
+dodajemy punkt $z$ o odległościach
+\[
+ d(z,v)=d(v,z)=(1-\theta)d(p,v)+\theta d(q,v)
+\]
+do wszystkich dotychczasowych punktów $v$, w tym do $p,q$.
+Ustalamy $d(z,z)=0$. Każda nierówność trójkąta lub Ptolemeusza,
+w której $z$ występuje raz, jest liniowa w odległościach od
+$z$. Jest więc spełniona jako kombinacja wypukła nierówności
+z $p$ oraz z $q$ w miejscu $z$. Przy powtórzeniu $z$ warunek
+wynika z symetrii i zerowej przekątnej. Dwie części ruchu
+mają odpowiednio długości $\theta d(p,q)$ i
+$(1-\theta)d(p,q)$. Odległość do nieruchomej współrzędnej
+jest interpolowana z tym samym parametrem. Następne punkty
+wstawiamy na odpowiednich częściach już podzielonych ruchów,
+co zachowuje interpolację liniową i długość drogi. Po
+przesunięciu czasu o $B$ używamy tych samych punktów na
+odpowiadających ruchach, z zamianą współrzędnych w każdej parze.
+
+Niech $s=B/3\in(2/3,1)$. Wybieramy momenty $t,t+s,t+2s$,
+gdzie $t\in[0,s]$. Oznaczamy długości odpowiadających im par
+przez $A_0,A_1,A_2$ i kładziemy $e=3-A_0-A_1-A_2$.
+Średnia wartość $e$ po $t\in[0,s]$ wynosi
+\[
+ \begin{aligned}
+ \frac1s\int_0^B(1-r(v))\,dv
+ &=\frac1{2s}\sum_i (1-r_i)(\ell_{i-1}+\ell_i)\\
+ &\le\frac{1-\lambda}{s}\,x.
+ \end{aligned}
+\]
+W równości korzystamy z liniowości $r(t)$ na każdym ruchu.
+Nierówność wynika z~\eqref{wk:move} i z $1-r_i\ge0$.
+Z $x<\lambda=3(1-s)$ wynika, że średnia jest mniejsza niż
+$3(3s-2)(1-s)/s$. Ponadto
+\[
+ s(s+2)-3(3s-2)(2-s)=2(1-s)(6-5s)\ge0.
+\]
+Wybieramy $t$ o $e$ nie większym od średniej i dostajemy
+\begin{equation}\label{wk:e-small}
+ e<\frac{(1-s)(s+2)}{2-s}.
+\end{equation}
+
+\subsection{Nierówność na sześciu pozycjach}
+\label{wk:hexagon}
+
+Zapisujemy wybrane pary jako $(z_i,z_{i+3})$ dla $i=0,1,2$.
+Po kolejnym czasie $s$ docieramy do pary $(z_3,z_0)$,
+ponieważ łączny upływ czasu od pierwszej pary to $B$.
+Dla indeksów modulo $6$ niech
+\[
+ u_i=d(z_i,z_{i+1}),\qquad v_i=d(z_i,z_{i+2}),\qquad
+ Q_i=v_i v_{i+3}.
+\]
+Każdy z trzech odcinków drogi między kolejnymi parami ma
+koszt $s$. Z nierówności trójkąta w obu współrzędnych wynika
+$u_i+u_{i+3}\le s$ dla $i=0,1,2$. Ptolemeusz daje
+\begin{equation}\label{wk:ptolemy}
+ \begin{aligned}
+ Q_0&\ge A_0 A_2-u_2u_5, & Q_1&\ge A_0 A_1-u_0u_3,\\
+ v_0v_1&\le u_0u_2+A_0u_1, & v_3v_4&\le u_3u_5+A_0u_4 .
+ \end{aligned}
+\end{equation}
+Pierwszy wiersz pochodzi z czwórek o indeksach $0,2,3,5$
+oraz $0,1,3,4$, a drugi z czwórek $0,1,2,3$ oraz $3,4,5,0$.
+
+W~\eqref{wk:ptolemy} możemy zwiększyć liczby $u_i$ do wartości
+spełniających $u_i+u_{i+3}=s$ dla $i=0,1,2$. Po tej zmianie
+dolne granice w pierwszym wierszu maleją lub pozostają równe,
+a górne granice w drugim wierszu rosną lub pozostają równe.
+Zapisujemy zwiększone liczby jako $u_0=s/2+p$, $u_3=s/2-p$,
+$u_2=s/2+q$ i $u_5=s/2-q$. Ze średniej arytmetycznej i drugiego
+wiersza~\eqref{wk:ptolemy} wynika
+\begin{equation}\label{wk:upper}
+ \sqrt{Q_0Q_1}\le\frac{v_0v_1+v_3v_4}{2}
+ \le A_0s/2+s^2/4+pq.
+\end{equation}
+Każde $A_i$ należy do $[0,1]$, ponieważ $r(t)$ interpoluje
+długości $r_i\in[0,1]$. Dla różnych $i,j$ mamy
+$1-A_iA_j=(1-A_i)+A_i(1-A_j)\le e$. Przez
+\eqref{wk:e-small} dostajemy więc
+\[
+ A_iA_j\ge1-e>1-\frac{(1-s)(s+2)}{2-s}
+ =\frac{s^2}{2-s}>\frac{s^2}{4}.
+\]
+Pierwszy wiersz~\eqref{wk:ptolemy} daje
+$Q_1\ge A_0A_1-s^2/4+p^2$ i $Q_0\ge A_0A_2-s^2/4+q^2$.
+Nierówność Cauchy'ego--Schwarza dla wektorów
+$(\sqrt{A_0A_1-s^2/4},p)$ i $(\sqrt{A_0A_2-s^2/4},q)$
+daje
+\[
+ \sqrt{Q_0Q_1}\ge
+ \sqrt{(A_0A_1-s^2/4)(A_0A_2-s^2/4)}+pq.
+\]
+Łącząc to z~\eqref{wk:upper} i odejmując $pq$, otrzymujemy
+nierówność o obu stronach nieujemnych. Podnosimy ją do
+kwadratu, skracamy $s^4/16$ i dzielimy przez $A_0/4>0$.
+Wynika stąd $4A_0A_1A_2\le s^2(A_0+A_1+A_2+s)$.
+Ponadto
+\[
+ 1-A_0A_1A_2=(1-A_0)+A_0(1-A_1)+A_0A_1(1-A_2)\le e .
+\]
+Łącznie mamy
+\[
+ 4(1-e)\le4A_0A_1A_2\le s^2(3-e+s).
+\]
+Po przeniesieniu składników i podzieleniu przez $4-s^2>0$
+dostajemy
+\[
+ e\ge\frac{4-3s^2-s^3}{4-s^2}=\frac{(1-s)(s+2)}{2-s}.
+\]
+To przeczy~\eqref{wk:e-small}, więc w skali $D=1$ zachodzi
+\eqref{wk:bound}. Mnożąc obie strony przez wyjściowe $D$,
+otrzymujemy tezę w dowolnej skali.
+\end{proof}

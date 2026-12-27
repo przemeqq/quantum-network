@@ -1,0 +1,267 @@
+\section{Perimeter of the list at step two}
+\label{wk:section}
+
+Let $(w_0,\dots,w_{m-1})$ be a cyclic list of points in a Ptolemaic
+pseudometric. Points may recur. We take indices modulo $m$ and write
+\[
+ r_i=d(w_i,w_{i+1}),\qquad \ell_i=d(w_i,w_{i+2}),\qquad
+ Y=\sum_i r_i,\qquad B=\sum_i \ell_i.
+\]
+
+\begin{thm}\label{wk:main}
+If $m=2k+1\ge3$ and $r_i\le D$ for every $i$, then
+\begin{equation}\label{wk:bound}
+ B\ge Y-(m-3)D.
+\end{equation}
+In particular, when $r_i=D$ for every $i$, the step-two perimeter is
+at least $3D$.
+\end{thm}
+
+To attain equality, take three points $P,Q,T$ with distances
+$d(P,Q)=D$, $d(P,T)=u$, $d(Q,T)=v$, where $0\le u,v\le D$
+and $u+v\ge D$. These conditions give the triangle inequalities.
+Every quadruple has a repeated point, so one of the three products
+of paired distances is zero and the other two are equal. The
+pseudometric is therefore Ptolemaic. In the list $T,P,Q,\dots,P,Q$
+of length $m$, there are $m-2$ consecutive transitions between $P$
+and $Q$ and two transitions through $T$. This gives $Y=(m-2)D+u+v$.
+At step two, only three pairs of positions can have non-zero
+distance. They are the transitions from $T$ to the first $Q$, from
+the last $P$ to $T$, and from the last $Q$ to the first $P$.
+Hence $B=D+u+v$. Taking $u=v=D$ gives equality also when $r_i=D$
+throughout the list.
+
+For $m=3$, step two traverses the cycle in reverse, so $B=Y$.
+For $m=5$ and diameter at most $D$, the inequality corresponds to
+Theorem~11 of~\cite{wang}. Indeed, $B+Y$ then counts all pairs of
+positions and \eqref{wk:bound} becomes $2Y\le B+Y+2D$.
+
+\subsection{Eliminating adjacent short sides}
+\label{wk:defects}
+
+\begin{proof}[Proof of Theorem~\ref{wk:main}]
+The case $m=3$ leaves $k\ge2$ to consider. For $D=0$, all $r_i$ are
+zero and the conclusion follows from $B\ge0$. For $D>0$, divide
+distances by $D$, so henceforth $D=1$. Suppose \eqref{wk:bound}
+fails. Then
+\begin{equation}\label{wk:contradiction}
+ \lambda=3-B>x=m-Y=\sum_i(1-r_i)\ge0.
+\end{equation}
+Taking $k$ steps of size two from position $i+1$ reaches $i$, since
+$2k=m-1$. Each of these arcs gives an upper bound on $r_i$ by the
+triangle inequality. Summing over all starting positions counts
+each step-two edge $k$ times, so $kB\ge Y$. Substituting
+$B=3-\lambda$ and $Y=2k+1-x$ gives
+\[
+ k\lambda\le k-1+x<k-1+\lambda.
+\]
+Since $k\ge2$, we have $0<\lambda<1$ and $2<B<3$.
+
+We may treat the positions as separate points with distances
+inherited from the list. When $r_{i-1},r_i<1$, add
+$\varepsilon=\min\{1-r_{i-1},1-r_i\}>0$ to each distance from
+position $i$ to a different position, in both directions. Among
+three distinct positions including $i$, two distances increase by
+$\varepsilon$. The slack in each triangle inequality then increases
+or stays the same. For a quadruple of distinct positions including
+$i$, written as $i,a,b,c$, check
+\[
+ d(i,a)d(b,c)\le d(i,b)d(a,c)+d(i,c)d(a,b).
+\]
+The slack in this inequality increases by
+$\varepsilon\bigl(d(a,c)+d(a,b)-d(b,c)\bigr)\ge0$.
+This calculation holds in every order of $a,b,c$.
+Quadruples with a repeated position still satisfy Ptolemy's inequality,
+because one product is zero and two are equal.
+We therefore again have a Ptolemaic pseudometric.
+
+Exactly two sides in $Y$ and two in $B$ contain position $i$, so both
+sums increase by $2\varepsilon$. The difference $\lambda-x$ stays
+the same, all $r_i$ remain at most $1$, and at least one of the two
+modified sides reaches $1$. After finitely many such changes,
+every side $r_i<1$ has neighbours $r_{i-1}=r_{i+1}=1$.
+Use the notation in \eqref{wk:contradiction} for this list from
+now on. We still have $x\ge0$, and $kB\ge Y$ again gives $0<\lambda<1$.
+
+\subsection{A path from a pair to its reverse}
+\label{wk:path}
+
+For integer $i$, define the ordered pair
+\[
+ U_i=
+ \begin{cases}
+ (w_i,w_{i+1}),&i\text{ even},\\
+ (w_{i+1},w_i),&i\text{ odd}.
+ \end{cases}
+\]
+In the transition from $U_i$ to $U_{i+1}$, one coordinate stays
+at $w_{i+1}$ and the other changes from $w_i$ to $w_{i+2}$.
+Measure the transition cost by the sum of distances between
+corresponding coordinates. The cost of this transition is therefore
+$\ell_i$. After $m$ transitions we reach the pair $U_{i+m}$ with
+the coordinates of $U_i$ exchanged, because $m$ is odd.
+The cost of these $m$ transitions is $B$.
+For any segment of the path, the triangle inequalities in the two
+coordinates bound its cost below by the sum of distances between
+corresponding coordinates at the ends of the segment.
+
+We show that every move has cost
+\begin{equation}\label{wk:move}
+ \ell_i\le1-\lambda.
+\end{equation}
+After removing the move from $U_i$ to $U_{i+1}$, the remaining path
+leads from $U_{i+1}$ to $U_{i+m}$. For both parities of $i$, the sum
+of distances between their corresponding coordinates is
+$d(w_i,w_{i+1})+d(w_{i+1},w_{i+2})=r_i+r_{i+1}$.
+Thus $B-\ell_i\ge r_i+r_{i+1}$. If both sides have length $1$,
+we obtain \eqref{wk:move}.
+
+If $r_i=1-\delta<1$, then $r_{i-1}=r_{i+1}=1$. Consider the two
+moves adjacent to $U_i$ and write $\ell_{i-1}=1-a$, $\ell_i=1-b$.
+The remaining path leads from $U_{i+1}$ to the reverse of $U_{i-1}$.
+Its cost is at least $d(w_i,w_{i+1})+d(w_{i-1},w_{i+2})$.
+Writing $f=d(w_{i-1},w_{i+2})$, we get
+\[
+ B\ge 2-a-b+1-\delta+f,\qquad f\le a+b+\delta-\lambda.
+\]
+Ptolemy's inequality on positions $i-1,i,i+1,i+2$ gives
+\[
+ 1=r_{i-1}r_{i+1}\le(1-a)(1-b)+(1-\delta)f.
+\]
+Since $\delta\le x<\lambda<1$, we can substitute the upper bound
+on $f$ to obtain
+\begin{equation}\label{wk:product}
+ ab\ge\delta(a+b)+(1-\delta)(\lambda-\delta).
+\end{equation}
+The single-move bound $B-\ell_j\ge r_j+r_{j+1}$ for $j=i-1,i$
+gives $\ell_{i-1},\ell_i\le1-\lambda+\delta<1$.
+Thus $0<a,b\le1$. The last term in \eqref{wk:product} is positive.
+Moving $\delta(a+b)$ to the left gives
+$b(a-\delta)>\delta a\ge0$ and $a(b-\delta)>\delta b\ge0$,
+so $a,b>\delta$. Next,
+\[
+ (a-\delta)(b-\delta)\ge\delta^2+(1-\delta)(\lambda-\delta).
+\]
+Since $b-\delta\le1-\delta$, it follows that
+$a\ge\lambda+\delta^2/(1-\delta)$. Exchanging $a,b$ gives the same
+lower bound on $b$. Thus both moves satisfy \eqref{wk:move}.
+These cases cover every move.
+
+\subsection{Choosing three pairs}
+\label{wk:pairs}
+
+Use the distance travelled along the path of length $B$ as time.
+On a move of length $\ell_i$, vary the pair length linearly from
+$r_i$ to $r_{i+1}$. When $\ell_i=0$, the triangle inequality makes
+the two values equal. This gives a continuous function $r(t)$ with
+period $B$.
+
+We can realise finitely many chosen times as pairs in a single
+Ptolemaic pseudometric. For a move from $p$ to $q$ and an instant
+at relative position $\theta\in[0,1]$, add a point $z$ with distances
+\[
+ d(z,v)=d(v,z)=(1-\theta)d(p,v)+\theta d(q,v)
+\]
+to all existing points $v$, including $p,q$. Set $d(z,z)=0$.
+Every triangle or Ptolemy inequality in which $z$ occurs once is
+linear in the distances from $z$. It holds as a convex combination
+of the inequalities with $p$ and with $q$ in place of $z$.
+When $z$ occurs more than once, the condition follows from symmetry
+and the zero diagonal. The two parts of the move have respective
+lengths $\theta d(p,q)$ and $(1-\theta)d(p,q)$. The distance to the
+stationary coordinate is interpolated with the same parameter.
+Insert subsequent points into the appropriate parts of moves
+already divided. This preserves linear interpolation and path length.
+After shifting time by $B$, use the same points on corresponding
+moves, with the coordinates of each pair exchanged.
+
+Let $s=B/3\in(2/3,1)$. Choose the times $t,t+s,t+2s$,
+where $t\in[0,s]$. Denote the lengths of the corresponding pairs
+by $A_0,A_1,A_2$ and set $e=3-A_0-A_1-A_2$.
+The mean of $e$ over $t\in[0,s]$ is
+\[
+ \begin{aligned}
+ \frac1s\int_0^B(1-r(v))\,dv
+ &=\frac1{2s}\sum_i (1-r_i)(\ell_{i-1}+\ell_i)\\
+ &\le\frac{1-\lambda}{s}\,x.
+ \end{aligned}
+\]
+The equality uses linearity of $r(t)$ on each move.
+The inequality follows from \eqref{wk:move} and $1-r_i\ge0$.
+Since $x<\lambda=3(1-s)$, the mean is less than
+$3(3s-2)(1-s)/s$. Also,
+\[
+ s(s+2)-3(3s-2)(2-s)=2(1-s)(6-5s)\ge0.
+\]
+Choose $t$ with $e$ at most its mean to obtain
+\begin{equation}\label{wk:e-small}
+ e<\frac{(1-s)(s+2)}{2-s}.
+\end{equation}
+
+\subsection{An inequality on six positions}
+\label{wk:hexagon}
+
+Write the selected pairs as $(z_i,z_{i+3})$ for $i=0,1,2$.
+After a further time $s$, we reach $(z_3,z_0)$, since the total
+elapsed time from the first pair is $B$. For indices modulo $6$, let
+\[
+ u_i=d(z_i,z_{i+1}),\qquad v_i=d(z_i,z_{i+2}),\qquad
+ Q_i=v_i v_{i+3}.
+\]
+Each of the three segments between consecutive pairs has cost $s$.
+The triangle inequalities in the two coordinates give
+$u_i+u_{i+3}\le s$ for $i=0,1,2$. Ptolemy's inequality gives
+\begin{equation}\label{wk:ptolemy}
+ \begin{aligned}
+ Q_0&\ge A_0 A_2-u_2u_5, & Q_1&\ge A_0 A_1-u_0u_3,\\
+ v_0v_1&\le u_0u_2+A_0u_1, & v_3v_4&\le u_3u_5+A_0u_4 .
+ \end{aligned}
+\end{equation}
+The first row comes from the quadruples of indices $0,2,3,5$ and
+$0,1,3,4$, and the second from $0,1,2,3$ and $3,4,5,0$.
+
+In \eqref{wk:ptolemy}, we may increase the numbers $u_i$ to satisfy
+$u_i+u_{i+3}=s$ for $i=0,1,2$. The lower bounds in the first row
+can only decrease and the upper bounds in the second row can only
+increase. Write the increased numbers as $u_0=s/2+p$, $u_3=s/2-p$,
+$u_2=s/2+q$ and $u_5=s/2-q$. The arithmetic mean and the second
+row of \eqref{wk:ptolemy} give
+\begin{equation}\label{wk:upper}
+ \sqrt{Q_0Q_1}\le\frac{v_0v_1+v_3v_4}{2}
+ \le A_0s/2+s^2/4+pq.
+\end{equation}
+Each $A_i$ lies in $[0,1]$, because $r(t)$ interpolates lengths
+$r_i\in[0,1]$. For distinct $i,j$, we have
+$1-A_iA_j=(1-A_i)+A_i(1-A_j)\le e$. Thus \eqref{wk:e-small} gives
+\[
+ A_iA_j\ge1-e>1-\frac{(1-s)(s+2)}{2-s}
+ =\frac{s^2}{2-s}>\frac{s^2}{4}.
+\]
+The first row of \eqref{wk:ptolemy} gives
+$Q_1\ge A_0A_1-s^2/4+p^2$ and $Q_0\ge A_0A_2-s^2/4+q^2$.
+The Cauchy--Schwarz inequality for the vectors
+$(\sqrt{A_0A_1-s^2/4},p)$ and $(\sqrt{A_0A_2-s^2/4},q)$
+gives
+\[
+ \sqrt{Q_0Q_1}\ge
+ \sqrt{(A_0A_1-s^2/4)(A_0A_2-s^2/4)}+pq.
+\]
+Combining this with \eqref{wk:upper} and subtracting $pq$ gives
+an inequality with both sides non-negative. Square it, cancel
+$s^4/16$ and divide by $A_0/4>0$.
+It follows that $4A_0A_1A_2\le s^2(A_0+A_1+A_2+s)$. Also,
+\[
+ 1-A_0A_1A_2=(1-A_0)+A_0(1-A_1)+A_0A_1(1-A_2)\le e .
+\]
+Combining gives
+\[
+ 4(1-e)\le4A_0A_1A_2\le s^2(3-e+s).
+\]
+Rearranging and dividing by $4-s^2>0$ gives
+\[
+ e\ge\frac{4-3s^2-s^3}{4-s^2}=\frac{(1-s)(s+2)}{2-s}.
+\]
+This contradicts \eqref{wk:e-small}, so \eqref{wk:bound} holds on
+the scale $D=1$. Multiplying both sides by the original $D$ gives
+the conclusion at any scale.
+\end{proof}

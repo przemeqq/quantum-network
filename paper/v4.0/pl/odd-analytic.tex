@@ -1,0 +1,342 @@
+\section{Analityczny dowód nierówności lokalnej}\label{wc:analytic}
+
+Zachowujemy oznaczenia z sekcji~\ref{wc:section}. Najpierw
+wykazujemy dwa oszacowania potrzebne w przypadku jednej dodatniej
+sumy $L_i=w_i(f)+w_i(g)$.
+
+\begin{lem}\label{wca:comparison}
+Niech $0<x\le2/3$, $0\le L\le4/5$ i $s=1-L/2$. Jeżeli
+\begin{equation}\label{wca:range}
+ \begin{aligned}
+  0\le\tau&\le \min\left(\frac{L}{2x},\frac{2x+L/2}{3}\right),\\
+  1-x<A&\le 1+L/2-\sqrt{(1/5+L-L^2/4-6\tau/5)_+},
+ \end{aligned}
+\end{equation}
+to zachodzą nierówności
+\begin{equation}\label{wca:comparison-bounds}
+ \begin{aligned}
+  (2-A)(A/2-1/20+L/16)&\ge s(A+x-1),\\
+  (2-A)x&\ge s(A+x-1).
+ \end{aligned}
+\end{equation}
+\end{lem}
+
+\begin{proof}
+Niech $t=L/2$ i $r=1+t-A$. Wtedy $0\le t\le2/5$ i
+$0\le r<x+t$. Po wstawieniu obu górnych granic na $\tau$
+do \eqref{wca:range} mamy
+\[
+ r^2\ge\max\{U(t),V(t)\},\qquad
+ \begin{cases}
+  U(t)=1/5+2t-t^2-6t/(5x),\\
+  V(t)=1/5+8t/5-t^2-4x/5.
+ \end{cases}
+\]
+Po podstawieniu $A=1+t-r$ różnice obu stron w kolejnych
+wierszach \eqref{wca:comparison-bounds} wynoszą
+\[
+ \begin{aligned}
+  H(r)&=s(9/20-3t/8-x)+r(19/20+t/8)-r^2/2,\\
+  J(r)&=(s+x)r-st.
+ \end{aligned}
+\]
+
+\paragraph{Dolne granice na $r$.}
+Dla $x\ge3/5$ mamy $U(t)\ge1/5-t^2$ oraz
+$V(t)\ge8t/5-t^2-1/3$. Przy $t\le1/3$ pierwsza granica
+wynosi co najmniej $4/45$. Przy $t\ge1/3$ druga jest rosnąca
+i wynosi co najmniej $4/45$. Zatem $r>59/200$.
+
+Dla $x\le3/5$ funkcja $U$ jest nierosnąca, a $V$ rośnie
+na $[0,2/5]$. Przecinają się przy
+$t_*=2x^2/(3-x)\in[0,3/10]$. Zatem
+$\max\{U(t),V(t)\}\ge V(t_*)$. Dla $u=x-7/20$ mamy
+\[
+ \begin{aligned}
+  625(3-x)^2\bigl(V(t_*)-(6/25)^2\bigr)
+  ={}&\frac{12479}{1600}-\frac{96}{5}u\\
+    &{}+u^2\left(\frac{9253}{2}-6000u-2500u^2\right).
+ \end{aligned}
+\]
+Na przedziale $[-7/20,1/4]$ pierwsze dwa wyrazy dają
+łącznie więcej niż $2$, a nawias jest dodatni, bo
+$6000u+2500u^2\le1500+2500(7/20)^2$. Stąd $r>6/25$.
+
+\paragraph{Sprawdzenie obu oszacowań.}
+Przez $r_0$ oznaczmy $6/25$ dla $x\le3/5$ i $59/200$ dla
+$x>3/5$. Wystarczy sprawdzić wklęsłą funkcję $H$ na końcach
+przedziału $[r_0,x+t]$. Przy $r=x+t$ mamy $A=1-x$.
+W pierwszym wierszu \eqref{wca:comparison-bounds} prawa strona
+znika, a lewa jest dodatnia, bo $1/3\le A\le1$.
+Przy $r=r_0$ dwa ostatnie wyrazy w $H$ dają co najmniej
+$4r_0/5$, gdyż $r_0\le3/10$. Po uzupełnieniu kwadratu
+w zmiennej $s=1-t$ otrzymujemy
+\[
+ s(x-9/20+3t/8)=s(x-3/40)-3s^2/8
+ \le \frac23(x-3/40)^2.
+\]
+Dla $x\le3/5$ ta granica wynosi co najwyżej
+$\tfrac23(21/40)^2<\tfrac45(6/25)$, a dla $x\le2/3$
+co najwyżej $\tfrac23(71/120)^2<\tfrac45(59/200)$.
+Wynika stąd $H(r)>0$.
+
+Dla $x\le1/3$ do $J(r)\ge0$ wystarczy $r\ge t$. Przy
+$t\le6/25$ wynika to z dolnej granicy na $r$. Dla $t\ge6/25$
+mamy
+\[
+ r^2\ge V(t)\ge 1/5+(8/5)(6/25)-(6/25)^2-4/15
+ > (2/5)^2\ge t^2.
+\]
+Dla $x\ge1/3$ mamy $s/(s+x)\le3/4$, zatem wystarczy
+$r\ge3t/4$. Przy $t\le3/10$ wynika to z $r>6/25$.
+Na przedziale $[3/10,2/5]$ zachodzi
+\[
+ r^2-(3t/4)^2\ge 8t/5-25t^2/16-1/3>0.
+\]
+Ostatni wielomian jest wklęsły i ma dodatnie wartości
+$29/4800$ oraz $17/300$ na końcach przedziału. To dowodzi
+$J(r)\ge0$ i kończy dowód.
+\end{proof}
+
+\begin{thm}\label{wca:local}
+W oznaczeniach i przy założeniach lematu~\ref{weights:cross}
+ustalmy krawędź $\{u,v\}$ spełniającą $G_{uv}\ge0$
+oraz \eqref{wc:neighbours}. Wówczas zachodzi
+\begin{equation}\label{wca:local-bound}
+ \sum_i (L_i)_+\le 2x\tau+
+ \sum_i\bigl[(1-g_i)z_i(f)+(1-f_i)z_i(g)\bigr].
+\end{equation}
+\end{thm}
+
+\begin{proof}
+Piszemy $F_i=f_i+g_i$. Mamy $F_i=d'+P_i\ge d'$
+oraz $L_i=2-F_j-F_k=2\tau-P_j-P_k$, gdzie $\{i,j,k\}=\{0,1,2\}$.
+Z \eqref{wc:neighbours} wynika $x>0$, bo dla $x=0$
+mielibyśmy $\eta_i=0$ dla każdego $i$ i $W(f)=W(g)=0$.
+Ponadto
+\begin{equation}\label{wca:positive-bound}
+ 3\tau<x+W(f)+W(g)\le
+ \min\left(x+\sum_i\eta_i F_i,\ 2x+\tfrac12\sum_i(L_i)_+\right).
+\end{equation}
+Pierwsze oszacowanie wynika z $(w_i(f))_+\le\eta_i$
+i $(w_i(g))_+\le\eta_i$. Drugie korzysta z $f_i,g_i\le1$
+oraz z nierówności
+$(w_i(f))_++(w_i(g))_+\le\eta_i+(L_i)_+/2$.
+Gdy oba $w_i$ są dodatnie, ich suma wynosi $L_i\le2\eta_i$.
+W przeciwnym razie dodatni składnik jest co najwyżej jeden
+i wynosi co najwyżej $\eta_i$.
+
+Jeżeli żadne $L_i$ nie jest dodatnie, teza wynika
+z nieujemności prawej strony. Jeżeli co najmniej dwa $L_i$
+są dodatnie, każde $F_i$ występuje w pewnej parze o sumie
+mniejszej od $2$. Drugi element pary jest co najmniej $d'$,
+więc $F_i<1+\tau$ dla każdego $i$. Z \eqref{wca:positive-bound}
+mamy wtedy
+\begin{equation}\label{wca:tau-bound}
+ \tau<\frac{2x}{3-x}\le\frac47.
+\end{equation}
+
+\paragraph{Trzy dodatnie wyrazy.}
+Gdy $x\le1/3$, z $G_{uv}\ge0$ i $\tau\le x$
+mamy $P_{uv}\ge1-x+\tau\ge3\tau$, więc
+$\sum_iL_i=6\tau-2P_{uv}\le0$. Pozostaje $x>1/3$.
+Załóżmy, że $\sum_i L_i>2x\tau$. Piszemy $D_i=f_i-g_i$.
+Z nierówności trójkąta $f_j+f_k,g_j+g_k\ge1-\eta_i$, stąd
+$|D_j+D_k|\le2\eta_i-L_i$. Ponieważ $2D_i$ jest sumą
+dwóch takich par pomniejszoną o trzecią, mamy
+$|D_i|\le x-\sum_iL_i/2<xd'$.
+Zatem $\sum_{i<j}D_iD_j\ge-x^2(d')^2$.
+Wyrażenie po lewej jest liniowe względem każdej zmiennej osobno,
+więc minimum na $[-xd',xd']^3$ osiąga w wierzchołku.
+Wartości w wierzchołkach to $3x^2(d')^2$ lub $-x^2(d')^2$.
+
+Niech $\overline F=\sum_iF_i/3$ i $V=\sum_i(F_i-\overline F)^2$.
+Z $\sum_iL_i=6-2\sum_i F_i>2x\tau$ mamy $3\overline F<3-x\tau$.
+Z sumy trzech nierówności Ptolemeusza wynika
+\[
+ 2(3-x)d'\le\sum_{i<j}(F_iF_j-D_iD_j)
+ \le 3\overline F^2-V/2+x^2(d')^2.
+\]
+Otrzymujemy
+\[
+ \begin{aligned}
+  V/2
+  &\le (3-x\tau)^2/3+x^2(1-\tau)^2-2(3-x)(1-\tau)\\
+  &\le B(\tau)=-11/9+22\tau/9+16\tau^2/27.
+ \end{aligned}
+\]
+Wyrażenie w pierwszym wierszu jest wypukłe w $x$.
+Różnica jego wartości przy $x=2/3$ i $x=1/3$ to
+$(3-6\tau+4\tau^2/3)/3\ge0$. Istotnie, licznik maleje
+na $[0,4/7]$ i wynosi $1/147$ przy $4/7$.
+Wartość przy $x=2/3$ daje $B(\tau)$.
+
+Mamy $\sum_i\eta_iF_i=x\overline F+
+\sum_i(\eta_i-x/3)(F_i-\overline F)$ oraz
+$\sum_i(\eta_i-x/3)^2\le 2x/5-x^2/3\le3/25$.
+Z nierówności Cauchy'ego i \eqref{wca:positive-bound} wynika
+\[
+ 3\tau<x(2-x\tau/3)+\sqrt{3V/25}
+ \le4/3-4\tau/27+\sqrt{6B(\tau)/25}.
+\]
+W drugim oszacowaniu użyliśmy tego, że $x(2-x\tau/3)$ rośnie
+w $x$ dla $0\le x\le2/3$ i $0\le\tau\le4/7$.
+Ponieważ $B(\tau)\ge0$, $B$ rośnie dla $\tau\ge0$
+i $B(4/9)<0$, mamy $\tau>4/9$. Stąd $85\tau/27-4/3>0$.
+Jednak wielomian $(85\tau/27-4/3)^2-6B(\tau)/25$
+ma dodatni współczynnik przy $\tau^2$ i wyróżnik
+$-350056/1366875<0$. Jest więc dodatni, wbrew uzyskanej
+ostrej nierówności. Zatem $\sum_iL_i\le2x\tau$.
+
+\paragraph{Dwa dodatnie wyrazy.}
+Niech $L_0,L_1>0$, $L_2\le0$. Załóżmy $L_0+L_1>2x\tau$.
+Piszemy $b=P_2$, $Z=-L_2$ i $a=1-x$. Wtedy
+\begin{equation}\label{wca:two-range}
+ F_2=d'+b,\qquad F_0+F_1=2+Z,\qquad Z+2b<2a\tau.
+\end{equation}
+Połóżmy $s=f_0+f_1-1$, $t=g_0+g_1-1$. Mamy $s+t=Z$
+oraz $s,t\ge-\eta_2$, więc $|s-t|\le Z+2\eta_2$.
+Sumując nierówności Ptolemeusza dla boków $a_0a_2$, $a_1a_2$
+i korzystając z $|f_2-g_2|\le d'$, otrzymujemy
+\[
+ \begin{aligned}
+  (1+a+\eta_2)d'
+  &\le d'+b+g_2s+f_2t\\
+  &\le d'+b+(d'+b)Z/2+d'(Z+2\eta_2)/2.
+ \end{aligned}
+\]
+Stąd $ad'\le b+(d'+b/2)Z$. Po wstawieniu granicy na $Z$
+z \eqref{wca:two-range} i podzieleniu przez $a>0$ dostajemy
+\begin{equation}\label{wca:two-condition}
+ (1-\tau)(1-2\tau)<b\left(\tau-\frac{1-2\tau+b}{a}\right).
+\end{equation}
+Dla $x\le1/2$ z \eqref{wca:tau-bound} mamy $\tau<2/5$.
+Lewa strona \eqref{wca:two-condition} jest większa niż $3/25$.
+Ponieważ $a\le1$ i $1-2\tau>0$, prawa strona jest co najwyżej
+$b(2/5-b)\le1/25$.
+
+Dla $x\ge1/2$ uporządkujmy dwa pierwsze indeksy tak, że
+$F_0\ge F_1$. Z $L_1>0$ mamy $F_0<1+\tau-b$, a z
+$F_0+F_1=2+Z$ dostajemy $F_1>F_2$. W sumie $\sum_i\eta_i F_i$
+można więc przenieść całą wagę na $F_0,F_1$ i przydzielić
+wagę $2/5$ do $F_0$. Pozostała waga $x-2/5$ należy
+do $[0,2/5]$. Korzystając z \eqref{wca:positive-bound}
+i \eqref{wca:two-range}, mamy
+\[
+ \begin{aligned}
+  3\tau
+  &< x+(2/5)(1+\tau-b)+(x-2/5)(1+Z-\tau+b)\\
+  &\le x\bigl(2-b+(9/5-2x)\tau\bigr)\\
+  &\le (2/3)(2-b+7\tau/15).
+ \end{aligned}
+\]
+W pierwszym wierszu współczynnik przy $F_0$ po podstawieniu
+$F_1=2+Z-F_0$ to $4/5-x>0$. W ostatnim użyliśmy
+monotoniczności w $x$ przy ustalonych $b,\tau$.
+Pochodna $2-b+(9/5-4x)\tau$ jest dodatnia, gdyż
+$b<\tau\le4/7$ i $x\le2/3$. Zatem
+$\tau<T=(60-30b)/121<1/2$.
+
+Z $a\le1/2$ oraz $1-2\tau+b>0$ wynika, że
+\eqref{wca:two-condition} implikuje $\Psi(\tau)<0$, gdzie
+\[
+ \Psi(u)=(1-u)(1-2u)-b\bigl(u-2(1-2u+b)\bigr).
+\]
+Na $[\tau,T]$ pochodna $\Psi'(u)=4u-3-5b$ jest ujemna,
+bo $u<1/2$ i $b\ge0$. Zatem $\Psi(T)<\Psi(\tau)<0$.
+Tymczasem
+\[
+ \Psi(T)=\frac{49232b^2-3328b+61}{14641}>0,
+\]
+gdyż wyróżnik licznika wynosi $-937024$. To wyklucza
+$L_0+L_1>2x\tau$.
+
+\paragraph{Jeden dodatni wyraz.}
+Niech $L=L_2>0$, $L_0,L_1\le0$. Po ewentualnej zamianie
+indeksów $0$ i $1$ zakładamy $f_0+g_1\le f_1+g_0$. Piszemy
+\[
+ m_0=f_0,\quad m_1=g_1,\quad a=1-f_1,\quad b=1-g_0,\qquad
+ A=a+b,\quad M=m_0+m_1,\quad\delta=\eta_2.
+\]
+Mamy $L=A-M$ oraz $M\le2-A$, zatem $A\le1+L/2$.
+Niech $h=2\delta-L$, $e=2\tau-L$ i $s=1-L/2$.
+Z $w_2(f),w_2(g)\le\delta$ i $L=2\tau-P_0-P_1$
+wynika $h,e\ge0$.
+
+Z prawej strony \eqref{wca:local-bound} wystarczy wziąć
+$2x\tau$ oraz $K=bz_0(f)+az_1(g)$. Z nierówności trójkąta
+$f_2+m_0\ge1-\eta_1$ i $g_2+m_1\ge1-\eta_0$. Z definicji
+$z_i$ i z tych oszacowań dostajemy
+\begin{equation}\label{wca:one-reserve}
+ \begin{aligned}
+  K &\ge b(1-a-m_0-\eta_0-\eta_1)
+           +a(1-b-m_1-\eta_0-\eta_1)\\
+    &=(1-x)A-AM+(a-b)^2+a(m_0-a+\delta)+b(m_1-b+\delta).
+ \end{aligned}
+\end{equation}
+Liczby $m_0-a+\delta$ i $m_1-b+\delta$ są nieujemne
+z nierówności trójkąta dla boku $a_0a_1$ i sumują się do $h$.
+Gdy $A\le1-x$, wszystkie trzy ostatnie wyrazy w
+\eqref{wca:one-reserve} są nieujemne. Ponieważ $M\ge0$,
+mamy bezpośrednio $K\ge(1-x)(A-M)=(1-x)L$.
+Z $L\le2\tau$ wynika $K+2x\tau\ge L$.
+
+Przyjmijmy teraz $A>1-x$. Trzy ostatnie wyrazy
+w \eqref{wca:one-reserve} szacujemy przez
+\[
+ (a-b)^2 + h\,\min(a,b)
+ = (a-b)^2+Ah/2-|a-b|h/2
+ \ge h(A/2-h/16).
+\]
+Z Ptolemeusza dla boku $a_0a_1$ otrzymujemy
+\[
+ (1-\delta)d'\le f_0g_1+f_1g_0
+ \le \bigl(M^2+(2-A)^2\bigr)/4.
+\]
+Ponieważ $M+2-A=2s$, $2\delta=h+L$ i $2\tau=e+L$,
+wstawienie tych wyrażeń daje
+\begin{equation}\label{wca:one-product}
+ (2-A)M\le 2s^2-2(1-\delta)d'=d'h+se.
+\end{equation}
+Piszemy $r=1+L/2-A\ge0$, więc $M=s-r$ i $2-A=s+r$.
+To samo oszacowanie Ptolemeusza daje
+\[
+ r^2\ge 2(1-\delta)d'-s^2
+ \ge 1/5+L-L^2/4-6\tau/5,
+\]
+gdzie użyliśmy $\delta\le2/5$. Jeżeli $L\le2x\tau$, teza
+wynika z $K\ge0$. W przeciwnym razie $\tau<L/(2x)$.
+Ponadto $3\tau<2x+L/2$ z \eqref{wca:positive-bound}.
+Mamy też $L\le2\delta\le4/5$, więc spełniamy
+\eqref{wca:range}.
+
+Skoro $h\le4/5-L$ i $d'\le s$, po pomnożeniu pierwszego
+wiersza \eqref{wca:comparison-bounds} przez $h$,
+a drugiego przez $e$ dostajemy
+\[
+ (2-A)\bigl(h(A/2-h/16)+xe\bigr)
+ \ge (A+x-1)(d'h+se)
+ \ge (A+x-1)(2-A)M.
+\]
+Ostatnie oszacowanie wynika z \eqref{wca:one-product}
+i $A+x-1>0$. Dzieląc przez $2-A>0$, podstawiając do
+\eqref{wca:one-reserve} i używając $2\tau=e+L$, mamy
+\[
+ K+2x\tau\ge (1-x)A-AM+(A+x-1)M+xL=L.
+\]
+To kończy dowód \eqref{wca:local-bound}.
+\end{proof}
+
+\begin{cor}\label{wca:cross}
+Przy założeniach lematu~\ref{weights:cross} zachodzi \eqref{wc:goal}.
+\end{cor}
+
+\begin{proof}
+Załóżmy $F<0$. Na każdej krawędzi warunki twierdzenia~\ref{wca:local}
+wynikają z \eqref{wc:edge-bound} i \eqref{wc:neighbours}.
+Sumujemy \eqref{wc:cut} po $i$ i stosujemy \eqref{wca:local-bound}.
+Wyrazy z $z_i$ znoszą się na każdej krawędzi, a z
+$\sum_i\eta_i=x$ i $\sum_{\{u,v\}\in E}\tau_{uv}=y$ mamy
+$\sum_i B_i\le(l-1)x+xy$. Wraz z \eqref{wc:identity}
+i $S_{uv}\ge0$ daje to $F\ge0$, wbrew założeniu.
+\end{proof}

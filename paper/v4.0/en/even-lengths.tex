@@ -1,0 +1,225 @@
+\section{Extended diameter ranges}\label{len:diameter}
+
+\begin{thm}\label{len:ranges}
+Every odd cycle satisfies $e\le M_z(s)$ in the ranges below.
+Each row requires $z\ge r$ and $0\le s\le s_0$.
+The decimals in the table are exact.
+\[
+\begin{array}{c|c@{\qquad}c|c}
+  r & s_0 & r & s_0 \\ \hline
+  2.50 & 0.310 & 3.48 & 0.360 \\
+  2.82 & 0.325 & 3.85 & 0.370 \\
+  2.93 & 0.335 & 3.96 & 0.374 \\
+  3.25 & 0.345 & 4 & 0.381
+\end{array}
+\]
+\end{thm}
+
+\begin{proof}
+Theorem~\ref{dia:ranges} covers $s\le 287/1000$ for all listed values
+of $r$. For larger $s$, the function $M_z(s)$ increases with $z\ge2$,
+since $s^2-1/(4z^2)>0$. We check successive intervals $[s_-,s_+]$
+from $287/1000$ to the upper bounds in the table. On each interval take
+$z=r$ for the corresponding row. We subdivide some intervals while
+keeping $z$ fixed. The successive values of $r$ form a nondecreasing
+sequence, so monotonicity in $z$ gives the full ranges in the table.
+Write
+\[
+  \kappa=\frac{s^2}{D},\quad H=\frac{s_+}{1-s_+},\quad
+  U=\frac{1+H}{2},\quad C=\frac{4s_+^2}{1-s_+^2},\quad
+  M_0=M_z(s_-),\quad M=M_z(s_+).
+\]
+The function $M_z$ increases with $s$, so $M_0\le M_z(s)\le M$.
+For a triangle we apply \eqref{dia:cycle-mass}. We now assume
+$m\ge5$ and $e>M_z(s)$.
+
+\paragraph{The monochromatic edge.}
+Use the scale $p=d/D$, colours and notation $P,Q,\ell_i,w_i,h_i,t_i$
+from the proof of Theorem~\ref{dia:high}. On a monochromatic edge $ij$,
+the mass test with $3/2,3/2,1,1$ on $P,Q,i,j$ gives the first
+inequality, and Ptolemy's inequality gives the second.
+\[
+  \begin{gathered}
+  \tfrac32(h_i+h_j)\le\tfrac{25}4\kappa+1-p_{ij},\qquad
+  p_{ij}\le\tfrac12\left(1+\tfrac{h_i+h_j}{2}\right)^2
+  \le f_\kappa(p_{ij}),\\
+  f_\kappa(v)=\tfrac12\left(1+\frac{25\kappa/4+1-v}{3}\right)^2.
+  \end{gathered}
+\]
+Let $v=(2+M_z(s))/3$. At both endpoints of the interval for $\kappa$,
+we check $v<1$ and $f_\kappa(v)<v$. Since $v$ is affine in
+$\kappa$ and $f_\kappa(v)$ is convex, the inequalities hold throughout
+the interval. The function $f_\kappa$ decreases on $[0,1]$, so $p_{ij}<v$.
+Three monochromatic edges would give a total loss greater than $1-M_z(s)$.
+The number of such edges is odd, so there is exactly one, denoted by $ab$.
+
+Write $X=\ell_a\ge Y=\ell_b$ and $R=X+Y-p_{ab}\ge Yt_a+Xt_b$.
+On the side at endpoint $i$, take $x=\ell_i$ and let $y$ denote the
+other of $X,Y$. We use the data $(h,t,\beta,\xi)$ for the edges $iJ,JJ'$
+from \eqref{dia:xi} and \eqref{dia:path}. In this proof we use a side
+when $\xi>\beta$. When $\xi\le\beta$, set $h=t=\beta=\xi=0$.
+The actual contribution $\xi-\beta$ is then nonpositive, so
+\eqref{dia:path} still holds. Each triple $(h,t,\beta)$ belongs to
+the polyhedron \eqref{dia:poly-ranges} for $l\le h+t\le u$, with our
+$H,U,C$ and with $s_+$ in place of $s_0$. The inequalities
+\eqref{dia:R-ranges} and \eqref{dia:gap-ranges} still hold.
+We also have
+\begin{equation}\label{len:local}
+  M_0<e\le p_{ab}=X+Y-R,\qquad
+  e\le h_i+y-R+xh,\qquad \xi\le xh-(w_i-x)t .
+\end{equation}
+The first estimate bounds the other edges by $1$.
+The second follows from \eqref{dia:path}, since on the opposite side,
+at endpoint $j$, we have $\xi_j\le t_j$ and $h_j+t_j=y$.
+The third is \eqref{dia:xi}.
+
+\paragraph{Lower bounds on $w_i-x$.}
+Choose one of three lower bounds $d_i$ and use $\xi\le xh-d_i t$.
+The first bound is $d_i=[1-2x]_+$ as in \eqref{dia:xi}.
+
+Write the second bound as $d_i=1-2x+A_0(x,y)-K_0(x,y)\min(H,u)$, where
+\[
+  A_0(x,y)=M_0-y+\frac{y(x+y-M_0)}{1+U},\qquad
+  K_0(x,y)=x\left(1-\frac{y}{1+U}\right).
+\]
+From \eqref{len:local} and $R\ge y(x-h_i)$ we have
+\begin{equation}\label{len:h-bound}
+  h_i\ge M_0-y-xh+\frac{y(x+y+xh-M_0)}{1+y}
+       \ge A_0(x,y)-K_0(x,y)h .
+\end{equation}
+For the second inequality use $x+y>M_0$ and $y\le U$.
+Since $w_i-x=1-2x+h_i$, $K_0\ge0$ and $h\le\min(H,u)$, we obtain
+the stated lower bound.
+
+The third bound is $d_i=1-2x+h_*$. On a given triangle in the
+parameters $X,Y$, let $x_*$ be the minimum of $x$ and $y^*$ the maximum
+of $y$. Choose $P_*\in[M_0,1]$ with $f_{C/4}(P_*)\le P_*$. Since
+$f_\kappa(v)$ increases with $\kappa$ for $v\in[0,1]$ and decreases
+with $v$, we have $p_{ab}\le P_*$. For $W_*\le2\sqrt{2M_0}-2$ set
+\[
+  \delta=P_*-M_0,\qquad
+  h_*=\max\left(0,W_*-y^*,\frac{x_*(1-C)-(1+x_*)\delta}{1-x_*}\right).
+\]
+The Ptolemaic bound for $p_{ab}>M_0$ gives $h_a+h_b\ge W_*$,
+and the other endpoint has $h_j\le\ell_j=y\le y^*$. On the actual
+edge $iJ$ we have $1-p_{iJ}\le p_{ab}-e\le\delta$, because the sum
+of losses outside $ab$ is $p_{ab}-e$. The unit mass test on $P,Q,i,J$
+gives $h_i+h_J\le C+\delta$. Ptolemy's inequality gives
+\[
+  x-h_i=t_i\le\delta+xh_J\le\delta+x(C+\delta-h_i),\qquad
+  (1-x)h_i\ge x(1-C)-(1+x)\delta.
+\]
+If the numerator at $x_*$ is positive, then $1-C-\delta>0$.
+The numerator then increases with $x$, and the denominator decreases
+and stays positive. Thus $h_i\ge h_*$.
+
+\paragraph{Mass transfers.}
+Start with masses $z-1,z,1,1$ on $P,Q,a,b$. As in~\eqref{dia:energy-ranges},
+transfer from $Q$ mass $r=p_*X$ to the neighbour $J$ on side $a$
+and mass $q=o_*Y$ to the neighbour $V$ on side $b$. Transfer masses
+only on the sides in use. The conditions below suffice for
+\eqref{dia:energy-ranges}.
+\[
+  r,q\ge0,\qquad r+q\le z,\qquad 0\le\lambda\le1,\qquad
+  \lambda r\le1,\qquad (1-\lambda)q\le1 .
+\]
+The last two inequalities give nonpositive coefficients for
+$K_{aV}$ and $K_{bJ}$, so we can substitute their upper bounds.
+When only one side is in use, introducing the formal mass on the
+other side remains valid as in the proof of \eqref{dia:energy-ranges}.
+
+On side $a$ we may also transfer mass $\alpha$ from $P$ to $J'$.
+Choose $\alpha=0$ or a positive value satisfying
+\[
+  c=z-1-\alpha-q\ge0,\qquad c[1/u-2]_+\ge1+\alpha-r.
+\]
+Then we add the following lower bound to \eqref{dia:energy-ranges}:
+\begin{equation}\label{len:G1}
+  G_1=\alpha\left[(c/u+r)(t-\beta)-2Y\right].
+\end{equation}
+If side $a$ is in use and $t>\beta$, Ptolemy's inequality with
+$L=h+t\le u$, $h'=h_{J'}$, $t'=t_{J'}$ gives
+\[
+  t-\beta\le L\bigl(h'-[1/u-2]_+t'\bigr).
+\]
+Indeed, $w_J\ge L$ and $w_J=1-t\ge1-L$, so
+$w_J/L-1\ge[1/u-2]_+$. The calculation in the proof of \eqref{dia:extra},
+keeping $z$ in the expression, gives an increase of at least
+$\alpha[c h'-(1+\alpha-r)t'+r(t-\beta)-2Y]$.
+The condition on $c$ gives $c h'-(1+\alpha-r)t'\ge c(t-\beta)/u$,
+which yields \eqref{len:G1}. When $t\le\beta$ or side $a$ is out
+of use, omit this transfer and use $G_1\le0$.
+
+Also transfer mass $\gamma\ge0$ from $P$ to $a$ with
+$\alpha+\gamma\le z-1$. Let $h_V$ be the variable $h$ on side $b$,
+taking value zero when that side is out of use. Choose $B_*=2X-1$ or
+$B_*=A_0(X,Y)-K_0(X,Y)h$ from \eqref{len:h-bound}, where $h$ is from
+side $a$. The increase in energy is at least
+\begin{equation}\label{len:G2}
+  G_2=\gamma\bigl[zB_*-2X-Y+M_0-\gamma X+rt-qh_V-2\alpha X\bigr].
+\end{equation}
+With the initial masses, this transfer alone contributes
+$\gamma(zh_a-X-R-\gamma X)$. We have $h_a\ge B_*$ and
+$R\le X+Y-M_0$ by \eqref{len:local}. The mixed term with mass $r$ is
+$\gamma r(t+\xi)\ge\gamma rt$. If we omit the transfer of $r$, then $t=0$.
+The term with mass $q$ is $-\gamma qK_{aV}\ge-\gamma qh_V$ by the
+triangle inequality. The cost of the mixed term with $\alpha$ is at
+most $\gamma\alpha R_{aJ'}\le2\gamma\alpha X$, also by the triangle
+inequality.
+
+\paragraph{The final inequality.}
+Choose one of the following triples $(N,B,m_b)$ satisfying
+$(z-1)NR\ge B+m_b\xi_b$.
+\[
+\begin{aligned}
+  &\bigl(1+Y/z,\ (z-1)Y[X+Y-M]_+,\ (z-1)(X-Y)\bigr),\\
+  &\bigl(1,\ (z-1)Y(X-H),\ (z-1)X\bigr).
+\end{aligned}
+\]
+The first follows from \eqref{dia:R-ranges}, and the second from
+$t_a\ge X-H$ and $t_b\ge\xi_b$. Multiply \eqref{dia:gap-ranges} by $N$
+and use $G\ge G_0+G_1+G_2$. Set $m_a=0$. On side $b$ interchange
+$r,q$ and replace $\lambda$ by $1-\lambda$.
+\begin{align*}
+  T_i&=N(z-r(1+\lambda q))-m_i,\\
+  A_i&=T_i x-Nr\bigl(z-r-q-(1-(1-\lambda)q)y\bigr),\\
+  B_i&=Nr\bigl(r+\lambda q+(1-(1-\lambda)q)y\bigr)-T_i d_i,\\
+  F_i&=A_i h+B_i t-Nz\beta .
+\end{align*}
+If $T_i\ge0$, substitute $\xi\le xh-d_i t$. It suffices to show
+\begin{equation}\label{len:cert}
+  F_a+F_b-N(G_1+G_2)\le B .
+\end{equation}
+
+\paragraph{Verification by rational arithmetic.}
+The certificate \path{058-srednica-ogolna/sprawdz.py} uses only
+fractions and integers. For each interval it checks $v<1$ and
+$f_\kappa(v)<v$ at both endpoints of the interval for $\kappa$.
+It finds $P_*$ by bisection and checks its defining conditions.
+To compute $W_*$ it rounds $\sqrt{2M_0}$ down to seven decimal places.
+It cuts the region $0\le Y\le X\le U$ along $X=1/2$, $Y=1/2$ and
+$X+Y=M$, and triangulates each resulting polygon.
+The entries in \texttt{ROWS} specify $z,s_+,s_-$ and the trees for
+further subdivision. The symbol \texttt{-} splits a triangle into
+four by joining the side midpoints. The symbol \texttt{.} ends a
+branch when $X+Y\le M_0$ throughout the triangle, which rules out
+\eqref{len:local}. A letter selects a set from \texttt{PARAMS}.
+We check the entire tree encoding and every selected parameter.
+
+For the polyhedra \eqref{dia:poly-ranges}, the function
+\texttt{layers} determines the intervals $[l,u]$. We describe each polyhedron
+by its vertices as in the proof of Theorem~\ref{dia:ranges}. With the
+choices fixed, the difference between the sides of \eqref{len:cert}
+is affine in the variables of both polyhedra. We check the mass
+conditions and the condition on $c$ at the vertices of the parameter
+triangle, since they are affine in $X,Y$. The functions $T_a,T_b$
+and the difference between the sides of \eqref{len:cert} have degree
+at most five in $X,Y$. We check that all $21$ Bernstein coefficients
+of each polynomial are nonnegative. We use the method of
+\eqref{dia:coeff} at degree five with sign $(-1)^{5-\sum_j b_j}$.
+For each coefficient we subtract the largest contribution from side
+$b$ from the right-hand side. On a given triangle, for each interval
+on side $a$ we choose one $\alpha$ valid for all its vertices and
+coefficients. The trial values are $0,1/20,1/10,1/5,3/10,2/5$.
+This gives \eqref{len:cert} and contradicts $e>M_z(s)$.
+\end{proof}

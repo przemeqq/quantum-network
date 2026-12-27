@@ -1,0 +1,197 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=23mm,bottom=23mm,headheight=15pt]{geometry}
+\usepackage{fontspec}
+\setmainfont{lmroman10-regular.otf}[
+ BoldFont=lmroman10-bold.otf,
+ ItalicFont=lmroman10-italic.otf,
+ BoldItalicFont=lmroman10-bolditalic.otf]
+\usepackage[polish]{babel}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\usepackage[expansion=false]{microtype}
+\usepackage{hyperref}
+\definecolor{navy}{HTML}{15334B}
+\definecolor{teal}{HTML}{006C70}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,filecolor=teal,
+ pdfauthor={Przemysław Lepiarz},pdftitle={Ostra granica dla pakowań pięciokątów}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Pakowania pięciokątów}
+\fancyhead[R]{\small\color{teal}Niezgodne pary i trójki}
+\fancyfoot[C]{\thepage}
+\newtheorem{thm}{Twierdzenie}
+\newcommand{\kP}{\kappa_{\rm P}}
+\newcommand{\pos}[1]{\left[#1\right]_+}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\clubpenalty=10000 \widowpenalty=10000
+\raggedbottom
+\setcounter{tocdepth}{1}
+
+\numberwithin{equation}{section}
+\newtheorem{lem}[thm]{Lemat}
+\newtheorem{cor}[thm]{Wniosek}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{navy} Ostra granica dla pakowań pięciokątów\par}
+\vspace{7pt}
+{\large Przemysław Lepiarz\par}
+\vspace{4pt}
+{\small\color{teal}Dodatek F \enspace$\cdot$\enspace Do recenzji \enspace$\cdot$\enspace Grudzień 2026}
+\par{\footnotesize Przekład polski. W razie rozbieżności rozstrzyga tekst angielski.}
+\end{center}
+
+\begin{abstract}
+Wyznaczamy maksimum ptolemejskiej sumy długości krawędzi
+w sieciach złożonych z pięciokątów o łącznej wadze $T$,
+w których niezgodne podrodziny można spakować z wagą $\nu$.
+W przedziale $2\nu\le T\le3\nu$ nadwyżka ponad $4T$ wynosi
+$(T-2\nu)^2/(2T+4\nu)$. Podajemy spójne przykłady dla dowolnych
+wag rzeczywistych. Dowód wiąże najlepszą parę z każdą trójką
+przez wspólny test mas. Dla małych wartości parametru wystarczają
+oszacowania algebraiczne. Dla pozostałych stosujemy 25 drzew
+nierówności o współczynnikach wymiernych.
+\end{abstract}
+\tableofcontents
+
+\section{Wynik i konstrukcja}
+
+\subsection{Model}
+Niech $G$ będzie skończonym grafem prostym. Dopuszczalna
+pseudometryka $d$ na zbiorze jego wierzchołków spełnia
+\[
+ d_{ij}d_{kl}\le d_{ik}d_{jl}+d_{il}d_{jk},\qquad
+ 4\sum_{i<j}u_i u_j d_{ij}\le\left(\sum_i u_i\right)^2
+ \quad(u_i\ge0).
+\]
+Pierwsza nierówność obowiązuje dla każdej uporządkowanej czwórki,
+druga dla każdego wektora mas. Z dwóch mas jednostkowych wynika
+$d_{ij}\le1$. Piszemy $D=\max d_{ij}=1-s^2$, gdzie $0\le s\le1$.
+Dla wag krawędzi $w_e\ge0$ niech
+$\kP(G,w)=\max_d\sum_e w_e d_e$. Maksimum istnieje przez zwartość.
+Badamy tę wielkość geometryczną. Przejście do asymptotycznej rangi
+tensorów wymaga osobnego uzasadnienia.
+
+W argumentach kombinatorycznych, w tym w grafie blokad, używamy
+oryginalnych wierzchołków. Warunki incydencji i kolorowania
+rozróżniają dwa wierzchołki nawet w odległości zero. W teście mas
+sumujemy masy wszystkich wierzchołków w tej samej pozycji.
+
+Dana jest skończona lista pięciokątów $C$ z wagami $c_C\ge0$
+o sumie $T>0$. Powtórzenia są dozwolone. Kładziemy
+$w_e=\sum_{C\ni e}c_C$. Podrodzina jest \emph{zgodna}, jeżeli
+jej wierzchołki można oznaczyć literami A, B, S tak, aby w każdym
+cyklu dokładnie raz wystąpiła litera S, a pozostała ścieżka
+miała na przemian litery A, B. W przeciwnym razie podrodzina jest
+\emph{niezgodna}. Pakowanie przypisuje nieujemne wagi $\alpha_I$
+niezgodnym podrodzinom $I$ o cyklach parami rozłącznych krawędziowo.
+Wspólne krawędzie cykli należących do różnych podrodzin są dozwolone.
+Wymagamy
+\[
+ \sum_{I\ni C}\alpha_I\le c_C,\qquad
+ \sum_I\alpha_I=\nu.
+\]
+Pojedynczy cykl jest zgodny, więc $2\nu\le T$.
+Pakowanie większej wagi można pomniejszyć proporcjonalnie.
+
+\subsection{Twierdzenie główne}
+\begin{thm}\label{p5:main}
+Niech $2\nu\le T\le3\nu$. Maksimum $\kP(G,w)$ po wszystkich
+powyższych sieciach o zadanych $T,\nu$ wynosi
+\begin{equation}\label{p5:goal}
+ \boxed{\displaystyle P_5(T,\nu)=4T+\frac{(T-2\nu)^2}{2T+4\nu}.}
+\end{equation}
+Dla każdej takiej pary parametrów istnieje spójny przykład
+o cyklach rozłącznych krawędziowo, w którym największa waga
+pakowania jest równa $\nu$. Dla całkowitych $T,\nu$ można przyjąć
+wszystkie wagi cykli równe jeden.
+\end{thm}
+
+Dla wag jednostkowych i niecałkowitej wartości $\nu$ wzór
+\eqref{p5:goal} nadal daje granicę górną. Ostrość dla parametrów
+rzeczywistych dopuszcza rzeczywiste wagi cykli.
+
+Dla $T\ge3\nu$ dokładna wartość z~\cite{pakowania} wynosi
+$4T+(T-\nu)^2/[4(3T+\nu)]$. Przy $T=3\nu$ oba wzory dają
+$4T+\nu/10$. Przy $T=2\nu$ nadwyżka znika. W środku przedziału
+poprzednia granica liniowa $4T+(T-2\nu)/10$ jest ściśle większa
+od \eqref{p5:goal}. Na przykład dla pięciu cykli jednostkowych
+i $\nu=2$ otrzymujemy $20+1/18$. Suma pięciu osobnych maksimów
+wynosi $20+5/12$, więc strata wynosi $13/36$.
+
+\subsection{Przykłady osiągające granicę}\label{p5:example}
+Kładziemy
+\[
+ p=3\nu-T,\quad r=T-2\nu,\qquad T=2p+3r,\quad \nu=p+r.
+\]
+Używamy następujących dwóch rodzin z~\cite{cykle,pakowania}.
+Numery wierzchołków są lokalne dla każdej rodziny. Podajemy
+też oznaczenia w kolejności od wierzchołka 0.
+\[
+\begin{array}{ccl}
+ \toprule
+ & \text{Cykle} & \text{Oznaczenia}\\
+ \midrule
+ \mathcal B_2 &(01234),\ (13025)&\mathrm{ABBABA}\\
+ \mathcal B_3 &(01234),\ (03516),\ (14637)&\mathrm{ABABAASA}\\
+ \bottomrule
+\end{array}
+\]
+W obu rodzinach cykle są rozłączne krawędziowo. W pierwszej
+wierzchołki $0,1,2,3$ tworzą klikę, w drugiej klikę tworzą
+$0,1,4,6$. Zgodność wymaga różnych oznaczeń na końcach każdej
+krawędzi, więc te kliki wykluczają zgodność przy trzech oznaczeniach.
+
+W pierwszej rodzinie nadajmy każdemu cyklowi wagę $p$, w drugiej $r$.
+Pomińmy rodziny wagi zero. Sklejamy wierzchołki o numerze 0.
+Dostajemy pakowanie wagi $p+r$. Przy całkowitych parametrach
+można zamiast tego użyć $p$ par i $r$ trójek o wagach jednostkowych.
+Wagi krawędzi między klasami AB, AS, BS wynoszą
+\[
+ (8p+10r,2r,2r).
+\]
+Istotnie, para wnosi $(8,0,0)$, a trójka $(10,2,2)$ przed
+pomnożeniem przez wagi. Przy $a_*=r/(8p+10r)$ przyjmujemy
+\[
+ d_{\mathrm{AB}}=1-a_*^2,\qquad
+ d_{\mathrm{AS}}=d_{\mathrm{BS}}=(1+a_*)/2 .
+\]
+Są to boki trójkąta. Warunek Ptolemeusza jest automatyczny na
+trzech pozycjach. Dla mas $u,v,w$ różnica stron testu mas
+w kolejności prawa minus lewa to
+$(w-a_*(u+v))^2+(1-a_*^2)(u-v)^2$.
+Wartość konstrukcji wynosi
+\[
+ (8p+10r)(1-a_*^2)+2r(1+a_*)
+ =4T+\frac{r^2}{8p+10r}=P_5(T,\nu).
+\]
+Górna granica z następnych sekcji maleje ściśle z $\nu$ przy
+ustalonym $T$ w rozważanym przedziale. Wyklucza to większe pakowanie
+w każdej z tych konstrukcji.
+
+\subsection{Plan dowodu górnej granicy}
+Przyjmujemy dowolną dopuszczalną tabelę. W sekcji~\ref{p5:miesz}
+wybieramy jeden parametr $a$ dla całej tabeli i redukujemy
+problem do nierówności dla trójek. Sekcja~\ref{p5:small} dowodzi
+jej dla $0<a\le1/14$. Sekcja~\ref{p5:large} obejmuje resztę
+otwartego przedziału $0<a<1/10$ z użyciem certyfikatu.
+Razem z przypadkami brzegowymi w sekcji~\ref{p5:miesz} daje to
+twierdzenie~\ref{p5:main}.
+
+\input{pairs-mixing}
+\input{pairs-small}
+\input{pairs-large}
+\input{pairs-equality}
+
+\begin{thebibliography}{9}
+\bibitem{wang}
+Z.~Wang, Y.~Cao, H.~Li i X.-S.~Gao,
+\emph{Three-Block Bounds for the Asymptotic Rank of Weighted Graph Tensors},
+2026. \href{https://arxiv.org/abs/2611.37796v1}{arXiv:2611.37796v1}.
+\bibitem{cykle}\emph{Luka ptolemejska dla rozkładów na cykle}.
+\href{decompositions.pdf}{Podstawowe ograniczenia i konstrukcje}.
+\bibitem{pakowania}\emph{Ułamkowe pakowania niezgodnych podrodzin cykli}.
+\href{packing.pdf}{Pozostałe zakresy parametrów}.
+\bibitem{wielokaty}\emph{Nieparzyste wielokąty w pseudometrykach ptolemejskich}.
+\href{polygons.pdf}{Dowód nierówności dla dwóch wierszy}.
+\end{thebibliography}
+\end{document}

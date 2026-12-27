@@ -1,0 +1,602 @@
+\section{Co najmniej 27 pięciokątów}\label{sec:large}
+
+\subsection{Wspólne oszacowania}\label{big:common}
+
+Przyjmijmy przekroczenie progu \(T\). Piszemy
+\(\Delta_C=M-e_C\) oraz \(u_0=(L-2)/2\).
+Ponieważ \(T=4tD+(t-1)DM\), mamy
+\begin{equation}\label{big:budget}
+ \sum_C\Delta_C<M,\qquad 0\le\delta<M/t,\qquad
+ 0\le (L-2)g_C\le L\Delta_C.
+\end{equation}
+Z lematu \ref{tr:main} dla parametru \(L\) otrzymujemy
+\begin{equation}\label{big:transfer}
+ h_i\le \frac{1+r}{L}\ell_i+\frac{\delta}{r}
+ \quad(0<r\le u_0),\qquad h_i\le\frac{\ell_i}{2}+\frac{\delta}{u_0}.
+\end{equation}
+
+W teście mas energia w skali \(p\) ma postać
+\(\mathcal E(\mu)=\sum_{i<j}\mu_i\mu_jp_{ij}\), a jej górna granica
+wynosi \((\sum_i\mu_i)^2/(4D)\). W teście z jednostkowymi masami na
+\(C\) i dodatkowymi \(z-2\) na \(P,Q\) zapas do tej granicy jest co
+najwyżej
+\begin{equation}\label{big:mass-budget}
+ z(M_z-e_C)-(z-2)g_C .
+\end{equation}
+Istotnie, twierdzenie Wang i in. o sumie odległości po parach na cyklu daje
+\(\Phi_C=\sum_{i<j\in C}p_{ij}-2(e_C+4)+2\ge0\).
+Suma odległości od \(P,Q\) do punktów cyklu wynosi \(5+e_C+g_C\).
+Po podstawieniu do energii zapas to \eqref{big:mass-budget}
+pomniejszony o \(\Phi_C\). Zbieżne wystąpienia punktów sumujemy.
+
+Z \(g_C\ge0\) i dowolnego \(z\ge2\) wynika
+\(Y_C\le4+1/(4z)-(3-z)s^2\). Średni obwód przekracza
+\(4+1/[L(L+1)]\). Przy \(s\ge1/4\) test z \(z=2\) daje
+obwód co najwyżej \(4+1/16\). Przy \(s=0\) granica dla \(z\to\infty\)
+daje obwód co najwyżej \(4\). Zatem \(0<s<1/4\) i podstawienie
+\(z=1/(2s)\) daje \(s-3s^2>1/[L(L+1)]\).
+Poniższe granice wynikają ze sprawdzenia końców przedziałów dla
+\(s,L\), z \(M=((L+1)s^2+1/(4L))/(1-s^2)\) oraz
+\(s/(1-s)<H\). Przy górnym końcu \(s=0{,}215\) funkcja \(M\)
+rośnie w \(L\). W pierwszym wierszu można ograniczyć osobno
+oba składniki licznika.
+\[
+\begin{array}{c|c|c|c|cc}
+ t&L&s&M&H&U=(1+H)/2\\ \hline
+ t\ge48&(3,3{,}086]&(0{,}13,0{,}2034)&(0{,}151,0{,}264)&0{,}264&0{,}632\\
+ 27\le t\le47&[3{,}086,3+4/26]&(0{,}117,0{,}215)&(0{,}135,0{,}285)&0{,}274&0{,}637
+\end{array}
+\]
+Mamy \(h_i\le H\) i \(\ell_i\le U\), bo \(2\ell_i\le1+h_i\).
+W pierwszym zakresie \(\delta<0{,}0055\).
+
+Dla cyklu \(C=(c,j,y,j',d)\) kładziemy \(X=\ell_c,\ Y=\ell_d\),
+\(R=R_{cd}\) oraz \(a(j)=c,\ a(j')=d\).
+Używamy \(\xi_i=p_{a(i)i}-w_{a(i)}\) ze znakiem i \(b_i=1-p_{iy}\).
+Niech \(Z=\xi_j+\xi_{j'}-b_j-b_{j'}\) i \(Z_+=\max(Z,0)\).
+Sumowanie pięciu krawędzi i geometria z wstępu dają
+\begin{align}
+ e_C&=h_c+h_d-R+Z,\qquad
+ R\ge Yt_c+Xt_d=2m_cm_d-h_ch_d/2,\label{big:geom}\\
+ \xi_i&\le\min(t_{a(i)},\ell_{a(i)}h_i-(1-2m_{a(i)})t_i),\label{big:xi}\\
+ b_i&\ge\max(0,t_i-\ell_i h_y,t_y-\ell_y h_i).\label{big:b}
+\end{align}
+Granice \(\xi_i\le t_{a(i)}\) i \(b_i\ge0\) wynikają ze średnicy.
+W dalszym rachunku wykorzystamy też pełne rozwinięcie Ptolemeusza
+dla punktów przeciwnej barwy
+\begin{equation}\label{big:full-b}
+ b_i\ge t_i-\ell_i h_y+(1-2m_i)t_y
+ \ge t_i+(1-2\ell_i)\ell_y-(1-\ell_i)h_y .
+\end{equation}
+Drugi krok wykorzystuje \(t_y\ge0\).
+
+Niech \(V=\ell_j+\ell_{j'}\).
+Z \eqref{big:geom}--\eqref{big:b} dostajemy
+\(g_C\ge R+h_y+\sum_{i=j,j'}((1-U)h_i+b_i)\). Stąd
+\begin{align}
+ g_C&\ge R+(1-H)\ell_y+(1-U)(h_j+h_{j'}),\label{big:g1}\\
+ g_C&\ge R+(1-U)V+h_y/2 .\label{big:g2}
+\end{align}
+W pierwszym kroku \(h_y+b_j+b_{j'}\ge(1-H)\ell_y\).
+W drugim \((1-U)h_i+b_i\ge(1-U)(1-h_y)\ell_i\) i
+\((1-U)V\le2(1-U)U\le1/2\).
+Obie granice działają dla każdej wspólnej granicy \(H\) z \(U=(1+H)/2\).
+
+Ustalmy cykl \(C_*=(a,j,y,j',b)\) o stracie \(\delta\), z \(m_a\ge m_b\).
+Piszemy \(R_*=R_{ab},\ g_*=g_{C_*}\) oraz \(f_0=\sqrt{L\delta}\).
+W teście z parametrem \(L\) zmieniamy masy na \(P,Q\) o \(\tau,-\tau\).
+Przyrost energii to \(\tau F-\tau^2\), gdzie po wyborze nazw stron
+\(F=1-2m_a-2m_b-2m_y+2m_j+2m_{j'}\).
+Wybieramy \(\tau\) tak, by \(\tau F\ge0\) i
+\(|\tau|=\sqrt{f_0^2-(L-2)g_*}\le f_0<L-2\).
+Z \eqref{big:mass-budget} otrzymujemy
+\[
+ m_a+m_b\ge 1/2-\sqrt{f_0^2-(L-2)g_*}-m_y.
+\]
+Przy zerowym zapasie dowolnie małe zmiany obu znaków dają \(F=0\).
+W obu zakresach \((L-2)(1-H)>2f_0\).
+Z \eqref{big:g1} mamy \(g_*\ge R_*+(1-H)m_y\).
+Różnica pierwiastków między
+\(\sqrt{f_0^2-(L-2)R_*}\) i \(\sqrt{f_0^2-(L-2)g_*}\)
+wynosi co najmniej \(m_y\), bo ich suma jest najwyżej \(2f_0\).
+Przy zerowej sumie \(m_y=0\). Zatem
+\begin{equation}\label{big:localize}
+ f_0^2\ge [1/2-m_a-m_b]_+^2+(L-2)R_*,
+ \qquad [x]_+=\max(x,0).
+\end{equation}
+Ponadto \(\sum_{i\in C_*}h_i=M-\delta+g_*\le M+2\delta\).
+Stąd \eqref{big:geom} daje
+\begin{equation}\label{big:rstar}
+ R_*\ge\max\big((2m_a-H)m_b,\ 2m_am_b-(M+2\delta)^2/8\big).
+\end{equation}
+
+Poniższe przeniesienie zachowuje oszacowanie odległości do \(a\).
+Niech \(P_i\) będzie bliższym końcem średnicy dla \(i\).
+Z \(P_i\) przenosimy \(r\le z-2\) masy na \(i\) w teście
+\eqref{big:mass-budget} na \(C_*\).
+Poza \(a\) na cyklu zostają dwa punkty każdej barwy.
+Zmiana odległości w wierszu dla punktu \(v\) barwy \(i\) wynosi
+co najmniej \(\ell_i-2\ell_v\), a dla punktu drugiej barwy co
+najmniej \(-t_i-h_v\). Wynika to z trójkąta przez końce średnicy.
+Po zsumowaniu wraz z wkładem mas końców średnicy przyrost jest
+co najmniej \(r(zh_i+p_{ai}-p_{aP_i}-E)-r^2\ell_i\), gdzie
+\begin{equation}\label{big:E}
+ E=\begin{cases}
+ 2\ell_b+2\ell_y+h_j+h_{j'}&\text{gdy \(a,i\) mają tę samą barwę},\\
+ 2(\ell_j+\ell_{j'})+h_y+h_b&\text{w przeciwnym razie}.
+ \end{cases}
+\end{equation}
+Jeżeli \(M_z\le M\) i \(rE\le(z-2)g_*+rB_*\delta\), dostajemy
+\begin{equation}\label{big:anchor}
+ p_{ai}\le p_{aP_i}+r\ell_i-zh_i+(z/r+B_*)\delta .
+\end{equation}
+Dla pary \(c,d\) tej samej barwy Ptolemeusz daje
+\(p_{aP_c}p_{cd}\le Yp_{ac}+Xp_{ad}\). Podstawiamy
+\eqref{big:anchor}, a następnie dodajemy
+\(rR\ge r(2XY-Yh_c-Xh_d)\). Otrzymujemy
+\begin{equation}\label{big:pair}
+ R\ge K\big[X(h_d-N\delta)+Y(h_c-N\delta)\big],\qquad
+ K=\frac{z-r}{\lambda+r},\quad N=\frac{z/r+B_*}{z-r},
+\end{equation}
+gdzie \(\lambda\ge w_a\). Przy ujemnym wyrażeniu w nawiasie
+wystarcza \(R\ge0\). Dlatego wolno zmniejszyć \(K\) i zwiększyć \(N\).
+
+Na dowolnej parze tej samej barwy przenosimy po jednej jednostce
+z bliższego końca, z mas wyjściowych \(L+1,L\) na końcach średnicy.
+Początkowy zapas wynosi \(LM\), a wzrost energii wynosi
+\(L(h_c+h_d)-R\). W szczególności
+\begin{equation}\label{big:two-masses}
+ h_c+h_d-R/L\le M .
+\end{equation}
+
+\subsection{Oszacowania dla \texorpdfstring{\(t\ge48\)}{t ≥ 48}}\label{big:from48}
+
+Z \eqref{big:transfer} dla \(r=0{,}18\) mamy
+\(h_i\le A\ell_i+B\delta\) przy \(A=0{,}394,\ B=5{,}56\).
+Z \eqref{big:b} wynika
+\[
+ b_i\ge0{,}868\max(h_i,h_y)-10{,}39\delta,
+ \qquad \gamma h_i-b_i\le12\gamma\delta
+ \quad(0\le\gamma\le0{,}868).
+\]
+Do pierwszej granicy wystarczają
+\((1-H)/A-1\ge0{,}868\) i \((1-H)B/A\le10{,}39\).
+Drugą otrzymujemy z pierwszej i z \(b_i\ge0\).
+Dla \(0\le\alpha\le1\) z \(R\ge Y\xi_j+X\xi_{j'}\)
+wynika
+\[
+ Z_+-\alpha R\le12(X+Y-2\alpha XY)\delta.
+\]
+Wystarczy użyć współczynników
+\(\gamma=(1-\alpha Y)X,(1-\alpha X)Y\) przy \(h_j,h_{j'}\).
+Gdy \(Z<0\), wystarcza \(R\ge0\). Rogi kwadratu \([0,U]^2\)
+dają
+\begin{equation}\label{big:largeZ}
+ Z_+\le24U\delta,\qquad Z_+-R\le7{,}6\delta,\qquad
+ Z_+-2R/3\le8{,}8\delta .
+\end{equation}
+
+Ponieważ \(f_0<0{,}131\), z \eqref{big:localize}
+mamy \(m_a+m_b>0{,}369\). Gdyby \(m_a\le0{,}263\),
+to \(m_a>0{,}1845,\ m_b>0{,}106\) oraz
+\(2m_am_b-(M+2\delta)^2/8>3\delta\).
+Przeczy to \(R_*\le g_*\le3\delta\).
+Teraz \((L-2)R_*\ge0{,}262m_b\ge2f_0m_b\).
+Z \eqref{big:localize} wynika \(m_a\ge1/2-f_0>0{,}369\), bo
+\(\sqrt{f_0^2-(L-2)R_*}\le f_0-m_b\).
+Ostatnia granica wynika z różnicy pierwiastków, a gdy \(f_0=0\)
+wcześniejsze kroki wymuszają \(m_b=0\).
+Mamy \(w_a<0{,}763\) oraz \(R_*\ge0{,}474m_b\ge0{,}237\ell_b\).
+W \eqref{big:E} bierzemy \(z=L,\ r=0{,}118,\ B_*=0\).
+W obu przypadkach \(rE\le (L-2)g_*\) przez
+\eqref{big:g1}--\eqref{big:g2} oraz
+\(2r\le\min(0{,}237,1-H,1-U,1/2)\).
+W \eqref{big:pair} otrzymujemy \(K=3{,}25,\ N=8{,}85\).
+
+Ustawiamy \(h_c\ge h_d\). Pokażemy
+\begin{equation}\label{big:large-d}
+ h_c+2h_d-R\le M+14\delta,\qquad e_C+h_d\le M+18{,}5\delta .
+\end{equation}
+Do pierwszej granicy dla \(h_d\le9\delta\) wystarcza
+\eqref{big:two-masses}, a do drugiej dla \(h_d\le9{,}5\delta\)
+także \eqref{big:largeZ}.
+Dla drugiej granicy rozważmy \(9{,}5\delta<h_d<15\delta\).
+Jeżeli \(h_c<15\delta\), stosujemy
+\(h_c+2h_d+Z\le(45+24U)\delta\le M+18{,}5\delta\).
+Jeśli \(h_c\ge15\delta\), z \eqref{big:pair} i \eqref{big:two-masses}
+mamy
+\[
+ e_C+h_d-M\le
+ h_d+U[12\delta-2K(h_d-N\delta)/3]_+\le18{,}5\delta .
+\]
+Współczynnik przy \(Y\) jest niedodatni, bo \(2K(15-N)/3\ge12\).
+Ostatnia nierówność wynika z wypukłości w \(h_d\) i sprawdzenia
+końców przedziału \([9{,}5\delta,15\delta]\).
+
+W pozostałym zakresie stosujemy rachunek poniżej dla
+\((p_0,q,J,C_1)=(9,0,0,14)\) i \((15,12,Z,18{,}5)\),
+gdzie \(h_d\ge p_0\delta\) i \(J\le q(X+Y)\delta\).
+Bierzemy \(\theta=0{,}44\) oraz \(m=0{,}151\).
+Sprawdzian \texttt{023-koszty/sprawdz.py}
+sprawdza dla \(v=0,1/48\) nierówności \eqref{big:edge} i
+\eqref{big:peak} oraz znak współczynnika
+\(1+\theta-\alpha(2-(B+N)v)+\beta v<0\).
+
+
+\subsection{Oszacowania dla \texorpdfstring{\(27\le t\le47\)}{27 ≤ t ≤ 47}}\label{big:from27}
+
+Niech \(L_0=3{,}086,\ L_1=3+4/26,\ q=5{,}6\).
+Dla \(0\le\gamma\le U\) udowodnimy
+\(\gamma h_i-b_i\le\gamma q\delta\) przy \(i=j,j'\).
+Ponieważ \(b_i\ge0\), wystarcza \(\gamma=U\).
+Gdy \(\ell_i\le1/3\), mamy \(1-2m_i\ge\ell_i\).
+Z \eqref{big:full-b} i \eqref{big:transfer} dostajemy
+\(b_i\ge t_i-2\delta/(3u_0)\ge h_i-8\delta/(3u_0)\ge h_i-q\delta\).
+Jeżeli \(1/3<\ell_i\le0{,}4\) i \(h_i\le0{,}14\),
+wystarcza \((1+U)0{,}14\le(1-H)/3\) i \eqref{big:b}.
+Gdy w tym samym zakresie \(h_i>0{,}14\), mamy \(1-2m_i\ge0{,}85\ell_i\).
+Test \eqref{big:transfer} dla \(y\) z \(r=0{,}41\) daje
+\(h_y-0{,}85t_y\le1{,}85\delta/0{,}41\),
+bo \(1{,}41/L_0\le0{,}85/1{,}85\).
+Po podstawieniu do \eqref{big:full-b} otrzymujemy
+\(b_i\ge h_i-(2/u_0+0{,}4\cdot1{,}85/0{,}41)\delta\ge h_i-q\delta\).
+W obu przypadkach \(b_i\ge h_i-q\delta\) wystarcza przez \(b_i\ge0\).
+
+Przy \(\ell_i>0{,}4\) stosujemy \eqref{big:transfer} z \(r=0{,}28\)
+oraz \(b_i\ge(1-H)\ell_i-h_i\).
+Dostajemy \(Uh_i-b_i\le a_0\ell_i+(1+U)\delta/0{,}28\), gdzie
+\(a_0=1{,}28(1+U)/L-(1-H)\).
+Dla 21 wartości \(t\) sprawdzamy
+\[
+ a_0<0,\qquad
+ 0{,}4a_0t/0{,}285+(1+U)/0{,}28\le qU .
+\]
+Ponieważ \(\delta<0{,}285/t\), to daje \(Uh_i-b_i\le qU\delta\).
+Tak jak w \eqref{big:largeZ}, użycie
+\(\gamma=(1-\alpha Y)X,(1-\alpha X)Y\) prowadzi do
+\begin{equation}\label{big:smallZ}
+ Z_+-\alpha R\le q(X+Y-2\alpha XY)\delta
+ \quad(0\le\alpha\le1),\qquad Z_+-R\le qU\delta .
+\end{equation}
+Ostatni krok to sprawdzenie rogów \([0,U]^2\).
+
+Udoskonalimy położenie \(a\). Mamy \(f_0<0{,}183\).
+Dla \(x=m_a\le0{,}26,\ y=m_b\le x\),
+minimum po \(y\) funkcji \([1/2-x-y]_+^2+2xy\)
+wynosi kolejno \((1/2-2x)^2+2x^2,\ x-3x^2,\ (1/2-x)^2\)
+na zakresach rozdzielonych przez \(1/6,1/4\).
+Wynika to z minimum w \(y=x,\ 1/2-2x,\ 0\) odpowiednio.
+Każdy z tych minimów jest co najmniej \(0{,}24^2\).
+Z \eqref{big:localize}--\eqref{big:rstar} byłby on najwyżej
+\(L_1\cdot0{,}285/27+(L_1-2)(0{,}285+2\cdot0{,}285/27)^2/8
+<0{,}24^2\).
+Dla \(0{,}26\le x\le0{,}31\) wstawiamy do
+\eqref{big:localize} granicę \((L-2)R_*\ge k_0y\)
+dla \(k_0=(L_0-2)(2x-H)\).
+Mamy \(0<k_0\le2(1/2-x)\).
+Minimum po \(y\ge0\) wynosi \(k_0(1/2-x)-k_0^2/4\).
+Jest to funkcja wklęsła w \(x\) i na obu końcach przekracza
+\(L_1\cdot0{,}285/27\). Stąd \(m_a>0{,}31\).
+Zatem \((L-2)R_*\ge2 f_0 m_b\), bo
+\((L_0-2)(2\cdot0{,}31-H)\ge2\cdot0{,}183\).
+Użycie różnicy pierwiastków w \eqref{big:localize} jak poprzednio
+daje \(m_a\ge1/2-f_0\).
+
+Dla każdego \(t\) dzielimy zakres \(M\) na przedziały
+\([m,n]=[i/200,(i+1)/200]\), \(i=27,\ldots,56\).
+W każdym z 630 przedziałów ustalamy
+\begin{align*}
+ \bar h&=\min(H,n),\qquad
+ f=\bigl(1+\lfloor10^5\sqrt{Ln/t}\rfloor\bigr)/10^5,\\
+ \lambda&=(1+\bar h)/2+f,\qquad
+ z=\max\left(L,\frac{n+L+1}{4Ln-1}\right),\\
+ r&=\min\left(\frac{3(z-2)(1-2f-\bar h)}8,
+               \frac{(z-2)(1-\bar h)}4,0{,}42\right).
+\end{align*}
+Mamy \(w_a\le\lambda\) i \(R_*\ge(1-2f-\bar h)m_b\).
+Ponadto \(M_z-M=(z-L)(s^2-1/(4Lz))/D\le0\).
+Gdy \(z>L\), wynika to z
+\(s^2=(M-1/(4L))/(M+L+1)\le(n-1/(4L))/(n+L+1)\).
+
+Z \eqref{big:transfer} wynika \(2\ell_b\le8m_b/3+4\delta/(3u_0)\).
+Podstawiamy do \eqref{big:E}, używając \(h_b\le2\ell_b\) w drugim
+przypadku. Granice \eqref{big:g1}--\eqref{big:g2} z \(H=\bar h\)
+i definicja \(r\) dają \(rE\le(z-2)g_*+4r\delta/(3u_0)\).
+Istotnie, składnik z \(m_b\) pokrywa \(R_*\), a pozostałe
+pokrywają składniki z \(\ell_y,h_j,h_{j'}\) albo z \(V,h_y\).
+Stosujemy \eqref{big:pair} z \(B_*=4/(3u_0)\).
+Sprawdzian \texttt{026-lokalizacja/sprawdz.py} potwierdza w każdym
+przedziale \(0<r\le z-2,\ K\ge3,\ N\le7{,}6\).
+
+Ustawmy \(h_c\ge h_d\). Dla \(C_1=10{,}2\) pokażemy
+\begin{equation}\label{big:small-d}
+ E_1=h_c+2h_d-R+Z_+-M\le C_1\delta .
+\end{equation}
+Kładziemy \(a_0=2K/3,\ p_0=N+q/a_0\) i
+\(S=C_1-q(2U-4U^2/3)>1/u_0\).
+Przy \(h_d\le S\delta\) stosujemy \eqref{big:two-masses} oraz
+\eqref{big:smallZ} dla \(\alpha=2/3\). Maksimum w kwadracie
+\([0,U]^2\) wynosi wtedy \(2U-4U^2/3\).
+Załóżmy \(S\delta<h_d<p_0\delta\). Mamy \(\delta>0\) i
+\(d'=h_d/\delta\in[S,p_0]\).
+Jeśli \(E_1>C_1\delta\), to z \eqref{big:smallZ}
+\[
+ h_c>M+(C_1-qU-2d')\delta\ge p_0\delta ,
+\]
+gdzie wystarcza \(3p_0+qU\le t+C_1\).
+Wstawiamy \eqref{big:pair} do
+\(E_1\le h_d+q(X+Y)\delta-2R/3\).
+Współczynnik przy \(X\) jest nieujemny, a przy \(Y\) niedodatni.
+Podstawiamy \(X\le U\) oraz \(Y\ge2\delta(d'-1/u_0)\).
+Ponieważ \(C_1-qU-p_0-2d'\le0\), z \(\delta\le M/t\) i \(M\ge m\)
+otrzymujemy
+\[
+ \frac{E_1}{\delta}\le d'+U(q-a_0(d'-N))-
+ 2a_0m\left(1+\frac{C_1-qU-p_0-2d'}t\right)(d'-1/u_0).
+\]
+Prawa strona jest wypukła w \(d'\).
+Korzystamy z porównań z \(C_1\) na obu końcach \([S,p_0]\).
+Sprawdzian potwierdza te porównania wraz z warunkami znaków dla
+każdego przedziału, w którym \(S<p_0\).
+
+Dla \(h_d\ge p_0\delta\) stosujemy rachunek poniżej z \(J=Z_+\).
+W każdym przedziale sprawdzian znajduje jedną z par
+\[
+ (\theta,r_0)\in
+ \{(0{,}4,0{,}30),(0{,}7,0{,}34),(0{,}7,0{,}42),(0{,}5,0{,}38)\}
+\]
+spełniającą \(B=1/r_0\le p_0\) oraz \eqref{big:edge} i
+\eqref{big:peak} dla \(v=0,1/t\), gdzie \(A=(1+r_0)/L\).
+
+\subsection{Sprawdzenie paraboli dla późniejszego końca}\label{big:parabola}
+
+W obu zakresach \(J\le q(X+Y)\delta\), \(h_d\ge p_0\delta\) oraz
+\(h_i\le A\ell_i+B\delta\).
+Łączymy definicję \(E=h_c+2h_d-R+J-M\) z
+\eqref{big:two-masses} z wagami \(\theta,1-\theta\).
+Ponieważ \(L\ge3\), mamy
+\[
+ E\le\theta(h_c-M)+(1+\theta)h_d-(2+\theta)R/3+q(X+Y)\delta .
+\]
+Po użyciu \eqref{big:pair} współczynniki przy \(X,Y\)
+są niedodatnie, bo \((2+\theta)K(p_0-N)/3\ge q\).
+Wstawiamy więc dolne granice na \(X,Y\).
+Niech \(x=h_c/M,\ y=h_d/M,\ v=\delta/M\).
+Po podzieleniu przez \(M\) czynnik \(M\) przy niedodatniej sumie
+można zastąpić przez dolną granicę \(m\). Otrzymujemy
+\begin{align*}
+ E/M\le{}&
+ \theta(x-1)+(1+\theta)y \\
+ &-\alpha\big((x-Bv)(y-Nv)+(y-Bv)(x-Nv)\big)
+ +\beta v(x+y-2Bv),\\
+ \alpha={}&m(2+\theta)K/(3A),\qquad \beta=mq/A .
+\end{align*}
+Z testu trzech punktów \(h_i\le M\), więc \(x\le1\).
+Na \(p_0v\le y\le x\le1\) wyrażenie jest afiniczne w \(x\).
+Przy \(x=1\) jest afiniczne w \(y\), więc wystarczą \(y=p_0v\)
+i \(y=1\), przy czym drugi przypadek leży na przekątnej.
+Przy \(x=y\) używamy maksimum paraboli względem \(y-Bv\).
+Stąd wystarczają dwie nierówności
+\begin{align}
+ (1+\theta)p_0-\alpha\big((1-Bv)(p_0-N)&+(p_0-B)(1-Nv)\big)\notag\\
+      +\beta(1+(p_0-2B)v)&\le C_1,\label{big:edge}\\
+ (1+2\theta)Bv-\theta+
+ \frac{\big(1+2\theta+2(\alpha(N-B)+\beta)v\big)^2}{8\alpha}
+ &\le C_1v.\label{big:peak}
+\end{align}
+Pierwsza pochodzi z \(x=1,\ y=p_0v\) po wyłączeniu czynnika \(v\).
+Dla obu wystarczą końce przedziału \(v\) z uwagi na wypukłość.
+To kończy dowody \eqref{big:large-d} i \eqref{big:small-d}.
+
+\subsection{Trzy punkty wewnętrzne}\label{big:inner}
+
+Kładziemy \(\rho=R_{jj'}\). Z trójkąta mamy
+\(0\le \rho\le 2\min(\ell_j,\ell_{j'})\).
+Udowodnimy nierówności
+\begin{equation}\label{big:three}
+ e_C+h_j\le M+C_j\delta,\qquad
+ e_C+h_y\le M+C_y\delta,\qquad
+ e_C+h_j+h_{j'}-\rho\le M+C_{jj'}\delta ,
+\end{equation}
+gdzie dla \(t\ge48\) koszty wynoszą \(18,18,20\), a dla
+\(27\le t\le47\) wynoszą \(10,10,11\). Ostatnia granica wymaga
+\(\ell_j,\ell_{j'}\le0{,}32\) w pierwszym zakresie lub
+\(\ell_j,\ell_{j'}\le1/3\) w drugim. Odwrócenie kierunku cyklu
+daje także pierwszą nierówność dla \(j'\).
+
+Po przeniesieniu mas na \(c,d\) z \eqref{big:two-masses}
+przenosimy z drugiego końca średnicy \(u,v\) do \(j,j'\),
+a z bliższego końca \(w\) do \(y\).
+Dla kolejnych nierówności stosujemy
+\[
+ (u,v,w)=(3/4,1/4,3/4),\qquad (1/2,1/2,1/2),\qquad (3/4,3/4,3/4).
+\]
+Masy pozostają nieujemne. Piszemy \(r_j=u,\ r_{j'}=v\).
+Współczynnik liniowy przy \(u\) wynosi
+\(Lh_j+t_j+\xi_j+p_{dj}-w_d\ge(L-1)h_j+\xi_j\)
+z trójkąta \(p_{dj}\ge w_d-\ell_j\). Dla \(v\) rachunek jest symetryczny.
+Współczynnik przy \(w\) jest co najmniej \(Lh_y-\ell_y-R\),
+bo \(p_{cy}+p_{dy}\ge p_{cd}\).
+Wyrazy mieszane to \(-uv\rho\) i \(r_iw(t_i+t_y-b_i)\) dla \(i=j,j'\).
+Wyrazy kwadratowe to \(-u^2\ell_j-v^2\ell_{j'}-w^2\ell_y\).
+Po odjęciu \(Le_C\) od zapasu mas \(LM\) dostajemy
+\begin{align*}
+ L(M-e_C)\ge{}&
+ (L-1-w)R+wLh_y-w(1+w)\ell_y-uv\rho\\
+ &+\sum_{i=j,j'}\big((L-1)r_i h_i-(L-r_i)\xi_i+Lb_i-r_i^2\ell_i\\
+ &\hspace{35mm} +r_iw(t_i+t_y-b_i)\big).
+\end{align*}
+Niech \(X_j=X,\ X_{j'}=Y\), a \(\widehat i\) będzie drugim indeksem.
+Wstawiamy \(R\ge Yt_c+Xt_d\). Bierzemy \(G(X)=X\) poza pierwszą
+nierównością dla \(27\le t\le47\), w której
+\(G(X)=\max(X,(X-H)/H)\).
+W obu przypadkach
+\[
+ (L-r_i)\xi_i-(L-1-w)X_{\widehat i}t_{a(i)}
+ \le \big((L-r_i)X_i-(L-1-w)X_{\widehat i}G(X_i)\big)h_i.
+\]
+Gdy \(G(X_i)=X_i\), wystarczają
+\(\xi_i\le t_{a(i)}\), \(\xi_i\le X_i h_i\) i
+\(L-r_i\ge(L-1-w)X_{\widehat i}\ge0\).
+Gdy \(G(X_i)>X_i\), mamy też
+\(t_{a(i)}\ge X_i-H\ge G(X_i)h_i\).
+Zatem \(M-e_C\ge F\) dla
+\begin{align*}
+ F={}&\left(w-\frac{w(u+v)}L\right)h_y
+     +\frac{w(u+v-1-w)}L\ell_y-\frac{uv}L\rho\\
+ &+\sum_{i=j,j'}\left[
+ \left(r_i-\frac{r_i(1+w)}L-\Pi_i\right)h_i
+ +\frac{r_i(w-r_i)}L\ell_i
+ +\left(1-\frac{r_iw}L\right)b_i\right],\\
+ \Pi_i={}&(1-r_i/L)X_i-(L-1-w)X_{\widehat i}G(X_i)/L .
+\end{align*}
+
+\paragraph{Sprawdzenie współczynników.}
+Niech \(T_1=h_j,\ T_2=h_y,\ T_3=h_j+h_{j'}-\rho\).
+Dla każdej badanej pary \(X,Y\) wybieramy nieujemne wagi \(a_\nu\)
+dla form liniowych \(f_\nu\). Każda forma ma granicę \(f_\nu\le p_\nu\delta\).
+Sprawdzamy współczynnik po współczynniku w dziewięciu zmiennych
+\[
+ (\ell_j,h_j,\ell_{j'},h_{j'},\ell_y,h_y,b_j,b_{j'},\rho)
+\]
+dwie nierówności
+\begin{equation}\label{big:certificate}
+ \sum_\nu a_\nu f_\nu\ \ge\ T_i-F,\qquad
+ \sum_\nu a_\nu p_\nu \ \le\ C_i .
+\end{equation}
+Do pierwszej wystarcza dominacja każdego współczynnika, bo zmienne są nieujemne.
+Sprawdzamy ją dla obu krańców \(L\) z tymi samymi wagami.
+Funkcja \(F\) jest afiniczna osobno w \(1/L,X,Y\)
+na każdym prostokącie rozciętym w punkcie zmiany \(G\).
+Wartości w rogach wystarczą przez interpolację.
+
+Dla \(t\ge48\) wagi w setnych podaje tabela w pliku
+\texttt{023-koszty/README.md}. Zakresy rogu to \(X,Y\in\{0,U\}\),
+\(L\in\{3,3{,}086\}\). Gdy \(X=0\) lub \(Y=0\),
+najmniejsze \(F\) przypada przy \(U\) w drugiej współrzędnej.
+W wierszach 2 i 3 można zamienić \(j,j'\).
+Pozostają trzy rogi dla \(T_1\) i po dwa dla \(T_2,T_3\).
+Kolumny tabeli odpowiadają pięciu grupom form.
+\begin{itemize}
+ \item \(\mathrm G\) zawiera \(h_i-A\ell_i\) dla \(i=j,j',y\)
+ z ceną \(B\).
+ \item \(\mathrm B\) zawiera \((1-H)\ell_i-h_i-b_i\) oraz
+ \((1-H)\ell_y-h_y-b_i\) dla \(i=j,j'\), po dwa składniki na indeks.
+ \item \(\mathrm T\) zawiera \(\ell_i-h_i-Uh_y-b_i\) dla \(i=j,j'\).
+ \item \(\mathrm R\) zawiera \(\rho-2\ell_i\) dla \(i=j,j'\).
+ \item \(\mathrm S\) zawiera \(h_y-\ell_y\) i formy
+ \(\ell_i-h_i+0{,}36\ell_y-0{,}68h_y-b_i\) dla \(i=j,j'\).
+ Ostatnie dwie mają dodatnie wagi tylko w trzecim wierszu.
+\end{itemize}
+Ceny w kolumnach \(\mathrm B,\mathrm T,\mathrm R,\mathrm S\)
+wynoszą zero przez \eqref{big:b}, \eqref{big:full-b} i trójkąt.
+W \(\mathrm S\) używamy \(\ell_i\le0{,}32\), bo dolna granica
+w \eqref{big:full-b} maleje w \(\ell_i\) przy ustalonym \(t_i\).
+Sprawdzian \texttt{023-koszty/sprawdz.py} wykonuje
+14 porównań z \eqref{big:certificate}.
+
+Dla \(27\le t\le47\) wagi w jednostkach \(10^{-4}\)
+podaje tabela \texttt{weights} w pliku \path{026-lokalizacja/sprawdz.py}.
+W pierwszym wierszu bierzemy \(X,Y\in\{0,p,U\}\), gdzie \(p=H/(1-H)\)
+jest punktem zmiany \(G\). W drugim i trzecim bierzemy \(X,Y\in\{0,U\}\).
+W obu przypadkach używamy \(L\in\{L_0,L_1\}\).
+Gdy jeden z \(X,Y\) jest zerem, drugi znów można zwiększyć do \(U\).
+W wierszach 2 i 3 działa symetria. Zostaje sześć rogów
+w wierszu 1 i po dwa w wierszach 2 i 3.
+Sprawdzian stosuje formy w poniższej kolejności.
+\begin{itemize}
+ \item Dla \(i=j,j',y\) bierzemy po cztery formy. Najpierw \(h_i-\ell_i\)
+ z ceną zero, następnie \(h_i-(1+r)\ell_i/L_0\) z ceną \(1/r\)
+ dla \(r=0{,}25,\ 0{,}40,\ 0{,}54\). Korzystamy z \eqref{big:transfer}.
+ \item Dla \(i=j,j'\) bierzemy po kolei trzy formy z kolumn
+ \(\mathrm B,\mathrm T\) poprzedniego sprawdzianu, po trzy na indeks.
+ \item W wierszu 3 dla \(i=j,j'\) dodajemy
+ \(\ell_i-h_i+\ell_y/3-2h_y/3-b_i\), co wynika z
+ \eqref{big:full-b} przy \(\ell_i\le1/3\).
+ \item Na końcu bierzemy \(\rho-2\ell_j,\ \rho-2\ell_{j'}\).
+\end{itemize}
+Poza trzema formami z parametrami \(r\) dla każdego \(i=j,j',y\)
+ceny wynoszą zero. Sprawdzian wykonuje 20 porównań
+z \eqref{big:certificate}. Wszystkie rachunki w obu sprawdzianach
+są wymierne.
+
+\subsection{Złożenie kosztów wyboru zachłannego}\label{big:greedy}
+
+Przy niezgodności zostaje cykl \(C_0\) z niepokrytą krawędzią \(fg\).
+Każdy z \(f,g\) przypisujemy cyklowi, na którym jest punktem wewnętrznym,
+jeśli ma zakaz wyboru, albo cyklowi z krawędzią jednobarwną
+do wcześniej wybranego sąsiada. Oba przypisania omijają \(C_0\).
+Na każdym użytym cyklu \(C\) oznaczamy wcześniejszy koniec jego
+krawędzi jednobarwnej przez \(c\), więc \(h_c\ge h_d\).
+Przypisany punkt może leżeć tylko w \(\{d,y,j,j'\}\).
+Ponieważ \(f,g\) mają tę samą barwę, jeśli przypisanie trafiło
+do jednego cyklu, para jest równa \(\{d,y\}\) albo \(\{j,j'\}\).
+
+Ustalmy wspólne stałe do złożenia wyników.
+Niech \(B_0\) ogranicza koszt \(Z_+-R\), \(B_1\) koszt \(Z_+\),
+a \(B_2\) koszt \(e_C+h_i-M\) dla jednego przypisanego punktu.
+Niech \(B_3=C_{jj'}\), a \(\eta\) będzie granicą długości w ostatnim
+teście \eqref{big:three}. Z dotychczasowych wyników mamy
+\[
+\begin{array}{c|ccccc}
+ t&B_0&B_1&B_2&B_3&\eta\\ \hline
+ t\ge48&7{,}6&24U&18{,}5&20&0{,}32\\
+ 27\le t\le47&qU&2qU&10{,}2&11&1/3
+\end{array}
+\]
+Koszty w tabeli są w jednostkach \(\delta\). Używamy
+\eqref{big:largeZ}, \eqref{big:large-d},
+\eqref{big:smallZ}, \eqref{big:small-d} oraz \eqref{big:three}.
+Jeśli końce przypisano dwóm różnym cyklom, to
+\(e_{C_0}\le h_f+h_g+B_0\delta\) i na każdym użytym cyklu
+\(e_C+h_i\le M+B_2\delta\). Suma strat wynosi co najmniej
+\(M+(t-3-2B_2-B_0)\delta\ge M\). Ostatnie porównanie wymaga
+\(2B_2+B_0\le45\) dla \(t\ge48\) lub \(2B_2+B_0\le24\) dla \(27\le t\le47\).
+
+Przy jednym przypisanym cyklu wystarczy
+\(e_C+e_{C_0}\le M+(t-2)\delta\).
+Jeżeli jeden z końców, powiedzmy \(f\), ma \(\ell_f\ge\eta\),
+używamy \eqref{big:pair}, gdzie \(\eta K\ge1\).
+Gdy \(h_f\le N\delta\), dodajemy
+\(e_{C_0}\le h_f+h_g+B_1\delta\) i \(e_C+h_g\le M+B_2\delta\).
+Gdy \(h_f>N\delta\), mamy \(h_g-R_{fg}\le N\delta\). Dla
+\(h_g\ge N\delta\) wynika to z \eqref{big:pair}, a dla
+\(h_g<N\delta\) z \(R_{fg}\ge0\). Teraz dodajemy
+\(e_{C_0}\le h_f+N\delta+B_1\delta\) i \(e_C+h_f\le M+B_2\delta\).
+W obu przypadkach koszt wynosi najwyżej \(B_2+N+B_1\).
+
+Gdy \(\ell_f,\ell_g\le\eta\) i \(\{f,g\}=\{j,j'\}\), to
+\(\rho=R_{fg}\). Z ostatniej granicy \eqref{big:three} i
+\(e_{C_0}\le h_f+h_g-R_{fg}+B_1\delta\) dostajemy koszt
+\(B_3+B_1\).
+
+Pozostała para \(\{d,y\}\) z \(\ell_d,\ell_y\le\eta\).
+Dla \(t\ge48\) mamy
+\(\xi_{j'}\le0{,}32h_{j'}-0{,}36t_{j'}\le2{,}94\delta\).
+Ostatnia granica wynika z \(h_i\le\min(\ell_i,A\ell_i+B\delta)\).
+Rzeczywiście, maksimum \(0{,}68h_i-0{,}36\ell_i\)
+występuje przy \(\ell_i=B\delta/(1-A)\), bo \(0{,}68A<0{,}36\).
+Z granicy na \(b_j\) pokrywamy \(Uh_j+(0{,}868-U)h_y\)
+z kosztem \(10{,}39\delta\), z granicy na \(b_{j'}\)
+pokrywamy \((1-0{,}868+U)h_y\) z kosztem
+\(12(1-0{,}868+U)\delta\). Ich suma jest najwyżej
+\(12(U+1)\delta\).
+Korzystamy z \(\xi_j\le Uh_j\), więc
+\(h_y+Z\le(2{,}94+12(U+1))\delta\).
+Pierwsza granica \eqref{big:large-d} wraz z
+\(e_{C_0}\le h_f+h_g+B_0\delta\) daje koszt
+\(14+2{,}94+12(U+1)+7{,}6\).
+
+Dla \(27\le t\le47\) mamy \(1-2m_i\ge\ell_i\) dla \(i=d,y\).
+Z \eqref{big:xi}, \eqref{big:full-b} w orientacji od \(y\) do \(j'\)
+i \eqref{big:transfer} dostajemy
+\(\xi_{j'}\le 2\delta/(3u_0)\) i \(b_{j'}\ge t_y-2\delta/(3u_0)\).
+Zatem \(h_y+\xi_{j'}-b_{j'}\le10\delta/(3u_0)\).
+Ponadto \(\xi_j-b_j\le qU\delta\).
+Z \eqref{big:small-d} po pominięciu \(Z_+\) i z kosztu \(B_0\)
+dla \(C_0\) otrzymujemy \(10{,}2+10/(3u_0)+2qU\).
+
+Trzy koszty przy jednym przypisaniu są co najwyżej \(46\)
+dla \(t\ge48\) lub \(25\) dla \(27\le t\le47\).
+W drugim zakresie można użyć \(N\le7{,}6\) i \(u_0\ge(L_0-2)/2\).
+W każdym przypadku \(\sum_C\Delta_C\ge M\), wbrew \eqref{big:budget}.

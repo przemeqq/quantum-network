@@ -2,6 +2,13 @@
 
 ## English
 
+### Drafts for review
+
+[Proposed repository release 4.0](v4.0/README.md#english) contains two first drafts and seven proof supplements.
+The [cycle paper](v4.0/en/cycles.pdf) treats lengths from four onwards.
+Its [companion](v4.0/en/odd.pdf) concerns odd-cycle packings with edge capacities.
+The papers have no assigned preprint identifiers. [Check the proofs](v4.0/VERIFY.md#english).
+
 ### Preprints
 
 [Version 3.0](v3.0/README.md) gives the sharp uniform constant $c_* = \inf \Delta = 11/20$. The inequality is strict for decompositions with at least seven triangles.
@@ -25,6 +32,13 @@ Hexagon has published all three preprints submitted on 18 December 2026. It numb
 [Results and proof coverage](../README.md) · [Lean formalization](../FORMALIZATION.md) · [Version 3.0 on Zenodo](https://doi.org/10.5281/zenodo.25371984) · [Version 2.0 on Zenodo](https://doi.org/10.5281/zenodo.25166748) · [Version 1.0 on Zenodo](https://doi.org/10.5281/zenodo.25150237)
 
 ## Polski
+
+### Do recenzji
+
+[Proponowane wydanie repozytorium 4.0](v4.0/README.md#polski) zawiera dwie prace w pierwszej wersji i siedem dodatków dowodowych.
+[Praca o cyklach](v4.0/pl/cycles.pdf) dotyczy długości od czterech.
+[Druga praca](v4.0/pl/odd.pdf) dotyczy pakowania cykli nieparzystych przy pojemnościach krawędzi.
+Prace nie mają jeszcze identyfikatorów preprintów. [Instrukcja weryfikacji](v4.0/VERIFY.md#polski).
 
 ### Preprinty
 

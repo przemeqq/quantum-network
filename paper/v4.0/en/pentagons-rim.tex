@@ -1,0 +1,815 @@
+\section{Odd rims}\label{sec:rim}
+
+A rim is a simple odd cycle in the graph of monochromatic edges.
+All its sites have the same colour, which we call \(P\).
+When the threshold is exceeded, each pentagon has one monochromatic
+edge. The edges of the rim therefore correspond to distinct pentagons.
+
+The single-cycle test gives, for \(z\ge2\),
+\[
+ Y_C\le D(4+M_z)=4+1/(4z)-(3-z)s^2.
+\]
+The mean exceeds \(4+1/[L(L+1)]\). Taking \(z=2\) and, for
+\(0<s\le1/4\), \(z=1/(2s)\), gives
+\[
+ s>1/[L(L+1)],\qquad s^2<1/8-1/[L(L+1)].
+\]
+If \(s=0\), the limit as \(z\to\infty\) contradicts the assumption.
+For \(t\ge4\) we have \(0.01<s<0.30\), and for \(t\ge5\)
+we have \(0.01<s<0.28\).
+
+On a subfamily \(\mathcal F\) of \(m=2k+1\) pentagons we use
+two bounds
+\begin{equation}\label{rim:family}
+ \frac1k\sum_{C\in\mathcal F}e_C>2M+O,\qquad
+ \frac1k\sum_{C\in\mathcal F}g_C\le G .
+\end{equation}
+Indeed, let \(\gamma=M-\min_{z\ge2}M_z\). Each \(e_C\le M-\delta\),
+where \(\delta\ge\gamma\), and the sum of all \(e_C\) exceeds
+\((t-1)M\). For the first bound it suffices to take
+\(0\le O\le(t-m)\delta/k\). The test for \(g_C\) gives the second
+for any \(G\ge z((m/k)M_z-2M-O)/(z-2)\) for some \(z>2\).
+On an interval \([a,b]\) for \(s\), set \(H=b/(1-b)\),
+\(U=(1+H)/2\) and \(M^-=M_L(a)\), \(M^+=M_L(b)\).
+We have \(h_i\le H\), \(\ell_i\le U\) and \(M^-\le M\le M^+\).
+For \(O\), use \(\delta\ge\gamma\) and minimise \(\gamma\) on
+this interval. The minimum over \(z\) occurs at \(\max(2,1/(2s))\).
+For \(s\le1/4\) we have \(\gamma=(2Ls-1)^2/(4LD)\). Above
+\(1/4\) the difference \(M_L-M_2\) increases. Thus the minimum of
+\(\gamma\) is at the point nearest \(1/(2L)\). For \(G\), the
+endpoint values suffice because for fixed \(z\) the bound is a
+ratio of affine functions of \(s^2\) with positive denominator.
+
+\subsection{Triangle}
+
+\begin{lem}\label{rim:triangle}
+For \(t\ge4\), the graph of monochromatic edges contains no triangle.
+\end{lem}
+
+\begin{proof}
+On the triangle let \(u=\sum_i\ell_i\), \(v=\sum_i h_i\) and
+\(R=\sum_{ij}R_{ij}\), where the sums run over the three sites
+and three edges, respectively. Ptolemy's inequality gives
+\(R_{ij}\ge t_i\ell_j+t_j\ell_i\), hence \(R\ge(u-v)[u-U]_+\).
+In the mass test with unit masses on the triangle and \(L-2,L\)
+at \(P,Q\), the energy in the scale \(p\) is \(L(L+1)+Lv-R\).
+The slack relative to \((L+1/2)^2/D\) and its rearrangement are
+\begin{equation}\label{rim:triangle-mass}
+ \Delta=L(M-v)+R\ge0,\qquad
+ X=2(M-v)+R=2\Delta/L+(1-2/L)R.
+\end{equation}
+
+Write the pentagon as \((i,J,y,Z,j)\). The sums over \(J\)
+also include position \(Z\) at \(j\). Each monochromatic edge gives
+\begin{align}
+ e_C&=h_i+h_j-R_{ij}+\sum_{J\in C}(\xi_i-b_J),
+ \label{rim:e}\\
+ g_C&=R_{ij}+h_y+\sum_{J\in C}(h_J-\xi_i+b_J).
+ \label{rim:g}
+\end{align}
+Let \(C_J=[\xi_i-b_J]_+\) and \(B_\triangle=\sum_J C_J\).
+We have \(C_J\le\ell_i h_J\le Uh_J\). Equation \eqref{rim:family}
+with \(k=1\) gives
+\begin{equation}\label{rim:triangle-family}
+ B_\triangle>X+(t-3)\delta,\qquad
+ \sum_C h_y\le G-R-\frac{1-U}{U}(X+O).
+\end{equation}
+The first inequality gives \(u>0\).
+Let \(Y\le H\) bound each \(h_y\). Write
+\(\rho_0=1-Y\), \(\theta=Y/\rho_0\). We have
+\(b_J\ge[t_J-h_y\ell_J]_+\ge\rho_0[t_J-\theta h_J]_+\).
+
+Choose \(0<r\le(L-2)(1-H)/4\). Lemma~\ref{tr:main}
+at \(z=L\) gives \(\delta\ge r(h_J-a_0\ell_J)\), where
+\(a_0=(1+r)/L\). If \(a_0(1+U)\le\rho_0\), then for
+\(c_0=r(1-a_0/\rho_0)>0\) we have
+\[
+ \delta\ge c_0 h_J-ra_0 b_J/\rho_0,\qquad
+ C_J\le \ell_i\delta/c_0 .
+\]
+The second bound follows from \(ra_0\ell_i\le c_0\rho_0\).
+Consequently \(B_\triangle\le2u\delta/c_0\).
+For \(t\ge61\) we have \(s<1/4\). Taking \(H=Y=1/3\), \(r=1/6\)
+gives \(a_0\le7/18\), \(c_0\ge5/72\), so
+\((t-3)c_0\ge4\ge2u\), contrary to \eqref{rim:triangle-family}.
+
+For smaller \(t\), also use a second test. Let
+\[
+ A=L-u-v\theta,\qquad
+ A\ge U,\qquad (A+2U)(1-U)\ge2Uv(1+\theta).
+\]
+For \(C_J>0\), transfer mass \(q=(A+2\ell_i)/(2(1+\theta))\in(0,L]\)
+from \(Q\) to \(J\). For a triangle site \(j\), let
+\(K_{jJ}=w_j-t_J-p_{jJ}\). Ptolemy's inequality gives
+\(K_{jJ}\le\ell_j h_J+h_jt_J\), and \(K_{iJ}=-\xi_i-t_J\).
+The change in energy is at most \(\Delta\). Substituting these
+bounds and \(t_J\le\theta h_J+b_J/\rho_0\) gives
+\begin{align*}
+ \Delta&\ge q(Lh_J-t_J-\sum_j K_{jJ})-q^2\ell_J\\
+ &\ge q((L-u+\ell_i-q)h_J+\xi_i-(v+q)t_J)\\
+ &\ge q\big((q(1+\theta)-\ell_i)h_J+
+           C_J+(1-(v+q)/\rho_0)b_J\big).
+\end{align*}
+Since \(q(1+\theta)-\ell_i=A/2>0\), substitute
+\(h_J\ge(C_J+b_J)/\ell_i\).
+The coefficient of \(b_J\) is non-negative because
+\((A+2x)(1-x)-2xv(1+\theta)\) is concave and non-negative
+at the endpoints of \([0,U]\). This gives
+\(C_J\le4(1+\theta)\ell_i\Delta/(A+2\ell_i)^2\).
+The function \(x/(A+2x)^2\) is concave on \([0,U]\).
+Jensen's inequality and the two occurrences of each \(i\) give
+\[
+ B_\triangle\le2F\Delta,\qquad
+ F=\frac{4(1+\theta)u}{(A+2u/3)^2}.
+\]
+Let \(n=t-3\). The two bounds on \(B_\triangle\) and
+\eqref{rim:triangle-family} force \(nc_0<2u\) and
+\(X+o<2f\Delta\) for \((f,o)=(F,O)\) and
+\((f,o)=(F(1-nc_0/(2u)),0)\). By \eqref{rim:triangle-mass},
+both pairs must satisfy
+\begin{equation}\label{rim:triangle-check}
+ Lf>1,\qquad 2(Lf-1)(M-v)+(2f-1)R>o.
+\end{equation}
+
+The script \path{028-obrecz/sprawdz.py} rules out
+\eqref{rim:triangle-check} for \(4\le t\le60\) using rational arithmetic.
+It divides \(s\) into intervals of width \(1/100\), skips intervals
+inconsistent with \(s^2<1/8-1/[L(L+1)]\), and takes
+\(r=(L-2)(1-H)/4\). For \(G\) it uses the minimum of the bounds
+for \(z=L\) and \(z\in\{2.1,2.3,2.5,2.75,3,3.5,4,5,6,8\}\).
+The initial rectangles are \(0\le u\le3U\), \(0\le v\le3H\).
+Use \(v\le\min(u,M+G/L)\), \(R\le G\) and the lower bounds for
+\(R,X\) from the proof. Take an upper bound \(Y\) from
+\eqref{rim:triangle-family}. Using it, check \(a_0(1+U)\le1-H\),
+and for the lower bound on \(A\), check both conditions of the
+second test and \(A\ge2\bar u/3\), where \(\bar u\) bounds \(u\)
+from above. Then \(u/(A+2u/3)^2\) increases on \([0,\bar u]\).
+Take upper bounds for \(f\) from the upper bound on \(F\) and the
+lower bound on \(c_0\). We can increase \(f\) since \(\Delta\ge0\).
+If \(Lf>1\), on the left of the second inequality in
+\eqref{rim:triangle-check} use \(M^+-\underline v\) and the lower
+or upper bound on \(R\) according to the sign of \(2f-1\).
+If neither test rejects a box, the script bisects its longer side.
+It terminates after checking \(7524\) rectangles.
+\end{proof}
+
+\subsection{Rims of length at least five}
+
+\begin{lem}\label{rim:long}
+For \(5\le m\le t\le9\), there is no odd rim of length \(m\).
+\end{lem}
+
+\begin{proof}
+Let \(m=2k+1\), \(k\ge2\), and let \(\mathcal F\) consist of
+the pentagons on the rim. Use \(H\le2/5\), which holds for
+\(b\le0.28\). Let
+\[
+ u=\frac1k\sum_i\ell_i,\quad v=\frac1k\sum_i h_i,\quad
+ R=\frac1k\sum_{ij}R_{ij},\quad
+ \beta=\frac{k+1}{2k},\quad \lambda=1-2\beta/L.
+\]
+The sums run over the sites or edges of the rim.
+By \eqref{rim:e}, \eqref{rim:g} and \(C_J=[\xi_i-b_J]_+\le Uh_J\),
+\begin{equation}\label{rim:ring-family}
+ \begin{gathered}
+ X=2(M-v)+R,\qquad \frac1k\sum_J C_J>X+O,\\
+ \frac1k\sum_{C\in\mathcal F}h_y
+ \le G-R-\frac{1-U}{U}(X+O).
+ \end{gathered}
+\end{equation}
+
+In the row at \(i\), take both edges at \(i\). Pair the remaining
+\(2k-2\) sites along the rim. Let \(R_i^*\) be the sum of
+\(R_{ab}\) on these \(k+1\) edges.
+The triangle inequalities on the pairs give
+\[
+ \sum_j p_{ij}=ku+\ell_i-R_i^*+k\sigma_i,\qquad
+ \sigma_i\ge0,\qquad \sum_i R_i^*=(k+1)kR.
+\]
+The last equality counts each edge \(k+1\) times by the rotational
+symmetry of the pairing. Put unit masses on all rim sites and
+\(k(z-1)-1,kz\) at \(P,Q\). The sum over rim pairs is half the
+sum of the rows. After adding the terms with \(P,Q\), the energy
+divided by \(k^2\) is
+\[
+ z(z+1)+zv-\beta R+\frac1{2k}\sum_i\sigma_i.
+\]
+The test with \(z\ge2\) gives \(v\le M_z+\beta R/z\).
+At \(z=L\) set
+\begin{equation}\label{rim:ring-mass}
+ d_0=L(M-v)+\beta R,\quad
+ d=d_0-\frac1{2k}\sum_i\sigma_i\ge0,\quad
+ X=2d_0/L+\lambda R .
+\end{equation}
+
+We need the bounds
+\begin{equation}\label{rim:ring-moment}
+ \begin{aligned}
+ u&\le\tfrac12+v/2+R/(1-H),\\
+ \frac1k\sum_i\ell_i^2&\ge
+ \max\left(\frac{u^2}{m/k},(u-v/2)^2+
+                  \frac{v^2}{4(m/k)}-R\right).
+ \end{aligned}
+\end{equation}
+We have \(0\le h_i\le x_i\le1\) and
+\(x_ix_j-h_ih_j\le2R_{ij}\). For the first bound it suffices that
+\[
+ \sum_i x_i-\sum_{ij}
+ \frac{x_ix_j-\min(x_i,H)\min(x_j,H)}{1-H}\le k.
+\]
+The expression is piecewise affine in each variable, so
+\(0,H,1\) suffice. With no ones, use \(mH\le k\). If all sites
+are ones, the left-hand side is \(-mH\).
+In the remaining cases let \(b\) ones form \(a\) blocks.
+There are \(b-a\) edges with two ones. Each site with value \(H\)
+next to a one contributes at most zero after its edge cost.
+If \(j\) counts the sites outside the blocks with no neighbour
+of value 1, the left-hand side is at most \(a-H(b-a)+Hj\).
+For \(b\ge k+1\) we have \(j\le m-b-a\) and \(a\le k\),
+which gives \(a+H(m-2b)\le k\).
+For \(b\le k\) there is at least one gap of length at least two,
+so \(j\le m-b-a-1\) and the bound is \(a+2H(k-b)\le k\).
+
+The first term in the maximum in \eqref{rim:ring-moment} follows
+from the Cauchy--Schwarz inequality. For the second use
+\(\sum_i x_i^2+2\sum_{ij}x_ix_j\ge(\sum_i x_i)^2/k\).
+For two adjacent masses with fixed sum, the left-hand side is
+affine in their split, so we can move their full mass to one site
+without increasing it. Iterating leaves an independent set of
+size at most \(k\), where Cauchy--Schwarz suffices. Substitute
+\(4\ell_i^2\ge x_i^2+3h_i^2\),
+\(x_ix_j\le2R_{ij}+h_ih_j\),
+\(2\sum_{ij}h_ih_j\le2\sum_i h_i^2\) and apply Cauchy--Schwarz
+again to the \(h_i\).
+
+\paragraph{Transfer to one neighbour.}
+For \(C_J>0\) write \(l=\ell_i\), \(w=w_i\), \(z=t_J/\ell_J\),
+\(y'=h_y\) and \(x=\xi_i/\ell_J=l-wz-e\), with \(e\ge0\).
+We have \(l,\ell_J>0\) and
+\begin{equation}\label{rim:ring-one}
+ C_J/\ell_J\le l-wz-e-[z-y']_+,\quad
+ 0\le z\le(l+y')/(1+w),\quad (1-z)\ell_J\le H .
+\end{equation}
+Transfer \(kr\) from \(Q\) to \(J\) in the test \eqref{rim:ring-mass}.
+The change in energy divided by \(k^2\) is \(\ell_J r(F-r)\), where
+\begin{equation}\label{rim:transfer-F}
+ F=L(1-z)-z-\frac1{k\ell_J}\sum_j(w_j-t_J-p_{jJ}).
+\end{equation}
+The triangle inequality gives \(w_j-t_J-p_{jJ}\ge-(1+z)\ell_J\),
+so \(F\le L+m/k\le2L\). We may use \(r=[F]_+/2\).
+Hence \(d\ge\ell_J[F]_+^2/4\), and for \(\alpha\ge0\) and \(f>0\),
+\begin{equation}\label{rim:young}
+ f d/\ell_J\ge\alpha F-\alpha^2/f .
+\end{equation}
+
+For \(j\ne i\), use \(w_j-t_J-p_{jJ}\le\ell_jh_J+h_jt_J\).
+At \(i\) the value is \(-\xi_i-t_J\). This gives
+\(F\ge L-u+2l/k-D_*z-e/k\), where \(D_*=L+1-u+v\).
+The second bound follows from \(p_{iJ}w_j\le w p_{jJ}+p_{ij}\ell_J\).
+Sum over \(j\) and substitute the row at \(i\), omitting
+\(-R_i^*\). For \(W=2+1/k-u+v\) this gives
+\[
+ F\ge L(1-z)+(1+1/k)z+(Wx-u-l/k-\sigma_i)/w.
+\]
+Increasing \(u\) to \(\bar u\) preserves both bounds, since
+\(z\le1\) and \(x>0\). Expand \(x=l-wz-e\) and bound \(v\) by
+\(\underline v,\bar v\). With
+\begin{align*}
+ D_*&=L+1-\bar u+\bar v,& W&=2+1/k-\bar u+\bar v,\\
+ A&=L-\bar u+2l/k,&
+ E&=(2-\bar u+\underline v)l-\bar u+w(\bar u-2l/k),
+\end{align*}
+we obtain
+\begin{equation}\label{rim:ring-F}
+ F\ge A-D_*z-e/k,\qquad
+ F\ge A-D_*z+(E-We-\sigma_i)/w .
+\end{equation}
+
+\paragraph{Local test.}
+In a certificate box choose \(B,c,P_0\ge0\) and
+\(f(l,y')=Bl-cl^2+P_0y'\). The goal is
+\begin{equation}\label{rim:ring-local-target}
+ f(l,y')\ge0,\qquad C_J\le f(l,y')d+\sigma_i/(2L).
+\end{equation}
+For an interval \([a,b]\) for \(l\), set
+\begin{align*}
+ w_0&=\max(1/2,a,1-b),& w_1&=\min(1,1+H-a),\\
+ A_0&=L-\bar u+2a/k,\\
+ E_0&=\left[(2-\bar u+\underline v)a-\bar u+
+         \min_{w_0\le w'\le w_1}w'(\bar u-2b/k)\right]_+ .
+\end{align*}
+We have \(w_0\le w\le w_1\), \(A_0\le A\) and
+\(E_0\le[E]_+\). For \(p_0>0\) and \(n>0\), let
+\begin{equation}\label{rim:q}
+ q_{p_0,n}(z)=\min\left(\frac{p_0}{w_1},
+              \frac{1/n-p_0/k}{W-w_0/k},\frac{1-z}{2LHn}\right).
+\end{equation}
+The script checks that the denominator \(W-w_0/k\) is positive
+and the terms in the minimum are non-negative in the required
+range of \(z\).
+For \(q=q_{p_0,b}\), combine \eqref{rim:ring-F} with weights
+\(p_0-wq(z),wq(z)\). If \(E_0=0\), use weight \(p_0\) on
+the first bound alone. Since
+\(l(p_0/k+q(z)(W-w/k))\le1\) and \(lq(z)\ell_J\le1/(2L)\), we have
+\[
+ p_0lF\ge l\big(p_0(A_0-D_*z)+q(z)E_0\big)-e
+                         -\sigma_i/(2L\ell_J).
+\]
+Substitute \(\alpha=p_0l\) into \eqref{rim:young}. Using
+\eqref{rim:ring-one} and \(f(l,y')/l\ge B-cb+P_0y'/b\), we obtain
+\eqref{rim:ring-local-target} if the denominator is positive and
+\begin{equation}\label{rim:ring-local-full}
+ p_0(A_0-D_*z)+q(z)E_0-1+\frac{w_0z+[z-y']_+}{b}
+ \ge\frac{p_0^2}{B-cb+P_0y'/b}.
+\end{equation}
+For \(l=0\) we have \(C_J=0\). For \(l>0\), the positive
+denominator gives \(f(l,y')>0\).
+
+On each of the two ranges on either side of \(z=y'\), the
+left-hand side of \eqref{rim:ring-local-full} is concave in \(z\).
+It suffices to take \(z=0,y',Z\), where \(Z=(b+y')/(1+w_0)\).
+At \(z=0\) the hardest case is \(y'=0\). At \(z=Z\) use
+\((1+w_0)Z-y'=b\). If \(Z<y'\), the second range is empty.
+After substituting \(z=y',Z\), both differences between the two
+sides are concave in \(y'\). Replacing \(q(y')\) by \(q(H)\) thus
+leaves the checks
+\begin{equation}\label{rim:four}
+ \begin{aligned}
+ p_0(A_0-D_*y')+q(H)E_0-1+w_0y'/b&\ge\frac{p_0^2}{B-cb+P_0y'/b},\\
+ p_0(A_0-D_*Z)+q(Z)E_0&\ge\frac{p_0^2}{B-cb+P_0y'/b}
+ \end{aligned}
+ \quad (y'=0,H).
+\end{equation}
+
+\paragraph{Sum of the adjustments.}
+Count each \(i\) and each occurrence of the middle site \(y\)
+twice. If two pentagons share a middle site, count its occurrences
+separately. Equation \eqref{rim:ring-local-target} gives
+\[
+ \frac1k\sum_J C_J\le 2\mathcal B d+2(d_0-d)/L,\qquad
+ \mathcal B=Bu-\frac ck\sum_i\ell_i^2+
+                    \frac{P_0}k\sum_{C\in\mathcal F}h_y .
+\]
+For \(d_0=0\) this contradicts \eqref{rim:ring-family}.
+For \(d_0>0\) it suffices, since \(d\le d_0\), that
+\begin{equation}\label{rim:ring-global}
+ \mathcal B\le \frac1L+\frac{\lambda R+O}{2d_0}.
+\end{equation}
+
+\paragraph{Rim certificate.}
+In the directory \path{035-obrecz-pelna}, the script
+\path{sprawdz.py} verifies \path{certyfikat.txt} for
+\(5\le m\le t\le26\). It requires a header for the pair
+\((t,k)\). Row \texttt{s} bisects the interval of \(s\),
+starting from \([0.01,0.28]\). Row \texttt{z} supplies \(z>2\)
+for \(G\). A negative \(G\) rules out the entire interval.
+In the remaining intervals start with \(0\le R\le G\) and
+\(0\le v\le M^++\beta G/L\).
+In a box \(R_0\le R\le R_1\), narrow \(v\) by
+\begin{align*}
+ v&\ge M^-+\tfrac12\big(R_0+O-U(G-R_0)/(1-U)\big),\\
+ v&\le\min\left(M^++\beta R_1/L,
+              M_{z_*}(b)+\beta R_1/2\right),\\
+ z_*&=\max(2,1/(2b)).
+\end{align*}
+Equation \eqref{rim:ring-family} gives the lower bound, and
+the mass test at \(z=L,z_*\) gives the upper bound. For the
+resulting \([\underline v,\bar v]\), compute
+\begin{align*}
+ \bar u&=\tfrac12+\bar v/2+R_1/(1-H),&
+ d^+&=L(M^+-\underline v)+\beta R_1,\\
+ Y&=G-R_0-\frac{1-U}{U}
+               \big(\max(\lambda R_0,2(M^--\bar v)+R_0)+O\big).
+\end{align*}
+These bound \(u,d_0\) and \(\sum_C h_y/k\) from above.
+The script rejects empty boxes and negative \(Y,d^+\).
+It confirms \(d^+>0\) on the remaining boxes. A row with a minus
+sign means bisect the longer side in the scale \((2R,v)\),
+with priority to \(v\) in a tie. Check the lower half of \(R\)
+or the upper half of \(v\) first.
+
+A terminal row supplies \(B,c,P_0\) and a word. The verifier
+confirms \eqref{rim:ring-global} by bounding \(\mathcal B\)
+by \(P_0Y\) plus the smaller of the maxima of
+\[
+ \begin{gathered}
+ Bx-c\big([x-\bar v/2]_+^2+\underline v^2/(4(m/k))-R_1\big),\\
+ Bx-cx^2/(m/k)
+ \end{gathered}
+\]
+on \([0,\bar u]\). The vertices of the parabolas clipped to
+the interval suffice, or the right endpoint when \(c=0\).
+The right-hand side of \eqref{rim:ring-global} is bounded below
+by \(1/L+(\lambda R_0+O)/(2d^+)\).
+
+A word with \(N\) letters divides \([0,U]\) into \(N\) equal
+intervals. The letters \texttt{A} to \texttt{Z} and \texttt{a} to
+\texttt{k} denote consecutive values \(p_0=0.23,0.26,\ldots,1.31\).
+The checks in \eqref{rim:four} use integers at scale \(10^7\).
+The script increases \(H,\bar u,\bar v,c\) and the interval step,
+and decreases \(\underline v,B,P_0\). It adjusts \(\bar u\) before
+separating the terms in \eqref{rim:ring-F}. It uses lower bounds
+in \(A_0,E_0,q\) and upper bounds in \(D_*,Z\). It compares after
+multiplication by a positive lower bound on the denominator.
+It requires the end of the file after all \(132\) pairs and
+confirms \(9981\) boxes with words.
+\end{proof}
+
+\section{Paths with two internal blocking witnesses}\label{sec:internal}
+
+\begin{lem}\label{rim:internal}
+Let \(6\le t\le9\). The graph of monochromatic edges has no simple
+path of length \(m=2k+1\ge5\) whose two endpoints are middle
+sites of pentagons corresponding to edges of the path.
+\end{lem}
+
+\begin{proof}
+The path has sites \(f,y_1,\ldots,y_{2k},g\) of colour \(P\).
+Assign to each endpoint \(a\in\{f,g\}\) one of the path pentagons
+in which \(a\) is the middle site \(y\). These two pentagons are
+distinct. Other occurrences of these sites as middle sites receive
+no special treatment. The family \(\mathcal F\) consists of all
+pentagons corresponding to the path. Use \eqref{rim:family} and write
+\[
+ u=\frac1k\sum_i\ell_i,\quad v=\frac1k\sum_i h_i,\quad
+ V=\frac1k\sum_{ij\ \text{on the path}} R_{ij},\quad
+ r=\frac{\ell_f+\ell_g}k,\quad h=\frac{h_f+h_g}k .
+\]
+The sums over \(i\) run only over interior sites. Let \(Y\) be
+the sum of \(h_y/k\) over unassigned pentagons, and put
+\(\Omega=2(M-v)+V+O\).
+In \eqref{rim:e} count each interior site twice and each endpoint
+once. Thus \(\sum_J(\xi_i-b_J)/k>\Omega-h\).
+
+At the end positions replace \(\xi_i\) with \(\xi_i'=0\). At the interior positions
+retain \(\xi_i'=\xi_i\). For an ordinary pentagon set
+\(C_J=[\xi_i'-b_J]_+\), and for a pentagon assigned to \(a\), set
+\[
+ C_J=[\xi_i'-b_J+t_a-[t_a-H\ell_a]_+/2]_+ .
+\]
+At endpoint \(a\), the amount removed is at most
+\(t_a-[t_a-H\ell_a]_+\), since \(\xi_a\le\min(t_a,\ell_a h_J)\).
+We added \(2t_a-[t_a-H\ell_a]_+\) at the two positions of the
+assigned pentagon. Thus
+\begin{equation}\label{rim:path-target}
+ \frac1k\sum_J C_J>\Omega+r-2h .
+\end{equation}
+For \(0\le q_0\le1\) with \(q_0\ell_a\le1-U\) at both endpoints,
+we also have
+\begin{equation}\label{rim:path-Y}
+ \begin{aligned}
+ Y&\le G-V-2q_0r+(2q_0-1)h,\\
+ Y&\le G-V-\frac{1-U}{U}\Omega-(2-1/U)h
+                        -\frac2U[(1-H)r-h]_+ .
+ \end{aligned}
+\end{equation}
+Indeed, in \eqref{rim:g} with \(y=a\) we have
+\(h_J-\xi_i+b_J\ge(1-U)h_J+[t_a-\ell_a h_J]_+\ge q_0t_a\).
+This gives the first bound. For the second, use
+\(h_J-\xi_i+b_J\ge(1-U)(\xi_i-b_J)/U+b_J/U\)
+and \(b_J\ge[t_a-H\ell_a]_+\) at both positions with \(y=a\).
+The sum of these positive parts over the endpoints is at least
+\(k[(1-H)r-h]_+\).
+
+\paragraph{Two mass tests.}
+Let \(A\) consist of the pairs \(y_1y_2,\ldots,y_{2k-1}y_{2k}\),
+and let \(A'\) consist of the remaining path edges. Let \(V_A,V_{A'}\)
+be the respective sums of \(R_{ij}/k\). The triangle inequalities
+with bases in \(A\) give the rows over the interior sites
+\[
+ \sum_j p_{ij}=ku-kV_A+k\sigma_i,\qquad \sigma_i\ge0.
+\]
+Masses \(k(z-1),kz\) at \(P,Q\) and unit masses at the interior
+sites give, after dividing the energy by \(k^2\),
+\(z(z+1)+zv-V_A+\sum_i\sigma_i/(2k)\).
+The mass test with \(z\ge2\) gives \(v\le M_z+V/z\).
+
+At \(z=L\) we can transfer a unit mass from \(P\) to each endpoint.
+The row at \(f\) over the interior sites is at least
+\(ku-kV_{A'}+R_{fg}\). Indeed, at the ends use
+\(p_{f,y_1}\) and \(p_{f,y_{2k}}\ge p_{g,y_{2k}}-p_{fg}\).
+Pair the other interior sites along \(A'\) and apply the triangle
+inequalities. Compute the row at \(g\) in the same way.
+After adding the energy from \(P,Q\) and the pair \(fg\), the
+additional increase divided by \(k^2\) is at least
+\(Lh-(1+1/k)r-2V_{A'}/k\).
+Since \(2/k\le1\), use the test with endpoints when
+\(Lh\ge(1+1/k)r\) and the test without endpoints otherwise.
+The slack in the selected test is at most \(d\), where
+\begin{equation}\label{rim:path-mass}
+ \begin{gathered}
+ \eta=1+1/k,\qquad d_0=L(M-v)+V+\min(0,\eta r-Lh),\\
+ d=d_0-\frac1{2k}\sum_i\sigma_i\ge0 .
+ \end{gathered}
+\end{equation}
+Let \(\lambda=1-2/L\), \(\rho=1-2\eta/L\).
+The right-hand side of \eqref{rim:path-target} is at least
+\(2d_0/L+\lambda V+\rho r+O\), since
+\(\min(0,\eta r-Lh)\le\eta r-Lh\).
+
+The pairs in \(A\) give
+\begin{equation}\label{rim:path-moment}
+ \begin{aligned}
+ u&\le\tfrac12+v/2+V/(1-H),\\
+ \frac1k\sum_i\ell_i^2&\ge
+             \max\big(u^2/2,(u-v/2)^2+v^2/8-V\big).
+ \end{aligned}
+\end{equation}
+On a pair \(ij\in A\) we have
+\[
+ x_i+x_j\le1+
+   (x_ix_j-\min(x_i,H)\min(x_j,H))/(1-H).
+\]
+Piecewise affinity reduces the check to \(x_i,x_j\in\{0,H,1\}\),
+since \(2H\le1\). Sum and use \(x_ix_j-h_ih_j\le2R_{ij}\).
+For the second moment, the first term follows by Cauchy--Schwarz.
+For the second, use
+\(\sum_{ij\in A}(x_i+x_j)^2\ge(\sum_i x_i)^2/k\),
+\(2\sum_{ij\in A}h_ih_j\le\sum_i h_i^2\) and
+\(4\ell_i^2\ge x_i^2+3h_i^2\). This gives even \(v^2/4\)
+in place of \(v^2/8\).
+
+\paragraph{Transfer to a neighbour.}
+For \(C_J>0\) we have \(\ell_J>0\). Indeed, if \(\ell_J=0\),
+then \(p_{iJ}=w_i\) for each site \(i\) of colour \(P\).
+Then \(\xi_i=0\), and in an assigned pentagon also \(t_a-b_J=0\).
+Use \eqref{rim:transfer-F}, where \(z=t_J/\ell_J\) and the sum
+runs over the sites of the selected test. When positions denote
+the same site, add their masses in the test. Since \(F\le L+3\le2L\),
+we can transfer \(k[F]_+/2\) from \(Q\) to \(J\).
+This gives \eqref{rim:young} with \(d\) from \eqref{rim:path-mass}.
+
+At an interior \(i\), write \(l=\ell_i\), \(w=w_i\) and
+\(x=\xi_i/\ell_J=l-wz-e\), with \(e\ge0\). In an ordinary
+pentagon the first inequality in \eqref{rim:ring-one} holds.
+For a pentagon assigned to \(a\), write
+\[
+ X=\ell_a,\qquad (t_a-b_J)/\ell_J=X-w_a z-e_a,\qquad e_a\ge0 .
+\]
+Ptolemy's inequality gives \(e_a\ge0\) as for \(e\).
+Since \(t_J\le1/2\), we have
+\([t_a-HX]_+/2\ge(t_a-HX)t_J\), hence
+\begin{equation}\label{rim:path-one}
+ C_J/\ell_J\le l+X-(w+1-HX)z-e-e_a .
+\end{equation}
+At an end position use \(l=w=e=0\) in this formula.
+At an end position in an ordinary pentagon, \(C_J=0\).
+
+Take \(\nu=1\) or \(\nu=2\), using the second value only if
+\(Lh\ge\eta r\) on the entire box. For the bounds write
+\begin{align*}
+ D_*&=L+1-\bar u+\bar v,& W&=2-\bar u+\bar v,\\
+ A&=L-\bar u-\bar r+2l/k,&
+ E&=(2-\bar u+\underline v)l-\bar u+w(\bar u-2l/k).
+\end{align*}
+For an ordinary pentagon, \(X=e_a=0\).
+The bounds on \(F\) are
+\begin{equation}\label{rim:path-F}
+ \begin{aligned}
+ F&\ge A+\nu X/k-D_*z-(e+e_a)/k,\\
+ F&\ge A+\nu X/k-D_*z+(E-We-\sigma_i)/w-e_a/k.
+ \end{aligned}
+\end{equation}
+At an end position use the first bound.
+
+Start with the contribution of the interior sites to
+\eqref{rim:transfer-F}. Ptolemy's inequality gives
+\(w_j-t_J-p_{jJ}\le\ell_j\ell_J-t_jt_J\).
+The exact value at \(i\) improves the bound on \(F\) by \((2l-e)/k\).
+For the second bound sum \(p_{iJ}w_j\le w p_{jJ}+p_{ij}\ell_J\)
+and use the row from \(A\). Dropping the non-negative \(V_A/w\)
+gives \(L(1-z)+z+((2-u+v)x-u-\sigma_i)/w\).
+We can increase \(u\) to \(\bar u\), since \(x\ge-1\) by the triangle
+inequality. Expand \(x=l-wz-e\) and bound \(v\) as for the rim.
+If the test includes the endpoints, their contribution to \(F\)
+is at least \(-r\). For an assigned pentagon, using the exact
+term at \(a\) improves the bound by \((2X-e_a)/k\). In the test
+without endpoints their contribution is zero, so we can include
+\(X/k-\bar r\le0\). This proves \eqref{rim:path-F}.
+
+\paragraph{Local checks.}
+For \(B,c,P_0,R_0\ge0\) we seek
+\begin{equation}\label{rim:path-local-target}
+ C_J\le f_*d+\sigma_i/(2L),\qquad f_*\ge0 ,
+\end{equation}
+where \(f_*=Bl-cl^2+P_0h_y\) on an ordinary pentagon and
+\(f_*=Bl-cl^2+R_0X\) on an assigned one. At an end position set
+\(\sigma_i=0\).
+
+On an interval \([a,b]\) for \(l\), define \(w_0,w_1,E_0\)
+as for the rim. Now \(A_0=L-\bar u-\bar r+2a/k\).
+In \eqref{rim:q}, use the value of \(W\) for the path.
+Combining \eqref{rim:path-F} with weights \(\alpha-w\mu,w\mu\) gives
+\[
+ \begin{aligned}
+ \alpha F\ge{}&\alpha(A_0+\nu X/k-D_*z)+\mu E_0\\
+              &-e-e_a-\sigma_i/(2L\ell_J)
+ \end{aligned}
+\]
+under the conditions
+\begin{equation}\label{rim:weights}
+ \mu\ge0,\quad w_1\mu\le\alpha,\quad
+ \alpha/k+(W-w_0/k)\mu\le1,\quad 2LH\mu\le1-z .
+\end{equation}
+In the last condition use \((1-z)\ell_J\le H\).
+For \(E_0=0\), take \(\mu=0\).
+For \(d'\in[0,n]\), we may take \(\alpha=p_0d'\) and
+\(\mu=q_{p_0,n}(z)d'\). In an ordinary pentagon set \(d'=l\),
+\(n=b\). The four inequalities \eqref{rim:four} suffice, as for
+the rim, with \(A_0,D_*,W\) for the path.
+
+For an assigned pentagon let \(X\le T_0\), where \(T_0\) is the
+local bound below. At an interior \(i\), let
+\(Z(X)=(b+X)/(1+w_0-HX)\). By \eqref{rim:path-one}, \(z\le Z(X)\).
+For \(X=T_0\), use the second letter to obtain \(p_1>0\). Set
+\(d'=l+T_0\), \(n=b+T_0\), \(q=q_{p_1,n}\).
+The verifier checks \(p_1(b+T_0)\ge p_0b\) and, at \(l=a,b\),
+the positivity of \(f_*\) and the condition
+\begin{equation}\label{rim:path-local-assigned}
+ \begin{aligned}
+ &\min\big(p_1 A_0+q(0)E_0-1,\\
+ &\qquad p_1(A_0+\nu T_0/k-D_*Z(T_0))+q(Z(T_0))E_0\big)\\
+ &\hspace{10mm}\cdot(Bl-cl^2+R_0T_0)\ \ge\ p_1^2(l+T_0).
+ \end{aligned}
+\end{equation}
+By concavity in \(l\), this suffices for \(l\in[a,b]\).
+The first term in the minimum corresponds to \(z=0\), where
+we drop \(\nu T_0/k\). The second corresponds to \(z=Z(T_0)\),
+where \((1+w_0-HT_0)Z(T_0)=b+T_0\ge l+T_0\).
+For \(X=0\), both inequalities give the tests for an ordinary
+pentagon at \(y'=0\).
+
+On the boundaries \(z=0,Z(X)\), interpolate the weights
+\(\alpha,\mu\) linearly between \(X=0\) and \(X=T_0\).
+The conditions \eqref{rim:weights} still hold since \(Z(X)\)
+is convex. At \(z=0\) it suffices that
+\(\alpha A_0+\mu E_0-(l+X)\ge\alpha^2/f_*\).
+The left-hand side is affine and the right-hand side is convex
+as the square of an affine function divided by a positive affine
+function. At \(z=Z(X)\) it suffices that
+\(\alpha(A_0+\nu X/k-D_*Z(X))+\mu E_0\ge\alpha^2/f_*\).
+The expression in parentheses is concave and non-increasing,
+since \(D_*\ge2\), \(\nu/k\le1\) and \(Z'(X)\ge1/2\).
+The function \(\alpha\) is non-negative and non-decreasing,
+since \(p_1(b+T_0)\ge p_0b\) gives \(p_1(l+T_0)\ge p_0l\).
+The product is concave. At \(l=X=0\), take zero contribution
+and \(\alpha^2/f_*=0\) by a limit.
+For fixed \(X\), now interpolate in \(z\). Both boundaries have
+the same \(\alpha\). Thus
+\[
+ \alpha(A_0+\nu X/k-D_*z)+\mu E_0-l-X+(1+w_0-HX)z
+ \ge\alpha^2/f_*
+\]
+throughout the range. Equations \eqref{rim:young} and
+\eqref{rim:path-one} give \eqref{rim:path-local-target}.
+
+At an end position of an assigned pentagon, use
+\(\alpha=p_2 X\), \(\mu=0\) from a separate letter.
+It suffices that \(p_2T_0\le k\) and, with
+\(A_0=L-\bar u-\bar r\) and \(Z=T_0/(1-HT_0)\),
+\begin{equation}\label{rim:path-local-end}
+ \min\big(p_2 A_0-1,\ p_2(A_0+\nu T_0/k-D_*Z)\big)R_0\ge p_2^2.
+\end{equation}
+For \(X>0\), use \(\alpha=p_2X\), \(f_*=R_0X\) and the first
+bound in \eqref{rim:path-F} in \eqref{rim:young}. Dividing by
+\(X\), it suffices that
+\[
+ p_2(A_0+\nu X/k-D_*z)-p_2^2/R_0\ge1-(1-HX)z/X.
+\]
+Both sides are affine in \(z\). At \(z=0\) drop \(\nu X/k\).
+At \(z=X/(1-HX)\) the right-hand side is zero and
+\(\nu X/k-D_*X/(1-HX)\) decreases, so \(X=T_0\) suffices.
+For \(X=0\) we have \(C_J=0\).
+
+\paragraph{Sum of the adjustments.}
+Sum \eqref{rim:path-local-target}. Count each interior site
+twice and each middle site twice on its own pentagon.
+The sum is at most
+\[
+ \frac1k\sum_J C_J\le
+ 2d\left(Bu-\frac ck\sum_i\ell_i^2+P_0Y+R_0r\right)+2(d_0-d)/L.
+\]
+At \(d_0=0\) this contradicts \eqref{rim:path-target}.
+For \(d_0>0\), we get a contradiction if
+\begin{equation}\label{rim:path-global}
+ Bu-\frac ck\sum_i\ell_i^2+P_0Y+R_0r
+ \le\frac1L+\frac{\lambda V+\rho r+O}{2d_0}.
+\end{equation}
+
+\paragraph{Path certificate boxes.}
+In the directory \path{040-sciezka-wewnetrzna}, the script
+\path{sprawdz.py} reads \path{certyfikat.txt.gz} for all eight
+pairs \(6\le t\le9\), \(2\le k\le(t-1)/2\). After the pair header,
+it starts with 16 equal intervals of \(s\) covering \([0.01,0.28]\).
+Rows \texttt{s}, \texttt{z} work as for the rim. After ruling out
+intervals with \(G<0\), the script checks \(G>0\).
+The initial box is
+\[
+ 0\le V\le G,\quad 0\le v\le M^++G/L,\quad
+ 0\le r\le\min\left(2U/k,\frac{G}{\min(1,2(1-U)/U)}\right).
+\]
+The mass test and the first inequality in \eqref{rim:path-Y}
+with \(q_0=(1-U)/U\) and \(0\le h\le r\) give the bounds.
+On a box write \(a_0=2-1/U,\ a_1=(1-U)/U\).
+The second bound in \eqref{rim:path-Y} is largest over \(h\) at
+\(h=(1-H)r\). This gives \(Y\le G-V-a_0(1-H)r-a_1\Omega\).
+Using this and the mass test, narrow the range of \(v\) by
+\begin{align*}
+ v&\ge M^-+\frac12\left(\underline V+O-
+       \frac{G-\underline V-a_0(1-H)\underline r}{a_1}\right),\\
+ v&\le\min\left(M^++\bar V/L,M_{z_*}(b)+\bar V/2\right),
+ \qquad z_*=\max(2,1/(2b)).
+\end{align*}
+From \eqref{rim:path-Y} take
+\(q_0=\min(1,(1-U)/\min(U,k\bar r))\) and
+\(\Omega_0=2(M^--\bar v)+\underline V+O\). The lower bound on \(h\) is
+\[
+ h_0=\max\left(
+ \begin{gathered}
+ 0,\quad\frac{2q_0\underline r-G+\underline V}{2q_0-1},\\
+ \frac{2(1-H)\underline r+U(\underline V-G)+(1-U)\Omega_0}{3-2U}
+ \end{gathered}
+ \right).
+\]
+Drop the middle term when \(2q_0\le1\). The test and
+\eqref{rim:path-moment} give the upper bounds
+\begin{align*}
+ h_1&=M^+-\underline v+(\bar V+\eta\bar r)/L,\\
+ T_0&=\min(U,k\bar r,H+k(\bar r-h_0)),\\
+ d^+&=L(M^+-\underline v)+\bar V+\min(0,\eta\bar r-Lh_0),\\
+ \bar u&=\tfrac12+\bar v/2+\bar V/(1-H).
+\end{align*}
+For \(T_0\) use \(t_f+t_g=k(r-h)\).
+Let
+\begin{align*}
+ Y_0=\min\big(&G-\underline V-\min(1,2q_0)\underline r,\\
+            &G-\underline V-a_0(1-H)\underline r-a_1\Omega_0\big).
+\end{align*}
+Row \texttt{x} requires an empty range for \(v\), \(h_0>\bar r\),
+\(Y_0<0\) or \(d^+<0\). On the remaining boxes \(d^+>0\),
+and \eqref{rim:path-Y} gives the upper bound on \(Y\)
+\begin{align*}
+ \bar Y=\min\big(&Y_0,\ G-\underline V-a_1\Omega_0
+         -2(1-H)\underline r/U+(3-2U)h_1/U,\\
+        &G-\underline V-2q_0\underline r+[2q_0-1]_+h_1\big).
+\end{align*}
+Rows \texttt{0}, \texttt{1}, \texttt{2} bisect \(V,v,r\),
+respectively, starting with the lower half. A terminal row
+supplies \(\nu,B,c,P_0,R_0\), two words and a separate letter.
+For \(\nu=2\) it requires \(Lh_0\ge\eta\bar r\).
+
+The script uses a linear test for \eqref{rim:path-global}.
+Let \(C_0=\lambda\underline V+\rho\underline r+O\) and
+\[
+ g_V=\lambda/(2d^+),\quad g_v=LC_0/(2(d^+)^2),\quad
+ g_r=\rho/(2d^+).
+\]
+The right-hand side of \eqref{rim:path-global} is at least
+\[
+ \frac1L+\frac{C_0}{2d^+}
+ +g_V(V-\underline V)+g_v(v-\underline v)+g_r(r-\underline r).
+\]
+Indeed, \(d_0\le d^+-L(v-\underline v)\), so in the term with
+\(C_0\) use the tangent to the reciprocal.
+By \eqref{rim:path-moment}, the first two terms on the left are
+bounded above by both concave functions
+\[
+ Bu-c((u-v/2)^2+\underline v^2/8-V),\qquad Bu-cu^2/2.
+\]
+Take tangents at \((x,\bar v,\bar V)\) and at \(y\), where
+\(x=\min(\bar u,\bar v/2+B/(2c))\), \(y=\min(\bar u,B/c)\).
+For \(c=0\), both tangent points are \(\bar u\).
+The coefficient of \(u\) is non-negative, and if \(x\) or \(y\)
+is less than \(\bar u\), its coefficient is zero.
+After substituting \(u\le1/2+v/2+V/(1-H)\), the values at the
+upper corner of the box and the slopes are
+\[
+ \begin{array}{c|c|c}
+ F_0 & F_V & F_v\\ \hline
+ Bx-c((x-\bar v/2)^2+\underline v^2/8-\bar V)
+ & (B-2c(x-\bar v/2))/(1-H)+c & B/2\\
+ By-cy^2/2 & (B-cy)/(1-H)& (B-cy)/2 .
+ \end{array}
+\]
+From each value \(F_0\) subtract
+\(\min(F_V,g_V)(\bar V-\underline V)+
+  \min(F_v,g_v)(\bar v-\underline v)\).
+To the smaller result add
+\(P_0\bar Y+R_0\bar r-\min(R_0,g_r)(\bar r-\underline r)\).
+The script checks that the result is at most \(1/L+C_0/(2d^+)\).
+This suffices since the difference between affine functions
+takes its maximum at an endpoint of each interval.
+
+Two words of the same length divide the range of \(l\) and encode
+\(p_0,p_1\) as the word in the rim certificate does.
+The last letter encodes \(p_2\). The verifier checks
+\eqref{rim:four}, \eqref{rim:path-local-assigned} and
+\eqref{rim:path-local-end} at scale \(10^9\). It rounds
+\(T_0,H,\bar u,\bar v,\bar r,c\) and the interval step up, and
+\(\underline v,B,P_0,R_0\) down. It computes lower bounds for
+\(A_0,E_0\) and an upper bound for \(D_*\). It rounds \(Z\) up
+and \(q_{p_0,n}\) and the left-hand sides of the tests down.
+It checks that the denominators are positive and that the weights
+satisfy their conditions. After \(16748\) boxes with words it
+requires the end of the file.
+\end{proof}

@@ -1,0 +1,950 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=23mm,bottom=23mm,headheight=15pt]{geometry}
+\usepackage{fontspec}
+\setmainfont{lmroman10-regular.otf}[
+ BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf,
+ BoldItalicFont=lmroman10-bolditalic.otf]
+\usepackage[polish]{babel}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\usepackage[expansion=false]{microtype}
+\usepackage{hyperref}
+\definecolor{navy}{HTML}{15334B}
+\definecolor{teal}{HTML}{006C70}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,filecolor=teal,
+ pdfauthor={Przemysław Lepiarz},pdftitle={Rozkłady na cykle -- dowód górnej granicy}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Rozkłady na cykle}
+\fancyhead[R]{\small\color{teal}Dodatek techniczny}
+\fancyfoot[C]{\thepage}
+\newtheorem{thm}{Twierdzenie}
+\newcommand{\pos}[1]{\left[#1\right]_+}
+\newcommand{\cs}{\mathcal C}
+\newcommand{\bs}{\mathcal B}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\clubpenalty=10000 \widowpenalty=10000
+\raggedbottom
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{navy}Rozkłady na cykle\\[4pt]
+Dowód górnej granicy\par}
+\vspace{7pt}
+{\large Przemysław Lepiarz\par}
+\vspace{4pt}
+{\small\color{teal}Dodatek B \enspace$\cdot$\enspace Do recenzji \enspace$\cdot$\enspace Grudzień 2026}
+\par{\footnotesize Przekład polski. W razie rozbieżności rozstrzyga tekst angielski.}
+\end{center}
+
+\begin{abstract}
+Dowodzimy górnej granicy ptolemejskiej dla niezgodnych rozkładów
+na cykle jednej nieparzystej długości od siedmiu. Przekroczenie
+granicy wymusza wspólne kolorowanie. Dowód wyklucza najpierw
+nieparzysty cykl krawędzi jednobarwnych, a następnie nieparzystą
+ścieżkę o dwóch zablokowanych końcach. Podajemy nierówności
+sprawdzane przez cztery certyfikaty wymierne i polecenia do ich odtworzenia.
+\end{abstract}
+
+\section{Próg i wybór dwóch barw}
+
+Niech \(\cs\) będzie rozkładem grafu prostego na \(t\ge2\) cykli
+tej samej nieparzystej długości \(n\ge7\). Cykle są rozłączne
+krawędziowo. Rozkład jest zgodny, jeśli wspólne kolorowanie \(A,B,S\)
+daje na każdym cyklu jeden wierzchołek \(S\) i naprzemienną ścieżkę
+\(A,B\) po jego usunięciu. Pseudometryka \(d\) jest dopuszczalna,
+jeśli spełnia nierówność Ptolemeusza i test mas
+\[
+ 4\sum_{i<j}a_i a_j d(i,j)\le \Big(\sum_i a_i\Big)^2
+ \qquad(a_i\ge0).
+\]
+W teście wolno powtórzyć punkt. Różne wystąpienia tego samego
+punktu mają wzajemną odległość zero, a ich masy się sumują.
+
+\begin{thm}\label{thm:main}
+Jeżeli \(\cs\) jest niezgodny, to dla każdej dopuszczalnej pseudometryki
+suma obwodów \(Y_C\) spełnia
+\[
+ \sum_{C\in\cs}Y_C\le T=t(n-1)+\frac{(t-1)^2}{4(t(n-2)+1)}.
+\]
+\end{thm}
+
+Załóżmy do końca dowodu, że \(\sum_CY_C>T\). Oznaczmy
+\[
+ x=n-2,\quad L=\frac{tx+1}{t-1},\quad
+ D=d(P,Q)=\max_{i,j}d(i,j),\quad s=\sqrt{1-D},\quad
+ p_{ij}=\frac{d(i,j)}D.
+\]
+Dwie równe masy dają \(D\le1\), a założenie o obwodach daje \(D>0\).
+Niech \(n=2\nu+1\), \(S_0\) będzie sumą odległości po wszystkich
+parach na cyklu, a \(R_0\) sumą odległości od \(P,Q\) do jego
+wierzchołków. Z lematu 10 i twierdzenia 11 Wang i in.~\cite{wang}
+mamy \(g=R_0-Y_C-D\ge0\) oraz
+\(\Phi=S_0-\nu Y_C+\nu(\nu-1)D\ge0\).
+Nadajemy masę 1 na każdym wierzchołku cyklu i po \(y-\nu\)
+na \(P,Q\), gdzie \(y\ge\nu\). Test mas po podstawieniu \(S_0,R_0\)
+daje \(y[Y_C+(y+2-n)D]+\Phi+(y-\nu)g\le(y+1/2)^2\).
+Stąd dla każdego \(y\ge(x+1)/2\)
+\begin{equation}\label{eq:cycle}
+ Y_C\le n-1+\frac1{4y}-(x-y)s^2.
+\end{equation}
+Przy \(y=L\) połóżmy \(e_C=Y_C/D-(n-1)\) oraz
+\(M=((L+1)s^2+1/(4L))/D\). Mamy \(e_C\le M\) oraz
+\(t(n-1)D+(t-1)DM=T\). Zatem
+\begin{equation}\label{eq:budget}
+ 0<e_C\le M,\qquad \sum_C(M-e_C)<M.
+\end{equation}
+Wystarczy znaleźć podrodzinę \(\mathcal U\subseteq\cs\) z
+\(\sum_{C\in\mathcal U} e_C\le (|\mathcal U|-1)M\).
+Z \eqref{eq:cycle} i \(T/t=n-1+(x+1)/(4L(L+1))\), przy
+\(y=(x+1)/2\) i \(L\le2x+1\), mamy
+\begin{equation}\label{eq:s-bound}
+ s^2<\frac{7x+3}{4(2x+1)(x^2-1)}<\frac1{x^2}.
+\end{equation}
+Przy \(x=5\) i \(y=3\) dostajemy
+\begin{equation}\label{eq:s-seven}
+ s^2<\frac1{24}-\frac3{4L(L+1)}.
+\end{equation}
+Gdy prawa strona jest co najwyżej \(1/36\), przy \(s>0\)
+wolno wziąć \(y=1/(2s)\). Rozwiązanie nierówności
+\(3/[2L(L+1)]<s-5s^2\) daje
+\begin{equation}\label{eq:s-sharp}
+ s\le \frac{1+\sqrt{1-30/[L(L+1)]}}{10}.
+\end{equation}
+Granica obejmuje także \(s=0\).
+
+Barwę \(A\) lub \(B\) wyznacza bliższy koniec średnicy.
+Remisy rozstrzygamy raz dla całego grafu. Piszemy \(l_i,w_i\)
+na mniejszą i większą odległość punktu od \(P,Q\) w skali \(p\),
+a także
+\[
+ h_i=l_i+w_i-1,\qquad m_i=l_i-h_i/2,\qquad t_i=l_i-h_i=1-w_i.
+\]
+Mamy \(0\le h_i\le l_i\), \(0\le m_i\le1/2\).
+Dla \(l_i w_i>0\) bierzemy na bliższym końcu, dalszym końcu
+i punkcie \(i\) masy proporcjonalne do
+\(w_i(1+l_i-w_i),\,l_i(1+w_i-l_i),\,h_i\).
+Po sprowadzeniu sumy mas do 1 lewa strona testu dla \(p\)
+wynosi \(4l_i w_i/(4l_i w_i-h_i^2)\).
+Test dla \(d\) daje \(h_i^2\le4s^2 l_i w_i\). Przy \(l_i w_i=0\)
+mamy \(h_i=0\). Korzystając z \(w_i\le1\) i \(2\sqrt{l_iw_i}\le1+h_i\),
+dostajemy
+\[
+ h_i\le 2s\sqrt{l_i},\qquad h_i\le s/(1-s).
+\]
+Każda używana dalej granica \(H\ge s/(1-s)\) daje \(l_i\le u=(1+H)/2\).
+
+Dla punktów tej samej barwy i różnych barw stosujemy odpowiednio
+\begin{align}
+ R_{ij}&=l_i+l_j-p_{ij},&
+ 0\le 2m_i m_j-\tfrac12 h_i h_j&\le R_{ij}\le 2\min(l_i,l_j),
+ \label{eq:R}\\
+ K_{ij}&=w_i+w_j-1-p_{ij},&
+ K_{ij}&\le\min(h_i,h_j).
+ \label{eq:K}
+\end{align}
+Dolna granica \(R_{ij}\) wynika z Ptolemeusza
+\(p_{ij}\le l_i w_j+w_i l_j\), a pozostałe z trójkąta.
+Dla trzech punktów tej samej barwy trójkąt daje także
+\(R_{iJ}+R_{jJ}\le2l_J+R_{ij}\); przy powtórzeniu \(R_{JJ}=2l_J\).
+
+Każdy cykl ma jedną krawędź jednobarwną. Aby to wykazać,
+rozważmy jednobarwną parę z \(p_{ij}\ge2/3\).
+Test mas \(3/2,3/2,1/2,1/2\) na \(P,Q,i,j\), a następnie Ptolemeusz, dają
+\[
+ \bar h=\tfrac12(h_i+h_j)
+ \le\frac{4s^2/D+(1-p_{ij})/4}{3/2},\qquad
+ p_{ij}\le(1+\bar h)^2/2.
+\]
+Przy \(s^2\le1/32\) mamy \(\bar h<.142\), co wyklucza \(p_{ij}\ge2/3\).
+Z \eqref{eq:s-bound} i \eqref{eq:s-seven} warunek \(s^2>1/32\)
+może zajść tylko przy \(x=5,t=2\). Wtedy \(s^2<38/1056\),
+\(\bar h<.156\), zatem \(p_{ij}<.669\).
+Trzy krawędzie jednobarwne w zwykłym zakresie przeczą \(e_C>0\).
+W drugim zakresie dałyby \(Y_C\le6D+.007\), a drugi cykl ma
+\(Y\le6.05\) z \eqref{eq:cycle} dla \(y=5\). Suma byłaby mniejsza
+od 12. Liczba krawędzi jednobarwnych jest nieparzysta, więc wynosi jeden.
+
+\section{Straty i przenoszenie mas}
+
+Gdy \(i,J\) mają różne barwy, niech
+\(\xi_{iJ}=\pos{p_{iJ}-w_i}\). Ptolemeusz daje
+\begin{equation}\label{eq:xi}
+ p_{iJ}-w_i\le l_i h_J-(1-2m_i)t_J,\qquad
+ 0\le\xi_{iJ}\le\min(l_i h_J,t_i).
+\end{equation}
+Jeśli \(\xi_{iJ}>0\), to \(K_{iJ}=-\xi_{iJ}-t_J\).
+Niech \(cd\) będzie jedyną krawędzią jednobarwną cyklu \(C\).
+Po jej usunięciu \(J_i\) oznacza sąsiada końca \(i=c,d\)
+na pozostałej ścieżce, a \(\xi_i=\xi_{iJ_i}\).
+Sumując ograniczenia krawędzi, dostajemy
+\begin{equation}\label{eq:ec}
+ e_C\le h_c+h_d-R_{cd}+\xi_c+\xi_d-\bs.
+\end{equation}
+Tutaj \(\bs\) jest sumą strat \(1-p_{ij}\) na dowolnie wybranych
+krawędziach ścieżki poza dwiema skrajnymi. Strata na krawędzi przy
+\(i\) wynosi co najmniej \(t_i-Hl_i\). Dla następnej krawędzi
+przy \(J\), oznaczając stratę przez \(b_J\), mamy
+\begin{equation}\label{eq:loss}
+ b_J\ge\max(0,(1-H)t_J-Hh_J),\qquad
+ Lb_J-\alpha t_J\ge-\frac{\alpha H}{1-H}h_J
+ \quad(0\le\alpha\le L(1-H)).
+\end{equation}
+Druga granica wynika z pierwszej przez pomnożenie przez
+\(\alpha/(1-H)\le L\).
+Po usunięciu krawędzi skrajnych ścieżka ma \(n-2\ge5\) wierzchołków.
+Gdy potrzebujemy przypisać różne krawędzie maksymalnie czterem
+wierzchołkom, kierujemy ścieżkę do wierzchołka poza przydziałem
+i bierzemy krawędzie wychodzące. Każdy \(J_c,J_d\) jest na końcu
+tej krótszej ścieżki, więc otrzymuje właśnie następną krawędź.
+
+W skali \(p\) energia mas to \(\sum_{i<j}a_i a_j p_{ij}\).
+Przy masach początkowych \(U,V\) na \(P,Q\) przenosimy \(b_i\)
+z bliższego końca do \(i\). Jeśli \(U_i\) jest masą początkową tego
+końca, a \(V_i\) masą drugiego, rozwinięcie energii daje przyrost
+\begin{equation}\label{eq:transfers}
+ \sum_i b_i[V_i h_i+(U_i-V_i)l_i-b_i l_i]
+ -\sum_{i<j} b_i b_j
+ \begin{cases}
+ R_{ij},&\text{ta sama barwa},\\
+ K_{ij},&\text{różne barwy}.
+ \end{cases}
+\end{equation}
+W szczególności przy masach \(k(L+1),kL\) energia może wzrosnąć
+najwyżej o \(k^2 LM\). Wynika to z odjęcia \(k^2 L(L+1)\)
+od \(k^2(2L+1)^2/(4D)\).
+
+\section{Wykluczenie nieparzystego cyklu jednobarwnego}\label{sec:rim}
+
+Niech \(F\) będzie grafem krawędzi jednobarwnych. Przypuśćmy,
+że ma prosty nieparzysty cykl \(2k+1\) krawędzi. Nazwiemy go
+obręczą. Jego krawędzie pochodzą z różnych cykli rozkładu.
+Wszystkie punkty obręczy mają tę samą barwę, której bliższy
+koniec średnicy oznaczamy \(P\).
+Niech \(\mathcal H=\sum_i h_i\), \(U=\sum_i l_i\),
+\(R=\sum_{ij\text{ na obręczy}}R_{ij}\),
+a \(S_0\) będzie sumą \(p_{ij}\) po wszystkich parach na obręczy.
+Z trójkątów mamy \(2S_0\ge(k+1)(2U-R)\).
+W wierszu odległości dla \(i\) bierzemy obie krawędzie przy \(i\).
+Pozostałe \(2k-2\) wierzchołki parujemy wzdłuż obręczy.
+Odległość w parze jest najwyżej sumą odległości jej końców od \(i\).
+W sumie wierszy każda krawędź występuje \(k+1\) razy, bo w każdym
+wierszu liczymy \(k+1\) krawędzi według reguły niezmienniczej na obroty.
+
+Z mas \(k(L+1),kL\) przenosimy po 1 z \(P\)
+do punktów obręczy. Energia po tej zmianie wynosi
+\(k^2L(L+1)+kL\mathcal H-(k+1)U+S_0\).
+Jeśli dalsze przenosiny zmieniają energię o \(G\), test daje
+\begin{equation}\label{eq:rim}
+ 2\mathcal H-R+\frac{2G}{kL}\le
+ 2kM-\left(1-\frac{k+1}{kL}\right)R.
+\end{equation}
+W \eqref{eq:ec} bierzemy straty \(b_J\) przy obu sąsiadach
+\(J\) każdego cyklu obręczy. Wystarczy pokryć sumę poprawek
+\(\xi\) za pomocą \(2G/(kL)\), tych strat i ostatniego składnika
+po prawej stronie \eqref{eq:rim}.
+
+\subsection{Wspólny rachunek dla obręczy i ścieżek}
+
+Niech \(L_0\le L\), \(\lambda=1-2/L_0\) i
+\begin{equation}\label{eq:Cij}
+ C_{ij}=\pos{l_i+l_j-\lambda R_{ij}/H}.
+\end{equation}
+Na krawędzi \(ij\) końcowi \(i\) przypisujemy współczynnik
+\(q_i=l_i C_{ij}/(l_i+l_j)\), z wartością 0 dla zerowego
+mianownika. Stosujemy ten zapis do wystąpień końców na
+krawędziach. Z \eqref{eq:xi}
+\begin{equation}\label{eq:split}
+ \sum_{\text{końce }i,j}
+ \big(\xi_i-\min(\xi_i,q_i h_{J_i})\big)
+ \le H(l_i+l_j-C_{ij})\le\lambda R_{ij}.
+\end{equation}
+Przy każdym wystąpieniu z \(q_i,\xi_i>0\) przenosimy masę
+\(b=\tau q_i\) z \(Q\) do \(J_i\), gdzie \(\tau=79/50\).
+Niech \(a\) będzie sumą przenosin, a \(a_i\) sumą przy końcu \(i\).
+Poniżej sprawdzamy \(a\le kL\) i \(a_i\le2\tau u\le2\).
+
+Przed przenosinami z \(Q\) punkty tej samej barwy co \(P\)
+mają łączną przeniesioną masę \(2k+1+\zeta\). Dla obręczy
+\(\zeta=0\), a w użyciu dla ścieżek waga punktu odpowiedzialnego
+za przenosinę do \(J\) nadal wynosi 1. Oznaczmy wagi tych
+punktów przez \(\mu_i\). Rozwinięcie \eqref{eq:transfers} daje
+\[
+ G=\sum_J b_J^{\rm m}\left(kL h_J-k t_J-\sum_i\mu_i K_{iJ}\right)
+   -\tfrac12\sum_{J,Z} b_J^{\rm m} b_Z^{\rm m} R_{JZ},
+\]
+gdzie \(b_J^{\rm m}=\tau q_i\) jest masą, a suma podwójna
+obejmuje przekątną. Dla wystąpienia \(J\) wybranego przy \(i\)
+trójkąt przez \(i\) daje
+\(R_{JZ}\le l_J+h_Z-\xi_i-K_{iZ}\).
+Dla ustalonego \(J\) współczynnik przy \(-K_{iJ}\) po wstawieniu
+tej granicy jest \(\mu_i-a_i/2\). Jest nieujemny, ponieważ
+\(a_i>0\) tylko przy \(\mu_i=1\). Używając
+\(K_{iJ}=-\xi_i-t_J\) przy właściwym \(i\), a \(K_{iJ}\le h_J\)
+przy pozostałych, dostajemy
+\begin{equation}\label{eq:G}
+ G\ge\sum_J b_J^{\rm m}
+ \left[\left(k(L-2)-\zeta-\frac{a+a_i}2\right)h_J
+ +\left(1+\frac{a-a_i}2\right)\xi_i
+ -\left(k-1+\frac{a+a_i}2\right)t_J\right].
+\end{equation}
+
+Wybieramy \(\rho,\theta\ge0\) tak, by \(b_J\ge\rho(t_J-\theta h_J)\).
+Dla \(L_0\ge5.6\) wystarcza \(\rho=1-H,\theta=H/(1-H)\)
+z \eqref{eq:loss}. W sprawdzeniach dla \(L_0<5.6\) używamy
+\[
+ \eta=\tfrac92(H/(1+H))^2,\qquad
+ \rho=\min\!\left(1-\eta,\,1-\frac H{1-5H/2}\right),
+ \qquad\theta=\eta/(1-\eta).
+\]
+Istotnie, przy \(l_J\le.4\) mamy \(1-2m_J\ge l_J/2\).
+Z \eqref{eq:xi} na następnej krawędzi \(JJ'\) wynika
+\(p_{JJ'}-w_J\le l_J(3h_{J'}-l_{J'})/2\le\tfrac92s^2 l_J\).
+Stąd \(b_J\ge(1-\eta)t_J-\eta h_J\).
+Przy \(l_J>.4\) mamy \(t_J\ge(1-5H/2)l_J\); stosujemy
+\(b_J\ge t_J-Hl_J\). W obu przypadkach korzystamy też z \(b_J\ge0\).
+
+Niech \(y=1/k\), \(v=a/k\), \(w=a_i/k\) i
+\begin{equation}\label{eq:normalized}
+ d'=1-y+(v+w)/2,\quad
+ A'=L-2-\zeta y-(v+w)/2-\theta d',\quad
+ B'=y+(v-w)/2 .
+\end{equation}
+Przenosiny i pokrycie poprawek wynikają z warunków
+\begin{equation}\label{eq:cover}
+ v\le L,\qquad 2\tau u\le2,\qquad
+ A'\ge0,\quad 2\tau u d'\le L\rho,\quad
+ \tau(A'+q_i B')\ge L/2 .
+\end{equation}
+Istotnie, drugi i czwarty warunek pozwalają opłacić
+\((2\tau q_i/L)d't_J\) stratą \(b_J\), z kosztem
+\((2\tau q_i/L)d'\theta h_J\). Pozostaje
+\((2\tau q_i/L)(A'h_J+B'\xi_i)\ge\min(\xi_i,q_i h_J)\),
+gdyż \(A'\ge0\), \(B'\ge0\) i zachodzi ostatni warunek.
+Tutaj \(B'\ge0\) dla rzeczywistych mas, bo \(a\ge a_i\).
+
+\subsection{Certyfikat obręczy}
+
+Dla \(q\in[0,u]\) ograniczamy \(w\) przez \(\tau y(q+u)\).
+Dla \(v\) wyznaczymy granicę z \eqref{eq:Cij}. Przy
+\(m_i=g,m_j=z\), \(g'=\min(g,H/2)\), \(z'=\min(z,H/2)\)
+mamy \(C_{ij}\le F_\lambda(g,z)\), gdzie
+\begin{equation}\label{eq:F}
+ F_\lambda(g,z)=
+ \pos{g+z+g'+z'-2\lambda(gz-g'z')/H}.
+\end{equation}
+Funkcja jest wypukła w każdej zmiennej z osobna na przedziałach
+wyznaczonych przez \(0,H/2,1/2\). Sumę na obręczy maksymalizujemy,
+przesuwając po kolei każdą zmienną do jednego z tych trzech punktów.
+Oznaczmy przez \(P_*\) maksimum po 9 parach, a przez \(T_*\)
+maksimum sumy trzech wartości na trójkącie po 27 trójkach.
+Jeśli \(T_*\ge6H\) i \(T_*\ge2P_*+F_\lambda(1/2,1/2)\), to
+\begin{equation}\label{eq:caps}
+ v\le\tau[2(1-y)P_*+yT_*].
+\end{equation}
+Gdy krawędź ma oba końce \(1/2\), używamy drugiej granicy na \(T_*\).
+W przeciwnym razie liczba krawędzi z oboma końcami w \(\{0,H/2\}\)
+jest nieparzysta. Jeśli jest ich co najmniej trzy, każda kosztuje
+najwyżej \(2H\). Jeśli jest jedna, z dwiema sąsiednimi daje
+sumę jak na trójkącie, ponieważ oba zewnętrzne końce są równe \(1/2\).
+
+W \eqref{eq:cover} możemy użyć górnych granic na \(v,w\).
+Wyrażenie \(A'+qB'\) maleje przy wzroście \(v\) lub \(w\),
+bo \(q\le u<1\). Przy ustalonych \(H,\lambda,\rho,\theta\)
+zwiększenie \(L\) poprawia wszystkie warunki, w tym ostatni,
+gdyż \(\tau>1/2\). Wystarczy więc wstawić \(L_0\).
+Dla \(q\) wystarczą końce \(0,u\), bo \(A'+qB'\) jest
+wklęsłe w \(q\), a pozostałe wyrażenia są liniowe. Po ustaleniu
+\(q\) wszystkie testy są afiniczne w \(y\), więc wystarczą \(0,1\).
+
+Certyfikat \texttt{014-obrecz/check\_rim.py} bada 120 przedziałów
+długości \(.01\) pokrywających \(5\le L<6.2\)
+oraz \([6.2,7)\) i \([7,\infty)\). Jeśli \(L<7\), to \(x=5\).
+W krótkich przedziałach \eqref{eq:s-seven} daje \(s<1/6\),
+a prawy koniec \(L_1\) w \eqref{eq:s-sharp} wyznacza górną
+granicę \(H\) zaokrągloną w górę do \(10^{-4}\).
+Sprawdzenie zaokrąglenia polega na porównaniu
+\((10H/(1+H)-1)^2\ge1-30/[L_1(L_1+1)]\) przy
+\(10H/(1+H)\ge1\). W ostatnich dwóch zakresach bierzemy
+odpowiednio \(H=.21,1/4\) z \eqref{eq:s-seven} i \eqref{eq:s-bound}.
+Program sprawdza \(T_*\ge6H\), \(T_*\ge2P_*+F_\lambda(1/2,1/2)\)
+i 488 zestawów końców w \eqref{eq:cover}.
+Wobec \(\lambda\le1-(k+1)/(kL)\) rachunek
+\eqref{eq:split}--\eqref{eq:cover} pokrywa wszystkie poprawki
+w \eqref{eq:rim}. Suma \(e_C\) na \(2k+1\) cyklach jest
+co najwyżej \(2kM\), wbrew \eqref{eq:budget}. Graf \(F\) jest dwudzielny.
+
+\section{Sprowadzenie do zablokowanych końców}\label{sec:reduction}
+
+Punkt nazywamy zablokowanym, gdy na pewnym cyklu leży poza końcami
+jego jedynej krawędzi jednobarwnej. Jeśli w każdej składowej \(F\)
+wszystkie zablokowane punkty należą do jednej strony dwupodziału,
+drugiej stronie nadajemy \(S\). W składowej bez blokady wybieramy
+dowolną stronę. Wierzchołki poza \(F\) zachowują barwy \(A,B\).
+W ten sposób każdy cykl ma dokładnie jeden \(S\) na krawędzi
+jednobarwnej, a po jego usunięciu reszta jest naprzemienna.
+
+Jeśli wybór ten jest niemożliwy, w \(F\) istnieje prosta
+nieparzysta ścieżka \(f,y_1,\ldots,y_{2k},g\), \(k\ge0\),
+między zablokowanymi końcami. Wszystkie punkty ścieżki mają tę
+samą barwę. Cykle rozkładu odpowiadające krawędziom tej ścieżki
+nazywamy cyklami ścieżki. Są różne, bo każdy zawiera tylko jedną
+krawędź jednobarwną. Każdemu z \(f,g\) przypisujemy jeden cykl,
+który go blokuje. W cyklu \(C\) niech \(F_C\subseteq\{f,g\}\)
+będzie zbiorem przypisanych mu punktów. Przez \(\xi_i^0\)
+oznaczamy poprawkę przy \(i=f,g\) na jego skrajnym cyklu ścieżki.
+Przydziały krawędzi w \eqref{eq:ec} stosujemy do \(F_C\)
+i do potrzebnych \(J\) spoza \(F_C\).
+
+\subsection{Wspólny test dla ścieżki długości co najmniej trzy}
+\label{sec:path-test}
+
+Niech \(k\ge1\). Bierzemy \(P\) bliższy dla punktów ścieżki.
+Z mas \(k(L+1),kL\) przenosimy z \(P\) po 1
+do punktów wewnętrznych i po \(a_0=(1+\zeta)/2\) do \(f,g\),
+gdzie \(0\le\zeta\le1\). Niech \(A=\{y_1y_2,\ldots,y_{2k-1}y_{2k}\}\)
+i \(B\) będzie resztą krawędzi. Zapis \(R_A,R_B\) oznacza ich
+sumy \(R_{ij}\). W każdym wierszu odległości wśród punktów
+wewnętrznych suma jest co najmniej sumą odległości na \(A\)
+z trójkąta. W każdym wierszu parujemy punkty zgodnie z \(A\),
+także własną parę z \(p_{ii}=0\). Stąd
+\(\sum_{i<i'}R_{y_i y_{i'}}\le(k-1)\sum_i l_{y_i}+kR_A\).
+W \eqref{eq:transfers} daje to przyrost co najmniej
+\(kL\sum_i h_{y_i}-kR_A\) po przenosinach do punktów wewnętrznych.
+Dla kosztów \(R\) z \(f,g\) parujemy \(y_2y_3,\ldots,y_{2k-2}y_{2k-1}\).
+Na każdej parze \(j,j'\) mamy
+\(R_{ij}+R_{ij'}\le2l_i+R_{jj'}\) dla \(i=f,g\).
+Poza parami używamy \(R_{f,y_{2k}}+R_{fg}\le2l_f+R_{g,y_{2k}}\)
+i \(R_{g,y_1}+R_{fg}\le2l_g+R_{f,y_1}\). Dostajemy w sumie
+\(\sum_i(R_{f,y_i}+R_{g,y_i})\le2k(l_f+l_g)+2R_B-2R_{fg}\).
+Zatem wkład obu końców w \eqref{eq:transfers} jest co najmniej
+\[
+ a_0 kL(h_f+h_g)-a_0(k+a_0)(l_f+l_g)-2a_0R_B
+ +(2a_0-a_0^2)R_{fg}.
+\]
+
+Po podzieleniu testu przez \(kL/2\), w sumie \eqref{eq:ec}
+współczynniki dostępne do pokrycia poprawek przy \(R_A,R_B\)
+wynoszą \(1-2/L\) oraz \(1-4a_0/(kL)\). Drugi jest nieujemny,
+a na wewnętrznych krawędziach \(B\) jest co najmniej \(1-2/L\),
+bo te występują dopiero przy \(k\ge2\). Na wewnętrznych
+krawędziach używamy \eqref{eq:split} z \(\lambda\le1-2/L\).
+Na skrajnych krawędziach bierzemy \(q_i=l_i\) przy ich
+wewnętrznym końcu i zachowujemy \(\xi_f^0,\xi_g^0\) do
+osobnego rozliczenia. Do oszacowania sumy przenosin zamykamy
+listę \(y_1,\ldots,y_{2k}\) przez punkt \(P\), bo \(C_{Pi}=l_i\).
+Tak otrzymujemy \eqref{eq:caps}. Wszystkie wybrane \(J\) są
+przeciwnej barwy do \(f,g\), więc dostępne są straty \(b_J\).
+Po sprawdzeniu \eqref{eq:cover} z odpowiednim \(\zeta\) rachunek
+\eqref{eq:G} pokrywa poprawki przy wewnętrznych punktach.
+W sumie \eqref{eq:ec} na cyklach ścieżki, przed odjęciem
+strat przy \(F_C\), zostaje najwyżej
+\begin{equation}\label{eq:remainder}
+ 2kM+\sum_{i=f,g}
+ \left(-\zeta h_i+\frac{\Gamma}L l_i+\xi_i^0\right)
+ -\frac{2(2a_0-a_0^2)}{kL}R_{fg},\qquad
+ \Gamma=2a_0(1+a_0/k).
+\end{equation}
+
+\section{Długości nieparzyste od dziewięciu}\label{sec:nine}
+
+Mamy \(L\ge7\), \(H=1/6\) z \eqref{eq:s-bound}, \(u=7/12\).
+Na siatce \(0,1/12,1/2\) wartości \(F_{2/3}\) tworzą macierz
+\[
+ \begin{pmatrix}0&1/6&u\\1/6&1/3&17/36\\u&17/36&0\end{pmatrix}.
+\]
+W szczególności \(C_{cd}\le u\) przy \(\lambda\ge2/3\).
+Jeśli jest dodatnia poprawka, wybieramy \(J\) o największym
+\(h_J\) spośród sąsiadów z dodatnią poprawką. Wtedy
+\begin{equation}\label{eq:select-nine}
+ \xi_c+\xi_d-\lambda R_{cd}\le u h_J.
+\end{equation}
+Istotnie, \(\xi_c+\xi_d\le(l_c+l_d)h_J\) i \(h_J\le H\).
+Przy zerowych poprawkach pomijamy przenosinę.
+
+\subsection{Ścieżka długości co najmniej trzy}
+
+W sekcji \ref{sec:path-test} bierzemy \(\zeta=1\),
+\(\lambda=5/7\) i \(\rho=5/6,\theta=1/5\) z \eqref{eq:loss}.
+Macierz \(F_{5/7}\) ma \(19/42\) w miejscu \(17/36\), więc
+\(P_*=u,\ T_*=26/21\). Spełnione są warunki poprzedzające
+\eqref{eq:caps}. W \eqref{eq:cover} po wstawieniu górnych granic
+\(v,w\) wystarcza \(L=7\) i \((q,y)\in\{0,u\}\times\{0,1\}\).
+Program \texttt{016-dziewiec/sprawdz.py} sprawdza obie macierze,
+\(T_*\) oraz warunki na tych czterech parach końców.
+W szczególności najmniejsza sprawdzana dolna granica dla \(A'\)
+wynosi \(1.72\), dla \(\tau(A'+q B')-7/2\) wynosi \(.09\),
+a dla \(35/6-2\tau u d'\) wynosi \(2.29\).
+
+Pomijamy ostatni, niedodatni składnik \eqref{eq:remainder}
+i piszemy \(q_i^0=\gamma l_i-h_i+\xi_i^0\),
+\(\gamma=2(k+1)/(kL)\le4/L\). Strata przy \(i\) w przypisanym
+cyklu, po opłaceniu \(q_i^0\), daje zapas
+\((1-2H-\gamma)l_i\ge(2/3-4/L)l_i\).
+To wystarcza, jeśli przypisanie wskazuje cykl ścieżki.
+Na każdym przypisanym cyklu \(C\) spoza ścieżki pokażemy
+\(e_C+\sum_{i\in F_C}q_i^0\le M\).
+Zaczynamy od mas \(L+1,L\) na \(P,Q\), gdzie \(P\) jest bliższy
+dla \(c,d\). Przeniesienie po 1 z \(P\) do \(c,d\) daje
+\(L(h_c+h_d)-R_{cd}\). Przy dodatniej poprawce wybieramy
+\(J\) jak w \eqref{eq:select-nine}. Przeniesienie masy \(b\)
+z \(Q\) do \(J\) daje co najmniej
+\[
+ b(L-1-b)h_J-b^2t_J+b\xi,
+\]
+bo przed kosztami wcześniejszych przenosin liniowy składnik
+w \eqref{eq:transfers} to \(b(Lh_J-t_J)\), a ponadto
+\(K_{cJ}=-\xi-t_J\), \(K_{dJ}\le h_J\), po ewentualnej
+zamianie nazw \(c,d\). Gdy \(J\notin F_C\), przy \(b=1\)
+i \(Lb_J\) z \eqref{eq:loss} otrzymujemy co najmniej
+\((L-2-1/5)h_J\ge Lu h_J\).
+Gdy \(J\in F_C\), przy \(b=.8\) zapas \((2L/3-4)l_J\)
+pokrywa \(.64t_J\), a \(.8(L-1.8)\ge Lu\).
+Z \eqref{eq:select-nine} dla \(\lambda=1-1/L\) wynika
+żądana granica. Łącznie cykle ścieżki i \(b_{\rm z}\)
+przypisanych cykli spoza ścieżki dają najwyżej
+\((2k+b_{\rm z})M\) na \(2k+1+b_{\rm z}\) cyklach.
+To przeczy \eqref{eq:budget}.
+
+\subsection{Test na cyklu spoza ścieżki}\label{sec:local}
+
+Dla pozostałych przypadków opisujemy osobny test na cyklu \(C\).
+Nazwy \(P,Q\) są lokalne. Zamiana nazw zachowuje ustalone barwy
+i rozstrzygnięcia remisów. Masy \(L+1,L\) stawiamy
+na bliższym i dalszym końcu średnicy dla \(c,d\).
+Przenosimy po 1 z \(P\) do \(c,d\), a następnie po \(r\)
+z odpowiedniego bliższego końca do obu \(f,g\).
+Niech \(U_i=Lr h_i-r(1+r)l_i-rh_i\) dla \(i=f,g\).
+Po przenosinach przyrost jest co najmniej
+\begin{equation}\label{eq:external}
+ L(h_c+h_d)-(L-D_*)R_{cd}-r^2R_{fg}+\sum_{i=f,g}U_i,\qquad
+ D_*=
+ \begin{cases}
+ L-1-2r,& f,g\text{ po stronie }P,\\
+ L-1,& f,g\text{ po stronie }Q.
+ \end{cases}
+\end{equation}
+Istotnie, po stronie \(P\) koszty z \(c,d\) są najwyżej
+\(r(2l_i+R_{cd})\), a przed nimi wkład \(i\) to
+\(Lr h_i-r(r-1)l_i\). Po stronie \(Q\) składnik przed nimi
+wynosi \(Lr h_i-r(1+r)l_i+rh_i\), a koszty są najwyżej \(2rh_i\).
+Gdy wybrany \(J\) z dodatnią poprawką jest równy \(i=f\) lub \(g\),
+jedno z \(K_{ci},K_{di}\) ma wartość \(-\xi-t_i\).
+W porównaniu z granicą \(h_i\) zwraca to \(r(l_i+\xi)\).
+
+Jeśli dodatkowo przenosimy masę \(b\) z \(Q\) do \(J\),
+to przed kosztami z \(f,g\) zyskujemy co najmniej
+\(b(L-1-b)h_J-b^2t_J+b\xi\) jak wyżej.
+Koszty z \(f,g\) wynoszą najwyżej \(2rbh_J\) po stronie \(P\)
+lub \(rb(2l_J+R_{fg})\) po stronie \(Q\).
+W obu przypadkach dodatkowy przyrost jest więc co najmniej
+\begin{equation}\label{eq:external-help}
+ b(L-1-2r-b)h_J-b(2r+b)t_J+b\xi-rbR_{fg}.
+\end{equation}
+Granice te obejmują powtórzenia dzięki \(R_{JJ}=2l_J\).
+Warunek \(L\ge 2+2r+b\) wystarcza na wszystkie przenosiny.
+
+\subsection{Ścieżka długości jeden}
+
+Niech \(C_0\) ma krawędź jednobarwną \(fg\), \(k=0\).
+Obu końcom przypisano cykle różne od \(C_0\).
+Rozliczamy wszystkie \(t-1\) pozostałych cykli z
+\(r=2/(t-1)\) i \(b=1.12\). Mamy \(L\ge7+4r\) i \(r\le2\).
+Jeśli w \(C\ne C_0\) jest dodatnia poprawka, wybieramy \(J\)
+jak w \eqref{eq:select-nine}. Skorzystamy z
+\begin{align*}
+ 2(r+b)&\le L,& D_*/L&\ge2/3,& b(2r+b)&\le5L/6,\\
+ b[L-1-\tfrac65(2r+b)]&\ge Lu,&
+ (8+5r)/3&\ge \max(2,b(2r+b)).
+\end{align*}
+Wystarczy sprawdzić \(L=7+4r\) oraz \(r=0,2\), ponieważ
+po wymnożeniu mianowników różnice stron są afiniczne w \(r\).
+Sprawdzenia są na końcu \texttt{016-dziewiec/sprawdz.py}.
+
+Przy \(J\notin F_C\) stosujemy \eqref{eq:loss} oraz
+\eqref{eq:external-help}, uzyskując co najmniej
+\(Lu h_J-rbR_{fg}\). Przy \(J\in F_C\) pierwszy wyraz
+\eqref{eq:external-help} sam daje \(Lu h_J\). Zachowujemy koszt
+\(-b(2r+b)t_J\) oraz zwrot \(r l_J\) z \eqref{eq:external}.
+W obu przypadkach \(Lu h_J\) razem z \(D_*R_{cd}\)
+pokrywa \(L(\xi_c+\xi_d)\) przez \eqref{eq:select-nine}.
+Gdy poprawki są zerowe, sam \(D_*R_{cd}\) jest nieujemny.
+Porównując \eqref{eq:external} i \eqref{eq:ec} w teście z limitem
+\(LM\), otrzymujemy
+\[
+ L(M-e_C)\ge
+ \sum_{i=f,g}U_i-r(r+b)R_{fg}
+ +L\sum_{i\in F_C}(t_i-Hl_i)
+ +\mathbf1_{J\in F_C}\,[r l_J-b(2r+b)t_J].
+\]
+Po zsumowaniu koszt \(R_{fg}\) jest najwyżej \(LR_{fg}\),
+co pokrywa składnik \(-R_{fg}\) z \eqref{eq:ec} na \(C_0\).
+Używamy \((t-1)r=2\), \(\xi_i^0\le Hl_i\) i jednego przydziału
+przy każdym końcu. Po odjęciu \(L(h_i+\xi_i^0)\) zostaje
+\[
+ [L(1-2H)-2(1+r)]l_i-2h_i
+ +\varepsilon_i[r l_i-b(2r+b)t_i],
+\]
+gdzie \(\varepsilon_i=1\), jeśli \(i\) był wybranym \(J\)
+w przypisanym mu cyklu, a w pozostałych przypadkach \(\varepsilon_i=0\).
+Dla \(\varepsilon_i=0\) współczynnik przy \(l_i\) jest co najmniej
+\((8+2r)/3>2\). Dla \(\varepsilon_i=1\) jest co najmniej
+\((8+5r)/3\). Ponieważ \(l_i=h_i+t_i\), wszystkie zapasy są
+nieujemne. Zatem \(\sum_{C\ne C_0}(M-e_C)\ge e_{C_0}\),
+wbrew \eqref{eq:budget}.
+
+\section{Siedmiokąty i ścieżka długości jeden}\label{sec:short-seven}
+
+Mamy \(L=5+3r\) z \(r=2/(t-1)\). Niech \(C_0\) ma krawędź
+jednobarwną \(fg\), \(k=0\). Dla danego przedziału \(r\)
+ustalamy granice \(s^2\le s_0^2\), \(s^2/D\le S\)
+oraz \(s/(1-s)\le H<1/4\). Piszemy \(u=(1+H)/2\).
+
+\subsection{Oszacowania przy zablokowanym punkcie}
+
+Gdy \(l_i\le1/3\), mamy \(1-2m_i\ge l_i\),
+a \eqref{eq:xi} daje \(\xi_{iJ}\le4s_0^2 l_i\) przez
+maksymalizację \(2h_J-l_J\le4s\sqrt{l_J}-l_J\).
+Gdy \(l_i>1/3\), przenosimy z mas \(3,3\) po 1 z bliższego końca
+do \(i,J\). Przy \(\xi_{iJ}>0\) dokładna postać \(K_{iJ}\)
+i \eqref{eq:transfers} dają
+\(3h_i-l_i+2h_J+\xi_{iJ}\le9S\).
+Ponieważ \(\xi_{iJ}\le l_i h_J\), wynika stąd
+\begin{equation}\label{eq:eta-bound}
+ \xi_{iJ}\le l_i\,\frac{9S-3h_i+l_i}{2+l_i}.
+\end{equation}
+Granicę stosujemy też przy zerowej poprawce, bo samo przeniesienie
+do \(i\) daje \(3h_i-l_i\le9S\).
+Niech \(\eta_i\) będzie jednolitą górną granicą ilorazu
+\(\xi_{iJ}/l_i\) i niech
+\(\eta_i^0=\min(\eta_i,4s_0^2/(1-H))\).
+Strata na przydzielonej krawędzi przy \(i\) wynosi co najmniej
+\(t_i-\eta_i l_i\).
+
+Na \(C_0\) używamy przy każdym końcu także straty \(b_J\)
+na kolejnej krawędzi. Gdy \(h_J\le 4s_0^2/(1-H)\), wystarcza
+\(\xi_{iJ}\le l_i h_J\). Przy większym \(h_J\) i \(s_0^2>0\),
+\eqref{eq:loss} daje \(b_J\ge(1-H)h_J^2/(4s_0^2)-h_J
+\ge h_J-4s_0^2/(1-H)\). Ponieważ \(l_i\le1\),
+w obu przypadkach \(\xi_{iJ}-b_J\le\eta_i^0 l_i\).
+Dla \(s_0^2=0\) wszystkie \(h_J\) i poprawki znikają.
+Wobec \eqref{eq:ec} dostajemy
+\begin{equation}\label{eq:eB-seven}
+ e_{C_0}\le \sum_{i=f,g}(h_i+\eta_i^0 l_i)-R_{fg}.
+\end{equation}
+
+\subsection{Zapas z pozostałych cykli}
+
+Stosujemy \eqref{eq:external} na każdym \(C\ne C_0\).
+Ustalamy \(b_0=3/2\) i rezerwujemy \(r(r+b_0)R_{fg}\)
+na każdy cykl. Wystarczy \(2(r+b_0)\le L\), by całość
+pokryła \eqref{eq:eB-seven}. Porównanie \eqref{eq:external}
+z \(L\) razy \eqref{eq:ec} zostawia do pokrycia
+\begin{equation}\label{eq:short-target}
+ L(\xi_c+\xi_d)-D_*R_{cd}.
+\end{equation}
+Po opłaceniu składników przy \(f,g\) z \eqref{eq:eB-seven},
+korzystając z \((t-1)r=2\), dla każdego końca zostaje zapas
+\begin{equation}\label{eq:short-V}
+ V_i=[L(1-\eta_i-\eta_i^0)-2(1+r)]l_i-2h_i.
+\end{equation}
+Dokładniej, jest to
+\((t-1)U_i+L(t_i-\eta_i l_i)-L(h_i+\eta_i^0 l_i)\).
+Sprawdzimy \(V_i\ge0\). Wolno go wykorzystać na jedynym
+cyklu przypisanym do \(i\).
+
+Przy dodatniej poprawce \(\xi\) wybieramy jej sąsiada \(J\).
+Pokażemy, że można uzyskać co najmniej \(A h_J+B_*\xi\).
+Stałe \(A,B_*>0\) określimy dla każdego zakresu \(r\)
+i dla każdej strony, po której są \(f,g\).
+
+\paragraph{Końce \(f,g\) po stronie \(P\).}
+Bierzemy \(b=2\) w dodatkowej przenosinie do \(J\).
+Koszt z \(f,g\) jest najwyżej \(2rbh_J\), a \(J\notin F_C\).
+Z \eqref{eq:loss} dla \(\alpha=4\) otrzymujemy co najmniej
+\(2[L-1-2r-2/(1-H)]h_J+2\xi\).
+
+\paragraph{Końce \(f,g\) po stronie \(Q\), bez przydziału przy \(J\).}
+Bierzemy \(b=b_0\). Nazwijmy \(c\) koniec przy wybranym \(J\).
+Trójkąt przez \(c\) daje \(K_{ci}+R_{iJ}\le l_J+h_i-\xi\)
+dla \(i=f,g\). Dla jednostki z \(b_0\) rozliczamy więc koszt
+z \(i\) razem z wcześniejszym \(rK_{ci}\) w \eqref{eq:external}.
+Ponad \(rh_i\) koszt jest najwyżej \(r(l_J-\xi)\).
+Dla pozostałych \(b_0-1\) jednostek używamy
+\(R_{fJ}+R_{gJ}\le2l_J+R_{fg}\).
+Cały dodatkowy koszt to najwyżej
+\(2rb_0 l_J-2r\xi+r(b_0-1)R_{fg}\).
+Ostatni składnik mieści się w rezerwie na \(R_{fg}\).
+Z \eqref{eq:loss} przy \(\alpha=b_0(2r+b_0)\)
+uzyskujemy co najmniej
+\[
+ b_0[L-1-(2r+b_0)/(1-H)]h_J+(b_0+2r)\xi .
+\]
+
+\paragraph{Końce \(f,g\) po stronie \(Q\), z przydziałem przy \(J\).}
+Dla \(0\le b\le b_0\) dodajemy do testu zwrot \(r(l_J+\xi)\)
+z \eqref{eq:external}. Z zapasem \eqref{eq:short-V}
+i kosztem \(rb(R_{fJ}+R_{gJ})\le rb(2l_J+R_{fg})\)
+otrzymujemy co najmniej
+\begin{equation}\label{eq:short-assigned}
+ V_J+r l_J+b(L-1)h_J-b(2r+b)l_J+(r+b)\xi.
+\end{equation}
+Wystarczy znaleźć jedną masę \(b\), dla której
+\eqref{eq:short-assigned} jest co najmniej \(A h_J+B_*\xi\).
+Zawsze wystarcza masa początkowa, bo \(L=5+3r\)
+i największa pojedyncza dodatkowa przenosina wynosi 2.
+
+\subsection{Wybór sąsiada i certyfikat}
+
+Spośród dodatnich poprawek maksymalizujemy \(W=A h_{J_i}+B_*\xi_i\).
+Jeżeli obie znikają, koszt \eqref{eq:short-target} jest niedodatni.
+W przeciwnym razie z \(\xi_i\le l_i h_{J_i}\) wynika
+\(\xi_i\le l_i W/(A+B_*l_i)\) dla \(i=c,d\) i
+\(W\le H(A+B_*u)\). Wystarczy zatem
+\begin{equation}\label{eq:short-gain}
+ L\left(\frac{l_c}{A+B_*l_c}+\frac{l_d}{A+B_*l_d}\right)
+ -\frac{D_*R_{cd}}{H(A+B_*u)}\le1.
+\end{equation}
+Wówczas \eqref{eq:short-target} nie przekracza \(W\).
+
+Program \texttt{017-siedem-krotka/check\_short.py} bierze
+cztery wartości \(r=2/(t-1)\) dla \(2\le t\le5\) oraz
+osiem przedziałów \([r_0,r_1]\) długości \(.05\) na \([0,.4]\).
+Ustala \(L_j=5+3r_j\), \(s_0^2=1/24-3/[4L_1(L_1+1)]\),
+\(S=s_0^2/(1-s_0^2)\) i \(H=\widehat s/(1-\widehat s)\),
+gdzie \(\widehat s\) jest górnym zaokrągleniem \(s_0\)
+z krokiem \(10^{-5}\), wyznaczonym przez całkowity pierwiastek.
+Sprawdza \(H<1/4\), \(2(r_1+b_0)\le L_0\)
+i \(\max(4,b_0(b_0+2r_1))\le L_0(1-H)\).
+Wykorzystuje stałe z poniższej tabeli. Są dolnymi granicami,
+gdyż \(3-2/(1-H)>0\).
+\[
+ \begin{array}{c|c|c|c}
+ \text{Strona } f,g&A&B_*&D_*\text{ co najmniej}\\ \hline
+ P&2(4+r_0-2/(1-H))&2&4+r_0\\
+ Q&b_0(L_0-1-(b_0+2r_0)/(1-H))&b_0+2r_0&L_0-1
+ \end{array}
+\]
+W \eqref{eq:short-gain} wstawiamy \(L_1\) i dolną granicę \(D_*\).
+Przy \(g=m_c,z=m_d\), z kreskami jak w \eqref{eq:F},
+wstawiamy \(l_c\le g+g'\), \(l_d\le z+z'\) i
+\(R_{cd}\ge2(gz-g'z')\). Siatka obu zmiennych ma krok \(1/16\)
+i dodatkowy punkt \(H/2\). Na każdym przedziale funkcję
+\(l/(A+B_*l)\) ograniczamy z góry styczną w wartości \(l\)
+dla jego środka. Po zamianie wyrażenie jest afiniczne
+w każdej zmiennej z osobna, więc wystarczą narożniki prostokątów.
+
+Dla \eqref{eq:short-V} i \eqref{eq:short-assigned} przy \(l_i>0\)
+dzielimy przez \(l_i\) i bierzemy \(z=h_i/l_i\).
+W każdym z 500 przedziałów \([z_0,z_1]\) długości \(.002\)
+wystarczy użyć
+\[
+ \eta=\min(H,1-z_0,\max(4s_0^2,E)),\qquad
+ \eta^0=\min(\eta,4s_0^2/(1-H)),
+\]
+gdzie \(E\) jest maksimum \((9S+(1-3z_0)l)/(2+l)\)
+na \([1/3,\min(1/(2-z_1),H/z_0)]\). Przy \(z_0=0\)
+w miejsce \(H/z_0\) wstawiamy \(u\). Są to granice z
+\(h_i\le H\), \(m_i\le1/2\) i \eqref{eq:eta-bound}.
+Maksimum wystarczy sprawdzić na obu końcach, bo pochodna
+ma stały znak. Pusty zakres pomijamy w maksimum dla \(E\).
+Program sprawdza
+\[
+ V=L_0(1-\eta-\eta^0)-2(1+r_1)-2z_1\ge0.
+\]
+Dla strony \(Q\) sprawdza też, czy istnieje
+\(b\in\{0,.1,\ldots,1.5\}\), dla którego przy \(z=z_0,z_1\)
+\[
+ V+r_0+b(L_0-1)z-b(2r_1+b)-Az
+ -\pos{B_*-r_0-b}\,u z\ \ge0 .
+\]
+Wyrażenie jest afiniczne w \(z\) i ogranicza od dołu
+różnicę żądaną w \eqref{eq:short-assigned} po podzieleniu
+przez \(l_J\), ponieważ \(\xi\le u h_J\).
+Przy \(l_i=0\) oba zapasy są zerowe.
+To pokrywa \eqref{eq:short-target} na każdym cyklu.
+Po zsumowaniu \(\sum_{C\ne C_0}(M-e_C)\ge e_{C_0}\),
+wbrew \eqref{eq:budget}.
+
+\section{Siedmiokąty i dłuższa ścieżka}\label{sec:long-seven}
+
+Niech \(k\ge1\), a \(j=t-2k-1\) oznacza liczbę cykli spoza ścieżki.
+Wybieramy \(\zeta\) z tabeli i bierzemy \(a_0=(1+\zeta)/2\),
+\(r=(1-\zeta)/j\) dla \(j>0\), \(r=0\) dla \(j=0\).
+Wtedy \(jr=1-\zeta\).
+\begin{center}
+\begin{tabular}{lc}
+\toprule
+Zakres & \(\zeta\)\\ \midrule
+\(j=0\) lub \(k\ge4\) & \(1\)\\
+\(k=1,\ j=1,2,3\) & odpowiednio \(1/2,1/3,1/5\)\\
+\(k=1,\ j\ge4\) & \(0\)\\
+\(k=2,3,\ j=1\) & \(3/4\)\\
+\(k=2,3,\ j\ge2\) & \(7/20\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+W teście z sekcji \ref{sec:path-test} stosujemy
+\eqref{eq:cover} z tym \(\zeta\) i z \(\lambda=1-2/L_0\)
+dla ustalonej dolnej granicy \(L_0\le L\).
+Certyfikat poniżej potwierdza \eqref{eq:caps} i \eqref{eq:cover}.
+Pozostaje więc rozliczyć \eqref{eq:remainder}
+i cykle spoza ścieżki.
+
+\subsection{Sumowanie zapasów}
+
+Na wszystkich \(j\) cyklach spoza ścieżki stosujemy
+\eqref{eq:external} i zachowujemy jedynie mniejszą granicę
+\(D_*=L-1-2r\). Wybieramy co najwyżej jednego sąsiada \(J\)
+na cykl. Przenosimy do niego masę \(b'=b=11/10\)
+przy \(J\notin F_C\) lub \(b'=b_1\) przy \(J\in F_C\), gdzie
+\(b_1=7/10\) dla \(k\le3,j\le2\) i \(b_1=4/5\) w pozostałych
+przypadkach. Wobec \eqref{eq:external-help}, poza kosztem
+\(rb'R_{fg}\), uzyskamy co najmniej
+\begin{equation}\label{eq:long-help}
+ b'(L-1-2r-b')h_J-b'(2r+b')t_J+b'\xi
+ +\mathbf1_{J\in F_C}\,r(l_J+\xi).
+\end{equation}
+Gdy \(J\in F_C\), ma tę samą barwę co \(f,g\), zatem ten
+ostatni wyraz pochodzi z dokładnej wartości \(K_{cJ}\) lub \(K_{dJ}\)
+w \eqref{eq:external}, zależnie od wybranego końca.
+
+Mnożymy \eqref{eq:remainder} przez \(L\) i sumujemy testy
+zewnętrzne. Każdy punkt \(i=f,g\) wykorzystuje jeden przydział
+ze stratą \(t_i-Hl_i\). Mamy też \(\xi_i^0\le Hl_i\).
+Współczynniki przy \(Lh_i\) sumują się do zera, ponieważ
+\(jr=1-\zeta\) oraz \(t_i=l_i-h_i\).
+Całkowity koszt \(R_{fg}\) na cyklach spoza ścieżki
+jest najwyżej \((1-\zeta)(r+b)R_{fg}\).
+Po \eqref{eq:remainder} ewentualną nadwyżkę pokrywa
+\(R_{fg}\le l_f+l_g\).
+Dokładniej, od sumy \(\sum_C L(M-e_C)\) oddzielamy \(LM\)
+pochodzące z różnicy \(2k+1\) i \(2k\) w \eqref{eq:remainder}.
+Przy końcu \(i\) zostaje co najmniej \(S l_i+(1-\zeta)t_i\), gdzie
+\begin{equation}\label{eq:long-S}
+ S=L(1-2H)-\Gamma-(1-\zeta)(2+r)
+ -\pos{(1-\zeta)(r+b)-2(2a_0-a_0^2)/k}.
+\end{equation}
+Istotnie, przed odjęciem kosztu \(R_{fg}\) składniki od \(i\)
+to \(jU_i+L(t_i-Hl_i)+L\zeta h_i-\Gamma l_i-L\xi_i^0\).
+Po podstawieniu dolnej granicy i \(h_i=l_i-t_i\)
+otrzymujemy \([L(1-2H)-\Gamma-(1-\zeta)(2+r)]l_i+(1-\zeta)t_i\).
+Certyfikat daje \(S\ge0\). Dla \(j=0\) to kończy rachunek.
+Przy \(j>0\) zapasu dla \(i\) używamy tylko przy \(J=i\)
+w jedynym przypisanym mu cyklu.
+
+\subsection{Wybór sąsiada}
+
+Gdy \(J\notin F_C\), stosujemy \eqref{eq:loss} do
+\eqref{eq:long-help}. Przy \(b(2r+b)\le L(1-H)\) uzyskujemy
+\(A_0 h_J+b\xi\). Gdy \(J\in F_C\), dodajemy zapas
+\eqref{eq:long-S} i otrzymujemy \(A_1 h_J+(b_1+r)\xi\),
+gdzie
+\begin{align}
+ A_0&=b(L-1-2r-b)-b(2r+b)H/(1-H),\nonumber\\
+ A_1&=b_1(L-1-2r-b_1)+S+r,\nonumber\\
+ S+1-\zeta+r&\ge b_1(2r+b_1).\label{eq:long-A}
+\end{align}
+Ostatni warunek pokrywa składnik przy \(t_J\).
+
+Do pokrycia \(L(\xi_c+\xi_d)\) mamy oprócz tego
+\(L\lambda_0 R_{cd}\), gdzie \(\lambda_0=1-(1+2r)/L\).
+Uporządkujmy końce tak, by \(m_c\ge m_d\), i przyjmijmy
+\(q_*=\min(1/2,H/2+H/\lambda_0)\).
+Gdy \(m_c\le q_*\), wybieramy z dodatnich poprawek sąsiada
+o największym \(h_J\). Wówczas
+\(\xi_c+\xi_d-\lambda_0 R_{cd}\le U h_J\), gdzie
+\[
+ U=\max_{v,w\in\{0,H/2,q_*\}}F_{\lambda_0}(v,w).
+\]
+Wynika to z \eqref{eq:xi} i \eqref{eq:F}, bo maksimum
+po \([0,q_*]^2\) wypada na wskazanej siatce. Wystarczy
+\(\min(A_0,A_1)\ge LU\).
+Gdy \(m_c>q_*\), mamy
+\(\lambda_0 R_{cd}\ge\lambda_0(2m_c-H)m_d\ge2Hm_d\ge\xi_d\)
+z \eqref{eq:R} i \eqref{eq:xi}.
+Jeśli \(\xi_c>0\), wybieramy \(J\) przy \(c\).
+Ponieważ \(\xi_c\le u h_J\), wystarczy
+\begin{equation}\label{eq:long-corners}
+ A_0\ge (L-b)u,\qquad A_1\ge(L-b_1-r)u .
+\end{equation}
+Gdy poprawki wymagające pokrycia znikają, pomijamy przenosinę.
+Po sumowaniu obwody wszystkich \(t\) cykli spełniają
+\(\sum_C e_C\le(2k+j)M=(t-1)M\), wbrew \eqref{eq:budget}.
+
+\subsection{Certyfikat dłuższej ścieżki}
+
+Program \texttt{018-siedem-dluga/sprawdz.py} sprawdza
+1053 zestawy granic.
+Dla \(k=1,2,3\) bierze osobno \(j=0,\ldots,299\).
+Dla \(j\ge300\) zachowuje stałe \(\zeta,b_1\)
+i używa \(5\le L\le 5+6/(2k+300)\) oraz
+\(0\le r\le(1-\zeta)/300\).
+Dla \(k\ge4\) mamy \(\zeta=1,r=0\) i \(5\le L\le5.75\).
+Dzielimy ten zakres na 75 przedziałów długości \(.01\).
+W każdym wystarczą \(y=1/k=0,1/4\).
+Po ustaleniu \(q=0,u\) testy \eqref{eq:cover} są afiniczne w \(y\),
+a \(S\) jest wklęsłe w \(y\) jako funkcja afiniczna
+minus maksimum dwóch funkcji afinicznych.
+Pozostałe sprawdzane wyrażenia zależą od \(y\) tylko przez \(S\)
+ze współczynnikiem nieujemnym. Przypadek \(j=0,k\ge4\)
+korzysta z tych samych granic ścieżki i \(S\).
+
+Na prawym końcu każdego przedziału \(L\) bierzemy granicę
+\eqref{eq:s-seven}, a jeśli pozwala ona na \(s^2\le1/36\),
+używamy \eqref{eq:s-sharp}. Zaokrąglamy \(H\) w górę
+z krokiem \(10^{-5}\) przez porównywanie kwadratów.
+Ustalamy \(\lambda=1-2/L_0\), \(\rho,\theta\) według \(L_0\)
+i sprawdzamy jak przy obręczy \(T_*\ge6H\),
+\(T_*\ge2P_*+F_\lambda(1/2,1/2)\) oraz warunki
+\eqref{eq:cover} z \eqref{eq:caps} i \(w\le\tau y(q+u)\).
+Monotoniczność przy wzroście \(L\) i wklęsłość w \(q\)
+uzasadniają podstawienia \(L_0\) i \(q=0,u\).
+
+Dla cykli spoza ścieżki program zaznacza górny koniec \(r\)
+przez \(r_{\max}\), a dolny przez \(r_{\min}\).
+Sprawdza \(L_0\ge2+2r_{\max}+b\),
+\(b(2r_{\max}+b)\le L_0(1-H)\) i \(S\ge0\).
+W \eqref{eq:long-S} i w ujemnych wyrazach \eqref{eq:long-A}
+stosujemy \(r_{\max}\), a w dodatnim zwrocie przy \(r\)
+stosujemy \(r_{\min}\). Z \(L_0,r_{\max}\) lokalnie
+wyznaczamy dolną granicę \(\lambda_0\), a więc górne
+granice \(q_*,U\). Sprawdzamy \(\max(U,u)\le b_1\le b\),
+\(\min(A_0,A_1)\ge L_0U\), oba testy \eqref{eq:long-corners}
+z \(L_0\) i \(r_{\min}\) po prawej oraz ostatni warunek
+\eqref{eq:long-A} z \(r_{\min}\) po lewej i \(r_{\max}\)
+po prawej. Zwiększenie \(L\) przy ustalonym \(H\) nie
+zmniejsza \(S\) i nie zwiększa \(U\); \(A_0,A_1\)
+rosną co najmniej tak szybko jak \(bL,b_1 L\).
+Nierówności pozostają więc prawdziwe w całych przedziałach.
+Najmniejsza ścisła różnica stron w tym certyfikacie przekracza \(.022\).
+
+Wyczerpaliśmy wszystkie możliwe długości ścieżki i cyklu.
+Graf \(F\) jest dwudzielny i nie ma nieparzystej ścieżki
+między zablokowanymi końcami. Wybór z sekcji \ref{sec:reduction}
+daje zgodność, co kończy dowód twierdzenia \ref{thm:main}.
+
+\section{Odtworzenie sprawdzeń}
+
+W katalogu \texttt{paper/v4.0/data} uruchom polecenia w Pythonie
+3.10 lub nowszym, z włączonymi asercjami.
+\begin{verbatim}
+python -B 014-obrecz/check_rim.py
+python -B 016-dziewiec/sprawdz.py
+python -B 017-siedem-krotka/check_short.py
+python -B 018-siedem-dluga/sprawdz.py
+\end{verbatim}
+Wszystkie porównania w certyfikatach wykonuje arytmetyka wymierna.
+Notatki \(004\), \(005\), \(012\) i \(015\) zawierają odpowiednio
+test pojedynczego cyklu, test trzech punktów, rachunek przenosin
+i sprowadzenie do ścieżki. Notatki \(014\) oraz \(016\)--\(018\)
+zawierają rozwinięcia czterech przypadków dowodu.
+
+\begin{thebibliography}{1}
+\bibitem{wang}
+Z. Wang, Y. Cao, H. Li, X.-S. Gao,
+\emph{Three-Block Bounds for the Asymptotic Rank of Weighted Graph Tensors},
+arXiv:2611.37796v1, 2026.
+\href{https://arxiv.org/html/2611.37796v1#Thmtheorem10}{Sekcja 5.1}.
+\end{thebibliography}
+\end{document}

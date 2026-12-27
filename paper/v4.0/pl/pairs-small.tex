@@ -1,0 +1,654 @@
+\section{Niezgodne trójki dla \texorpdfstring{\(L\ge7\)}{L ≥ 7}}\label{p5:small}
+
+\begin{thm}\label{p5:small-main}
+Przy założeniach sekcji~\ref{p5:miesz} i \(0<a\le1/14\) każda
+niezgodna trójka pięciokątów spełnia \eqref{p5:m9}.
+\end{thm}
+
+\subsection{Geometria i układy krawędzi}
+
+Ustalmy niezgodną trójkę \(I\) i przypuśćmy, że \eqref{p5:m9} nie
+zachodzi. Dzielimy odległości przez \(D\) i piszemy
+\(\widehat d_{ij}=d(i,j)/D\). Przez \(P,Q\) oznaczamy końce
+średnicy. Dla punktu \(i\) niech \(\ell_i,w_i\) będą mniejszą
+i większą z jego odległości do \(P,Q\) w nowej skali.
+Kładziemy \(t_i=1-w_i\), \(h_i=\ell_i-t_i\) i \(x_i=\ell_i+t_i\).
+Z nierówności trójkąta i wyboru końców mamy
+\(0\le t_i\le\ell_i\) oraz \(0\le x_i\le1\).
+Barwę wyznacza bliższy koniec średnicy według ustalonego
+rozstrzygania remisów. Przyjmujemy
+\[
+\begin{gathered}
+ e_C=Y_C/D-4,\qquad M=M_6,\qquad q=1/L\le1/7,\\
+ E=2q^2,\qquad H=1/10,\qquad U=11/20,\qquad G=1{,}52q.
+\end{gathered}
+\]
+Mamy \(\sum_{C\in I}e_C>2M\). Z sekcji~\ref{p5:miesz}
+wynika, że każdy \(e_C>0\) i każdy cykl z \(I\) ma dokładnie jedną
+krawędź jednobarwną. Zapisujemy cykl jako \(C=(i,J,y,Z,j)\),
+z krawędzią jednobarwną \(ij\). Punkty \(i,y,j\) mają jedną barwę,
+a \(J,Z\) drugą.
+
+W grafie trzech krawędzi jednobarwnych punkt jest zablokowany,
+gdy występuje jako \(J,y\) lub \(Z\) na którymś z cykli. Gdyby graf
+był dwudzielny i wszystkie blokady w każdej składowej leżały po
+jednej stronie dwupodziału, nadanie barwy \(S\) drugiej stronie
+dałoby zgodność. W składowej bez blokad można wybrać dowolną stronę.
+Wybór obejmuje wówczas dokładnie jeden koniec krawędzi jednobarwnej
+każdego cyklu, więc po usunięciu wybranego punktu barwy na
+pozostałej ścieżce zmieniają się naprzemiennie. Graf zawiera zatem
+trójkąt albo prostą nieparzystą ścieżkę między zablokowanymi końcami.
+Przy trzech krawędziach ścieżka ma długość jeden lub trzy.
+Te trzy przypadki obejmują wszystkie dwanaście układów
+z \href{../data/027-trzy-pieciokaty/README.md}{notatki 027, §1}.
+Możemy liczyć każde wystąpienie punktu osobno. Przy testach mas
+sumujemy masy wystąpień tego samego punktu.
+
+Dla pięciokąta kładziemy \(g_C=\sum_{i\in C}h_i-e_C\).
+Z \eqref{p5:m8} dla trójkąta \(P,Q,i\) i dla trzech pięciokątów
+otrzymujemy
+\[
+ h_i\le M_4\le H,\qquad \ell_i\le U,\qquad
+ \sum_{C\in I}g_C<
+ \frac{2L}{L-2}(3M_4-2M_6)
+ =\frac{2L(a+a^2)}{(L-2)D}\le G.
+\]
+Użyliśmy \(\delta\le a^2\), \(D\ge97/98\) i
+\(\ell_i=(x_i+h_i)/2\). W trójkącie \(P,Q,i\) wielkość \(g\)
+wynosi zero, a obwód w nowej skali to \(2+h_i\).
+Test mas na trzech punktach
+\href{../data/005-nieparzyste/README.md}{(notatka 005, wzór (6))}
+daje \(h_i^2\le4s^2\ell_i w_i\le E\ell_i\), gdyż
+\(4s^2\le8a^2=2q^2\). Wobec
+\((h_i-t_i)\ell_i=h_i^2-t_i^2\) dostajemy \(h_i-t_i\le E\).
+Przez \([z]_+\) oznaczamy \(\max(0,z)\).
+
+Dla punktów tej samej barwy i dla punktów przeciwnych barw
+piszemy odpowiednio
+\[
+ R_{ij}=\ell_i+\ell_j-\widehat d_{ij},\qquad
+ K_{iJ}=w_i+w_J-1-\widehat d_{iJ}.
+\]
+Nierówności Ptolemeusza i trójkąta dają
+\[
+ R_{ij}\ge\ell_i t_j+\ell_j t_i,\qquad
+ R_{ix}+R_{jx}\le2\ell_x+R_{ij}.
+\]
+Dla przeciwnych barw Ptolemeusz daje
+\(w_iw_J\le\widehat d_{iJ}+\ell_i\ell_J\), skąd
+\(K_{iJ}\le\ell_i\ell_J-t_it_J\le\ell_i\ell_J\).
+Dla cyklu \(C=(i,J,y,Z,j)\) niech
+\(\xi_i=\widehat d_{iJ}-w_i\) i \(b_J=1-\widehat d_{Jy}\).
+Analogicznie definiujemy \(\xi_j,b_Z\). Z Ptolemeusza mamy
+\[
+ \xi_i\le\ell_i h_J-(1-x_i)t_J,\qquad
+ b_J\ge t_y-\ell_y h_J+(1-x_y)t_J.
+\]
+Gdy \(\ell_i\le1/3\), mamy \(1-x_i\ge\ell_i\), skąd
+\(\xi_i\le E\ell_i\). Stosując tę samą granicę do pary \(J,y\)
+od strony \(J\), dostajemy \(b_J\ge[t_J-E\ell_J]_+\), jeśli
+\(\ell_J\le1/3\).
+
+Po zsumowaniu krawędzi cyklu dostajemy
+\[
+ \begin{aligned}
+ e_C&=h_i+h_j-R_{ij}+\sum(\xi_i-b_J),\\
+ g_C&=R_{ij}+h_y+\sum(h_J-\xi_i+b_J).
+ \end{aligned}
+\]
+Obie sumy obejmują pary \((i,J),(j,Z)\). Każdy składnik drugiej
+sumy jest nieujemny, ponieważ \(\xi_i\le\ell_i h_J\),
+\(\ell_i\le U<1\) i \(b_J\ge0\). Z
+\(b_J\ge t_J-\ell_J h_y\) wynika
+\(g_C\ge\ell_J-\ell_i h_J+(1-\ell_J)h_y\), zatem
+\(\ell_J\le g_C+UH\le G+UH<1/3\). Ponadto
+\(g_C\ge h_y+2(t_y-H\ell_y)=2(1-H)\ell_y-h_y\),
+więc \(\ell_y<1/3\).
+Teraz z \(1-U-\ell_y\ge0\) i \(b_J\ge t_y-\ell_y h_J\)
+otrzymujemy \(g_C\ge R_{ij}+x_y\).
+Wreszcie \(\ell_i+\ell_j\le1\) na każdej krawędzi
+jednobarwnej z \(I\). Gdyby suma była większa od \(1\), obie
+długości byłyby większe od \(0{,}45\), a oba \(t\) od
+\(0{,}35\). Dałoby to \(R_{ij}>2\cdot0{,}45\cdot0{,}35>G\).
+
+\subsection{Mieszanie testów mas}
+
+Energię \(\mathcal E\) i formę \(\langle\cdot,\cdot\rangle\)
+obliczamy teraz z odległości \(\widehat d\).
+Masy początkowe \(L+1,L\) na \(P,Q\) dają energię \(L(L+1)\).
+Do granicy testu mas \((L+1/2)^2/D\) pozostaje
+\(LM+L(L-5)\delta/D\).
+Oznaczmy przez \(V\) wektor otrzymany przez przenosiny
+z tych mas. W każdym teście zachowamy co najmniej \(z\) masy
+na obu końcach średnicy, gdzie
+\[
+ \eta=3/4,\qquad z=(L-5)/2,\qquad B_0=(1+z)/L=1/2-3q/2.
+\]
+Przy \(\delta>0\) możemy zatem dodać do \(V\) wektor \(z(B-A)\)
+z sekcji~\ref{p5:miesz}. Przez \(K_*,H_*,t_*,w_*\) oznaczamy
+wielkości \(K,H,t,w\) z tej sekcji podzielone przez \(D\).
+Niech \(\rho(v)=\langle B-A,v\rangle\). Nazw punktów \(P,Q\)
+używamy też dla ich wektorów masy jednostkowej.
+Mamy
+\[
+ \rho(P)+\rho(Q)=H_*,\qquad
+ -t_*\le\rho(P),\rho(Q)\le H_*+t_*.
+\]
+Dolna granica wynika z uśrednienia nierówności trójkąta
+przez \(P\) lub \(Q\) dla czterech par między \(X,Y\)
+z sekcji~\ref{p5:miesz}. Dla trójki pozycji, której wektor
+mas jednostkowych oznaczymy przez \(N\), kładziemy
+\(g_N=\sum_{i\in N}h_i-\sum_{ij\in N}\widehat d_{ij}+2\).
+Wtedy \(\rho(N)\ge-2t_*-g_N\) przez oszacowanie dwóch
+wierszy użyte w sekcji~\ref{p5:miesz}.
+
+Jeżeli
+\[
+ \rho(V)\ge(L-1-2\eta)H_*-(2+3\eta)t_*-F,
+\]
+to przyrost energii po przenosinach do \(V\), pomniejszony
+o \(zF\), jest najwyżej \(LM\). Istotnie, dodanie \(z(B-A)\)
+zwiększa energię o \(z\rho(V)+z^2(K_*-H_*)\).
+Ponieważ \(L-1-2\eta-z=L/2\), wystarczy sprawdzić
+\[
+ z\left[\tfrac L2H_*+zK_*-(2+3\eta)t_*\right]\ge L(L-5)\delta/D.
+\]
+Po podstawieniu \eqref{p5:m4} i \eqref{p5:m6} współczynniki
+w nawiasie przy \(w_*,t_*\) są co najmniej
+\(z-L/7\) i \(6L/7-17/4\), oba nieujemne. Współczynnik
+przy \(\delta/D\) jest co najmniej \(12L/7+2z\ge2L\).
+Przy \(\delta=0\) sam test na \(V\) daje żądaną granicę,
+gdyż wszystkie użyte \(F\) są nieujemne.
+
+Obliczamy \(\rho(V)\) za pomocą trójek pozycji z dwoma punktami
+\(i,j\) barwy \(P\) i trzecią pozycją \(Q\). Dla takiej trójki
+\(g_N=R_{ij}\). Gdy zastępujemy \(Q\) przez sąsiada \(J\) punktu
+\(i\) z przeciwnej barwy, dostajemy
+\begin{equation}\label{p5:s1}
+ g_N=R_{ij}+h_J-\xi_i-(\widehat d_{jJ}-w_j)
+ \le R_{ij}+(1+\ell_j)\ell_J-\xi_i .
+\end{equation}
+W ostatnim kroku używamy \(K_{jJ}\le\ell_j\ell_J\).
+Trójki służą do obliczenia formy \(\rho\).
+
+Do rachunku energii użyjemy następującego rozwinięcia. Przeniesienie
+masy \(\beta\) z bliższego końca średnicy \(S\) do punktu \(i\) daje
+wkład \(\beta(Lh_i+\ell_i)-\beta^2\ell_i\) dla \(S=P\) albo
+\(\beta(Lh_i-t_i)-\beta^2\ell_i\) dla \(S=Q\).
+Para przenosin o masach \(\beta,\gamma\) daje dodatkowo
+\(-\beta\gamma R_{ij}\) przy tej samej barwie albo
+\(-\beta\gamma K_{iJ}\) przy przeciwnych barwach. Wzory wynikają
+z rozwinięcia \(\mathcal E\) wokół mas początkowych.
+\subsection{Krawędź z dwoma zablokowanymi końcami}
+
+Niech \(fg\) będzie taką krawędzią cyklu \(C_0\). Każdemu z \(f,g\)
+przypisujemy jeden z pozostałych dwóch cykli, na którym jest
+zablokowany. Punkty te leżą na przypisanym cyklu na pozycji \(J,Z\)
+albo \(y\), więc z oszacowań geometrii \(\ell_f,\ell_g<1/3\).
+Mamy zatem
+\[
+ e_{C_0}\le h_f+h_g+E(\ell_f+\ell_g)-R_{fg}.
+\]
+
+Badamy każdy pozostały cykl osobnym testem. Niech \(cd\) będzie jego
+krawędzią jednobarwną. Lokalnie \(P\) jest bliższym końcem średnicy
+dla \(c,d\), a \(S\) bliższym dla \(f,g\). Zamiana nazw końców
+średnicy zachowuje wcześniejszy wybór barw przy remisach.
+Przenosimy z \(P\) po jednostce do \(c,d\), a z \(S\) po \(\eta\)
+do obu \(f,g\), niezależnie od przypisań. Możemy dodatkowo
+przenieść jednostkę z \(Q\) do sąsiada \(J\) punktu \(c\) lub \(d\)
+z dodatnią poprawką \(\xi\). Przyjmijmy, że wybrano sąsiada \(c\).
+Gdy pomijamy przeniesienie do \(J\), pomijamy jego składniki we
+wzorach. Nawet przy wszystkich przenosinach zostaje dość masy na
+\(P,Q\), bo \(L-1-2\eta\ge z\).
+
+Wektor \(V\) składa się z \((L-1)A\), trójki \(c,d,Q\) albo
+\(c,d,J\) i wektora \(\eta(f+g-2S)\). Ostatni wektor bez czynnika
+\(\eta\) jest różnicą trójki \(f,g,\overline S\) i wektora \(A+S\),
+gdzie \(\overline S\) jest drugim końcem średnicy. Dlatego jego
+wartość \(\rho\) jest co najmniej \(-R_{fg}-2H_*-3t_*\).
+Z \eqref{p5:s1} w teście z dodatkowym przeniesieniem wystarczy
+\[
+ F=R_{cd}+\eta R_{fg}+(1+\ell_d)\ell_J-\xi_c .
+\]
+Bez tego przeniesienia wystarczy \(F=R_{cd}+\eta R_{fg}\).
+Obie wartości są nieujemne przez \(\xi_c\le\ell_c h_J\).
+
+Po podzieleniu przez \(L\) przyrost energii pomniejszony
+o \(zF\) jest co najmniej
+\begin{equation}\label{p5:s2}
+ \begin{aligned}
+ h_c+h_d-\tfrac12 R_{cd}-q\eta(\eta+1+z)R_{fg}
+ &+\sum_{i=f,g}\eta[h_i-q((1+\eta)\ell_i+t_i)]\\
+ &+h_J-D_d\ell_J+B_0\xi_c,\qquad
+ D_d=\tfrac12+B_0\ell_d .
+ \end{aligned}
+\end{equation}
+Gdy wybrany \(J\) jest przypisany temu cyklowi, dodajemy do
+\eqref{p5:s2} jeszcze \(q\eta[(1-\ell_d)\ell_J+\xi_c]\).
+Ten sam składnik zachowamy w teście bazowym bez przeniesienia
+do \(J\), jeśli wskażemy ten sam punkt \(J\).
+
+Aby sprawdzić \eqref{p5:s2}, najpierw przenosimy masy do \(c,d\).
+Daje to \(L(h_c+h_d)-R_{cd}\). Koszt między \(f,g\) wynosi
+\(\eta^2R_{fg}\). Przy \(S=P\) pozostały wkład przenosin do
+\(i=f,g\) jest co najmniej
+\(\eta[Lh_i-(1+\eta)\ell_i-R_{cd}]\), gdyż
+\(R_{ci}+R_{di}\le2\ell_i+R_{cd}\).
+Przy \(S=Q\) wkład wynosi
+\(\eta[(L+1)h_i-(1+\eta)\ell_i-K_{ci}-K_{di}]\).
+Tu \(K_{ci}+K_{di}\le(\ell_c+\ell_d)\ell_i\le\ell_i\).
+Jeśli \(i=J\), mamy dokładnie \(K_{cJ}=-\xi_c-t_J\).
+Użycie tej wartości i nierówności \(K_{dJ}\le\ell_d\ell_J\)
+poprawia granicę o co najmniej \(\eta[(1-\ell_d)\ell_J+\xi_c]\)
+również bez dodatkowego przeniesienia.
+
+Dodatkowe przeniesienie z \(Q\) do \(J\) daje co najmniej
+\(Lh_J-(1+\ell_d+2\eta)\ell_J+\xi_c-\eta R_{fg}\).
+Wkład do energii przed kosztami z \(f,g\) otrzymujemy z
+\(K_{cJ}=-\xi_c-t_J\) i \(K_{dJ}\le\ell_d\ell_J\).
+Przy \(S=Q\) koszty z \(f,g\) ogranicza \(\eta(2\ell_J+R_{fg})\)
+przez nierówność trójkąta. Przy \(S=P\) wystarcza \(2\eta\ell_J\).
+Odejmujemy \(zF\) i stosujemy \(q(1+2\eta+z)=1/2\),
+aby otrzymać \eqref{p5:s2}.
+
+\paragraph{Rozliczenie końców.}
+Punktowi przypisanemu na \(J\) lub \(Z\) przydzielamy jego krawędź
+do \(y\). Punktowi na \(y\) przydzielamy jedną z dwóch krawędzi
+przy \(y\), omijając krawędź do wybranego sąsiada, gdy taki jest.
+Dwa przypisania w tym samym cyklu mają tę samą barwę i zajmują
+wtedy \(J,Z\). Wszystkie przydziały są zatem rozłączne.
+Każdy z nich daje stratę co najmniej \(t_i-E\ell_i\) dla
+przypisanego punktu \(i\), gdyż \(\ell_i<1/3\).
+
+Po zsumowaniu obu testów całkowity współczynnik kosztu \(R_{fg}\)
+wynosi co najwyżej \(2q\eta(\eta+1+z)\le1\).
+Dla każdego \(i=f,g\) odejmujemy z dwóch wkładów w \eqref{p5:s2}
+odpowiedni składnik \(h_i+E\ell_i\) z granicy na \(e_{C_0}\).
+Dodajemy przydzieloną stratę. Zostaje co najmniej
+\[
+ V_i=v_*\ell_i+B_0t_i,\qquad v_*=\tfrac12-\tfrac{21}8 q-4q^2>0.
+\]
+Na każdym z dwóch cykli wystarczy jeszcze pokryć
+\(\xi_c+\xi_d-\tfrac12R_{cd}\). Pokażemy, że przy dodatniej
+\(\xi_c\) można uzyskać co najmniej
+\begin{equation}\label{p5:s3}
+ W_c=(0{,}45-0{,}5\ell_d)h_J+0{,}2\xi_c .
+\end{equation}
+Dla dodatniej \(\xi_d\) zamieniamy role końców \(c,d\).
+W każdym cyklu wybieramy co najwyżej jedną stronę.
+
+Jeśli \(J\) jest bez przypisania, jego krawędź do \(y\) daje
+dodatkowo stratę \(b_J\). Z \(D_d\le0{,}775<1-E\) i
+\(b_J\ge[t_J-E\ell_J]_+\) wynika
+\[
+ h_J-D_d\ell_J+b_J\ge\bigl(1-D_d/(1-E)\bigr)h_J.
+\]
+Istotnie, jako funkcja \(\ell_J\) przy ustalonym \(h_J\) lewa
+granica \(h_J-D_d\ell_J+[(1-E)\ell_J-h_J]_+\)
+jest najmniejsza przy \(\ell_J=h_J/(1-E)\).
+Ponieważ \(D_d/(1-E)-D_d<0{,}05\) i \(B_0\ge2/7\), daje
+to \eqref{p5:s3}.
+
+Jeśli \(J\) jest przypisany, używamy \(V_J\) i poprawy wskazanej
+przy \eqref{p5:s2}. Uśredniamy test z dodatkowym przeniesieniem
+i test bazowy z wagami \(\theta=0{,}8-0{,}6d'\) i \(1-\theta\),
+gdzie \(d'=\ell_d\). Piszemy \(v'=v_*+q\eta(1-d')\).
+Po podstawieniu \(\ell_J=h_J+t_J\) do uzyskanej granicy
+wystarczą trzy nierówności
+\[
+ v'+B_0\ge\theta D_d,\qquad
+ v'+\theta(1-D_d)\ge0{,}45-0{,}5d',\qquad
+ q\eta+\theta B_0\ge0{,}2 .
+\]
+Różnica w pierwszej nierówności maleje względem \(q\).
+Przy \(q=1/7\) wynosi co najmniej
+\(0{,}035-d'/28+(6/35)(d')^2>0\).
+Dla drugiej używamy \(v'\ge0{,}15-3d'/28\) i
+\(D_d\le0{,}5+0{,}5d'\). Różnica jest co najmniej
+\(0{,}10-(0{,}2+3/28)d'+0{,}3(d')^2>0\).
+Ostatnia nierówność jest afiniczna w \(q\). Na końcach
+\(q=0,1/7\) wynika z \(\theta\ge0{,}47\).
+
+\paragraph{Wybór strony.}
+Kładziemy \(c'=\ell_c\), \(d'=\ell_d\) i
+\[
+ \Theta=5\bigl(c'[d'-0{,}1]_++d'[c'-0{,}1]_+\bigr)
+ \le R_{cd}/(2H).
+\]
+Gdy \(c',d'\le0{,}3\), spośród dodatnich poprawek wybieramy
+tę o największym \(h_J\), załóżmy przy \(c\).
+Z \(\xi_c\le c'h_J\) i \(\xi_d\le d'h_J\), jeśli \(\xi_d>0\),
+do pokrycia przez \eqref{p5:s3} i \(R_{cd}/2\) wystarczy
+\(0{,}8c'+1{,}5d'-0{,}45\le\Theta\).
+Gdy \(c'\ge0{,}3\) i \(\xi_c>0\), wybieramy \(c\).
+Używamy \(\xi_c\le c'h_J\), \(\xi_d\le d'H\)
+oraz \(h_J\le H\). Wystarczy
+\[
+ d'+[0{,}8c'+0{,}5d'-0{,}45]_+\le\Theta.
+\]
+Gdy \(c'\ge0{,}3\) i \(\xi_c\le0<\xi_d\), ta sama nierówność
+daje \(\xi_c+\xi_d\le d'H\le R_{cd}/2\), więc wystarcza test
+bazowy. Obie nierówności dla \(\Theta\) sprawdzamy na końcach
+odcinków o punktach podziału \(0,0{,}1,0{,}3,0{,}55\).
+Różnica lewej strony i \(\Theta\) jest na każdym prostokącie
+wypukła osobno w każdej zmiennej. Gdy nie ma dodatniej poprawki,
+wystarcza test bazowy. Po pokryciu poprawek dwa testy dają
+\(\sum_{C\in I}e_C\le2M\), sprzecznie z założeniem.
+\subsection{Trójkąt i ścieżka długości trzy}
+
+W trójkącie przenosimy z \(P\) po jednostce do wszystkich trzech
+wierzchołków. Na ścieżce \(f,i,j,g\) przenosimy z \(P\) po jednostce
+do \(i,j\) oraz po \(\eta\) do \(f,g\). Wszystkie te punkty mają
+barwę \(P\). Punktami głównymi są odpowiednio trzy wierzchołki
+trójkąta i dwa punkty wewnętrzne ścieżki. Niech \(u,v\) będą
+sumami \(\ell,h\) na punktach głównych, a \(R\) sumą \(R_{ab}\)
+na krawędziach między nimi. Na ścieżce kładziemy
+\(R'=R_{fi}+R_{jg}\), \(m=\ell_f+\ell_g\) i \(h=h_f+h_g\).
+Na trójkącie kładziemy \(R'=m=h=0\).
+
+Na ścieżce wszystkie trzy pięciokąty odpowiadają jej krawędziom.
+Punkt zablokowany o barwie \(P\) musi wystąpić jako \(y\)
+w cyklu, który go blokuje. Ponieważ cykl ma tylko jedną taką
+pozycję, \(f,g\) blokują dwa różne cykle. Każdemu z końców
+przypisujemy jeden z tych cykli. Z \(x_y\le g_C\) wynika \(m\le G\).
+
+Do obliczenia \(\rho(V)\) używamy trójek z krawędzią trójkąta
+lub ścieżki i trzecią pozycją \(Q\).
+\begin{itemize}
+ \item Na trójkącie każda krawędź otrzymuje wagę \(1/2\).
+       Po wydzieleniu trójek pozostaje \((L-2)A+Q/2\).
+ \item Na ścieżce krawędź \(ij\) otrzymuje wagę \(1-\eta\),
+       a dwie pozostałe po \(\eta\).
+       Po wydzieleniu trójek pozostaje \((L-1-2\eta)A+\eta Q\).
+\end{itemize}
+W obu przypadkach
+\(\rho(V)\ge(L-1-2\eta)H_*-(2+3\eta)t_*-F\),
+gdzie \(F=R/2\) na trójkącie oraz \(F=(1-\eta)R+\eta R'\)
+na ścieżce. W przypadku trójkąta składnik przy \(t_*\)
+ma wartość \(-7/2\), a \(L-2\ge L-1-2\eta\).
+
+Możemy także przenieść jedną dodatkową jednostkę z \(Q\) do
+sąsiada \(J\) przy dowolnym punkcie głównym \(i\).
+Zastępujemy pozycję \(Q\) przez \(J\) w trójkach na dwóch
+krawędziach przy \(i\), których wagi sumują się do \(1\).
+Z \eqref{p5:s1} wystarczy zwiększyć \(F\) o
+\((1+n)\ell_J-\xi_i\), gdzie \(n\) jest ważoną sumą długości
+\(\ell\) na drugich końcach tych krawędzi. Ta zmiana jest
+nieujemna, ponieważ \(\xi_i\le\ell_i h_J\).
+Także z tą przenosiną pozostaje co najmniej \(z\) masy na \(P,Q\).
+
+Bez dodatkowego przeniesienia dolna granica przyrostu energii
+pomniejszonego o \(zF\) i podzielonego przez \(L\) wynosi
+\[
+ V_0=v+\eta h-q\eta(1+\eta)m-q(1+z\alpha)R-q\eta(2+z)R',
+ \qquad
+ \alpha=
+ \begin{cases}
+  1/2&\text{na trójkącie},\\
+  1-\eta&\text{na ścieżce}.
+ \end{cases}
+\]
+Na trójkącie przed odjęciem \(zF\) przyrost wynosi \(Lv-R\).
+Na ścieżce przenosiny do \(i,j\) dają \(Lv-R\), a oba końce
+\(\eta Lh+\eta(1-\eta)m\) przed uwzględnieniem kosztów par.
+Koszt par między końcami i punktami głównymi jest co najwyżej
+\(\eta(2m+2R'-2R_{fg})\). Istotnie,
+\(R_{fj}+R_{fg}\le2\ell_f+R_{jg}\) i
+\(R_{gi}+R_{fg}\le2\ell_g+R_{fi}\).
+Dodajemy koszt \(\eta^2R_{fg}\) między końcami i pomijamy
+nieujemny składnik \((2\eta-\eta^2)R_{fg}\) w dolnej granicy
+przyrostu. Jest to rachunek z
+\href{../data/018-siedem-dluga/README.md}{notatki 018, §2} dla \(k=1\).
+
+Przeniesienie jednostki z \(Q\) do \(J\) zwiększa dolną granicę o
+\[
+ W_J=h_J-D_0\ell_J+B_0\xi_i,\qquad
+ D_0=q[1+u-\ell_i+\eta m+z(1+n)] .
+\]
+Używamy \(K_{iJ}=-\xi_i-t_J\) i ograniczamy koszty
+pozostałych par przez \(K_{jJ}\le\ell_j\ell_J\).
+Po odjęciu dodatkowego \(z[(1+n)\ell_J-\xi_i]\) i podzieleniu
+przez \(L\) otrzymujemy \(W_J\). Z mieszanych testów mas mamy
+\(V_0+\Gamma\le M\), gdzie
+\(\Gamma=\max(0,\max_J W_J)\). Maksimum obejmuje wystąpienia
+sąsiadów punktów głównych.
+
+Na każdym cyklu ścieżki przypisanym końcowi \(a\in\{f,g\}\)
+odkładamy z obu strat \(b_J\) po \(t_a-E\ell_a\).
+Dla reszty mamy
+\[
+ b'_J=b_J-t_a+E\ell_a\ge(1-x_a-\ell_a)t_J
+ \ge(1-2G)t_J.
+\]
+Pierwsza nierówność wynika z granicy Ptolemeusza dla \(b_J\)
+przy \(y=a\) i \(h_J-t_J\le E\). Druga wynika z
+\(\ell_a\le x_a\le g_C\le G\) na przypisanym cyklu \(C\).
+Na pozostałych cyklach kładziemy \(b'_J=b_J\).
+Przy końcach \(f,g\) stosujemy \(\xi_a\le E\ell_a\).
+
+Sumujemy obwody i podstawiamy \(V_0\le M-\Gamma\).
+Z \(1-2q(1+z\alpha)\ge1/2\) i \(1-2q\eta(2+z)\ge0\)
+zachowujemy co najmniej \(R/2\) z kosztów par.
+Pozostałe wyrazy na ścieżce dają co najwyżej
+\[
+ (3-2\eta)h+[2q\eta(1+\eta)-2+3E]m
+ \le[-1/2+21q/8+6q^2]m\le0,
+\]
+gdyż \(h\le m\). Współczynniki \(3h+(3E-2)m\) przed
+podstawieniem \(V_0\) wynikają z wkładu końców do obwodów
+i z odłożonych strat \(2(t_a-E\ell_a)\) dla każdego \(a\).
+Dostajemy
+\begin{equation}\label{p5:s4}
+ \sum_{C\in I}e_C\le 2M-2\Gamma-\tfrac12 R
+                      +\sum_J[\xi_i-b'_J]_+ ,
+\end{equation}
+gdzie sumujemy tylko wystąpienia przy punktach głównych.
+
+Potrzebujemy granic dla \(u\). Z Ptolemeusza
+\(2R_{ij}\ge x_i x_j-h_i h_j\) dla tej samej barwy.
+Dla \(N=2,3\) i \(x_i\in[0,1]\) mamy
+\[
+ \sum_{i=1}^{N}x_i-
+ \sum_{i<j}\frac{x_ix_j-\min(x_i,H)\min(x_j,H)}{1-H}\le1 .
+\]
+Wyrażenie po lewej jest odcinkami afiniczne w każdej zmiennej.
+Wystarczy podstawić \(x_i\in\{0,H,1\}\).
+Bez jedynek suma wynosi co najwyżej \(3H\). Jeśli dokładnie
+\(b\ge1\) wartości to jedynki, a \(c\) wartości to \(H\), wyrażenie
+wynosi \(b-\binom b2+Hc(1-b)\le1\).
+Ponieważ \(h_i\le\min(x_i,H)\), otrzymujemy
+\(u\le1/2+v/2+R/(1-H)\).
+Dla każdej krawędzi głównej \(ij\) trójka \(i,j,Q\) w
+\eqref{p5:m8} daje \(h_i+h_j\le M_4+R_{ij}\).
+Sumując te granice, mamy \(v\le(3H+R)/2\) na trójkącie
+i \(v\le H+R\) na ścieżce. Stąd
+\begin{equation}\label{p5:s5}
+ \begin{aligned}
+ u&\le0{,}575+1{,}37R&&\text{na trójkącie},\\
+ u&\le0{,}55+1{,}62R&&\text{na ścieżce}.
+ \end{aligned}
+\end{equation}
+
+\paragraph{Pojedyncza poprawka.}
+Dla \(C_J=[\xi_i-b'_J]_+>0\) piszemy
+\(l=\ell_i\) i \(k=1-2G\ge0{,}565\). Mamy
+\[
+ t_J\le\frac{E}{1-E}h_J+\frac{\xi_i-C_J}{k}.
+\]
+Jeśli \(b'_J=b_J\), wynika to z \(b_J\ge t_J-E\ell_J\)
+i \(k\le1-E\). Jeśli \(b'_J\ne b_J\), używamy
+\(b'_J\ge k t_J\). W obu przypadkach \(\xi_i-C_J=b'_J\).
+Podstawiając do \(W_J\), dostajemy
+\[
+ \Gamma\ge W_J\ge
+ (1-D_0/(1-E))h_J-(D_0/k-B_0)\xi_i+(D_0/k)C_J.
+\]
+Ponieważ \(D_0\ge B_0\) i \(\xi_i\le l h_J\), wynika stąd
+\begin{equation}\label{p5:s6}
+ \Gamma\ge(A_i-D_0 l/k)h_J+(D_0/k)C_J,\qquad
+ A_i=1-D_0/(1-E)+B_0l .
+\end{equation}
+Na trójkącie w \eqref{p5:s6} możemy przyjąć \(k=1-E\).
+Pokażemy, że \(A_i\ge D_0l/k\) i \(A_i\ge a_i>0\), gdzie
+\[
+ a_i=
+ \begin{cases}
+  0{,}5-0{,}25u+0{,}75l&\text{na trójkącie},\\
+  0{,}45-0{,}125u+0{,}625l&\text{na ścieżce}.
+ \end{cases}
+\]
+Wtedy dla \(C_J>0\) mamy \(l>0\) i \(h_J\ge C_J/l\), więc
+\(C_J\le l\Gamma/a_i\). Ta granica obowiązuje też przy \(C_J=0\).
+
+Na trójkącie \(n=(u-l)/2\), zatem
+\(D_0=0{,}5+0{,}25(u-l)-q(1{,}5+0{,}25(u-l))\).
+Z \(E(0{,}5+0{,}25(u-l))\le0{,}3q\) wynika
+\(D_0/(1-E)\le0{,}5+0{,}25(u-l)-1{,}2q\).
+Stąd \(A_i\ge a_i\), gdyż \(1{,}2\ge1{,}5l\).
+Ponadto \(A_i-D_0l/k\ge0{,}5-0{,}25(u-l)(1+l)>0\),
+bo \(u-l\le1{,}1\), \(l\le0{,}55\).
+
+Na ścieżce przyjmijmy, że \(i\) sąsiaduje z \(f\).
+Niech \(u'=u-l\le0{,}55\). Mamy \(n=u'/4+3\ell_f/4\) i
+\[
+ \begin{aligned}
+ D_0&=0{,}5+0{,}125u'+q(-1{,}5+0{,}375u')
+      +(0{,}375-1{,}125q)\ell_f+0{,}75q\ell_g\\
+ &\le0{,}5+0{,}125u'+q(-1{,}5+0{,}625u')
+      +(0{,}375-0{,}375q)\ell_f+0{,}75q\ell_g\\
+ &\le0{,}5+0{,}125u'-0{,}586q-0{,}57q^2,\qquad
+ D_0/(1-E)\le0{,}5+0{,}125u'-0{,}49q .
+ \end{aligned}
+\]
+Pierwsza nierówność dodaje \(q(u'/4+3\ell_f/4)\ge0\).
+Druga używa \(m\le1{,}52q\) i
+\(0{,}75q\le0{,}375-0{,}375q\).
+Ostatnia wynika z \(0{,}096q+0{,}57q^2\ge 2q^2\cdot0{,}57\)
+oraz \(0{,}5+0{,}125u'\le0{,}57\).
+Stąd \(A_i\ge0{,}5-0{,}125u'+0{,}5l-0{,}335q\ge a_i\).
+Z \(D_0\le D_0/(1-E)\le0{,}57\), \(k\ge0{,}565\) i \(B_0\ge2/7\)
+mamy \(A_i-D_0l/k\ge1-0{,}57-(0{,}57/0{,}565-2/7)\cdot0{,}55>0\).
+
+\paragraph{Suma poprawek.}
+Kładziemy \(S_0=\sum_i\ell_i/a_i\) po punktach głównych.
+Każdy z nich ma dwa wystąpienia w sumie po \(J\).
+Jeśli \(S_0\le1\), to \(\sum_J C_J\le2\Gamma\).
+Gdy \(S_0>1\), łączymy granice \(C_J\le\ell_i\Gamma/a_i\)
+i \(C_J\le\ell_i H\) z wagami \(1/S_0\) i \(1-1/S_0\).
+Aby uzyskać \(\sum_J C_J\le2\Gamma+R/2\), wystarczy
+\begin{equation}\label{p5:s7}
+ u-u/S_0\le2{,}5R .
+\end{equation}
+Przy ustalonym \(u\) funkcja \(l/(A+Bl)\) jest wklęsła
+dla \(A,B>0\). Używając \(l=u/2\) na ścieżce i \(l=u/3\)
+na trójkącie, dostajemy odpowiednio
+\(u/S_0\ge0{,}45+0{,}1875u\) i \(u/S_0\ge0{,}5\).
+Na ścieżce \eqref{p5:s7} wynika z \eqref{p5:s5}, bo
+\(0{,}8125(0{,}55+1{,}62R)-0{,}45\le2{,}5R\).
+
+Na trójkącie z \(\max_i\ell_i\le0{,}5\) mamy
+\(u-2{,}5R\le0{,}5\). Istotnie, używamy
+\[
+ R\ge\sum_{ij}
+ \bigl(\ell_i[\ell_j-H]_++\ell_j[\ell_i-H]_+\bigr).
+\]
+Po podstawieniu tej granicy wyrażenie \(u-2{,}5R\)
+ogranicza z góry funkcja odcinkami afiniczna w każdej zmiennej.
+Sprawdzamy ją dla \(\ell_i\in\{0,0{,}1,0{,}5\}\).
+Wynika stąd \eqref{p5:s7}.
+Jeśli natomiast istnieje \(\ell_i\ge0{,}5\), to
+\(R\ge0{,}4(u-\ell_i)\) z dwóch krawędzi przy \(i\).
+Z \eqref{p5:s5} i \(R\le G\) mamy \(u<0{,}88\), wobec czego
+\(a_i-\ell_i=0{,}5-0{,}25(u+\ell_i)>0\).
+Dwie poprawki przy \(i\) sumują się do najwyżej \(2\Gamma\),
+a pozostałe do najwyżej \(2H(u-\ell_i)\le R/2\).
+
+W każdym przypadku \eqref{p5:s4} daje \(\sum_{C\in I}e_C\le2M\).
+Przeczy to założeniu i kończy dowód twierdzenia~\ref{p5:small-main}.
+
+\subsection{Sprawdzenie rachunku}
+
+\href{../data/085-piec-male-a/sprawdz.py}{Skrypt sprawdzający}
+oblicza stałe i wartości w narożnikach na ułamkach dokładnych.
+Używa wyłącznie biblioteki standardowej Pythona.
+Z katalogu głównego projektu wykonujemy
+\begin{verbatim}
+python -B -X utf8 paper/v4.0/data/085-piec-male-a/sprawdz.py
+\end{verbatim}
+Zakres \(5\le L\le7\) obejmuje sekcja~\ref{p5:large}.
+
+Poniżej podajemy kod sprawdzenia stałych i narożników.
+\begingroup
+\small
+\begin{verbatim}
+from fractions import Fraction as F
+from itertools import product
+
+q = F(1, 7)
+a = q / 2
+H = F(1, 10)
+U = F(11, 20)
+E = 2 * q * q
+G = F('1.52') * q
+D = 1 - 2 * a * a
+assert (a + 5*a*a) / D <= H
+assert 2*(a + a*a) / ((1 - 2*q)*D) <= G
+assert G + H*U < F(1, 3)
+assert G < F('.315')
+assert G < 2*(1 - H)/3 - H
+
+r = F(3, 4)
+v = F(1, 2) - F(21, 8)*q - 4*q*q
+B = F(1, 2) - 3*q/2
+assert v > 0
+assert F('.775')/(1 - E) - F('.775') < F('.05')
+assert v + q*r >= F('.15')
+assert v + q*r + B - F('.4') >= F('.035')
+assert F('.035') > F('.55')/28
+assert (F('.2') + 3*q/4)**2 < 4*F('.1')*F('.3')
+assert min(F('.47')/2, q*r + F('.47')*B) >= F('.2')
+
+
+def pos(x):
+    return max(0, x)
+
+
+def pair(a, b):
+    return a*pos(b - H) + b*pos(a - H)
+
+
+grid = [0, H, 3*H, U]
+for c, d in product(grid, repeat=2):
+    T = 5 * pair(c, d)
+    if c <= 3*H and d <= 3*H:
+        assert F('.8')*c + F('1.5')*d - F('.45') <= T
+    if c >= 3*H:
+        assert d + pos(F('.8')*c + F('.5')*d - F('.45')) <= T
+
+assert F(21, 8)*q + 6*q*q <= F(1, 2)
+assert 1/(1 - H) + F(1, 4) < F('1.37')
+assert 1/(1 - H) + F(1, 2) < F('1.62')
+for n in (2, 3):
+    for x in product((0, H, 1), repeat=n):
+        cost = sum(
+            (x[i]*x[j] - min(H, x[i])*min(H, x[j])) / (1 - H)
+            for i in range(n) for j in range(i)
+        )
+        assert sum(x) - cost <= 1
+
+assert 2*q*F('.775') <= F('.3')
+assert F('1.5') - F('.625')*U - F('.375')*F('1.52') >= F('.586')
+assert F('.096') >= F('.57')*q
+assert F('.335')*q <= F('.05')
+assert 1 - 2*G >= F('.565')
+assert 1 - F('.57') - (F('.57')/F('.565') - B)*U > 0
+assert F('.8125')*F('.55') <= F('.45')
+assert F('.8125')*F('1.62') <= F('2.5')
+for a, b, c in product((0, H, F('.5')), repeat=3):
+    R = pair(a, b) + pair(b, c) + pair(a, c)
+    assert a + b + c - F('2.5')*R <= F('.5')
+assert F('.575') + F('1.37')*G < F('.88')
+print('OK')
+\end{verbatim}
+\endgroup

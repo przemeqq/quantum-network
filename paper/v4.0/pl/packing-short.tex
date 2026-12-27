@@ -1,0 +1,464 @@
+\subsection{Krótkie ścieżki przy dużej średnicy}\label{packnew:short}
+
+Po \S\ref{packnew:long} pozostaje wykluczyć ścieżki długości \(1\) i \(3\).
+Wybieramy pięciokąty tych krawędzi oraz po jednym pięciokącie
+świadczącym o zablokowaniu każdego z dwóch końców ścieżki.
+Jeżeli łącznie wybraliśmy dwa cykle, dołączamy dowolny trzeci
+z rozpatrywanej podrodziny. Liczba wybranych cykli \(r\) należy
+do \(\{3,4,5\}\), więc obejmuje je \eqref{packnew:subset}.
+Zachowujemy wspólne pozycje tylko na ścieżce i w przypisanych
+blokadach. Inne wystąpienia tego samego wierzchołka mogą mieć
+odrębne numery i odległość zero. Masy takich pozycji dodają się.
+Etykiety końców średnicy dobieramy tak, by wierzchołki ścieżki
+miały barwę \(P\), z zachowaniem przypisanych już barw przy remisie.
+
+\subsubsection{Lista układów}\label{short79:cases}
+
+Przez \(x_i=\ell_i+t_i\) oznaczamy wielkość \(2m_i\)
+z \S\ref{pack5:geometry}. Przypominamy, że w zapisie
+\((c,j,y,j',d)\) krawędzią jednobarwną jest \(cd\),
+a spośród pozycji wewnętrznych tylko \(y\) ma barwę \(c,d\).
+Blokadę na \(j'\) można zapisać jako blokadę na \(j\) po odwróceniu
+zapisu cyklu. W katalogach \texttt{027} i \texttt{034} cyfra \(0\)
+przy parze uporządkowanych pozycji oznacza, że \(x\) pierwszej
+pozycji jest co najmniej tak duże jak \(x\) drugiej. Cyfra \(1\)
+oznacza odwrotną nierówność.
+
+Dla jednej krawędzi \(01\) pierwszy cykl ma zapis \((0,2,3,4,1)\).
+Przy wspólnym świadku drugi cykl ma zapis \((5,0,6,1,7)\).
+Obie blokady zajmują \(j,j'\), bo mają tę samą barwę.
+Trzeci cykl ma zapis \((8,9,10,11,12)\). Jego krawędź
+jednobarwna ma barwę \(Q\) w przypadku \texttt{jj1} i barwę \(P\)
+w przypadku \texttt{jj2}. Przez odwrócenie zapisu trzeciego cyklu,
+a dla drugiego przez odwrócenie wraz z zamianą \(0,1\), uzyskujemy
+sufiks \texttt{00} dla porządków na końcach tych dwóch krawędzi.
+Przy różnych świadkach rozpatrujemy \texttt{jj0}, \texttt{jy0}
+i \texttt{yy0}, z pierwszą blokadą na \(j\) w przypadku mieszanym.
+Dla blokady \(0\) zapis to \((5,0,6,7,8)\) albo \((5,6,0,7,8)\),
+zależnie od tego, czy blokada jest na \(j\), czy na \(y\).
+Dla blokady \(1\) odpowiednie zapisy to \((9,1,10,11,12)\)
+i \((9,10,1,11,12)\). Na \(y\) można zawsze ustawić porządek \(0\)
+przez odwrócenie cyklu. Przy dwóch blokadach na \(j\) symetria
+pozwala ograniczyć pary cyfr do \(00,01,11\). Gdy typy blokad
+i cyfry są takie same, możemy ponadto przyjąć \(x_0\ge x_1\).
+Uzyskujemy osiem kluczy
+\[
+\begin{gathered}
+\texttt{jj1\_00},\ \texttt{jj2\_00},\
+\texttt{jj0\_00},\ \texttt{jj0\_01},\ \texttt{jj0\_11},\\
+\texttt{jy0\_00},\ \texttt{jy0\_10},\ \texttt{yy0\_00}.
+\end{gathered}
+\]
+
+Dla trzech krawędzi \(01,12,23\) odpowiadające cykle
+oznaczamy \(C_0,C_1,C_2\), w kolejności ścieżki.
+Każdy z nich może świadczyć tylko na \(y\).
+Cykl \(C_0\) może blokować \(3\), \(C_2\) może blokować \(0\),
+a \(C_1\) może blokować jeden z dwóch końców.
+Po odwróceniu ścieżki w razie potrzeby otrzymujemy poniższą listę.
+\begin{center}
+\begin{tabular}{@{}llllr@{}}
+\toprule
+Układ & Blokada \(0\) & Blokada \(3\) & Porządek na \(12\) & Liczba\\
+\midrule
+\texttt{three} & \(C_2\) & \(C_0\) & \(x_1\ge x_2\) & 1\\
+\texttt{threea}, \texttt{threeb} & \(C_1\) & \(C_0\) & oba & 2\\
+\texttt{joint} & \(C_3\) na \(j\) & \(C_3\) na \(j'\) & \(x_1\ge x_2\) & 2\\
+\texttt{middle} & \(C_1\) & \(C_3\) na \(j\) lub \(y\) & oba & 6\\
+\texttt{far} & \(C_2\) & \(C_3\) na \(j\) lub \(y\) & oba & 6\\
+\texttt{outer} & \(C_3\) na \(j\) lub \(y\) & \(C_4\) na \(j\) lub \(y\)
+ & zależny od blokad & 9\\
+\bottomrule
+\end{tabular}
+\end{center}
+W \texttt{threea} obowiązuje \(x_1\ge x_2\), a w \texttt{threeb}
+obowiązuje \(x_2\ge x_1\). W \texttt{joint} jedyna cyfra opisuje
+porządek końców krawędzi jednobarwnej \(C_3\).
+W \texttt{middle} i \texttt{far} pierwsza cyfra opisuje porządek
+na \(12\), a końcówki \texttt{j0}, \texttt{j1}, \texttt{y0}
+opisują położenie blokady i porządek końców krawędzi \(C_3\).
+W \texttt{outer} pierwsza cyfra też opisuje porządek na \(12\).
+Po niej występują dwie końcówki, kolejno dla \(C_3,C_4\).
+Dla dwóch blokad na \(j\) przez odwrócenie ścieżki ustawiamy
+\(x_1\ge x_2\) i pozostają cztery pary cyfr dla \(C_3,C_4\).
+Dla dwóch blokad na \(y\) analogicznie zostaje jedna para.
+Dla układu mieszanego ustawiamy blokadę \(0\) na \(j\) i \(3\)
+na \(y\). Obie cyfry porządku na \(12\) i obie cyfry dla \(C_3\)
+dają cztery przypadki.
+
+W trzech wierszach z katalogu \texttt{027} cykle są kolejno
+\((0,4,3,5,1)\), \((1,6,9,7,2)\), \((2,8,0,10,3)\)
+dla \texttt{three}, a w \texttt{threea} i \texttt{threeb}
+ostatnie dwa cykle to \((1,6,0,7,2)\), \((2,8,9,10,3)\).
+W układach z katalogu \texttt{034} zaczynamy od numerów \(0,1,2,3\)
+na ścieżce. Wypełniamy kolejno pozycje wewnętrzne \(j,y,j'\)
+cykli \(C_0,C_1,C_2\), używając wskazanego końca ścieżki
+w pozycji \(y\) dla zadanej blokady i kolejnego wolnego numeru
+na każdej innej pozycji. Analogicznie wypełniamy zapis od \(c\)
+do \(d\) dla cykli zewnętrznych. Blokada na \(j\) lub \(y\) zajmuje
+drugą lub trzecią pozycję zapisu. W \texttt{joint} pozycje \(j,j'\)
+mają odpowiednio numery \(0,3\).
+Barwy wszystkich pozycji wynikają z barw ścieżki i naprzemienności
+na \(c,j,y,j',d\). Trzeci, swobodny cykl przy jednej krawędzi
+otrzymuje barwę krawędzi jednobarwnej według klucza.
+Otrzymujemy łącznie \(34\) układy. Z obu katalogów korzystamy
+wyłącznie przy definiowaniu pozycji i porządków.
+
+\subsubsection{Przedziały parametru i testy mas}\label{short79:mass}
+
+Piszemy \(\theta=L-7/2\). Dzielimy zakres \([0,3/2]\)
+według punktów \(0,1/5,9/20,4/5,3/2\). Niech \([A,B]\) będzie
+wybranym przedziałem dla \(L\) i niech
+\[
+ \alpha=A-7/2,\qquad \beta=B-7/2,\qquad
+ H=\frac1{2A-1},\qquad U=\frac{1+H}{2}.
+\]
+Przez \(P_i\) oznaczamy koniec średnicy zgodny z barwą \(i\),
+przez \(Q_i\) drugi koniec. Mamy
+\(\ell_i=p_{iP_i}\), \(t_i=1-p_{iQ_i}\), \(h_i=\ell_i-t_i\),
+\(0\le t_i\le\ell_i\) i \(x_i=\ell_i+t_i\le1\).
+Stosujemy nowe współrzędne \(z_i=\theta h_i\), \(V=\theta M\),
+przy czym \(h_P=h_Q=z_P=z_Q=0\).
+Test mas \(L,L,1\) w \(P,Q,i\) daje
+\[
+ L^2+L(1+h_i)\le (L+1/2)^2(1+k)=L^2+L+LM,
+\]
+więc \(h_i\le M\).
+Przy \(L<5\) mamy \(s=1/(2L)\), \(M=1/(2L-1)\) i
+\(V=1/2-3M\). Przy \(L=5\) mamy \(0\le s\le1/10\),
+\(1/20\le M\le1/9\) i \(V=3M/2\le1/2-3M\).
+W szczególności \(M\le H\le1/6\) i \(\ell_i\le U\).
+Para \((M,V)\) leży na odcinku o końcach
+\begin{equation}\label{short79:vertices}
+ \left(\frac1{2T-1},\frac{T-7/2}{2T-1}\right),\qquad T=A,B,
+\end{equation}
+lub, gdy \(B=5\), na odcinku od drugiego z nich do \((1/20,3/40)\).
+
+Dla dowolnego wektora mas \(w_i\ge0\) o sumie \(8\), z pozycjami
+\(P,Q\) włącznie, dodajemy po \(\theta\) w \(P,Q\).
+Przyrost energii \(\sum_{i<j} w_i w_jp_{ij}\) wynosi
+\(\theta^2+8\theta+\sum_iw_i z_i\).
+Z \eqref{eq:mass} nowa energia jest co najwyżej
+\((L+1/2)^2(1+k)=L^2+L+LM\). Po odjęciu przyrostu otrzymujemy
+wiersz \texttt{m}
+\begin{equation}\label{short79:shift}
+ \sum_{i<j}w_i w_jp_{ij}+\sum_iw_i z_i
+ \le 63/4+(7/2)M+V .
+\end{equation}
+
+Drugi test, \texttt{aM}, dla sumy mas \(1\), ma postać
+\begin{equation}\label{short79:unit}
+ 4\sum_{i<j}w_iw_j p_{ij}\le 1+(M-c_0)/b_0 .
+\end{equation}
+Z warunku masy wystarczy pokazać \(k\le(M-c_0)/b_0\).
+Dla \(B<5\) stosujemy sieczną wykresu
+\(k=M^2/(1+2M)\) na \([1/(2B-1),H]\). Jej współczynniki to
+\[
+ b_0=1+\frac{4AB+1}{2(A+B)},\qquad c_0=\frac1{2(A+B)}.
+\]
+Krzywa jest wypukła, gdyż jej druga pochodna wynosi
+\(2/(1+2M)^3\). Dla \(B=5\) na \([1/20,1/9]\)
+mamy odcinek \(k=(M-1/20)/(121/20)\), a na \([1/9,H]\)
+tę samą krzywą. Pochodne w punkcie złączenia wynoszą
+\(20/121\), więc znowu stosujemy sieczną na całym przedziale.
+Otrzymujemy \(c_0=1/20\) i \(b_0=(2A+1)(1-(2A-1)/20)\).
+
+\subsubsection{Wiersze wspólne i wiersze zależne od gałęzi}\label{short79:rows}
+
+Przez \texttt{min} i \texttt{max} zapisujemy dolną granicę \(0\)
+i górną granicę \(1\) dla \(p_{ij},z_i,V\) oraz granice \(0,H\)
+dla \(M\). Istotnie \(0\le z_i\le V\le (3/2)H\le1/4\).
+Wiersze \texttt{t}, \texttt{c} i \texttt{h} to nierówność trójkąta,
+\(x_i\le1\) i \(h_i\le M\). Kod \texttt{r} dla pary \((i,j)\)
+z listy porządków zapisuje \(x_j\le x_i\). Kod \texttt{s} zapisuje
+\(x_1\le x_0\) w układach
+\texttt{jj0\_00}, \texttt{jj0\_11} i \texttt{yy0\_00}.
+Z definicji \(z_i,V\) i z nieujemności czynników mamy
+\begin{align*}
+ &z_i\le(3/2)h_i,\quad z_i\le V,\quad
+   V-z_i\le(3/2)(M-h_i),\quad V\le(3/2)M
+   &&\texttt{b1--b4},\\
+ &V+3M\le1/2,\quad V+3M\ge1/2\ \ (B<5)
+   &&\texttt{b5},\ \texttt{b6},\\
+ &\alpha h_i\le z_i\le\beta h_i
+   &&\texttt{zl},\ \texttt{zh},\\
+ &\alpha(M-h_i)\le V-z_i\le\beta(M-h_i)
+   &&\texttt{vl},\ \texttt{vh},\\
+ &\alpha M\le V\le\beta M
+   &&\texttt{Vl},\ \texttt{Vh}.
+\end{align*}
+Ponadto \(z_i-z_j\le2\beta p_{ij}\) (\texttt{ll}), bo
+\(h_i=p_{iP}+p_{iQ}-1\) i każda z dwóch odległości zmienia się
+o najwyżej \(p_{ij}\).
+
+Z \cite[§1, wzory (1.1)--(1.2)]{pieciokaty} i
+\eqref{pack5:energy}, przy \(J_C=\sum_{i\in C}h_i\)
+i \(g_C=J_C-e_C\), mamy
+\begin{align*}
+ e_C&\le J_C &&\texttt{e},\\
+ 2e_C+6&\le\sum_{\{i,j\}\subset C}p_{ij} &&\texttt{w},\\
+ 2e_C+\tfrac32 J_C+\sum_{i\in C}z_i&\le\tfrac72 M+V
+   &&\texttt{j}.
+\end{align*}
+Ostatni wiersz to \(e_C+(1-2/L)g_C\le M\) po pomnożeniu
+przez \(L\) i rozpisaniu \(L=7/2+\theta\).
+Ponieważ \(g_C\ge0\) i \(L\ge7/2\), mamy także
+\[
+ 2e_C+\tfrac32 J_C\le\tfrac72 M \quad(\texttt{a}),
+ \qquad
+ \sum_C g_C\le\tfrac73\sum_C(M-e_C)<\tfrac73 M
+ \quad(\texttt{G}).
+\]
+Poza tym \eqref{packnew:subset} daje \(e_C>0\), co zapisujemy
+słabiej jako \(e_C\ge0\) (\texttt{nE}).
+
+Niech \(u_i=\ell_i\), \(v_i=1-t_i\). Dla \(u_iv_i>0\)
+test na \(P_i,Q_i,i\) z masami proporcjonalnymi do
+\(v_i(1+u_i-v_i),u_i(1+v_i-u_i),h_i\) daje
+\(h_i^2\le 4s^2u_iv_i\). Po normalizacji sumy mas do \(1\)
+energia w skali \(p\), pomnożona przez \(4\), wynosi bowiem
+\(4u_iv_i/(4u_iv_i-h_i^2)\). Przy \(u_iv_i=0\) mamy \(h_i=0\)
+z nierówności trójkąta i średnicy. Dla każdej \(\rho>0\) stąd wynika
+\begin{equation}\label{short79:C}
+ 7h_i\le 2\sqrt{\ell_i(1-t_i)}
+ \le \ell_i/\rho+\rho(1-t_i).
+\end{equation}
+Kod \texttt{C} używa \(\rho\) będącego dodatnią wielokrotnością
+\(1/14\). Przy \(s=0\) ten sam test trójpunktowy daje \(h_i=0\),
+więc \(e_C\le J_C=0\), wbrew \eqref{packnew:subset}.
+
+Na każdej gałęzi dopuszczamy przedziały \(a_i\le x_i\le b_i\).
+Kod \texttt{b} przywołuje jedną z granic ustalonych na drodze
+do liścia. Dla każdej pozycji mamy
+\begin{equation}\label{short79:bounds}
+ \frac{a_i}{2}\le\ell_i\le L_i=\min\{b_i,(b_i+H)/2\},
+ \qquad
+ 1-\frac{b_i}{2}\le 1-t_i\le W_i=\min\{1,1-(a_i-H)/2\}.
+\end{equation}
+Wynika to z \(2\ell_i=x_i+h_i\), \(2t_i=x_i-h_i\) oraz
+\(0\le h_i\le\min\{H,x_i\}\).
+
+Ptolemeusz na \(i,j,P,Q\) daje \(p_{ij}\le p_{iP}p_{jQ}
++p_{iQ}p_{jP}\). Po rozwinięciu otrzymujemy
+\begin{align}
+ p_{ij}&\le \ell_i+\ell_j-x_it_j-t_ih_j
+   && (P_i=P_j),\label{short79:same}\\
+ p_{ij}&\le 1-t_i-(1-x_i)t_j+\ell_i h_j
+   && (P_i\ne P_j).\label{short79:opp}
+\end{align}
+Wiersz \texttt{l3} wstawia w \eqref{short79:same}
+dolne granice \(a_i\) na \(x_i\) i \(\max(0,(a_i-H)/2)\) na \(t_i\).
+W \texttt{a3} górne granice \(b_i,L_i\) zastępują odpowiednio
+\(x_i,\ell_i\) w \eqref{short79:opp}.
+Nadwyżka \(p_{ij}-(1-t_i)\) jest w tym drugim przypadku
+co najwyżej \(Uh_j\) (\texttt{o3}) i \(H\ell_i\) (\texttt{p3}).
+Gdy \(x_i\le1/2\), mamy \(1-x_i\ge\ell_i\) i ta nadwyżka
+jest co najwyżej \(4\ell_i/49\). Istotnie,
+\[
+ h_j-t_j=2h_j-\ell_j
+ \le4s\sqrt{\ell_j}-\ell_j\le 4s^2\le4/49 .
+\]
+To daje kod \texttt{px1} z granicą gałęzi \(b_i\le1/2\).
+
+Dla pozycji środkowej \(y\) wykażemy \(x_y\le g_C\).
+Niech \(R_{cd}=\ell_c+\ell_d-p_{cd}\ge0\).
+Dla każdej z par \((i,J)=(c,j),(d,j')\) piszemy
+\(\xi_i=p_{iJ}-(1-t_i)\), \(\eta_J=1-p_{Jy}\). Po rozwinięciu
+obwodu mamy
+\[
+ g_C=R_{cd}+h_y+\sum_{(i,J)}(h_J-\xi_i+\eta_J).
+\]
+Z \eqref{short79:opp} i średnicy wynika
+\(\xi_i\le U h_J\) oraz \(\eta_J\ge\max(0,t_y-\ell_y h_J)\).
+Dla \(q=\min\{1,(1-U)/\ell_y\}\), z \(q=1\) gdy \(\ell_y=0\),
+daje to \(h_J-\xi_i+\eta_J\ge q t_y\), ponieważ
+\(q\ell_y\le1-U\). Gdyby \(\ell_y>1-U\), dostalibyśmy
+\[
+ g_C\ge h_y+2qt_y=2(1-U)+(1-2q)h_y
+ \ge 2(1-U)-h_y\ge2/3 .
+\]
+Tymczasem \(g_C\le\sum_{C'} g_{C'}<7M/3\le7/18\).
+Zatem \(\ell_y\le1-U\) i \(q=1\), co daje \(x_y=h_y+2t_y\le g_C\).
+Wiersz \texttt{y} zapisuje \(x_y\le7M/3\). W szczególności
+w \eqref{short79:opp} wolno użyć \(p_{ij}-(1-t_i)\le4\ell_i/49\)
+dla \(i=y\), co daje kod \texttt{px}.
+
+Inne ustawienie Ptolemeusza dla \(i,j,P,Q\) daje
+\begin{equation}\label{short79:reverse}
+ p_{iP_j}-p_{ij}\le p_{iP_j}t_j+p_{iQ_j}\ell_j.
+\end{equation}
+Wiersz \texttt{rv1} podstawia za \(p_{iP_j},p_{iQ_j}\)
+górne granice \(L_i,W_i\) w kolejności wynikającej z barw.
+Przy różnych barwach prawa strona to
+\((1+h_i)t_j+\ell_i h_j\). Wiersz \texttt{rv2} wstawia w niej
+\(\min(b_i,H)\) zamiast \(h_i\) i \(L_i\) zamiast \(\ell_i\).
+
+Dwa dalsze wiersze pochodzą z czwórek z tylko jednym końcem
+średnicy.
+\begin{itemize}
+\item Dla pozycji \(j\) i dwóch punktów \(c,f\) niech \(O=P_j\).
+Ptolemeusz daje
+\[
+ |p_{Oc}p_{jf}-p_{Of}p_{jc}|\le\ell_jp_{cf}.
+\]
+Ponadto \(|p_{jc}-p_{Oc}|\le\ell_j\) i
+\(|p_{Of}-p_{Oc}|\le p_{cf}\). Dodając iloczyn tych dwóch
+różnic ze znakami, otrzymujemy
+\[
+ p_{Oc}|p_{jf}-p_{Of}-p_{jc}+p_{Oc}|\le2\ell_jp_{cf}.
+\]
+Zamiana \(c,f\) pozwala wziąć jako czynnik
+\(\max(p_{Oc},p_{Of})\). W \texttt{pp} sprawdzian bierze jeden
+ze znaków różnicy spod modułu, używa \(L_j\) zamiast \(\ell_j\)
+i dzieli przez dodatnią dolną granicę tego maksimum, wyznaczoną
+z \eqref{short79:bounds}.
+\item Jeżeli \(P_i=P_j\), to Ptolemeusz dla \(c,i,j,Q_i\) daje
+\[
+ p_{ci}-p_{cj}\le p_{cQ_i}p_{ij}+p_{ci}t_j-p_{cj}t_i.
+\]
+Niech \([l,u]\) będzie przedziałem dla \(p_{cP_i}\)
+z \eqref{short79:bounds}. Z trójkąta i średnicy mamy
+\(p_{ci}\le\min(1,u+L_i)\) i \(p_{cj}\ge\max(0,l-L_j)\).
+Wiersz \texttt{pp2} wstawia te granice i górną granicę na
+\(p_{cQ_i}\) z \eqref{short79:bounds}.
+\end{itemize}
+
+\subsubsection{Odtworzenie certyfikatu}\label{short79:certificate}
+
+Każdy wpis kombinacji ma kolejno wagę całkowitą, kod wiersza
+i argumenty. Numeracja pozycji zaczyna się od zera.
+Kody \texttt{min}, \texttt{max} przyjmują nazwę
+\texttt{d}, \texttt{z}, \texttt{M} lub \texttt{v}, a po niej
+indeksy odpowiednio \(p_{ij},z_i,M,V\). Kod \texttt{b} przyjmuje
+\((i,r,u)\), gdzie \(u=1\) oznacza \(x_i\le r/10^4\), a \(u=0\)
+oznacza nierówność odwrotną. W tej samej skali zapisano kolejne
+granice przedziałów w wierszach
+\[
+ \begin{aligned}
+  \texttt{pp}&\colon(f,c,j,\varepsilon,
+       r_f^-,r_f^+,r_c^-,r_c^+,r_j^+),\\
+  \texttt{pp2}&\colon(c,i,j,r_c^-,r_c^+,r_i^+,r_j^+).
+ \end{aligned}
+\]
+Znaki \(+\) i \(-\) w indeksach oznaczają granicę górną i dolną.
+Znak \(\varepsilon\) mnoży różnicę w kolejności
+\(p_{jf}-p_{Of}-p_{jc}+p_{Oc}\).
+
+Dla każdego z \(34\) kluczy w \S\ref{short79:cases} certyfikat
+zawiera cztery drzewa, po jednym dla każdego przedziału \(\theta\)
+z \S\ref{short79:mass}, w kolejności rosnącej.
+Po zwykłych pozycjach sprawdzian numeruje \(P,Q\) dwoma
+kolejnymi indeksami. Węzeł wewnętrzny ma postać
+\([i,q,T_-,T_+]\) z \(0\le q\le10^4\).
+Dzieci pokrywają odpowiednio \(x_i\le q/10^4\) i \(x_i\ge q/10^4\).
+Początkowo \(0\le x_i\le1\). Każdą dodatkową granicę,
+której używa wiersz, sprawdzian weryfikuje na drodze od korzenia
+do liścia. Gałęzie pokrywają cały przedział, także wtedy, gdy
+rozpatrywana współrzędna należy do obu dzieci. Wartości \(x_i\)
+mogą być dowolnymi liczbami rzeczywistymi w tych przedziałach.
+
+Liść to lista wierszy zapisanych jako
+\([\lambda,\text{kod},\text{argumenty}\ldots]\).
+Argumenty wskazują pozycje, cykle, granice gałęzi, parametr
+z \eqref{short79:C} lub wektor mas. W \texttt{m} sprawdzian
+normalizuje podany wektor mas do sumy \(8\), a w \texttt{aM}
+do sumy \(1\), sprawdzając nieujemność i dodatnią sumę.
+Każdy wiersz z poprzednich dwóch podsekcji zapisujemy
+jako formę afiniczną \(B_j\le0\), przenosząc prawą stronę
+na lewą. Z uwagi na symetrię \(p\) przechowujemy jedną
+współrzędną na nieuporządkowaną parę różnych pozycji.
+Podstawiamy \(p_{PQ}=1\), \(p_{ii}=0\), \(z_P=z_Q=0\)
+i rozwijamy \(\ell_i,t_i,h_i,x_i,e_C,J_C\) przez ich definicje.
+Sprawdzian kontroluje dodatniość i całkowitość wag \(\lambda_j\)
+oraz oblicza na liczbach wymiernych resztę
+\begin{equation}\label{short79:residual}
+ R=10^{14}\left(\sum_C e_C-(r-1)M\right)-\sum_j\lambda_j B_j .
+\end{equation}
+Nierówność \(R\le0\) wystarcza do sprzeczności z \eqref{packnew:subset}.
+
+Pierwszy test reszty korzysta z granic \(0\) i \(1\)
+dla wszystkich zmiennych oprócz \(M\), dla którego przyjmujemy
+\([0,H]\). Przy dodatnim współczynniku wstawiamy górny koniec,
+przy ujemnym dolny. Jeśli wynik z zachowaną stałą jest
+niedodatni, liść został sprawdzony.
+
+W drugim teście korzystamy z niepustej listy pozycji \(S\).
+W układach długości \(1\) są to pierwsze pozycje z dwóch
+uporządkowanych par końców w drugim i trzecim cyklu.
+W \texttt{three}, \texttt{threea}, \texttt{threeb} lista
+zawiera tylko pierwszą pozycję uporządkowanej pary \(12\).
+W układach z katalogu \texttt{034} bierzemy najpierw tę
+pozycję pary \(12\), a potem pierwszą pozycję z uporządkowanej
+pary końców każdego cyklu zewnętrznego w kolejności cykli.
+Dodatkowy porządek \(x_0\ge x_1\) z wiersza \texttt{s}
+nie zmienia \(S\). Pozycje \(P,Q\) nie należą do \(S\).
+Dla pierwszej pozycji \(c\) z \(S\) niech
+\begin{equation}\label{short79:F}
+ E=\sum_{i\notin S}\ell_i+\sum_{i\in S}(M-h_i)
+    +\sum_{i\in S}p_{ic}\ge0,
+ \qquad R'=R+10^{10}E .
+\end{equation}
+
+Przenosimy pozycje spoza \(S\) do \(P_i\), a pozycje z \(S\)
+do \(c\). Trójkąt daje zmianę każdej odległości o najwyżej \(2E\).
+Następnie przyjmujemy nowe odległości od \(c\) do \(P,Q\)
+równe odpowiednio \((1+M+\delta)/2\) i \((1+M-\delta)/2\).
+Jeżeli wszystkie pozycje z \(S\) mają tę samą barwę, bierzemy
+\(\delta\) równe różnicy \(p_{cP}-p_{cQ}\) ograniczonej
+do \([-(1-M),1-M]\). Różnica zmienia się o najwyżej \(M-h_c\),
+bo początkowo odległości są co najwyżej \(1\) i sumują się do
+\(1+h_c\). Jeżeli w \(S\) występują obie barwy, przyjmujemy
+\(\delta=0\). Dla pozycji \(i\in S\) o barwie przeciwnej do \(c\)
+różnice \(p_{cP}-p_{cQ}\) i \(p_{iP}-p_{iQ}\) mają słabe znaki
+przeciwne. Z dwóch nierówności trójkąta wynika wtedy
+\(|p_{cP}-p_{cQ}|\le2p_{ci}\). W obu przypadkach suma odległości
+od \(c\) do \(P,Q\) zmienia się o \(M-h_c\), więc każda
+odległość po obu operacjach zmienia się o najwyżej \(5E\).
+Odległości wewnątrz \(S\) i między pozycjami przeniesionymi
+do tego samego końca średnicy mają teraz wartość \(0\),
+a między pozycjami przeniesionymi do różnych końców wartość \(1\).
+
+Podstawiamy też \(z_i=0\) poza \(S\) i \(z_i=V\) na \(S\).
+Zmiana wynosi najwyżej \(3E/2\), bo \(h_i\le\ell_i\) i
+\(\theta\le3/2\). Parametry \(M,V\) zachowują swoje wartości.
+Sprawdzian potwierdza, że suma modułów współczynników \(R'\)
+przy \(p_{ij}\) i \(z_i\), pomnożona przez \(5\), jest co najwyżej
+\(10^{10}\). Zatem wartość \(R'\) przed podstawieniami
+jest najwyżej wartością po podstawieniach powiększoną o \(10^{10}E\).
+
+Po podstawieniach \(R'\) jest afiniczna w \(M,V,\delta\).
+Przy obu barwach w \(S\) sprawdzamy tylko \(\delta=0\).
+Jeżeli barwa jest wspólna, sprawdzamy końce przedziału dla
+\(\delta\), czyli \(0\) oraz \(-(1-M)\) dla \(P\) lub \(1-M\) dla \(Q\).
+Po wyborze każdego z tych końców wartość jest afiniczna w \(M,V\),
+więc wystarczy sprawdzić wierzchołki odcinków z
+\eqref{short79:vertices}, z dodatkowym \((1/20,3/40)\) dla \(B=5\).
+We wszystkich tych punktach sprawdzian potwierdza \(R'\le0\)
+po podstawieniach. Z \eqref{short79:F} dostajemy przed
+podstawieniami \(R=R'-10^{10}E\le0\).
+
+Z katalogu głównego repozytorium polecenie
+\begin{verbatim}
+python -B -X utf8 paper/v4.0/data/079-piec-krotkie/sprawdz.py
+\end{verbatim}
+odczytuje \texttt{certyfikat.json.gz} z katalogu sprawdzianu.
+Definicje pozycji, barw, porządków i \(S\) importuje
+ze sprawdzianów katalogów \texttt{027-trzy-pieciokaty}
+i \texttt{034-sciezka-trzy}. Działa z biblioteką standardową
+Pythona od wersji 3.10, przy włączonych asercjach.
+Sprawdza \(136\) drzew i \(1568\) liści, z czego \(1375\)
+rozstrzyga pierwszy test reszty, a \(193\) drugi.
+Wagi wyszukano za pomocą programowania liniowego,
+a sprawdzenie odbywa się w arytmetyce dokładnej.
+
+Każdy z \(34\) układów przeczy \eqref{packnew:subset}.
+Obie długości krótkich ścieżek zostały wykluczone.
+Wraz z \S\ref{packnew:long} daje to
+\(\sum_{C\in B} e_C\le (|B|-1)M\) dla każdej niezgodnej podrodziny
+\(B\) o co najmniej trzech cyklach przy \(s\le1/7\).
+Po zastosowaniu redukcji i zsumowaniu z wagami pakowania otrzymujemy
+\[
+ \sum_{C\in\mathcal C}Y_C\le
+ 4t+\frac{(t-\nu)^2}{4(3t+\nu)}
+ \qquad (D\ge48/49).
+\]

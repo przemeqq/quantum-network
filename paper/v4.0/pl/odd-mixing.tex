@@ -1,0 +1,317 @@
+\section{Pakowanie przy \texorpdfstring{$3<W/b<4$}{3 < W/b < 4}}
+\label{weights:mixed}
+
+Niech $h=W/b$ i $z=h-2$. W tej sekcji zakładamy $3<h<4$,
+czyli $1<z<2$. Warunek długości $m\le 2h-3$ z twierdzenia~23
+Wang, Cao, Li i Gao~\cite{wang} dopuszcza tu tylko trójkąty.
+Dla samych trójkątów oszacowanie i opis równości daje także
+sekcja~2 w~\cite{cykle}. Przy dłuższych cyklach wykorzystamy
+wspólny test masy dla dwóch długości.
+
+\subsection{Rozkład na pary cykli}
+
+Ustalmy dopuszczalną pseudometrykę $d$ o średnicy $D>0$.
+Przy $D=0$ ważona suma odległości wynosi zero i nierówność jest ścisła.
+Wszystkie dalsze obwody liczymy w skali $p=d/D$. Piszemy
+\begin{equation}\label{weights:mixed-parameters}
+ \begin{aligned}
+  s&=\sqrt{1-D}, & H&=\frac{s}{1-s},\\
+  M_z&=\frac{(z+1)s^2+1/(4z)}{D},
+   & D(M_z-H)&=\frac{(zs-1/2)^2}{z}.
+ \end{aligned}
+\end{equation}
+Dla cyklu $C$ długości $2l+1$ oznaczamy jego obwód przez $Y$,
+nadwyżkę $Y-2l$ przez $e_C$ i względną wagę $\lambda_C/b$ przez $a_C$.
+Mamy $e_C\le1$ i $\sum_C a_C=1$.
+Ograniczenia pojemności dają $\sum_C a_C(2l+1)\le z+2$.
+Jeżeli każdą odległość przy niewykorzystanej wadze ograniczymy
+przez średnicę $D$, otrzymamy
+\begin{equation}\label{weights:mixed-average}
+ \sum_{ij\in E(G)} w_{ij}d_{ij}
+ \le bD\left(z+1+\sum_C a_C e_C\right).
+\end{equation}
+Wystarczy więc $\sum_C a_C e_C\le M_z$, bo
+$bD(z+1+M_z)=W-b+b^2/[4(W-2b)]$.
+
+Z pojemności mamy $\sum_C 2a_C(l-1)\le z-1$. W pakowaniu
+jest więc trójkąt. Wybieramy spośród pakowanych trójkątów ten
+o największym obwodzie i oznaczamy go przez $T$. Niech $X$ będzie
+jego obwodem i $e_T=X-2$. Zastępujemy nadwyżki wszystkich
+trójkątów przez $e_T$. Dla każdego cyklu $C$ z $l\ge2$ piszemy
+\[
+ r_l=\frac{z-1}{2(l-1)},\qquad 0<r_l<\frac12 .
+\]
+Po zastąpieniu średnia jest kombinacją wypukłą liczby $e_T$
+oraz liczb $(1-r_l)e_T+r_l e_C$ dla cykli $C$ z $l\ge2$.
+Współczynnik przy liczbie odpowiadającej $C$ to $a_C/r_l$.
+Suma tych współczynników wynosi $\sum_{C:l\ge2}2a_C(l-1)/(z-1)\le1$.
+Resztę przypisujemy $e_T$.
+
+Test mas dla jednego cyklu z sekcji~1 w~\cite{cykle},
+z parametrem $z$ i z $l=1$, daje $e_T\le M_z$.
+Dla $0<s\le1/2$ podstawienie parametru $a=1/(2s)$
+daje $e_T\le M_a=H$. Przy $s=0$ ta sama granica $e_T\le H=0$
+wynika z testu z parametrem $a$ dążącym do nieskończoności.
+Gdy pakowanie składa się z trójkątów, sam test dla $T$ daje
+żądaną granicę średniej.
+
+\subsection{Wspólny test masy}
+
+Ustalmy cykl $C$ z $l\ge2$ i skróćmy zapis do $r=r_l$.
+Niech $P,Q$ będą końcami średnicy, a $S_C$ sumą $p_{ij}$
+po wszystkich nieuporządkowanych parach pozycji w $C$. Piszemy
+\begin{equation}\label{weights:mixed-F}
+ R=\sum_{i\in T,\ j\in C}p_{ij},\qquad F=R-lX-Y+l-1 .
+\end{equation}
+Definiujemy zapasy
+\[
+ g_C=\sum_{i\in C}(p_{Pi}+p_{Qi})-Y-1,\qquad
+ \Phi_C=S_C-lY+l(l-1).
+\]
+Oba są nieujemne z lematu~10 i twierdzenia~11 w~\cite{wang}.
+Dla trójkąta analogicznie mamy $g_T\ge0$ i $\Phi_T=0$.
+
+Dla $0\le q\le 2r$ niech $K=1+(l-1)q$ oraz
+$e(q)=(1-q)e_T+q e_C$. Dajemy masę $1-q$ na każdej
+pozycji $T$, masę $q$ na każdej pozycji $C$ oraz po $z-K$
+na $P,Q$. Masy są nieujemne, bo $2r<1$ i $K\le z$.
+Jeśli pozycje wskazują ten sam punkt, dodajemy ich masy.
+Łączna masa wynosi $2z+1$. Po podzieleniu testu przez $D$ mamy
+\begin{equation}\label{weights:mixed-test}
+ \begin{aligned}
+  z(z+1+e(q)) &+q^2\Phi_C+q(1-q)F\\
+     &+(z-K)\bigl((1-q)g_T+q g_C\bigr)\\
+  &\le \frac{(z+1/2)^2}{D}=z(z+1+M_z).
+ \end{aligned}
+\end{equation}
+Istotnie, wkład mas na cyklach wynosi
+$(1-q)^2 X+q^2 S_C+q(1-q)R$.
+Po odjęciu $q^2\Phi_C+q(1-q)F$ zostaje $K(K+1+e(q))$.
+Część od mas na $P,Q$ po odjęciu wyrazów z $g_T,g_C$
+to $(z-K)(2K+1+e(q))+(z-K)^2$.
+
+Przy $F\ge0$ stosujemy~\eqref{weights:mixed-test}
+dla $q=0$ i $q=2r$. Z obu testów mamy $e(q)\le M_z$.
+Ponieważ $e(r)=(e(0)+e(2r))/2$, dostajemy
+\begin{equation}\label{weights:mixed-pair-bound}
+ e(r)\le M_z,\qquad
+ \text{przy równości } e_T=M_z.
+\end{equation}
+
+\subsection{Granice defektów trójkąta}
+
+Piszemy $x=1-e_T=3-X$ i $y=1-e_C=2l+1-Y$.
+Numerujemy pozycje trójkąta przez $0,1,2$.
+Dla $\{i,j,k\}=\{0,1,2\}$ niech $\eta_i=1-p_{jk}$,
+czyli defekt boku naprzeciw pozycji $i$. Wówczas $x=\sum_i\eta_i$.
+
+\begin{lem}\label{weights:mixed-defects}
+Jeśli $1/4<s<1/2$ i $e(r)\ge M_z$, to $x<2/3$
+oraz $\eta_i<2/5$ dla każdej pozycji $i$ trójkąta.
+\end{lem}
+
+\begin{proof}
+Niech $\epsilon=H-e_T\ge0$ i $t=2s-1/2\in(0,1/2)$.
+Oszacowanie z sekcji~5 w~\cite{parzyste} daje
+$D(e_C-H)\le(l-1)t^2$. Dla $l=2$ test dla jednego cyklu
+z parametrem $2$ daje mocniejszą granicę $t^2/2$.
+Z założenia i~\eqref{weights:mixed-parameters} otrzymujemy
+\begin{equation}\label{weights:mixed-epsilon-base}
+ (1-r)D\epsilon+\frac{(zs-1/2)^2}{z}
+ \le rD(e_C-H).
+\end{equation}
+Ponieważ $r(l-1)=(z-1)/2<1/2$ oraz $1-r>1/2$,
+mamy $D\epsilon\le t^2$. To daje $x=1-H+\epsilon<2/3$, gdyż
+\[
+ D(H-1/3)-t^2=\frac{(4s-1)(7-8s)}{12}>0.
+\]
+
+Dla $l\ge3$ mamy $1-r\ge(5-z)/4$. Zatem
+\begin{equation}\label{weights:mixed-epsilon}
+ (5-z)D\epsilon \le 2(z-1)t^2-4(zs-1/2)^2/z.
+\end{equation}
+Dla $l=2$ dzielimy~\eqref{weights:mixed-epsilon-base} przez $1-r$.
+Wkład dodatni to najwyżej $(z-1)t^2/[2(3-z)]$, czyli co najwyżej
+$2(z-1)t^2/(5-z)$. Współczynnik przy odejmowanym wyrazie
+$(zs-1/2)^2/z$ wynosi $2/(3-z)\ge 4/(5-z)$.
+Otrzymujemy więc również~\eqref{weights:mixed-epsilon}.
+
+Połóżmy $v=t(1-t)$, $B=6+17v$ oraz $E=4v^2/B$.
+Wykażemy, że prawa strona~\eqref{weights:mixed-epsilon}
+jest co najwyżej $(5-z)E$. Po rozwinięciu wystarczy
+\[
+ \left(\tfrac14+v-E\right)z+\frac1z\ge 1+2v-5E.
+\]
+Mamy $0\le v\le1/4$ i $0\le E\le v/6$, więc współczynnik
+przy $z$ jest dodatni. Z nierówności między średnimi otrzymujemy
+żądaną granicę, bo
+\[
+ 4\left(\tfrac14+v-E\right)-(1+2v-5E)^2
+   =\frac{Ev(18-49v)}{B}\ge0 .
+\]
+Stąd $D\epsilon\le E$.
+
+Weźmy $a=1/(2s)$ i masy jednostkowe na pozycjach $T$
+oraz po $a-1$ na $P,Q$. Z rozwinięcia testu dla trójkąta
+w skali $p$ zapas do górnej granicy $(a+1/2)^2/D$
+wynosi $a\epsilon-(a-1)g_T\le a\epsilon$.
+Ważona suma odległości od pozycji $i$ do tych mas spełnia
+\[
+ R_i=X-1+\eta_i+(a-1)(p_{iP}+p_{iQ})\ge a+1-x+\eta_i.
+\]
+Dodanie masy $\delta>0$ w pozycji $i$ daje
+\[
+ \delta\left(R_i-\frac{a+1/2}{D}\right)
+    \le a\epsilon+\frac{\delta^2}{4D}.
+\]
+Dzielimy przez $\delta$ i minimalizujemy prawą stronę,
+przy $\epsilon=0$ biorąc granicę $\delta\to0^+$. Ponieważ
+$(a+1/2)/D=a+(1+H)/2$, wnioskujemy
+\begin{equation}\label{weights:mixed-eta}
+ \eta_i\le \frac{1-H}{2}+\epsilon+\sqrt{a\epsilon/D}
+       \le \frac{1-H}{2}+\frac{E+\sqrt{aE}}{D}.
+\end{equation}
+
+Niech $A=D\bigl(2/5-(1-H)/2\bigr)=(5+32t+12t^2)/80$.
+Mamy $A\ge1/16>1/24\ge E$. Ponieważ $1/a=1/2+t$,
+do ścisłej granicy $\eta_i<2/5$ wystarczy pokazać
+$(1/2+t)(A-E)^2>E$. Przy $N=80B(A-E)$ po pomnożeniu
+przez $12800 B^2$ sprowadzamy ją do $P(t)>0$, gdzie
+\[
+ P(t)=(1+2t)N^2-51200v^2B,\qquad \deg P=9 .
+\]
+Podstawiamy $t=w/[2(1+w)]$, co przy $w\ge0$ obejmuje $[0,1/2)$.
+Jeżeli $P(t)=\sum_{k=0}^9 P_k t^k$, współczynnik przy $w^j$
+w wielomianie $2^9(1+w)^{15}P(w/[2(1+w)])$ wynosi
+\[
+ \sum_{k=0}^{\min(j,9)} P_k\,2^{9-k}\binom{15-k}{j-k},
+ \qquad 0\le j\le15 .
+\]
+Wszystkie 16 współczynników jest dodatnich. Najmniejszy
+wynosi $460\,800$. Wzór na te liczby całkowite sprawdza
+funkcja \texttt{check\_bound} w pliku
+\path{paper/v4.0/data/072-dowolne-wagi/sprawdz.py}.
+Zatem $P(t)>0$ i~\eqref{weights:mixed-eta} daje $\eta_i<2/5$.
+\end{proof}
+
+\subsection{Nierówność i równość w pozostałym zakresie}
+
+\begin{thm}\label{weights:mixed-range}
+Jeżeli $3<W/b<4$, to dla dowolnych długości pakowanych cykli
+nieparzystych zachodzi
+\begin{equation}\label{weights:mixed-final}
+ \kP(G,w)\le W-b+\frac{b^2}{4(W-2b)} .
+\end{equation}
+Równość zachodzi wtedy i tylko wtedy, gdy istnieje trójpodział
+$A,B,S$ o łącznych wagach między klasami
+$(W_{AB},W_{AS},W_{BS})=(W-2b,b,b)$.
+Wtedy $\operatorname{MaxCut}(G,w)=W-b$. Każda optymalna
+pseudometryka na wierzchołkach incydentnych z dodatnią wagą
+ma po utożsamieniu odległości zerowych trzy punkty.
+Po odpowiednim nazwaniu klas zachodzi
+\[
+ d_{AB}=1-u^2,\qquad d_{AS}=d_{BS}=(1+u)/2,\qquad
+ u=\frac{b}{2(W-2b)} .
+\]
+Każdy pakowany cykl ma jeden wierzchołek w $S$, a pozostałe
+leżą naprzemiennie w $A,B$.
+\end{thm}
+
+\begin{proof}
+Dla każdego dłuższego cyklu wystarczy dowieść
+\eqref{weights:mixed-pair-bound}. Gdy $y\ge x$ mamy
+$e_C\le e_T\le M_z$, więc równość wymusza $e_T=M_z$.
+Zakładamy dalej $0\le y<x$ i $e(r)\ge M_z$.
+Gdy $s\le1/4$, oszacowanie dla pojedynczego cyklu
+z sekcji~2 w~\cite{parzyste} daje $e_C\le H$. Wtedy
+$e(r)<e_C\le H\le M_z$. Gdy $s\ge1/2$, mamy $e(r)\le1$
+oraz $M_z\ge M_z|_{s=1/2}=(z+1+1/z)/3>1$.
+Pozostaje $1/4<s<1/2$. Lemat~\ref{weights:mixed-defects}
+daje $0\le y<x<2/3$ i $\eta_i<2/5$ dla wszystkich $i$.
+Do pseudometryki $p$ stosujemy lemat~\ref{weights:cross}.
+Daje on $F\ge0$ dla wielkości z~\eqref{weights:mixed-F},
+więc wspólny test daje~\eqref{weights:mixed-pair-bound}.
+Wszystkie składniki kombinacji wypukłej są co najwyżej $M_z$,
+więc~\eqref{weights:mixed-average} daje tezę.
+
+\paragraph{Równość.}
+Przy równości w kombinacji wypukłej każdy składnik o dodatnim
+współczynniku wynosi $M_z$. Każda możliwość wymusza $e_T=M_z$.
+Mamy $s<1/2$, bo $e_T\le1$ i dla $s\ge1/2$ mieliśmy $M_z>1$.
+Z $e_T\le H\le M_z$ i~\eqref{weights:mixed-parameters} dostajemy
+$e_T=H$ i $s=1/(2z)>0$.
+
+Ustalmy parę średnicową $P,Q$. Test~\eqref{weights:mixed-test}
+przy $q=0$ daje $g_T=0$ i jest nasycony dla każdej pary średnicowej.
+W szczególności dla $h_i=p_{iP}+p_{iQ}-1$ mamy
+$J=\sum_{i\in T}h_i=e_T=H<1$. Stosujemy losowanie dwóch barw
+z sekcji~2 w~\cite{cykle}. Prawdopodobieństwa to
+$(1-p_{iP})/(1-h_i)$ i $(1-p_{iQ})/(1-h_i)$.
+Z nierówności dla zapasu $g/D$ wynika, że przy $g_T=0$
+każde barwienie o dodatnim prawdopodobieństwie ma dokładnie jedną
+krawędź jednobarwną. Na trójkącie co najwyżej jedna pozycja może
+przyjąć obie barwy. Gdyby dwie pozycje mogły zmieniać barwę,
+niezależność pozwoliłaby im przyjąć barwę trzeciej.
+
+Pozycja $i$ o ustalonej barwie ma jedną z odległości $d_{iP},d_{iQ}$
+równą $D$. Jeśli $d_{iQ}=D$, porównujemy nasycone testy dla par
+$(P,Q)$ i $(i,Q)$, z dodatkowymi masami po $z-1>0$.
+W obu testach ważona suma odległości od $i$ wynosi $z+1/2$.
+Wynika to z dodania i odjęcia małej masy w punkcie $i$,
+który już ma dodatnią masę. Różnica sum wynosi $(z-1)d_{iP}$,
+więc $d_{iP}=0$. Analogicznie, jeżeli $d_{iP}=D$, to $d_{iQ}=0$.
+Gdyby wszystkie trzy pozycje miały ustaloną barwę,
+obwód $X$ byłby co najwyżej $2$. Ponieważ $X=2+H>2$,
+jest jedna pozycja $S$ o obu barwach. Pozostałe dwie leżą
+w $P,Q$, gdyż muszą mieć różne barwy.
+Łączne masy w nasyconym teście to $z,z,1$ na $P,Q,S$.
+Wiersze $P,Q$ dają
+\[
+ d_{PS}=d_{QS}=z+1/2-zD=(1+s)/2 .
+\]
+
+Lemat o trzech punktach z sekcji~6 w~\cite{parzyste}
+daje $e_C\le H$ dla wszystkich pakowanych cykli oraz jedyność
+pary średnicowej w ilorazie. Przy równości średnia nadwyżek
+wynosi $M_z=H$, więc każdy cykl spełnia $e_C=H$.
+Z tego samego lematu każdy cykl wnosi po jednej krawędzi $AS,BS$,
+a jego pozostałe krawędzie łączą $A$ z $B$.
+Równość w~\eqref{weights:mixed-average} wymusza długość $D$
+przy każdej dodatniej niewykorzystanej wadze. Jedyność pary
+średnicowej oznacza, że cała ta waga łączy $A$ z $B$.
+Każdy wierzchołek incydentny z dodatnią wagą leży zatem w jednej
+z trzech klas. Pozostałe wierzchołki można przydzielić dowolnie.
+Otrzymujemy profil z tezy.
+
+Odwrotnie, dla podanego profilu używamy tabeli trzech punktów
+z sekcji~1 w~\cite{cykle}, z parametrem $u=1/(2z)$.
+Ważona suma odległości wynosi
+\[
+ (W-2b)(1-u^2)+b(1+u)=W-b+\frac{b^2}{4(W-2b)}.
+\]
+Każde cięcie pozostawia co najmniej jedną krawędź z każdego
+pakowanego cyklu. Z ograniczeń pojemności wynika, że waga poza
+cięciem wynosi co najmniej $b$. Cięcie $B$ przeciwko $A\cup S$
+pozostawia dokładnie wagę $b$, więc $\operatorname{MaxCut}(G,w)=W-b$.
+\end{proof}
+
+\begin{cor}\label{weights:mixed-sharp}
+Dla każdego rzeczywistego $h>3$, $b>0$ oraz każdej nieparzystej
+długości $m>2h-3$ istnieje spójny przykład z $W/b=h$,
+w którym granica z twierdzenia~\ref{weights:main} jest osiągana.
+Do uzyskania wagi pakowania $b$ potrzeba cyklu długości $m$.
+\end{cor}
+
+\begin{proof}
+Bierzemy trójkąt i cykl długości $m$ z jednym wspólnym wierzchołkiem.
+Trójkątowi i każdej jego krawędzi przypisujemy wagę
+$b(m-h)/(m-3)$, a drugiemu cyklowi i każdej jego krawędzi
+wagę $b(h-3)/(m-3)$. Ponieważ $m>2h-3>h>3$,
+obie wagi są dodatnie. Sumują się do $b$, a łączna waga
+krawędzi wynosi $W=bh$. Wspólny wierzchołek umieszczamy w $S$,
+a na każdym cyklu pozostałe wierzchołki naprzemiennie w $A,B$.
+Każdy cykl wnosi po jednej krawędzi do $AS$ i $BS$,
+więc profil wynosi $(W-2b,b,b)$ i zachodzi równość.
+Oba cykle są jedynymi cyklami prostymi grafu, a pojemność
+każdego z nich jest mniejsza od $b$.
+\end{proof}

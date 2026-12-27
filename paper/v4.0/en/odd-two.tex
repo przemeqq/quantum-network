@@ -1,0 +1,270 @@
+\section{Comparing a triangle with an odd cycle}\label{wc:section}
+
+\begin{lem}\label{wc:steps}
+Let $n=2l+1\ge3$, and let $E_r$ denote the pairs of positions
+$\{u,u+r\}$ modulo $n$. For $q_u\in[0,1]$ and $s_+=\max(s,0)$,
+\begin{equation}\label{wc:step-bound}
+ \sum_{\{u,v\}\in E_2}(q_u+q_v-1)_+
+ -\sum_{\{u,v\}\in E_1}(q_u+q_v-1)_+\le l-1.
+\end{equation}
+\end{lem}
+
+\begin{proof}
+Set $h_u=q_u-1/2$. In the expansion
+$(h_u+h_v)_+=(h_u+h_v+|h_u+h_v|)/2$, the linear terms cancel
+in the difference of the sums because both graphs have degree 2.
+In the expansion of $|h_u+h_v|$, the terms $|h_u|+|h_v|$ cancel as
+well. For a pair of opposite signs, we are left to subtract
+$2\min(|h_u|,|h_v|)$. For $0<t\le1/2$, give each position with
+$|h_u|\ge t$ the sign of $h_u$ and leave the other positions unsigned.
+Let $N_r(t)$ count the pairs in $E_r$ of opposite signs.
+The left-hand side of \eqref{wc:step-bound} is
+$\int_0^{1/2}(N_1(t)-N_2(t))\,dt$.
+
+For each $t$ we have $N_1-N_2\le n-3$. It suffices to consider
+$N_1>n-3$. If all positions carry signs, the number of sign changes
+on the cycle is even, so $N_1=n$ is impossible. If $N_1=n-1$,
+all positions carry signs, and one edge has endpoints of the same
+sign. The two paths of length 2 containing that edge have endpoints
+of opposite signs. Hence $N_2\ge2$. If $N_1=n-2$, exactly one
+position is unsigned. If all positions carried signs, $N_1$ would
+be even, and two unsigned positions exclude at least three edges.
+The remaining positions form a path with alternating signs.
+It has an even number of positions and its endpoints form a pair
+in $E_2$, so $N_2\ge1$. Integration gives $(n-3)/2=l-1$.
+\end{proof}
+
+For a pseudometric $d$ of diameter $D>0$, write $p=d/D$ for its rescaling.
+The following lemma also applies when the diameter is less than 1.
+
+\begin{lem}\label{weights:cross}
+Let $p$ be a Ptolemaic pseudometric of diameter at most 1.
+The triangle $T$ has positions $a_0,a_1,a_2$ and sides
+$p_{a_ja_k}=1-\eta_i$ for $\{i,j,k\}=\{0,1,2\}$.
+The cycle $C$ has $n=2l+1\ge3$ positions $b_u$. Positions may
+represent the same point. Let $X,Y$ denote the perimeters of $T,C$
+in the scale $p$. If
+\[
+ x=3-X,\qquad y=n-Y,\qquad
+ 0\le y\le x\le\tfrac23,\qquad \eta_i\le\tfrac25\quad(i=0,1,2),
+\]
+then
+\begin{equation}\label{wc:goal}
+ F=\sum_{i,u}p_{a_ib_u}-lX-Y+l-1\ge0.
+\end{equation}
+\end{lem}
+
+\begin{proof}
+We start with a sum of Ptolemy inequalities.
+Let $E=E_1$ denote the edges of $C$. All position indices are cyclic.
+For $\{u,v\}\in E$ write
+\[
+ \tau_{uv}=1-p_{b_ub_v},\qquad
+ c_i(u)=1-p_{a_ib_u},\qquad U=\sum_{i,u}c_i(u).
+\]
+For any column $f=(f_0,f_1,f_2)$ of distances from the triangle,
+define
+\[
+ w_i(f)=1-f_j-f_k,\qquad z_i(f)=(-w_i(f)-\eta_i)_+,
+ \qquad \{i,j,k\}=\{0,1,2\}.
+\]
+Write $w_i(u)$ and $z_i(u)$ when the column has coordinates $p_{a_ib_u}$.
+The triangle inequality gives $w_i(u)\le\eta_i$.
+
+On a fixed edge let $f_i=p_{a_ib_u}$, $g_i=p_{a_ib_v}$,
+$\tau=\tau_{uv}$ and $d'=1-\tau$. The slack from the three
+Ptolemy inequalities for the triangle sides and this edge is
+\[
+ S_{uv}=\sum_{i\ne j} f_i g_j-Xd'\ge0.
+\]
+Let $C_* = \sum_i(c_i(u)+c_i(v))$ and
+$Q_{uv}=\sum_{i\ne j}c_i(u)c_j(v)$. Expanding the products gives
+$Xd'+S_{uv}=6-2C_*+Q_{uv}$. Summing over $E$, with
+$Q=\sum_{\{u,v\}\in E}Q_{uv}$, gives
+\[
+ XY+\sum_{\{u,v\}\in E} S_{uv}=6n-4U+Q.
+\]
+Group the terms of $Q$ by each of the two factors. This gives
+\[
+ \begin{aligned}
+ 2Q
+ &=\sum_{i,u} c_i(u)
+     \sum_{v\in\{u-1,u+1\}}\sum_{j\ne i}c_j(v)\\
+ &=2U+2\sum_i B_i,\qquad
+ B_i=\frac12\sum_u c_i(u)\bigl(w_i(u-1)+w_i(u+1)\bigr).
+ \end{aligned}
+\]
+Since $F=n+lx+y-U$, substituting $XY=(3-x)(n-y)$ and
+$Q=U+\sum_i B_i$ gives
+\begin{equation}\label{wc:identity}
+ 3F=(l-1)x+xy+\sum_{\{u,v\}\in E}S_{uv}-\sum_i B_i.
+\end{equation}
+
+\paragraph{Truncation with the subtracted terms retained.}
+For $\eta_i>0$ set $q_u=(\eta_i+w_i(u))_+/(2\eta_i)$.
+Then $0\le q_u\le1$ and $w_i(u)=2\eta_i q_u-\eta_i-z_i(u)$.
+Moreover, for every pair of positions,
+\[
+ 2\eta_i(q_u+q_v-1)_+=(w_i(u)+w_i(v))_+.
+\]
+If both values of $w_i$ are at least $-\eta_i$, this follows
+by substitution. Otherwise, truncating to $-\eta_i$ still leaves a
+non-positive sum, since the other term is at most $\eta_i$.
+Substitute the expression for $w_i$ into $2B_i$. Use $0\le c_i(u)\le1$
+to bound $2\eta_i c_i(u)(q_{u-1}+q_{u+1}-1)$ above by
+$2\eta_i(q_{u-1}+q_{u+1}-1)_+$. The pairs $\{u-1,u+1\}$
+run through $E_2$. Lemma~\ref{wc:steps} gives
+\begin{equation}\label{wc:cut}
+ \begin{aligned}
+ 2B_i\le {}&2(l-1)\eta_i+\sum_{\{u,v\}\in E}
+ \bigl[(w_i(u)+w_i(v))_+\\
+ &\hspace{35mm}{}-c_i(u)z_i(v)-c_i(v)z_i(u)\bigr].
+ \end{aligned}
+\end{equation}
+For $\eta_i=0$ equality holds here, since $w_i(u)\le0$
+and $z_i(u)=-w_i(u)$.
+
+\paragraph{Constraints on an edge and its neighbours.}
+For each edge define
+\[
+ P_i=f_i+g_i-d',\qquad P_{uv}=\sum_i P_i,\qquad
+ G_{uv}=P_{uv}-1+x-\tau.
+\]
+The triangle inequality gives $P_i\ge0$ and $c_i(u)+c_i(v)\le1+\tau$.
+Grouping $Q_{uv}$ by both factors and using
+$\sum_{j\ne i}c_j(u)\le1+\eta_i$ gives
+\[
+ 2Q_{uv}\le C_*+\sum_i\eta_i(c_i(u)+c_i(v))
+ \le C_*+x(1+\tau).
+\]
+Hence $Xd'+S_{uv}\le6-\tfrac32 C_*+\tfrac12x(1+\tau)$.
+Since $G_{uv}=2+x+2\tau-C_*$ and $X=3-x$, we have
+\begin{equation}\label{wc:edge-bound}
+ 3G_{uv}\ge x\tau+2S_{uv}\ge x\tau.
+\end{equation}
+Each position belongs to two edges. Thus the sum of $C_*$ over $E$
+is $2U$, and by the definition of the perimeter the sum of $\tau_{uv}$
+is $y$. This gives $\sum_{\{u,v\}\in E}G_{uv}=2F+x$.
+Suppose $F<0$. Then $0\le G_{uv}<x$ and $0\le\tau\le x$.
+On three consecutive edges the sum of $P_{uv}$ is less than
+$x+3(1-x)+y\le3-x=X$.
+
+For a column $f$, set $W(f)=\sum_i f_i(w_i(f))_+$.
+On the neighbouring edge at $b_u$, denote the other column by $(h_i)$
+and the edge defect by $\rho$. Let $q_i=1-h_i$.
+The triangle inequality gives $0\le q_i\le f_i+\rho$. The sum
+of the three Ptolemy inequalities for this edge is
+\[
+ \sum_i (1-w_i(f))q_i\le2\sum_i f_i-X+X\rho.
+\]
+For each $i$ we have $w_i(f)q_i\le(w_i(f))_+(f_i+\rho)$, and
+the sum of $(w_i(f))_+$ is at most $x=\sum_i\eta_i$. Thus
+\[
+ \sum_i q_i\le2\sum_i f_i-X+3\rho+W(f).
+\]
+The value of $P$ on this edge is $\sum_i f_i-\sum_i q_i+3\rho$,
+giving the lower bound $X-\sum_i f_i-W(f)$.
+On the other side we obtain $X-\sum_i g_i-W(g)$.
+Add $P_{uv}=\sum_i(f_i+g_i)-3+3\tau$ to the two bounds and use the
+upper bound $X$ on the sum over three edges. This gives
+\begin{equation}\label{wc:neighbours}
+ 3\tau<x+W(f)+W(g).
+\end{equation}
+
+\paragraph{The local inequality.}
+Let $L_i=w_i(f)+w_i(g)=2\tau-P_j-P_k$, where
+$\{i,j,k\}=\{0,1,2\}$. We show that
+\begin{equation}\label{wc:local}
+ \begin{aligned}
+ \sum_i (L_i)_+\le {}&2x\tau+2S_{uv}\\
+ &{}+\sum_i\bigl[(1-g_i)z_i(f)+(1-f_i)z_i(g)\bigr].
+ \end{aligned}
+\end{equation}
+If all $L_i\le0$, the claim follows from the non-negativity of
+the right-hand side. For the other cases, we use the integer
+certificate described below. It consists of polynomial identities
+for 216 cases covering all data that satisfy the constraints so far.
+
+\emph{Coverage.}
+Order the triangle positions so that $P_0\ge P_1\ge P_2$, and hence
+$L_0\ge L_1\ge L_2$. Let $m\in\{1,2,3\}$ count the positive $L_i$.
+For $i<m$ require $L_i\ge0$ and choose the signs of the pair
+$(w_i(f),w_i(g))$ from $(++),(+-),(-+)$. For $i\ge m$ require
+$L_i\le0$ and choose the signs from $(--),(+-),(-+)$.
+Each sign allows zero. After exchanging the endpoints of the edge
+if needed, for $m=1$ we have $V=3(f_2-f_1+g_1-g_2)\ge0$, and for
+$m=2,3$ we have $g_0\ge f_0$. Since $V\le6$, for $m=1$ add the constraint
+$h\le V\le h+1$ for $h=0,\ldots,5$. The exchange preserves all $P_i$.
+In total this gives $162+27+27=216$ cases.
+
+\emph{Linear forms.}
+The first list contains forms that are non-negative in the given case.
+After the constant 1, list pairs $e,1-e$ for the ten distances $e$
+on the five positions $a_0,a_1,a_2,b_u,b_v$. Take the triangle
+sides first, in lexicographic order of the pairs, followed by
+$f_0,g_0,f_1,g_1,f_2,g_2,d'$.
+For each triple of positions, also in lexicographic order, append
+$a+b-c$, $a+c-b$, $b+c-a$, where $a,b,c$ are the distances for
+the first and second positions, the second and third positions,
+and the first and third positions, respectively. The next forms are
+\[
+ G_{uv},\quad x-G_{uv},\quad 2-3x,\quad x-\tau,\quad
+ 2-5\eta_0,\quad 2-5\eta_1,\quad 2-5\eta_2.
+\]
+Then enter $P_0-P_1,P_1-P_2$ and $V-h,h+1-V$
+for $m=1$, or $g_0-f_0$ for $m=2,3$.
+For each $i=0,1,2$ in order, append $w_i(f),w_i(g),L_i$,
+each with the sign fixed in the given case.
+Every product of two forms on the first list is non-negative.
+
+\emph{Forms of degree at most two.}
+For each quadruple of positions in lexicographic order, multiply
+the distances on the three pairs of disjoint edges.
+Writing $a,b,c$ for these products in the order
+$(12,34),(13,24),(14,23)$ within the quadruple, enter
+$a+b-c$, $a+c-b$, $b+c-a$ on the second list. This gives 15
+Ptolemy slacks. Next enter $3G_{uv}-x\tau$, which is non-negative
+by \eqref{wc:edge-bound}. For each $i=0,1,2$ in order, first
+for side $f$ and then for side $g$, introduce the symbols
+\[
+ Z_i^f=(1-g_i)z_i(f),\qquad Z_i^g=(1-f_i)z_i(g).
+\]
+Enter two rows on the list for each side.
+For $f$ they are $Z_i^f$ and $Z_i^f+(1-g_i)(w_i(f)+\eta_i)$.
+For $g$, exchange $f$ and $g$. Non-negativity follows from the
+definition of the positive part and the distance bounds. The last row
+is $x+W(f)+W(g)-3\tau$ from \eqref{wc:neighbours}. Each sum $W$
+retains only the terms $f_i w_i(f)$ or $g_i w_i(g)$ with positive
+sign in the given case.
+
+\emph{Identities.}
+Let $\Phi$ denote the right-hand side of \eqref{wc:local} minus
+the left-hand side, with $\sum_{i<m}L_i$ in place of $\sum_i(L_i)_+$.
+The data file is \path{paper/v4.0/data/072-dowolne-wagi/certyfikat.json}.
+The cases appear in increasing order of $m$, then in the sign-list
+order given above. The signs for $i=2$ change fastest, and those for
+$i=0$ slowest. For each triple of signs at $m=1$, the values of $h$
+increase from 0 to 5.
+Each case has a positive integer denominator $d_0$ and a list of
+triples $(i,j,k)$ with $k>0$. For $i=-1$, the triple selects
+$k$ times row $j$ of the second list. For $i\ge0$, it selects
+$k$ times the product of rows $i,j$ of the first list.
+Rows are numbered from zero. The sum of the selected terms is
+identically $d_0\Phi$. The script \texttt{sprawdz.py} in the same
+directory checks each identity using integer arithmetic. It compares
+the constant coefficients, the coefficients of monomials of degree 1
+and 2 in $\eta_0,\eta_1,\eta_2,\tau,f_0,f_1,f_2,g_0,g_1,g_2$,
+and the coefficients of the six symbols $Z$, treated as independent.
+All 14\,796 terms are non-negative in their respective cases.
+Substituting the values of $Z$ proves \eqref{wc:local}.
+
+\paragraph{Conclusion.}
+Sum \eqref{wc:cut} over $i$ and apply \eqref{wc:local}
+on each edge. Since $\sum_i\eta_i=x$ and
+$\sum_{\{u,v\}\in E}\tau_{uv}=y$, we obtain
+\[
+ \sum_i B_i\le(l-1)x+xy+\sum_{\{u,v\}\in E}S_{uv}.
+\]
+Together with \eqref{wc:identity}, this gives $F\ge0$,
+contrary to the assumption.
+\end{proof}

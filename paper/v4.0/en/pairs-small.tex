@@ -1,0 +1,635 @@
+\section{Incompatible triples for \texorpdfstring{\(L\ge7\)}{L ≥ 7}}\label{p5:small}
+
+\begin{thm}\label{p5:small-main}
+Under the assumptions of Section~\ref{p5:miesz} and \(0<a\le1/14\),
+every incompatible triple of pentagons satisfies \eqref{p5:m9}.
+\end{thm}
+
+\subsection{Geometry and edge configurations}
+
+Fix an incompatible triple \(I\) and suppose that \eqref{p5:m9}
+fails. Divide the distances by \(D\) and write
+\(\widehat d_{ij}=d(i,j)/D\). Let \(P,Q\) be a diameter pair.
+For a site \(i\), let \(\ell_i,w_i\) be the smaller and larger
+of its distances to \(P,Q\) in the new scale. Set \(t_i=1-w_i\),
+\(h_i=\ell_i-t_i\) and \(x_i=\ell_i+t_i\). The triangle
+inequality and the choice of endpoints give \(0\le t_i\le\ell_i\)
+and \(0\le x_i\le1\). The nearer diameter endpoint determines
+the colour, with a fixed rule for ties. Set
+\[
+\begin{gathered}
+ e_C=Y_C/D-4,\qquad M=M_6,\qquad q=1/L\le1/7,\\
+ E=2q^2,\qquad H=1/10,\qquad U=11/20,\qquad G=1.52q.
+\end{gathered}
+\]
+We have \(\sum_{C\in I}e_C>2M\). Section~\ref{p5:miesz}
+gives \(e_C>0\) for every cycle and exactly one monochromatic
+edge in each cycle of \(I\). Write the cycle as \(C=(i,J,y,Z,j)\),
+with monochromatic edge \(ij\). The sites \(i,y,j\) have one
+colour and \(J,Z\) have the other.
+
+In the graph of three monochromatic edges, a site is blocked
+if it occurs as \(J,y\) or \(Z\) on any cycle. If the graph
+were bipartite and all blocked sites in each component lay on
+one side of the bipartition, assigning colour \(S\) to the
+other side would give compatibility. Either side is available
+in a component without blocking. This choice includes exactly
+one endpoint of the monochromatic edge of each cycle, so deleting
+the chosen site leaves a path of alternating colours. The graph
+therefore contains a triangle or a simple odd path between blocked
+endpoints. With three edges the path has length one or three.
+These three cases cover all twelve configurations in
+\href{../data/027-trzy-pieciokaty/README.md}{note 027, §1}.
+We can count each occurrence of a site separately. In the mass
+tests we add the masses at all occurrences of the same site.
+
+For a pentagon set \(g_C=\sum_{i\in C}h_i-e_C\).
+Applying \eqref{p5:m8} to the triangle \(P,Q,i\) and to the
+three pentagons gives
+\[
+ h_i\le M_4\le H,\qquad \ell_i\le U,\qquad
+ \sum_{C\in I}g_C<
+ \frac{2L}{L-2}(3M_4-2M_6)
+ =\frac{2L(a+a^2)}{(L-2)D}\le G.
+\]
+We used \(\delta\le a^2\), \(D\ge97/98\) and \(\ell_i=(x_i+h_i)/2\).
+In the triangle \(P,Q,i\) the quantity \(g\) is zero and the
+perimeter in the new scale is \(2+h_i\). The three-site mass test
+\href{../data/005-nieparzyste/README.md}{(note 005, equation (6))}
+gives \(h_i^2\le4s^2\ell_i w_i\le E\ell_i\), since
+\(4s^2\le8a^2=2q^2\). The identity
+\((h_i-t_i)\ell_i=h_i^2-t_i^2\) gives \(h_i-t_i\le E\).
+Write \([z]_+\) for \(\max(0,z)\).
+
+For sites of the same and opposite colours, respectively, write
+\[
+ R_{ij}=\ell_i+\ell_j-\widehat d_{ij},\qquad
+ K_{iJ}=w_i+w_J-1-\widehat d_{iJ}.
+\]
+Ptolemy's inequality and the triangle inequality give
+\[
+ R_{ij}\ge\ell_i t_j+\ell_j t_i,\qquad
+ R_{ix}+R_{jx}\le2\ell_x+R_{ij}.
+\]
+For opposite colours, Ptolemy's inequality gives
+\(w_iw_J\le\widehat d_{iJ}+\ell_i\ell_J\), so
+\(K_{iJ}\le\ell_i\ell_J-t_it_J\le\ell_i\ell_J\).
+For a cycle \(C=(i,J,y,Z,j)\), let
+\(\xi_i=\widehat d_{iJ}-w_i\) and \(b_J=1-\widehat d_{Jy}\).
+Define \(\xi_j,b_Z\) analogously. Ptolemy's inequality gives
+\[
+ \xi_i\le\ell_i h_J-(1-x_i)t_J,\qquad
+ b_J\ge t_y-\ell_y h_J+(1-x_y)t_J.
+\]
+When \(\ell_i\le1/3\), we have \(1-x_i\ge\ell_i\), hence
+\(\xi_i\le E\ell_i\). Applying the same bound to \(J,y\) from
+the side of \(J\) gives \(b_J\ge[t_J-E\ell_J]_+\) if \(\ell_J\le1/3\).
+
+Summing over the edges of the cycle gives
+\[
+ \begin{aligned}
+ e_C&=h_i+h_j-R_{ij}+\sum(\xi_i-b_J),\\
+ g_C&=R_{ij}+h_y+\sum(h_J-\xi_i+b_J).
+ \end{aligned}
+\]
+Both sums run over the pairs \((i,J),(j,Z)\). Each term of
+the second sum is nonnegative, since \(\xi_i\le\ell_i h_J\),
+\(\ell_i\le U<1\) and \(b_J\ge0\). From \(b_J\ge t_J-\ell_J h_y\)
+we get \(g_C\ge\ell_J-\ell_i h_J+(1-\ell_J)h_y\), so
+\(\ell_J\le g_C+UH\le G+UH<1/3\). Also
+\(g_C\ge h_y+2(t_y-H\ell_y)=2(1-H)\ell_y-h_y\), so \(\ell_y<1/3\).
+Now \(1-U-\ell_y\ge0\) and \(b_J\ge t_y-\ell_y h_J\) give
+\(g_C\ge R_{ij}+x_y\). Finally, \(\ell_i+\ell_j\le1\) on every
+monochromatic edge of \(I\). If the sum exceeded \(1\), both
+lengths would exceed \(0.45\) and both \(t\) would exceed
+\(0.35\). This would give \(R_{ij}>2\cdot0.45\cdot0.35>G\).
+
+\subsection{Mixing mass tests}
+
+We now compute the energy \(\mathcal E\) and the form
+\(\langle\cdot,\cdot\rangle\) with the distances \(\widehat d\).
+The initial masses \(L+1,L\) at \(P,Q\) give energy \(L(L+1)\).
+This leaves \(LM+L(L-5)\delta/D\) of slack under the mass test
+bound \((L+1/2)^2/D\). Let \(V\) be the vector obtained by
+moving mass from these initial masses. In each test we retain
+at least \(z\) mass at both diameter endpoints, where
+\[
+ \eta=3/4,\qquad z=(L-5)/2,\qquad B_0=(1+z)/L=1/2-3q/2.
+\]
+If \(\delta>0\), we can therefore add the vector \(z(B-A)\)
+from Section~\ref{p5:miesz} to \(V\). Write \(K_*,H_*,t_*,w_*\)
+for \(K,H,t,w\) from that section divided by \(D\).
+Let \(\rho(v)=\langle B-A,v\rangle\). We also use \(P,Q\)
+for their unit mass vectors. We have
+\[
+ \rho(P)+\rho(Q)=H_*,\qquad
+ -t_*\le\rho(P),\rho(Q)\le H_*+t_*.
+\]
+The lower bound follows by averaging the triangle inequality
+through \(P\) or \(Q\) for the four pairs between \(X,Y\)
+from Section~\ref{p5:miesz}. For a triple of positions whose
+unit mass vector is \(N\), set
+\(g_N=\sum_{i\in N}h_i-\sum_{ij\in N}\widehat d_{ij}+2\).
+Then \(\rho(N)\ge-2t_*-g_N\) by the two-row bound used in
+Section~\ref{p5:miesz}.
+
+If
+\[
+ \rho(V)\ge(L-1-2\eta)H_*-(2+3\eta)t_*-F,
+\]
+then the increase in energy after the moves to \(V\), less
+\(zF\), is at most \(LM\). Indeed, adding \(z(B-A)\) increases
+the energy by \(z\rho(V)+z^2(K_*-H_*)\). Since
+\(L-1-2\eta-z=L/2\), it suffices to check
+\[
+ z\left[\tfrac L2H_*+zK_*-(2+3\eta)t_*\right]\ge L(L-5)\delta/D.
+\]
+Substituting \eqref{p5:m4} and \eqref{p5:m6}, the coefficients
+of \(w_*,t_*\) in brackets are at least \(z-L/7\) and
+\(6L/7-17/4\), both nonnegative. The coefficient of \(\delta/D\)
+is at least \(12L/7+2z\ge2L\). For \(\delta=0\) the test on
+\(V\) alone gives the required bound, since all choices of \(F\)
+are nonnegative.
+
+To compute \(\rho(V)\), use triples of positions with two sites
+\(i,j\) of colour \(P\) and third position \(Q\). For such a
+triple, \(g_N=R_{ij}\). Replacing \(Q\) with a neighbour \(J\)
+of \(i\) of the opposite colour gives
+\begin{equation}\label{p5:s1}
+ g_N=R_{ij}+h_J-\xi_i-(\widehat d_{jJ}-w_j)
+ \le R_{ij}+(1+\ell_j)\ell_J-\xi_i .
+\end{equation}
+The last step uses \(K_{jJ}\le\ell_j\ell_J\).
+We use these triples to evaluate the form \(\rho\).
+
+For the energy calculation, use the following expansion.
+Moving mass \(\beta\) from the nearer diameter endpoint \(S\)
+to site \(i\) contributes \(\beta(Lh_i+\ell_i)-\beta^2\ell_i\)
+for \(S=P\) or \(\beta(Lh_i-t_i)-\beta^2\ell_i\) for \(S=Q\).
+A pair of moves of masses \(\beta,\gamma\) contributes an
+additional \(-\beta\gamma R_{ij}\) for the same colour or
+\(-\beta\gamma K_{iJ}\) for opposite colours. These formulae
+follow by expanding \(\mathcal E\) about the initial masses.
+\subsection{An edge with both endpoints blocked}
+
+Let \(fg\) be such an edge of cycle \(C_0\). Assign each of
+\(f,g\) to one of the other two cycles on which it is blocked.
+These sites occur at positions \(J,Z\) or \(y\) on their
+assigned cycle, so the geometric bounds give \(\ell_f,\ell_g<1/3\).
+Thus
+\[
+ e_{C_0}\le h_f+h_g+E(\ell_f+\ell_g)-R_{fg}.
+\]
+
+Test each remaining cycle separately. Let \(cd\) be its
+monochromatic edge. Locally \(P\) is the nearer endpoint for
+\(c,d\), and \(S\) for \(f,g\). Relabelling the diameter endpoints
+preserves the original rule for the colours at ties. Move one
+unit from \(P\) to each of \(c,d\) and \(\eta\) from \(S\) to
+each of \(f,g\), independently of the assignments. We may
+also move one unit from \(Q\) to a neighbour \(J\) of \(c\)
+or \(d\) with a positive correction \(\xi\). Suppose we choose
+a neighbour of \(c\). If we omit the move to \(J\), omit its
+terms in the formulae. Even with all the moves, enough mass
+remains at \(P,Q\), since \(L-1-2\eta\ge z\).
+
+The vector \(V\) consists of \((L-1)A\), the triple \(c,d,Q\)
+or \(c,d,J\), and the vector \(\eta(f+g-2S)\). The last vector
+without the factor \(\eta\) is the difference of the triple
+\(f,g,\overline S\) and \(A+S\), where \(\overline S\) is
+the other diameter endpoint. Its value under \(\rho\) is
+therefore at least \(-R_{fg}-2H_*-3t_*\). By \eqref{p5:s1},
+with the extra move it suffices to take
+\[
+ F=R_{cd}+\eta R_{fg}+(1+\ell_d)\ell_J-\xi_c .
+\]
+Without the move, \(F=R_{cd}+\eta R_{fg}\) suffices.
+Both values are nonnegative by \(\xi_c\le\ell_c h_J\).
+
+After division by \(L\), the increase in energy less \(zF\)
+is at least
+\begin{equation}\label{p5:s2}
+ \begin{aligned}
+ h_c+h_d-\tfrac12 R_{cd}-q\eta(\eta+1+z)R_{fg}
+ &+\sum_{i=f,g}\eta[h_i-q((1+\eta)\ell_i+t_i)]\\
+ &+h_J-D_d\ell_J+B_0\xi_c,\qquad
+ D_d=\tfrac12+B_0\ell_d .
+ \end{aligned}
+\end{equation}
+If the chosen \(J\) is assigned to this cycle, add
+\(q\eta[(1-\ell_d)\ell_J+\xi_c]\) to \eqref{p5:s2}.
+We retain this term in the baseline test without the move
+to \(J\) if we specify the same site \(J\).
+
+To check \eqref{p5:s2}, first move mass to \(c,d\). This gives
+\(L(h_c+h_d)-R_{cd}\). The cost between \(f,g\) is \(\eta^2R_{fg}\).
+For \(S=P\), the remaining contribution of the move to
+\(i=f,g\) is at least \(\eta[Lh_i-(1+\eta)\ell_i-R_{cd}]\),
+since \(R_{ci}+R_{di}\le2\ell_i+R_{cd}\).
+For \(S=Q\) the contribution is
+\(\eta[(L+1)h_i-(1+\eta)\ell_i-K_{ci}-K_{di}]\).
+Here \(K_{ci}+K_{di}\le(\ell_c+\ell_d)\ell_i\le\ell_i\).
+If \(i=J\), we have \(K_{cJ}=-\xi_c-t_J\) exactly.
+Using this value and \(K_{dJ}\le\ell_d\ell_J\) improves the bound
+by at least \(\eta[(1-\ell_d)\ell_J+\xi_c]\) even without the
+extra move.
+
+The extra move from \(Q\) to \(J\) gives at least
+\(Lh_J-(1+\ell_d+2\eta)\ell_J+\xi_c-\eta R_{fg}\).
+The energy contribution before costs with \(f,g\) follows
+from \(K_{cJ}=-\xi_c-t_J\) and \(K_{dJ}\le\ell_d\ell_J\).
+For \(S=Q\), the triangle inequality bounds costs with \(f,g\)
+by \(\eta(2\ell_J+R_{fg})\). For \(S=P\), \(2\eta\ell_J\)
+suffices. Subtract \(zF\) and use \(q(1+2\eta+z)=1/2\)
+to obtain \eqref{p5:s2}.
+
+\paragraph{Accounting for the endpoints.}
+For a site assigned at \(J\) or \(Z\), allocate its edge to \(y\).
+For a site at \(y\), allocate one of the two edges at \(y\),
+avoiding the edge to the chosen neighbour if there is one.
+If two assignments go to the same cycle, they have the same
+colour and occupy \(J,Z\). Thus the allocated edges are distinct.
+Each contributes a deficit of at least \(t_i-E\ell_i\) for
+its assigned site \(i\), since \(\ell_i<1/3\).
+
+After summing both tests, the total coefficient of the cost
+\(R_{fg}\) is at most \(2q\eta(\eta+1+z)\le1\).
+For each \(i=f,g\), subtract the corresponding term
+\(h_i+E\ell_i\) in the bound on \(e_{C_0}\) from the two
+contributions in \eqref{p5:s2}. Add the allocated deficit.
+At least the following remains.
+\[
+ V_i=v_*\ell_i+B_0t_i,\qquad v_*=\tfrac12-\tfrac{21}8 q-4q^2>0.
+\]
+On each of the two cycles it remains to cover
+\(\xi_c+\xi_d-\tfrac12R_{cd}\). We show that when \(\xi_c\)
+is positive we can obtain at least
+\begin{equation}\label{p5:s3}
+ W_c=(0.45-0.5\ell_d)h_J+0.2\xi_c .
+\end{equation}
+For positive \(\xi_d\), exchange the roles of the endpoints
+\(c,d\). Choose at most one side in each cycle.
+
+If \(J\) has no assignment, its edge to \(y\) gives an additional
+deficit \(b_J\). From \(D_d\le0.775<1-E\) and
+\(b_J\ge[t_J-E\ell_J]_+\) we obtain
+\[
+ h_J-D_d\ell_J+b_J\ge\bigl(1-D_d/(1-E)\bigr)h_J.
+\]
+Indeed, as a function of \(\ell_J\) with \(h_J\) fixed, the lower bound
+\(h_J-D_d\ell_J+[(1-E)\ell_J-h_J]_+\) is smallest at
+\(\ell_J=h_J/(1-E)\). Since \(D_d/(1-E)-D_d<0.05\) and
+\(B_0\ge2/7\), this gives \eqref{p5:s3}.
+
+If \(J\) has an assignment, use \(V_J\) and the improvement
+specified at \eqref{p5:s2}. Average the test with the extra move
+and the baseline test with weights \(\theta=0.8-0.6d'\)
+and \(1-\theta\), where \(d'=\ell_d\). Write
+\(v'=v_*+q\eta(1-d')\). Substituting \(\ell_J=h_J+t_J\) in the
+resulting bound reduces it to three inequalities.
+\[
+ v'+B_0\ge\theta D_d,\qquad
+ v'+\theta(1-D_d)\ge0.45-0.5d',\qquad
+ q\eta+\theta B_0\ge0.2 .
+\]
+The difference in the first inequality decreases with \(q\).
+At \(q=1/7\) it is at least \(0.035-d'/28+(6/35)(d')^2>0\).
+For the second, use \(v'\ge0.15-3d'/28\) and
+\(D_d\le0.5+0.5d'\). The difference is at least
+\(0.10-(0.2+3/28)d'+0.3(d')^2>0\).
+The last inequality is affine in \(q\). At the endpoints
+\(q=0,1/7\) it follows from \(\theta\ge0.47\).
+
+\paragraph{Choosing a side.}
+Set \(c'=\ell_c\), \(d'=\ell_d\) and
+\[
+ \Theta=5\bigl(c'[d'-0.1]_++d'[c'-0.1]_+\bigr)
+ \le R_{cd}/(2H).
+\]
+If \(c',d'\le0.3\), choose the positive correction with the
+largest \(h_J\), say at \(c\). By \(\xi_c\le c'h_J\) and
+\(\xi_d\le d'h_J\) if \(\xi_d>0\), coverage by \eqref{p5:s3}
+and \(R_{cd}/2\) follows from \(0.8c'+1.5d'-0.45\le\Theta\).
+If \(c'\ge0.3\) and \(\xi_c>0\), choose \(c\). Use
+\(\xi_c\le c'h_J\), \(\xi_d\le d'H\) and \(h_J\le H\).
+It suffices that
+\[
+ d'+[0.8c'+0.5d'-0.45]_+\le\Theta.
+\]
+If \(c'\ge0.3\) and \(\xi_c\le0<\xi_d\), the same inequality
+gives \(\xi_c+\xi_d\le d'H\le R_{cd}/2\), so the baseline test
+suffices. Check both inequalities for \(\Theta\) at the endpoints
+of the intervals split at \(0,0.1,0.3,0.55\).
+On each rectangle the left-hand side minus \(\Theta\) is convex
+in each variable separately. With no positive correction, the
+baseline test suffices. Once the corrections are covered, the two
+tests give \(\sum_{C\in I}e_C\le2M\), contradicting the assumption.
+\subsection{A triangle and a path of length three}
+
+On the triangle move one unit from \(P\) to each of the three
+vertices. On the path \(f,i,j,g\), move one unit from \(P\)
+to each of \(i,j\) and \(\eta\) to each of \(f,g\). All these
+sites have colour \(P\). The main sites are the three vertices
+of the triangle or the two interior sites of the path,
+respectively. Let \(u,v\) be the sums of \(\ell,h\) at the main
+sites, and let \(R\) be the sum of \(R_{ab}\) over the edges
+between them. On the path set \(R'=R_{fi}+R_{jg}\),
+\(m=\ell_f+\ell_g\) and \(h=h_f+h_g\). On the triangle set
+\(R'=m=h=0\).
+
+On the path all three pentagons correspond to its edges.
+A blocked site of colour \(P\) must occur at \(y\) in the cycle
+that blocks it. Since a cycle has only one such position, two
+different cycles block \(f,g\). Assign each endpoint to one of
+these cycles. From \(x_y\le g_C\) we obtain \(m\le G\).
+
+To compute \(\rho(V)\), use triples formed by a triangle or
+path edge and the third position \(Q\).
+\begin{itemize}
+ \item On the triangle each edge has weight \(1/2\).
+       Removing the triples leaves \((L-2)A+Q/2\).
+ \item On the path, the edge \(ij\) has weight \(1-\eta\)
+       and the other two have weight \(\eta\) each.
+       Removing the triples leaves \((L-1-2\eta)A+\eta Q\).
+\end{itemize}
+In both cases \(\rho(V)\ge(L-1-2\eta)H_*-(2+3\eta)t_*-F\),
+where \(F=R/2\) on the triangle and \(F=(1-\eta)R+\eta R'\)
+on the path. On the triangle the coefficient of \(t_*\) is
+\(-7/2\), and \(L-2\ge L-1-2\eta\).
+
+We can also move one extra unit from \(Q\) to a neighbour \(J\)
+of any main site \(i\). Replace \(Q\) with \(J\) in the triples
+on the two edges at \(i\), whose weights sum to \(1\).
+By \eqref{p5:s1}, it suffices to increase \(F\) by
+\((1+n)\ell_J-\xi_i\), where \(n\) is the weighted sum of the
+lengths \(\ell\) at the other endpoints of these edges.
+The increase is nonnegative because \(\xi_i\le\ell_i h_J\).
+Even with this move, at least \(z\) mass remains at \(P,Q\).
+
+Without the extra move, the increase in energy less \(zF\),
+divided by \(L\), has lower bound
+\[
+ V_0=v+\eta h-q\eta(1+\eta)m-q(1+z\alpha)R-q\eta(2+z)R',
+ \qquad
+ \alpha=
+ \begin{cases}
+  1/2&\text{on the triangle},\\
+  1-\eta&\text{on the path}.
+ \end{cases}
+\]
+On the triangle the increase before subtracting \(zF\) is \(Lv-R\).
+On the path the moves to \(i,j\) give \(Lv-R\) and the two
+endpoints give \(\eta Lh+\eta(1-\eta)m\) before pair costs.
+The pair cost between the endpoints and the main sites is at
+most \(\eta(2m+2R'-2R_{fg})\). Indeed,
+\(R_{fj}+R_{fg}\le2\ell_f+R_{jg}\) and
+\(R_{gi}+R_{fg}\le2\ell_g+R_{fi}\).
+Add the cost \(\eta^2R_{fg}\) between the endpoints and drop
+the nonnegative term \((2\eta-\eta^2)R_{fg}\) from the lower
+bound on the increase. This is the calculation from
+\href{../data/018-siedem-dluga/README.md}{note 018, §2} for \(k=1\).
+
+Moving one unit from \(Q\) to \(J\) increases the lower bound by
+\[
+ W_J=h_J-D_0\ell_J+B_0\xi_i,\qquad
+ D_0=q[1+u-\ell_i+\eta m+z(1+n)] .
+\]
+Use \(K_{iJ}=-\xi_i-t_J\) and bound the other pair costs by
+\(K_{jJ}\le\ell_j\ell_J\). Subtracting the extra
+\(z[(1+n)\ell_J-\xi_i]\) and dividing by \(L\) gives \(W_J\).
+The mixed mass tests give \(V_0+\Gamma\le M\), where
+\(\Gamma=\max(0,\max_J W_J)\). The maximum runs over occurrences
+of neighbours of main sites.
+
+On each path cycle assigned to endpoint \(a\in\{f,g\}\),
+set aside \(t_a-E\ell_a\) from each of the two deficits \(b_J\).
+The remainder satisfies
+\[
+ b'_J=b_J-t_a+E\ell_a\ge(1-x_a-\ell_a)t_J
+ \ge(1-2G)t_J.
+\]
+The first inequality follows from the Ptolemaic bound on \(b_J\)
+with \(y=a\) and \(h_J-t_J\le E\). The second follows from
+\(\ell_a\le x_a\le g_C\le G\) on the assigned cycle \(C\).
+On the other cycles set \(b'_J=b_J\). At the endpoints
+\(f,g\) use \(\xi_a\le E\ell_a\).
+
+Sum the perimeters and substitute \(V_0\le M-\Gamma\).
+By \(1-2q(1+z\alpha)\ge1/2\) and \(1-2q\eta(2+z)\ge0\),
+at least \(R/2\) of the pair costs remains. The other path
+terms contribute at most
+\[
+ (3-2\eta)h+[2q\eta(1+\eta)-2+3E]m
+ \le[-1/2+21q/8+6q^2]m\le0,
+\]
+since \(h\le m\). The terms \(3h+(3E-2)m\) before substituting
+\(V_0\) come from the contribution of the endpoints to the
+perimeters and the deficits \(2(t_a-E\ell_a)\) set aside for
+each \(a\). This gives
+\begin{equation}\label{p5:s4}
+ \sum_{C\in I}e_C\le 2M-2\Gamma-\tfrac12 R
+                      +\sum_J[\xi_i-b'_J]_+ ,
+\end{equation}
+where the sum includes only occurrences at the main sites.
+
+We need bounds on \(u\). Ptolemy's inequality gives
+\(2R_{ij}\ge x_i x_j-h_i h_j\) for the same colour.
+For \(N=2,3\) and \(x_i\in[0,1]\) we have
+\[
+ \sum_{i=1}^{N}x_i-
+ \sum_{i<j}\frac{x_ix_j-\min(x_i,H)\min(x_j,H)}{1-H}\le1 .
+\]
+The left-hand side is piecewise affine in each variable.
+It suffices to substitute \(x_i\in\{0,H,1\}\). If no value
+is 1, the sum is at most \(3H\). If exactly \(b\ge1\) values
+are 1 and \(c\) values are \(H\), the expression equals
+\(b-\binom b2+Hc(1-b)\le1\). Since \(h_i\le\min(x_i,H)\), we
+obtain \(u\le1/2+v/2+R/(1-H)\). For each edge \(ij\) between
+main sites, the triple \(i,j,Q\) in \eqref{p5:m8} gives
+\(h_i+h_j\le M_4+R_{ij}\). Summing these bounds gives
+\(v\le(3H+R)/2\) on the triangle and \(v\le H+R\) on the path. Thus
+\begin{equation}\label{p5:s5}
+ \begin{aligned}
+ u&\le0.575+1.37R&&\text{on the triangle},\\
+ u&\le0.55+1.62R&&\text{on the path}.
+ \end{aligned}
+\end{equation}
+
+\paragraph{One correction.}
+For \(C_J=[\xi_i-b'_J]_+>0\) write \(l=\ell_i\) and
+\(k=1-2G\ge0.565\). We have
+\[
+ t_J\le\frac{E}{1-E}h_J+\frac{\xi_i-C_J}{k}.
+\]
+If \(b'_J=b_J\), this follows from \(b_J\ge t_J-E\ell_J\)
+and \(k\le1-E\). If \(b'_J\ne b_J\), use \(b'_J\ge k t_J\).
+In both cases \(\xi_i-C_J=b'_J\). Substituting in \(W_J\) gives
+\[
+ \Gamma\ge W_J\ge
+ (1-D_0/(1-E))h_J-(D_0/k-B_0)\xi_i+(D_0/k)C_J.
+\]
+Since \(D_0\ge B_0\) and \(\xi_i\le l h_J\), this gives
+\begin{equation}\label{p5:s6}
+ \Gamma\ge(A_i-D_0 l/k)h_J+(D_0/k)C_J,\qquad
+ A_i=1-D_0/(1-E)+B_0l .
+\end{equation}
+On the triangle we can take \(k=1-E\) in \eqref{p5:s6}.
+We show that \(A_i\ge D_0l/k\) and \(A_i\ge a_i>0\), where
+\[
+ a_i=
+ \begin{cases}
+  0.5-0.25u+0.75l&\text{on the triangle},\\
+  0.45-0.125u+0.625l&\text{on the path}.
+ \end{cases}
+\]
+Then \(C_J>0\) implies \(l>0\) and \(h_J\ge C_J/l\), so
+\(C_J\le l\Gamma/a_i\). The bound also holds when \(C_J=0\).
+
+On the triangle \(n=(u-l)/2\), so
+\(D_0=0.5+0.25(u-l)-q(1.5+0.25(u-l))\).
+The bound \(E(0.5+0.25(u-l))\le0.3q\) gives
+\(D_0/(1-E)\le0.5+0.25(u-l)-1.2q\).
+Thus \(A_i\ge a_i\), since \(1.2\ge1.5l\).
+Also \(A_i-D_0l/k\ge0.5-0.25(u-l)(1+l)>0\), since
+\(u-l\le1.1\), \(l\le0.55\).
+
+On the path suppose \(i\) is adjacent to \(f\).
+Let \(u'=u-l\le0.55\). We have \(n=u'/4+3\ell_f/4\) and
+\[
+ \begin{aligned}
+ D_0&=0.5+0.125u'+q(-1.5+0.375u')
+      +(0.375-1.125q)\ell_f+0.75q\ell_g\\
+ &\le0.5+0.125u'+q(-1.5+0.625u')
+      +(0.375-0.375q)\ell_f+0.75q\ell_g\\
+ &\le0.5+0.125u'-0.586q-0.57q^2,\qquad
+ D_0/(1-E)\le0.5+0.125u'-0.49q .
+ \end{aligned}
+\]
+The first inequality adds \(q(u'/4+3\ell_f/4)\ge0\).
+The second uses \(m\le1.52q\) and \(0.75q\le0.375-0.375q\).
+The last follows from \(0.096q+0.57q^2\ge 2q^2\cdot0.57\)
+and \(0.5+0.125u'\le0.57\).
+Thus \(A_i\ge0.5-0.125u'+0.5l-0.335q\ge a_i\).
+From \(D_0\le D_0/(1-E)\le0.57\), \(k\ge0.565\) and \(B_0\ge2/7\),
+we obtain \(A_i-D_0l/k\ge1-0.57-(0.57/0.565-2/7)\cdot0.55>0\).
+
+\paragraph{Sum of the corrections.}
+Set \(S_0=\sum_i\ell_i/a_i\) over the main sites. Each has two
+occurrences in the sum over \(J\). If \(S_0\le1\), then
+\(\sum_J C_J\le2\Gamma\). If \(S_0>1\), combine the bounds
+\(C_J\le\ell_i\Gamma/a_i\) and \(C_J\le\ell_i H\) with weights
+\(1/S_0\) and \(1-1/S_0\). To get \(\sum_J C_J\le2\Gamma+R/2\)
+it suffices that
+\begin{equation}\label{p5:s7}
+ u-u/S_0\le2.5R .
+\end{equation}
+For fixed \(u\) the function \(l/(A+Bl)\) is concave for
+\(A,B>0\). Using \(l=u/2\) on the path and \(l=u/3\) on
+the triangle gives \(u/S_0\ge0.45+0.1875u\) and
+\(u/S_0\ge0.5\), respectively.
+On the path \eqref{p5:s7} follows from \eqref{p5:s5}, since
+\(0.8125(0.55+1.62R)-0.45\le2.5R\).
+
+On the triangle, \(\max_i\ell_i\le0.5\) gives
+\(u-2.5R\le0.5\). Indeed, use
+\[
+ R\ge\sum_{ij}
+ \bigl(\ell_i[\ell_j-H]_++\ell_j[\ell_i-H]_+\bigr).
+\]
+After substituting this bound, a function piecewise affine in
+each variable bounds \(u-2.5R\) from above. Check it at
+\(\ell_i\in\{0,0.1,0.5\}\). This gives \eqref{p5:s7}.
+If there is an \(\ell_i\ge0.5\), then \(R\ge0.4(u-\ell_i)\)
+from the two edges at \(i\). By \eqref{p5:s5} and \(R\le G\),
+we have \(u<0.88\), so \(a_i-\ell_i=0.5-0.25(u+\ell_i)>0\).
+The two corrections at \(i\) sum to at most \(2\Gamma\),
+and the rest sum to at most \(2H(u-\ell_i)\le R/2\).
+
+In every case \eqref{p5:s4} gives \(\sum_{C\in I}e_C\le2M\).
+This contradiction proves Theorem~\ref{p5:small-main}.
+
+\subsection{Checking the calculation}
+
+The \href{../data/085-piec-male-a/sprawdz.py}{checking script}
+computes the constants and corner values using exact rational
+arithmetic. It uses only the Python standard library. Run the
+following command from the project root.
+\begin{verbatim}
+python -B -X utf8 paper/v4.0/data/085-piec-male-a/sprawdz.py
+\end{verbatim}
+Section~\ref{p5:large} covers the range \(5\le L\le7\).
+
+The code below checks the constants and corner values.
+\begingroup
+\small
+\begin{verbatim}
+from fractions import Fraction as F
+from itertools import product
+
+q = F(1, 7)
+a = q / 2
+H = F(1, 10)
+U = F(11, 20)
+E = 2 * q * q
+G = F('1.52') * q
+D = 1 - 2 * a * a
+assert (a + 5*a*a) / D <= H
+assert 2*(a + a*a) / ((1 - 2*q)*D) <= G
+assert G + H*U < F(1, 3)
+assert G < F('.315')
+assert G < 2*(1 - H)/3 - H
+
+r = F(3, 4)
+v = F(1, 2) - F(21, 8)*q - 4*q*q
+B = F(1, 2) - 3*q/2
+assert v > 0
+assert F('.775')/(1 - E) - F('.775') < F('.05')
+assert v + q*r >= F('.15')
+assert v + q*r + B - F('.4') >= F('.035')
+assert F('.035') > F('.55')/28
+assert (F('.2') + 3*q/4)**2 < 4*F('.1')*F('.3')
+assert min(F('.47')/2, q*r + F('.47')*B) >= F('.2')
+
+
+def pos(x):
+    return max(0, x)
+
+
+def pair(a, b):
+    return a*pos(b - H) + b*pos(a - H)
+
+
+grid = [0, H, 3*H, U]
+for c, d in product(grid, repeat=2):
+    T = 5 * pair(c, d)
+    if c <= 3*H and d <= 3*H:
+        assert F('.8')*c + F('1.5')*d - F('.45') <= T
+    if c >= 3*H:
+        assert d + pos(F('.8')*c + F('.5')*d - F('.45')) <= T
+
+assert F(21, 8)*q + 6*q*q <= F(1, 2)
+assert 1/(1 - H) + F(1, 4) < F('1.37')
+assert 1/(1 - H) + F(1, 2) < F('1.62')
+for n in (2, 3):
+    for x in product((0, H, 1), repeat=n):
+        cost = sum(
+            (x[i]*x[j] - min(H, x[i])*min(H, x[j])) / (1 - H)
+            for i in range(n) for j in range(i)
+        )
+        assert sum(x) - cost <= 1
+
+assert 2*q*F('.775') <= F('.3')
+assert F('1.5') - F('.625')*U - F('.375')*F('1.52') >= F('.586')
+assert F('.096') >= F('.57')*q
+assert F('.335')*q <= F('.05')
+assert 1 - 2*G >= F('.565')
+assert 1 - F('.57') - (F('.57')/F('.565') - B)*U > 0
+assert F('.8125')*F('.55') <= F('.45')
+assert F('.8125')*F('1.62') <= F('2.5')
+for a, b, c in product((0, H, F('.5')), repeat=3):
+    R = pair(a, b) + pair(b, c) + pair(a, c)
+    assert a + b + c - F('2.5')*R <= F('.5')
+assert F('.575') + F('1.37')*G < F('.88')
+print('OK')
+\end{verbatim}
+\endgroup

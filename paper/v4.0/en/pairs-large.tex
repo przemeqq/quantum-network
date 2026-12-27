@@ -1,0 +1,427 @@
+\section{Incompatible triples for \texorpdfstring{\(5\le L\le7\)}{5 ≤ L ≤ 7}}
+\label{p5:large}
+
+\begin{thm}
+Under the assumptions of Section~\ref{p5:miesz}, inequality
+\eqref{p5:m9} holds for \(1/14\le a\le 1/10\). In the
+configurations below, equality requires at least one pentagon
+to have perimeter \(4D\).
+\end{thm}
+
+\subsection{Coordinates and cycle configurations}
+
+At \(a=1/10\) the bound already follows from the estimate for
+all weights \cite{pakowania}. The proof below also covers this
+endpoint if the geometric assumptions of Section~\ref{p5:miesz}
+hold and \(s^2\le2a^2\). Use \(L=1/(2a)\), \(\delta=s^2-a^2\) and
+\[
+\begin{gathered}
+ p_{ij}=\frac{d(i,j)}D,\qquad d_0=\frac{\delta}{D},\qquad
+ N=Ld_0,\\ M=M_6=\frac{a+a^2}{D}+6d_0,\qquad
+ k=\frac{s^2}{D},\qquad H=\frac{167}{1000},\quad U=\frac{1+H}{2}.
+\end{gathered}
+\]
+In this section \(H\) denotes a constant. Write \(H_K\) for the
+quantity \(H\) in \eqref{p5:m6}. Let \(P,Q\) be a diameter pair
+and let \(P_i\) be the nearer endpoint for position \(i\), with a
+fixed rule for ties. Write \(Q_i\) for the other endpoint. The
+colour of a position is \(P_i\). In the scale \(p\), set
+\[
+ \ell_i=p_{iP_i},\qquad t_i=1-p_{iQ_i},\qquad
+ h_i=\ell_i-t_i,\qquad x_i=\ell_i+t_i .
+\]
+The triangle inequality gives \(0\le t_i\le\ell_i\), and the
+choice of colour gives \(x_i\le1\). The three-site mass test
+gives \(h_i^2\le4s^2\ell_i(1-t_i)\). Indeed, for positive
+distances \(u=\ell_i,\ v=1-t_i\), choose masses at \(P_i,Q_i,i\)
+proportional to \(v(1+u-v),u(1+v-u),u+v-1\).
+After normalising the masses to sum to 1, four times the energy
+in the scale \(p\) is \(4uv/(4uv-h_i^2)\). The test in the
+scale \(d\) gives the desired inequality. If \(uv=0\), the
+triangle inequality gives \(h_i=0\). Since
+\(2\sqrt{uv}\le u+v=1+h_i\), we have \(h_i\le s/(1-s)<1/6<H\),
+where \(s^2\le1/50<1/49\). From \eqref{p5:m8} for the list
+\(P,Q,i\) we also obtain \(h_i\le M-2d_0\). In particular,
+\(\ell_i=(x_i+h_i)/2\le U\).
+
+For a pentagon \(C\), let \(e_C=Y_C/D-4\). Failure of
+\eqref{p5:m9} is equivalent to
+\begin{equation}\label{p5:l1}
+ \sum_C e_C-2M>0.
+\end{equation}
+If \(\sum_C e_C\ge2M\), the bound \(e_C\le M-2d_0\) from
+\eqref{p5:m8} gives \(e_C\ge4d_0\) for each \(C\). Write
+\(J_C=\sum_{i\in C}h_i\). The test on the cycle with additional
+masses 2 at \(P,Q\) gives \(DJ_C\le10s^2+1/8-De_C\). Hence
+\[
+ D\bigl(J_C-\tfrac89(e_C+\tfrac12)\bigr)
+ \le \tfrac{94}{9}s^2-\tfrac{23}{72}-\tfrac{17}{9}De_C<0.
+\]
+Since \(e_C\le M-2d_0<1/2\), we get \(J_C<1\).
+The Ptolemaic calculation from
+\href{../data/019-piec/README.md}{note 019, \S4} gives,
+with at least three monochromatic edges,
+\[
+ e_C\le J_C-\tfrac12+\tfrac12\sum_{ij\in C}h_ih_j
+ \le J_C-\tfrac12+\tfrac18 J_C^2\le \tfrac98 J_C-\tfrac12<e_C .
+\]
+The first step uses \(2p_{ij}\le(1+h_i)(1+h_j)
++\sigma_{ij}(1-x_i)(1-x_j)\), where \(\sigma_{ij}=1\) for different
+colours and \(-1\) for equal colours. The sum of signed terms is
+then at most 2. The second step uses \(\sum_{ij\in C}h_ih_j\le J_C^2/4\).
+Moving the combined mass of two nonadjacent positions to the one
+with the larger sum of neighbour masses cannot decrease the sum of
+products. Repeating leaves positive mass on one position or one edge,
+where the bound \(J_C^2/4\) follows directly. Each of the three
+pentagons therefore has one monochromatic edge.
+
+Write each cycle as \((c,j,y,j',d)\), where \(cd\) is the
+monochromatic edge. A position is blocked if it occurs as
+\(j,y,j'\) in any cycle. Let \(G_0\) consist of the three
+monochromatic edges. If \(G_0\) is bipartite and all blocked
+positions in each component lie on one side, give the other
+side of that component the distinguished compatibility colour.
+In each cycle exactly one endpoint of the monochromatic edge
+receives it, and colours alternate on the remaining positions.
+Thus incompatibility forces a triangle or a simple odd path
+between two blocked positions.
+
+We give the full catalogue from
+\href{../data/027-trzy-pieciokaty/README.md}{note 027, \S1}.
+The entries in parentheses are consecutive cycle positions.
+Keep the indicated identifications. Other occurrences of the same
+site can be listed separately at distance zero. The mass test adds
+the masses of such occurrences. After a common relabelling of the
+colours, the endpoints of the first cycle's monochromatic edge
+have colour 0. In each cycle the first, third and fifth positions
+have the same colour, and the second and fourth have the other colour.
+
+\begin{itemize}
+\item In \texttt{triangle} the cycles are
+  \((0,3,4,5,1)\), \((1,6,7,8,2)\), \((2,9,10,11,0)\).
+  All monochromatic edges have colour 0. Relabel the triangle
+  vertices so that \(x_0\ge x_1\ge x_2\), and take \(S=\{0\}\).
+\item The path \((0,1,2,3)\) uses all three monochromatic edges,
+  each of colour 0. Its endpoints can be blocked only at position
+  \(y\). The first cycle can block only 3, the last only 0, and
+  the middle cycle only one endpoint. If the two outer cycles
+  block, we have \texttt{three} with cycles
+  \((0,4,3,5,1)\), \((1,6,9,7,2)\), \((2,8,0,10,3)\).
+  By reversing the path we may take \(x_1\ge x_2\), hence \(S=\{1\}\).
+  In the remaining cases, reverse the path if necessary so that
+  the first and middle cycles block. The cycles are
+  \((0,4,3,5,1)\), \((1,6,0,7,2)\), \((2,8,9,10,3)\).
+  For \(x_1\ge x_2\) we have \texttt{threea} and \(S=\{1\}\).
+  For \(x_2\ge x_1\) we have \texttt{threeb} and \(S=\{2\}\).
+\item For a path of length one, the first cycle is \((0,2,3,4,1)\).
+  If one cycle blocks both endpoints, the blocked sites occupy
+  \(j,j'\), so the second cycle is \((5,0,6,1,7)\). The third is
+  \((8,9,10,11,12)\). The monochromatic edges of the second and
+  third cycles have colours \(1,1\) in \texttt{jj1} and \(1,0\)
+  in \texttt{jj2}, respectively. If two different cycles block,
+  the codes \texttt{jj0}, \texttt{jy0}, \texttt{yy0} specify the
+  blocking positions for \(0,1\). For the second cycle take
+  \((5,0,6,7,8)\) for \(j\) or \((5,6,0,7,8)\) for \(y\).
+  For the third take \((9,1,10,11,12)\) or \((9,10,1,11,12)\),
+  respectively. The monochromatic edge has colour 1 for
+  blocking at \(j\) and 0 for blocking at \(y\).
+\end{itemize}
+
+For the last group append one digit for each of the second and
+third cycles. Digit 0 means \(x_c\ge x_d\), and 1 means \(x_d\ge x_c\).
+The set \(S\) contains one endpoint with the larger \(x\) from each
+of these two cycles, using the digit to break ties. If blocking
+occurs at \(y\) or the cycle is free, we can reverse the cycle
+and choose 0. In \texttt{jj1} and \texttt{jj2}, reversing the second
+cycle also requires swapping 0 and 1 on the first edge, so 00
+suffices. In \texttt{jj0}, exchanging the second and third cycles
+together with 0 and 1 gives three pairs 00, 01, 11. In
+\texttt{jj0\_00}, \texttt{jj0\_11} and \texttt{yy0\_00} this symmetry
+lets us assume \(x_0\ge x_1\). In \texttt{jy0} the pairs are 00 and 10,
+and in \texttt{yy0} only 00 remains. There are twelve configurations
+in total. In each of them at least one cycle avoids \(S\).
+
+\subsection{Inequalities for the entire interval}
+
+For each configuration consider \(L\in[A,B]\) with consecutive
+endpoints \(5,6,7\), with an additional split at \(13/2\) in
+\texttt{triangle}. Set \(\theta=L-A\), \(V=\theta M\) and
+\(z_i=\theta h_i\), with \(z_P=z_Q=0\). The identity
+\((2L-1)(M-6d_0)=1+d_0\) gives
+\begin{equation}\label{p5:l2}
+ \begin{aligned}
+ V&=\tfrac12+(\tfrac12-A)M-\tfrac52 d_0+6N,\\
+ 0&\le M\le\tfrac{174}{1000},\qquad
+ 0\le d_0\le\tfrac{11}{1000},\qquad Ad_0\le N\le Bd_0,\qquad
+ N\le\tfrac6{100},\\
+ 2N+7d_0&\le M,\qquad
+ k=d_0+\frac{M-6d_0}{2L+1}\le\widehat k
+ =d_0+\frac{M-6d_0}{2A+1}.
+ \end{aligned}
+\end{equation}
+The numerical bounds use \(D\ge49/50\) and \(0\le\delta\le a^2\le1/100\).
+The bound on \(N\) uses \(La^2=a/2\). The inequality
+\(2N+7d_0\le M\) follows from \((2L+1)\delta\le(2L+1)a^2=a+a^2\).
+The rows \texttt{min,max} bound \(M,d_0,N\) as above and
+\(p_{ij}\) and \(z_i\) in \([0,1]\). The code calls \(d_0\)
+\texttt{D}. The codes \texttt{Nl,Nh,dM} refer to the inequalities
+on \(N\) and \(2N+7d_0\) in \eqref{p5:l2}.
+From \(0\le\theta\le B-A\le1\) we have
+\[
+ 0\le V\le(B-A)M,\qquad
+ 0\le z_i\le(B-A)h_i,\qquad
+ 0\le V-z_i\le(B-A)(M-h_i).
+\]
+These are the rows \texttt{Vl,Vh}, \texttt{zl,zh} and \texttt{vl,vh}.
+
+\paragraph{Shifted mass test.}
+Let the masses \(u_i\ge0\), including those at \(P,Q\), sum to
+\(2A+1\). Add \(\theta\) at each of \(P,Q\). The energy in the
+scale \(p\) increases by \(\theta(2A+1)+\theta^2+\sum_i u_i z_i\),
+since \(p_{iP}+p_{iQ}=1+h_i\). The mass test gives the upper bound
+\[
+ (L+\tfrac12)^2(1+k)=L(L+1)+LM+L(L-5)d_0.
+\]
+After subtracting the increase, use \(L^2\le(A+B)L-AB\), or
+equivalently \((L-A)(L-B)\le0\), to obtain
+\begin{equation}\label{p5:l3}
+ \sum_{i<j}u_i u_j p_{ij}+\sum_i u_i z_i
+ \le A(A+1)+AM+V+(A+B-5)N-ABd_0.
+\end{equation}
+The code \texttt{m} normalises the given mass vector to sum to
+\(2A+1\). The code \texttt{aM} normalises to sum to 1 and writes
+the test as \(4\sum_{i<j}u_i u_j p_{ij}\le1+\widehat k\).
+
+\paragraph{Mixed mass test.}
+For a list \(C\) of length \(2j+1\), where \(j=1,2\), write
+\[
+ e_C=\sum_{uv\in C}p_{uv}-2j,\qquad
+ g_C=\sum_{i\in C}h_i-e_C\ge0 .
+\]
+The inequalities \(g_C\ge0\) and
+\(\sum_{\{i,i'\}\subset C}p_{ii'}\ge j e_C+j(j+1)\)
+follow from Lemma 10 and Theorem 11 of \cite{wang}. Both also
+apply to lists with repeated sites. Choose \(f=0\) or
+\(2/9\le f\le 1-7/[6(A-j)]\) and set \(\beta=(1-f)(1-j/A)\),
+\(c_f=2f^2+(24/7)f(1-f)\). We show that
+\begin{equation}\label{p5:l4}
+ e_C+\beta g_C-M+(c_f-1)N+
+       \bigl(5+c_f(j^2/B-2j)\bigr)d_0\le0 .
+\end{equation}
+
+Let \(A_0,B_0\) be the mass vectors from Section~\ref{p5:miesz}.
+The vector \(A_0\) places unit mass at each of \(P,Q\), and
+\(B_0\) half a unit at each of the four clique sites. For
+\(x=L-j\), add \(x((1-f)A_0+fB_0)\) to the unit masses at the
+positions of \(C\). When \(\delta>0\) and \(f>0\), expanding
+as in \eqref{p5:m7} in the scale \(d\) gives
+\[
+ (L+\tfrac12)^2\ge
+ L\bigl(Y_C+(L+1-2j)D\bigr)+(1-f)xDg_C+G_f,\qquad
+ G_f=x^2\bigl(f^2K+f(1-f)H_K\bigr)-2fxt .
+\]
+By \eqref{p5:m4} and \eqref{p5:m6}, \(K=2\delta+w\) and
+\(H_K\ge(12/7)(K+t)-2w\). In the lower bound on \(G_f/x^2\),
+the coefficient of \(\delta\) is \(c_f\), and the coefficients
+of \(w,t\) are
+\[
+ f^2-\tfrac27 f(1-f),\qquad
+ f\bigl(\tfrac{12}{7}(1-f)-2/x\bigr).
+\]
+Both are nonnegative by the choice of \(f\) and \(x\ge A-j\).
+Thus \(G_f\ge c_f x^2\delta\). Dividing by \(LD\) gives
+\[
+ e_C+(1-f)(1-j/L)g_C
+ \le M+(L-5)d_0-c_f(L-2j+j^2/L)d_0 .
+\]
+For \(f=0\), the test with \(A_0\) alone gives the same formula
+without assumptions on the clique. When \(\delta=0\), the
+result for \(f>0\) follows from the \(f=0\) test and \(g_C\ge0\).
+Now use \(L\ge A\) to bound the coefficient of \(g_C\) from
+below, and \(1/L\ge1/B\), to obtain \eqref{p5:l4}.
+
+The code \texttt{mix} specifies the numerator and denominator
+of \(f\), and \texttt{mix0} uses \(f=0\). Type 1 denotes the
+list \((i,P,Q)\), for which \(e_C=h_i\) and \(g_C=0\).
+Type 2 denotes a list made up of the two given positions and
+one of \(P,Q\). Type 5 selects one pentagon of the configuration.
+
+\paragraph{Other cycle and linear rows.}
+The row \texttt{w} is the inequality of Wang et al.,
+\(\sum_{\{i,j\}\subset C}p_{ij}\ge2e_C+6\), and \texttt{nE}
+requires \(e_C\ge0\). The code \texttt{g} specifies a number
+\(z\ge2\) and uses
+\[
+ 2e_C+(z-2)\sum_{i\in C}h_i\le(z+\tfrac12)^2\widehat k+\tfrac14 .
+\]
+To obtain this, place unit masses on the cycle and add \(z-2\)
+at each of \(P,Q\). Their energy is at least
+\[
+ 2e_C+6+(z-2)\Bigl(5+\sum_{i\in C}h_i\Bigr)+(z-2)^2
+ =2e_C+(z-2)\sum_{i\in C}h_i+z(z+1)
+\]
+in the scale \(p\). The test at \(z=4\) also gives the earlier
+bound on \(DJ_C\) if we retain \(k\) in place of \(\widehat k\).
+The code \texttt{t} denotes the triangle inequality, \texttt{c}
+denotes \(x_i\le1\), \texttt{r} checks the order \(x_i\ge x_j\)
+from the catalogue, and \texttt{s} uses the symmetry \(x_0\ge x_1\)
+in the three configurations listed above.
+
+\paragraph{Rows with distance bounds.}
+Use the calculation from \cite[\S7.4]{pakowania}.
+If the current branch gives \(a_i\le x_i\le b_i\), then
+\[
+ \frac{a_i}{2}\le\ell_i\le E_i:=\min(b_i,(b_i+H)/2),\qquad
+ 1-\frac{b_i}{2}\le p_{iQ_i}\le W_i:=\min(1,1-(a_i-H)/2).
+\]
+The row \texttt{b} takes a lower or upper bound on \(x_i\) from
+earlier splits on the branch. The checker allows the initial
+bounds 0 and 1 wherever a row uses an interval.
+Ptolemy's inequality for \(i,j,P,Q\) gives
+\[
+ \begin{array}{ll}
+ p_{ij}\le\ell_i+\ell_j-x_i t_j-t_i h_j & (P_i=P_j),\\
+ p_{ij}\le 1-t_i-(1-x_i)t_j+\ell_i h_j & (P_i\ne P_j).
+ \end{array}
+\]
+In the first row the code \texttt{l3} replaces \(x_i,t_i\) with
+\(a_i,\max(0,(a_i-H)/2)\). In the second the code \texttt{a3}
+replaces \(x_i,\ell_i\) with \(b_i,E_i\). The codes \texttt{o3,p3}
+bound the excess over \(1-t_i\) in the second row by \(Uh_j\)
+and \(H\ell_i\), respectively. If \(x_i\le1/2\), then
+\(1-x_i\ge\ell_i\). Also
+\(h_j-t_j=2h_j-\ell_j\le4s\sqrt{\ell_j}-\ell_j\le4s^2\).
+The code \texttt{px1} then bounds the excess by \(4\ell_i/49\).
+
+A different ordering of Ptolemy's inequality on these four
+positions gives
+\[
+ p_{iP_j}-p_{ij}\le p_{iP_j}t_j+p_{iQ_j}\ell_j.
+\]
+The code \texttt{rv1} replaces the coefficients on the right
+with \(E_i,W_i\) in the order determined by the colours. For
+opposite colours, the right-hand side is \((1+h_i)t_j+\ell_i h_j\).
+The code \texttt{rv2} uses \(h_i\le\min(b_i,H)\) and \(\ell_i\le E_i\).
+
+For the code \texttt{pp}, take a position \(j\), its nearer
+endpoint \(O=P_j\) and two positions \(c,s\). Two Ptolemy
+inequalities give \(\lvert p_{Oc}p_{js}-p_{Os}p_{jc}\rvert\le\ell_j p_{cs}\).
+The triangle inequality gives \(\lvert p_{jc}-p_{Oc}\rvert\le\ell_j\)
+and \(\lvert p_{Os}-p_{Oc}\rvert\le p_{cs}\). Adding the product
+of these bounded differences gives
+\[
+ p_{Oc}\lvert p_{js}-p_{Os}-p_{jc}+p_{Oc}\rvert\le2\ell_j p_{cs}.
+\]
+Exchanging \(c,s\) lets us replace \(p_{Oc}\) with
+\(\max(p_{Oc},p_{Os})\). The row takes one sign of the expression
+inside the absolute value, divides by a positive lower bound
+on this maximum and uses \(\ell_j\le E_j\).
+
+For the code \texttt{pp2}, take \(i,j\) of the same colour and
+an arbitrary position \(s\). Ptolemy's inequality for \(s,i,j,Q_i\) gives
+\[
+ p_{si}-p_{sj}\le p_{sQ_i}p_{ij}+p_{si}t_j-p_{sj}t_i.
+\]
+Use the upper bound on \(p_{sQ_i}\) from the range of \(x_s\).
+If the range of \(p_{sP_i}\) is \([l,r]\), the triangle inequality
+gives \(p_{si}\le\min(1,r+E_i)\) and \(p_{sj}\ge\max(0,l-E_j)\).
+These give the bounds for the last two products. In both codes
+all extra interval bounds must follow from earlier splits on
+the current branch.
+
+\subsection{Checking the residuals}
+
+For each configuration and interval \([A,B]\) there is a tree
+starting from \(0\le x_i\le1\). At node \([i,b,l,r]\), the
+branch \(l\) receives \(x_i\le b/10^4\) and \(r\) receives
+\(x_i\ge b/10^4\). Both include the split point. A leaf contains
+rows \([\text{weight},\text{code},\text{arguments}]\).
+All weights are positive integers. For each row \(F_j\le0\),
+subtract its weighted multiple from the target
+\(10^{14}(\sum_C e_C-2M)\). After expanding and substituting
+\(V,\widehat k\), we get an affine form \(R\) in \(p_{ij},z_i,M,d_0,N\).
+In this calculation \(p_{ii}=0\), \(p_{PQ}=1\) and \(z_P=z_Q=0\).
+On an admissible table on this branch, \(R\) is at least the
+scaled target.
+
+The first test substitutes the upper endpoint of the relevant
+interval for positive coefficients and the lower endpoint for
+negative coefficients. The intervals are \([0,1]\) for \(p_{ij},z_i\)
+and the bounds from \eqref{p5:l2} for \(M,d_0,N\). The leaf
+passes this test if the resulting upper bound on \(R\) is strictly
+negative.
+
+In the second test, for the first position \(S_0\in S\), define
+\[
+ F_*=\sum_{i\notin S}\ell_i+\sum_{i\in S}(M-h_i)
+                  +\sum_{i\in S}p_{iS_0}\ge0 .
+\]
+The sums run over the positions of the configuration. Set
+\(R'=R+\varepsilon F_*\), where \(\varepsilon=10^{10}\).
+The following substitution changes each variable by at most \(20F_*\).
+
+\begin{enumerate}
+\item Replace \(d_0,N\) with zero and \(M\) with \(M'=1/(2L-1)\).
+  Since \(h_{S_0}\le M-2d_0\), we have \(2d_0\le F_*\).
+  Thus \(N\le7d_0\) and \(M-M'=(6+M')d_0\le7d_0\).
+\item Move each position outside \(S\) to its nearer diameter
+  endpoint and each position in \(S\) to \(S_0\). The triangle
+  inequality bounds the change in each distance by \(2F_*\).
+\item Replace the distances from \(S_0\) to \(P,Q\) with
+  \(((1+M'+v)/2,(1+M'-v)/2)\). If \(S\) has one colour,
+  keep the sign of the old difference \(p_{S_0P}-p_{S_0Q}\)
+  and truncate its absolute value at \(1-M'\). Since the old
+  absolute value is at most \(1-h_{S_0}\), the difference changes
+  by at most \(\lvert M'-h_{S_0}\rvert\). With two colours,
+  take \(v=0\). The old absolute value is then at most
+  \(2p_{iS_0}\le2F_*\) for a position \(i\in S\) of colour opposite
+  to \(S_0\). In either case the sum of the distances changes by
+  \(\lvert M'-h_{S_0}\rvert\le7d_0+F_*\).
+  After both operations the distances change by at most \(20F_*\).
+\item Replace \(z_i\) with zero outside \(S\) and with
+  \((L-A)M'\) on \(S\). Outside \(S\), use \(h_i\le\ell_i\) and
+  \(L-A\le1\). On \(S\) we have \(\lvert M'-h_i\rvert\le7d_0+F_*\).
+\end{enumerate}
+
+Let \(\|R'\|_1\) be the sum of absolute values of all variable
+coefficients in \(R'\), excluding the constant.
+The checker verifies \(20\|R'\|_1<\varepsilon\) and that \(R'\)
+is nonpositive after substitution. In the latter step the form
+is affine in \(v\) at fixed \(L\). Check \(v=0\) and, if there
+is one colour, also \(v=\pm(1-M')\) with the sign given by that
+colour. In each case the form is affine in \(M'\), since
+\((L-A)M'=1/2+(1/2-A)M'\). Thus it suffices to check \(L=A,B\).
+Before substitution \(R'\le20\|R'\|_1 F_*\). Consequently
+\(R\le0\), with \(R<0\) if \(F_*>0\). Both tests rule out
+\eqref{p5:l1} on their respective branches. This proves \eqref{p5:m9}.
+
+\paragraph{Equality.}
+When \(\sum_C e_C=2M\), all \(e_C\ge0\) and the reduction to
+the catalogue still applies. The first test gives \(R<0\), so
+equality can occur only in a leaf of the second test and
+requires \(F_*=0\). Then each position outside \(S\) has distance
+zero to \(P\) or \(Q\). In each of the twelve configurations at
+least one cycle avoids \(S\). Its edges have lengths 0 or 1
+in the scale \(p\), and the number of transitions between
+\(P\) and \(Q\) is even, so its perimeter is at most 4. Since
+\(e_C\ge0\), that cycle has \(e_C=0\). In particular, three
+positive \(e_C\) rule out equality.
+
+\subsection{Reproducing the check}
+
+The \href{../data/086-piec-duze-a/trojki.json.gz}{certificate}
+contains twelve configurations, 25 trees and 257 leaves.
+The first test suffices at 208 leaves, and the second at 49.
+The \href{../data/086-piec-duze-a/sprawdz.py}{checker} reads the
+configurations from the
+\href{../data/027-trzy-pieciokaty/sprawdz.py}{catalogue 027},
+checks the keys and the number of trees per configuration,
+verifies the row conditions on each branch and computes the
+residuals by the methods above. The weights were found by
+linear programming. The check uses only integers and rational
+numbers. Run the command from the project root using Python 3.10
+or later.
+\begin{verbatim}
+python -B -X utf8 paper/v4.0/data/086-piec-duze-a/sprawdz.py
+\end{verbatim}
+Section~\ref{p5:small} covers the remaining parameters.

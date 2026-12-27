@@ -1,0 +1,393 @@
+\section{Przeniesienie masy}\label{sec:transfer}
+
+Niech \(C\) maksymalizuje \(e_C\). Wybór ten jest wspólny dla
+wszystkich parametrów \(z\), więc \(\delta_z=M_z-e_C\).
+Piszemy \(e=e_C\) oraz \(g=g_C\). W cyklu \(C=(c,j,y,j',d)\)
+oznaczmy stronę \(c,d,y\) przez \(P\), a stronę \(j,j'\) przez \(Q\).
+Odwracamy w razie potrzeby kierunek cyklu, aby \(m_c\ge m_d\).
+Kładziemy
+\[
+ X=\ell_c,\quad Y=\ell_d,\quad S=X+Y,\quad
+ V=\ell_j+\ell_{j'},\quad R=R_{cd},\quad B_0=b_j+b_{j'}.
+\]
+W sumach po \(i\in\{j,j'\}\) piszemy \(a(j)=c\), \(a(j')=d\).
+Sumowanie po krawędziach cyklu daje
+\begin{equation}\label{tr:g}
+ g=R+h_y+\sum_{i=j,j'}(h_i-\xi_i+b_i).
+\end{equation}
+Każdy składnik po prawej stronie jest nieujemny.
+Jeżeli \(h_i\le H\), \(\ell_i\le U<1\) i \(g\le G<1\),
+to z \eqref{intro:pt} dostajemy
+\begin{align}
+ g&\ge R+(1-H)\ell_y,\qquad
+ g\ge R+(1-U)V+h_y/2, \label{tr:glow}\\
+ g&\ge R+(1-V)h_y+V-\xi_j-\xi_{j'}, \label{tr:gopp}\\
+ (1-G)t_i&\le b_i+G h_i\qquad (i=j,j'). \label{tr:ti}
+\end{align}
+Pierwszą granicę daje \(h_y+b_i\ge(1-h_i)\ell_y\).
+Do drugiej używamy
+\((1-U)h_i+b_i\ge(1-U)(1-h_y)\ell_i\)
+oraz \((1-U)V\le2(1-U)U\le1/2\).
+W \eqref{tr:gopp} sumujemy \(h_i+b_i\ge(1-h_y)\ell_i\).
+W \eqref{tr:ti} korzystamy z \(h_y\le g\le G\) oraz
+\((1-h_y)t_i\le b_i+h_y h_i\).
+
+\begin{lem}\label{tr:main}
+Niech \(t\ge4\) i \(Z>2\). Dla każdego wierzchołka \(x\) mamy
+\begin{equation}\label{tr:claim}
+ h_x\le\frac{1+r}{Z}\ell_x+\frac{\delta_Z}{r},
+ \qquad
+ 0<r\le
+ \begin{cases}
+ 2(Z-2)/5 & \text{dla }t=4,\\
+ (Z-2)/2 & \text{dla }t\ge5.
+ \end{cases}
+\end{equation}
+\end{lem}
+
+\begin{proof}
+Najpierw wyprowadzamy wspólny test dla obu zakresów.
+Niech \(A\) będzie końcem średnicy o barwie \(x\) oraz
+\(B(v)=\sum_{i\in C}p_{vi}\).
+W teście z \eqref{intro:main} dajemy masę 1 na każdym
+wierzchołku \(C\) oraz po \(Z-2\) na \(P,Q\).
+Zapas w skali \(p\) wynosi \(Z\delta_Z-(Z-2)g-\Phi_C\).
+Przenosimy \(r\) z \(A\) na \(x\). Wzrost energii wynosi
+\[
+ r\big((Z-2)h_x+B(x)-B(A)\big)-r^2\ell_x.
+\]
+Składnik kwadratowy pochodzi z odległości \(p_{Ax}=\ell_x\).
+Łączna masa jest stała, więc wzrost nie przekracza zapasu.
+Ponieważ \(\delta_Z\ge0\), wystarczy rozpatrzyć
+\(h_x>(1+r)\ell_x/Z\). Oznaczmy
+\[
+ a=\frac{Z-2}{r},\qquad E=2h_x-\ell_x-B(x)+B(A).
+\]
+Jeżeli \(E\le ag\), to wzrost wynosi co najmniej
+\(r[Zh_x-(1+r)\ell_x]-(Z-2)g\). Porównanie z zapasem daje
+\eqref{tr:claim}. Dla obu zakresów mamy \(a\ge2\) oraz
+\((1+r)/Z\ge1/a\), gdyż ostatnia nierówność jest równoważna
+\(2r\le Z-2\). Powtarzające się wystąpienia punktów są dozwolone.
+
+\paragraph{Zmiana wiersza odległości.}
+Dla \(i\) o barwie przeciwnej do \(x\) piszemy
+\(\eta_i=w_i-t_x-p_{xi}\).
+Trójkąty przez \(P,Q\) i nierówność Ptolemeusza
+\(p_{xi}\ge w_i w_x-\ell_i\ell_x\) dają
+\begin{equation}\label{tr:eta}
+ \eta_i\le\min(h_x,h_i,\ell_xh_i+h_xt_i)
+ \le\ell_x\ell_i.
+\end{equation}
+Jeżeli \(A=P\), to w \(c,d\) zmiana wiersza daje razem
+co najmniej \(-R\), w \(y\) co najmniej \(\ell_x-2\ell_y\),
+a w każdym z \(j,j'\) dokładnie \(-t_x-\eta_i\).
+Stąd
+\begin{equation}\label{tr:pside}
+ E\le R+2\ell_y+\eta_j+\eta_{j'}.
+\end{equation}
+
+Jeżeli \(A=Q\), to
+\(E=R_{xj}+R_{xj'}+\eta_c+\eta_d-h_x+\eta_y\).
+Dla \(i=j,j'\) trójkąt daje \(R_{xi}\le2\ell_i\) oraz
+\(R_{xi}+\eta_{a(i)}\le\ell_i+h_x-\xi_i\).
+W drugiej granicy używamy \(p_{xi}\ge p_{a(i)i}-p_{a(i)x}\).
+Z nierówności Ptolemeusza
+\(p_{cd}w_x\le Yp_{cx}+Xp_{dx}\) wynika
+\(Y\eta_c+X\eta_d\le w_xR-Yt_c-Xt_d\le R\).
+
+Kładziemy \(\beta=1/\max(S,1/a)\) oraz
+\(\lambda_i=\beta\ell_{a(i)}\).
+Łączymy obie granice na \(R_{xi}\), dając drugiej wagę \(\lambda_i\).
+Po użyciu \(\eta_y\le h_y\) pozostaje
+\begin{multline}\label{tr:comb}
+ E\le h_y+\sum_{i=j,j'}\big((2-\lambda_i)\ell_i-\lambda_i\xi_i\big)\\
+ {}+\beta(Y\eta_c+X\eta_d)+(1-\beta S)(\eta_c+\eta_d-h_x).
+\end{multline}
+Jeżeli \(\beta S<1\), to \(S<1/a\) i
+\(\eta_c+\eta_d\le S\ell_x\le h_x\) z \eqref{tr:eta}
+oraz \((1+r)/Z\ge1/a\). Zatem
+\[
+ E\le h_y+\sum_{i=j,j'}\big((2-\lambda_i)\ell_i-\lambda_i\xi_i\big)
+ +\beta R .
+\]
+Odejmujemy \(ag\) z \eqref{tr:gopp} i korzystamy z
+\(a-\lambda_i\ge0\) oraz \(\xi_i\le\ell_{a(i)}\ell_i\).
+Otrzymujemy wspólną granicę
+\begin{align}
+ E-ag &\le -(a-\beta)R+(1-a+aV)h_y
+             +F(X)\ell_j+F(Y)\ell_{j'}, \label{tr:qside}\\
+ F(w)&=2-a+(a-\beta)w-\beta w^2. \notag
+\end{align}
+
+\paragraph{Zakres \(a\ge5/2\) dla \(t\ge4\).}
+Niech \(q=s^2\). Średni obwód przekracza
+\(4+1/[L(L+1)]\). Oszacowanie \(2e_C\le(5/2)^2\kappa+1/4\)
+daje dla każdego cyklu \(Y_C\le4+1/8-q\). Stąd \(3<L\le13/3\) i
+\[
+ q<\frac18-\frac1{L(L+1)}\le\frac{17}{208}.
+\]
+Z \(h_i\le s/(1-s)\) i \(\ell_i\le(1+h_i)/2\) możemy przyjąć
+\(H=0.401\), \(U=0.701\).
+Mamy \(M<0.539\). Istotnie, po wstawieniu \(q=17/208\)
+funkcja \(((L+1)q+1/(4L))/(1-q)\) rośnie dla \(L\ge3\).
+Z \eqref{intro:sum} mamy \(\delta<M/t\).
+Stąd
+\[
+ g\le\frac{L\delta}{L-2}<\frac{3t+1}{t(t+3)}M<0.251.
+\]
+Ostatni iloraz maleje dla \(t\ge4\) i w \(t=4\) wynosi \(13/28\).
+Przyjmujemy \(G=0.251\). Z \eqref{tr:glow} mamy \(V<0.84\).
+Ponadto dla \(m=\min(X,Y)\) zachodzi
+\begin{equation}\label{tr:Rbasic}
+ R\ge Yt_c+Xt_d\ge m(S-h_c-h_d)\ge2m(m-H),
+\end{equation}
+więc \(m<0.608\).
+
+\emph{Punkt \(x\) po stronie \(P\).}
+Niech \(u=h_y\), \(W=h_j+h_{j'}\) i \(z=\min(h_j,h_{j'})\).
+Z \(\xi_i\le\ell_{a(i)}h_i\) oraz \(m<0.608\) dostajemy
+\[
+ g\ge R+u+0.299W+0.093z+B_0,\qquad
+ u\le v(W)=G-0.299W.
+\]
+Z \eqref{tr:eta} mamy
+\(\eta_i\le Uh_i+Ht_i\).
+Dolna granica \(b_i\ge(1-u)\ell_i-h_i\) daje
+\((1-u)t_i\le b_i+u h_i\).
+Granice \((1-h_i)\ell_y\le u+b_i\) sumujemy z wagą \(0.58\)
+dla mniejszego \(h_i\) i \(0.42\) dla większego.
+Niech \(T_0=0.42W+0.16z\le H\).
+Po podstawieniu do \eqref{tr:pside} mamy
+\[
+ E\le R+\frac{2(u+0.58 B_0)}{1-T_0}
+         +UW+\frac{H(B_0+uW)}{1-u}.
+\]
+Współczynnik przy \(B_0\) jest mniejszy niż \(5/2\),
+gdyż \(1.16/(1-H)+H/(1-G)<5/2\). Ponadto
+\[
+ \frac{2}{1-T_0}\le\frac{2}{1-0.42W}+\frac{0.32z}{(1-H)^2}
+ \le\frac{2}{1-0.42W}+0.892z.
+\]
+Piszemy \([u]_+=\max(u,0)\). Po odjęciu \((5/2)g\)
+używamy \(u\le v(W)\), \(z\ge[W-H]_+\) i
+\(0.2325-0.892G>0\). Otrzymujemy
+\begin{align*}
+ E-\tfrac52 g\le{}&
+ v(W)\left[\frac{2}{1-0.42W}+\frac{HW}{1-v(W)}-\frac52\right]_+\\
+ &{}-0.0465W-(0.2325-0.892v(W))[W-H]_+.
+\end{align*}
+Prawa strona jest niedodatnia dla \(0\le W\le2H\).
+Do sprawdzenia bierzemy \(l=i/100\), \(u'=(i+1)/100\),
+dla \(i=0,\ldots,80\). Wyrażenie w nawiasie kwadratowym
+rośnie, a \(v\) maleje i pozostaje dodatnie aż do \(0.81\).
+Wystarczy więc sprawdzić następujące 81 nierówności wymiernych.
+\begin{align}
+ v(l)\left[\frac{2}{1-0.42u'}+\frac{Hu'}{1-v(u')}-\frac52\right]_+
+ &\le 0.0465l \notag\\
+ &\quad{} +(0.2325-0.892v(l))[l-H]_+ . \label{tr:gridp}
+\end{align}
+
+\emph{Punkt \(x\) po stronie \(Q\).}
+Przy ustalonym \(\beta\) współczynnik przy \(h_y\) w \eqref{tr:qside}
+oraz \(F(w)\) maleją z \(a\), bo \(V<1\) i \(w<1\).
+Zastępujemy w nich \(a\) przez \(5/2\).
+Z \eqref{tr:glow} mamy \(h_y\le2(G-0.299V)\), zatem
+\[
+ (\tfrac52 V-\tfrac32)h_y
+ \le 5[V-0.6]_+(G-0.299V)<0.022.
+\]
+Dla \(V\ge0.6\) trójmian \(5(V-0.6)(G-0.299V)\) ma wartość co najwyżej
+\(5(G-0.6\cdot0.299)^2/(4\cdot0.299)<0.022\).
+Gdy \(S\le0.4\), mamy \(\beta\ge5/2\), więc oba współczynniki
+\(F(w)\le-0.5\). Dla \(V\le0.6\) wszystkie składniki są
+niedodatnie, a dla \(V>0.6\) składnik \(-0.5V\) pokrywa \(0.022\).
+
+Gdy \(S\ge0.4\), mamy \(\beta=1/S\) oraz
+\[
+ R\ge R_0(S)=[S-U]_+[S-2H]_+,\qquad
+ V\le V_0(S)=\frac{G-R_0(S)}{0.299}.
+\]
+Pierwsza granica wynika z \eqref{tr:Rbasic}, druga z \eqref{tr:glow}.
+Dzielimy zakres na przedziały \([l,u']\), gdzie \(l=i/100\),
+\(u'=(i+1)/100\), \(i=40,\ldots,140\).
+Pomijamy przedziały z \(V_0(l)<0\).
+Na pozostałych oba współczynniki \(F\) są co najwyżej
+\[
+ f=-0.5+\tfrac52 w-\frac{w(1+w)}{u'},
+ \qquad w=\min\bigl(U,(\tfrac52u'-1)/2\bigr).
+\]
+Jest to maksimum paraboli na \([0,U]\), gdy w górnej granicy
+na \(F\) wstawimy \(S=u'\). Gdy \(f<0\) i \(V\le0.6\),
+\eqref{tr:qside} od razu daje \(E\le ag\).
+W pozostałych przypadkach wystarcza sprawdzenie
+\begin{equation}\label{tr:gridq}
+ \left(\tfrac52-\frac1l\right)R_0(l)
+ \ge 0.022+
+ \begin{cases}
+ fV_0(l)& f\ge0,\\
+ 0.6 f& f<0.
+ \end{cases}
+\end{equation}
+Lewa strona jest dolną granicą \((a-\beta)R\), gdyż
+\(R_0\) oraz \(5/2-1/S\) są nieujemne i rosną na rozpatrywanym
+zakresie. Sprawdzian \texttt{030-male-t/sprawdz.py}
+potwierdza \eqref{tr:gridp} i \eqref{tr:gridq} na ułamkach.
+To dowodzi \eqref{tr:claim} dla całego zakresu \(a\ge5/2\),
+także gdy \(t\ge5\).
+
+\paragraph{Zakres \(a\ge2\) dla \(t\ge5\).}
+Mamy \(L\le4\), skąd \(q<3/40\) i \(\kappa<3/37\).
+Największy obwód przekracza średnią graniczną, więc
+\[
+ e>4\kappa+\frac{1+\kappa}{L(L+1)}
+ \ge e_0=\frac{1+81\kappa}{20}.
+\]
+Dla \(z>2\) kładziemy
+\[
+ G_z=\frac{(z+1/2)^2\kappa+1/4-ze_0}{z-2}.
+\]
+Z \((z-2)g\le z(M_z-e)\) wynika \(g\le G_z\).
+Dla \(z=3\) dostajemy \(g\le G_3<0.109\).
+Dla \(z=2.53\) współczynnik przy \(e\) w oszacowaniu
+\(e+2g\) jest ujemny, stąd \(e+2g\le e_0+2G_{2.53}<0.519\).
+Obie granice sprawdzamy na końcach przedziału \([0,3/37]\),
+gdyż wyrażenia po prawej są afiniczne w \(\kappa\).
+
+W tabeli \(h_i\le H\), \(\ell_i\le U=(1+H)/2\), \(g\le G_z\le G\)
+oraz \(HG/(1-G)\le\alpha\).
+Dla \(H\) używamy \(h_i\le s/(1-s)\) i \(s^2=\kappa/(1+\kappa)\).
+Dla \(G\) sprawdzamy wartość \(G_z\) na obu końcach przedziału.
+\begin{center}
+\begin{tabular}{ccccc}
+\toprule
+Przedział \(\kappa\) & \(z\) & \(H\) & \(G\) & \(\alpha\)\\
+\midrule
+\([0,0.075]\)     & \(3\)    & \(0.360\) & \(0.109\) & \(0.045\)\\
+\([0.075,0.078]\) & \(2.4\)  & \(0.368\) & \(0.081\) & \(0.033\)\\
+\([0.078,0.080]\) & \(2.25\) & \(0.375\) & \(0.068\) & \(0.028\)\\
+\([0.080,3/37]\)  & \(2.15\) & \(0.378\) & \(0.054\) & \(0.022\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+W szczególności \(U\le0.689\), a z \eqref{tr:glow} mamy \(V<0.351\).
+Ponadto \(e+g=\sum_{v\in C}h_v\) i
+\(t_j+t_{j'}\le B_0+h_yV\), więc
+\begin{equation}\label{tr:endbudget}
+ h_c+h_d+V\le e+g-(1-V)h_y+B_0\le e+2g<0.519.
+\end{equation}
+Stąd \(S\le1\). Gdyby \(S>1\), mielibyśmy
+\(m=\min(X,Y)>1-U\) oraz
+\(R\ge m(S-h_c-h_d)>0.311\cdot0.481>g\).
+
+\emph{Punkt \(x\) po stronie \(P\).}
+Pokażemy \(R+2\ell_y+\eta_j+\eta_{j'}\le2g\).
+Najpierw z \(R\ge2m_cm_d-h_ch_d/2\) i \eqref{tr:glow} mamy
+\[
+ 2m_d^2+(1-H)\ell_y\le g+H^2/2<0.181.
+\]
+Stąd \(m_d<0.301\). Po dopełnieniu kwadratu w
+\(2m_d+(0.362-4m_d^2)/0.622\) dostajemy
+\(2m_d+2\ell_y<0.622/4+0.362/0.622<0.738\).
+Zatem \(2Y+2\ell_y+\ell_x<0.738+0.378+0.689<2\)
+oraz \(4m_d+h_x<2\).
+Łączymy dokładną granicę
+\(\xi_{j'}\le Yh_{j'}-(1-2m_d)t_{j'}\)
+z \eqref{tr:eta} i \(b_{j'}\ge t_y-h_{j'}\ell_y\).
+Otrzymujemy
+\begin{align*}
+ 2(h_{j'}-\xi_{j'}+b_{j'})-\eta_{j'}-2t_y
+ &\ge (2-2Y-\ell_x-2\ell_y)h_{j'}\\
+ &\quad{}+(2-4m_d-h_x)t_{j'}\ge0 .
+\end{align*}
+
+W punkcie \(j\) wykażemy \(2\xi_j+\eta_j\le2h_j+2b_j\).
+Jeżeli \(2X+\ell_x\le2-\alpha\), to z \eqref{tr:eta} i
+\eqref{tr:ti} mamy
+\begin{align*}
+ 2\xi_j+\eta_j
+ &\le (2X+\ell_x)h_j+h_xt_j\\
+ &\le (2-\alpha+HG/(1-G))h_j+\frac{H}{1-G}b_j .
+\end{align*}
+Oba współczynniki są co najwyżej 2. Pozostaje
+\(2X+\ell_x>2-\alpha\). Wtedy \(X>(2-\alpha-U)/2>1/2\).
+Stosujemy test z masami \(2,3,1,1\) na \(P,Q,c,x\).
+Energia w skali \(p\) wynosi
+\(12-(X+\ell_x)+3(h_c+h_x)+p_{cx}\).
+Z górnej granicy \((7/2)^2/D\) oraz
+\(h_c+h_x\ge2(X+\ell_x)-2\) wynika
+\begin{align*}
+ p_{cx}
+ &\le X+\ell_x-3(h_c+h_x)+0.25+12.25\kappa\\
+ &\le 5X-3.75+5\alpha+12.25\kappa\le 1.175 X.
+\end{align*}
+W ostatniej granicy wystarczy sprawdzić
+\(3.825U-3.75+5\alpha+12.25\kappa\le0\) na prawym
+końcu każdego wiersza tabeli.
+Ptolemeusz na \(Q,x,c,j\) daje \(w_xp_{cj}\le w_cp_{xj}+\ell_jp_{cx}\).
+Po podstawieniu definicji otrzymujemy
+\[
+ w_c\eta_j+w_x\xi_j\le p_{cx}h_j+(p_{cx}-w_c)t_j.
+\]
+Ponieważ \(w_c\ge X>1/2\) i \(w_x\le1\), możemy użyć
+\(\xi_j\le Xh_j\) z mnożnikiem \(2-w_x/w_c\ge0\).
+Korzystamy z \(p_{cx}/w_c\le1.175X/w_c\).
+Po zebraniu składników i użyciu
+\(1.175-w_x\ge0\), \(X/w_c\le1\), dostajemy
+\[
+ 2\xi_j+\eta_j\le(2X+1.175-w_x)h_j+0.175t_j.
+\]
+Z \(w_x\ge\ell_x>2-2U-\alpha\) i \eqref{tr:ti} prawa
+strona jest co najwyżej
+\[
+ \left(4U-2+\alpha+1.175+\frac{0.175G}{1-G}\right)h_j
+ +\frac{0.175}{1-G}b_j .
+\]
+W każdym wierszu tabeli oba współczynniki są mniejsze od 2.
+Łącząc granice dla \(j,j'\) i używając \eqref{tr:g},
+otrzymujemy dla \(A=P\), przy dowolnym \(h_x\),
+\begin{equation}\label{tr:rowp}
+ B(x)-B(P)\ge 2h_x-\ell_x-2g .
+\end{equation}
+
+\emph{Punkt \(x\) po stronie \(Q\).}
+Ponieważ \(V<1/2\), składnik z \(h_y\) w \eqref{tr:qside}
+jest niedodatni. Dla \(S\le1/2\) mamy \(\beta\ge2\) i
+\(F(w)\le (2-a)(1-w)\le0\). Dla \(S>1/2\) mamy
+\(\beta=1/S\). Przy \(w=X,Y\) funkcja \(F(w)\) maleje z \(a\),
+więc
+\[
+ F(w)\le\frac{w(2S-1-w)}{S}
+       \le\frac{2S-1}{S}\min(X,Y).
+\]
+Drugą granicę dla większego z \(X,Y\) sprawdzamy przy dodatnim
+liczniku. Wtedy \(w\le2S-1\) i \(2S-1-w\le S-w\), bo \(S\le1\).
+Jeżeli \(m=\min(X,Y)\ge2S-1\), oba współczynniki są niedodatnie.
+W pozostałym przypadku wystarczy \(R\ge mV\), ponieważ
+\(a-\beta\ge(2S-1)/S\).
+
+Gdy \(h_c+h_d+V\le S\), granicę \(R\ge mV\) daje \eqref{tr:Rbasic}.
+W przeciwnym razie z \eqref{tr:endbudget} mamy
+\[
+ S<0.519,\qquad
+ g-B_0\le e+2g-(h_c+h_d+V)<0.019.
+\]
+Używamy \(g-B_0\ge h_y+(1-U)(h_j+h_{j'})\) i
+\(V\le h_j+h_{j'}+B_0+h_yV\). Ponieważ \(V<1\), wynika stąd
+\[
+ V\le g+\frac{U}{1-U}(g-B_0)<0.152.
+\]
+Wybieramy ten z punktów \(c,d\), dla którego
+\(\ell_i=S-m>1-S>0.481\).
+Stosujemy udowodniony zakres \(a\ge5/2\) przy \(Z=3\), \(r=0.4\).
+Ponieważ \(3\delta_3\le G_3<0.109\), otrzymujemy
+\[
+ t_i\ge\frac8{15}\ell_i-\frac{\delta_3}{0.4}
+ >\frac8{15}\cdot0.481-\frac{0.109}{1.2}>0.152 .
+\]
+Zatem \(R\ge mt_i\ge mV\). To daje \(E\le ag\) także po
+stronie \(Q\). Przy \(a=2\) po tej stronie wystarcza
+\(h_x\ge\ell_x/2\), aby w \eqref{tr:comb} pominąć ostatni
+składnik i otrzymać \(B(x)-B(Q)\ge2h_x-\ell_x-2g\).
+Granice liczbowe w zakresie \(t\ge5\) weryfikuje
+na ułamkach \texttt{036-dlugie-greedy/sprawdz\_dziewiec.py}.
+\end{proof}

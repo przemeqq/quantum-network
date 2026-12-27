@@ -1,0 +1,424 @@
+\section{Niezgodne trójki przy \texorpdfstring{\(5\le L\le7\)}{5 ≤ L ≤ 7}}
+\label{p5:large}
+
+\begin{thm}
+Przy założeniach sekcji~\ref{p5:miesz} nierówność \eqref{p5:m9}
+zachodzi dla \(1/14\le a\le 1/10\). W układach rozpatrywanych
+poniżej równość wymaga, by co najmniej jeden pięciokąt miał obwód \(4D\).
+\end{thm}
+
+\subsection{Współrzędne i układy cykli}
+
+Dla \(a=1/10\) granica wynika już z oszacowania dla wszystkich wag
+\cite{pakowania}. Dowód poniżej obejmuje również ten koniec przedziału,
+jeśli zachodzą założenia geometryczne sekcji~\ref{p5:miesz}
+i \(s^2\le2a^2\). Używamy \(L=1/(2a)\), \(\delta=s^2-a^2\) i
+\[
+\begin{gathered}
+ p_{ij}=\frac{d(i,j)}D,\qquad d_0=\frac{\delta}{D},\qquad
+ N=Ld_0,\\ M=M_6=\frac{a+a^2}{D}+6d_0,\qquad
+ k=\frac{s^2}{D},\qquad H=\frac{167}{1000},\quad U=\frac{1+H}{2}.
+\end{gathered}
+\]
+Litera \(H\) w tej sekcji oznacza stałą. Wielkość \(H\)
+z \eqref{p5:m6} oznaczymy przez \(H_K\).
+Niech \(P,Q\) będą końcami średnicy, a \(P_i\) bliższym końcem dla
+pozycji \(i\), z ustaloną regułą przy remisie. Drugi koniec oznaczamy
+przez \(Q_i\). Barwą pozycji jest \(P_i\). W skali \(p\) kładziemy
+\[
+ \ell_i=p_{iP_i},\qquad t_i=1-p_{iQ_i},\qquad
+ h_i=\ell_i-t_i,\qquad x_i=\ell_i+t_i .
+\]
+Z nierówności trójkąta mamy \(0\le t_i\le\ell_i\), a z wyboru barwy
+\(x_i\le1\). Test mas na trzech punktach daje
+\(h_i^2\le4s^2\ell_i(1-t_i)\). Istotnie, dla dwóch odległości
+\(u=\ell_i,\ v=1-t_i\) dodatnich bierzemy masy w \(P_i,Q_i,i\)
+proporcjonalne do \(v(1+u-v),u(1+v-u),u+v-1\).
+Czterokrotność energii w skali \(p\), po normalizacji mas do sumy 1,
+wynosi \(4uv/(4uv-h_i^2)\). Test w skali \(d\) daje żądaną
+nierówność. Gdy \(uv=0\), nierówność trójkąta daje \(h_i=0\).
+Ponieważ \(2\sqrt{uv}\le u+v=1+h_i\), mamy
+\(h_i\le s/(1-s)<1/6<H\), gdzie \(s^2\le1/50<1/49\).
+Z \eqref{p5:m8} dla listy \(P,Q,i\) dostajemy ponadto \(h_i\le M-2d_0\).
+W szczególności \(\ell_i=(x_i+h_i)/2\le U\).
+
+Dla pięciokąta \(C\) niech \(e_C=Y_C/D-4\). Naruszenie
+\eqref{p5:m9} jest równoważne nierówności
+\begin{equation}\label{p5:l1}
+ \sum_C e_C-2M>0.
+\end{equation}
+Przy \(\sum_C e_C\ge2M\), z \(e_C\le M-2d_0\) według
+\eqref{p5:m8} wynika \(e_C\ge4d_0\) dla każdego \(C\).
+Oznaczmy \(J_C=\sum_{i\in C}h_i\). Test na cyklu z dodatkowymi
+masami 2 na \(P,Q\) daje \(DJ_C\le10s^2+1/8-De_C\).
+W konsekwencji
+\[
+ D\bigl(J_C-\tfrac89(e_C+\tfrac12)\bigr)
+ \le \tfrac{94}{9}s^2-\tfrac{23}{72}-\tfrac{17}{9}De_C<0.
+\]
+Ponieważ \(e_C\le M-2d_0<1/2\), stąd \(J_C<1\). Rachunek
+ptolemejski z \href{../data/019-piec/README.md}{notatki 019, \S4}
+przy co najmniej trzech krawędziach jednobarwnych daje
+\[
+ e_C\le J_C-\tfrac12+\tfrac12\sum_{ij\in C}h_ih_j
+ \le J_C-\tfrac12+\tfrac18 J_C^2\le \tfrac98 J_C-\tfrac12<e_C .
+\]
+W pierwszym kroku zapisuje się \(2p_{ij}\le(1+h_i)(1+h_j)
++\sigma_{ij}(1-x_i)(1-x_j)\), gdzie \(\sigma_{ij}=1\) dla różnych
+barw i \(-1\) dla jednakowych. Suma składników ze znakiem jest wtedy
+najwyżej 2. W drugim kroku korzystamy z
+\(\sum_{ij\in C}h_ih_j\le J_C^2/4\). Przeniesienie łącznej masy dwóch
+niesąsiednich pozycji do tej o większej sumie mas sąsiadów nie obniża
+sumy iloczynów. Po powtórzeniu kroku dodatnia masa leży na jednej
+pozycji lub jednej krawędzi, gdzie granica \(J_C^2/4\) jest bezpośrednia.
+Każdy z trzech pięciokątów ma zatem jedną krawędź jednobarwną.
+
+Zapisujemy każdy cykl jako \((c,j,y,j',d)\), gdzie \(cd\) jest
+krawędzią jednobarwną. Pozycję występującą jako \(j,y,j'\)
+któregokolwiek cyklu nazywamy zablokowaną. Niech \(G_0\) składa się
+z trzech krawędzi jednobarwnych. Gdy \(G_0\) jest dwudzielny i wszystkie
+blokady w każdej składowej leżą po jednej stronie, nadajemy wyróżnioną
+barwę zgodności drugiej stronie tej składowej. W każdym cyklu otrzymuje
+ją dokładnie jeden koniec krawędzi jednobarwnej, a barwy pozostałych
+pozycji są naprzemienne. Niezgodność wymusza więc trójkąt albo prostą
+nieparzystą ścieżkę między dwiema blokadami.
+
+Poniżej podajemy pełny katalog
+z \href{../data/027-trzy-pieciokaty/README.md}{notatki 027, \S1}.
+Pozycje w nawiasach są kolejnymi pozycjami cyklu. Zachowujemy wskazane
+utożsamienia. Inne wystąpienia tego samego punktu można zapisać osobno
+z odległością zero. W teście mas dodajemy masy takich wystąpień.
+Po wspólnej zamianie nazw barw pierwszy cykl ma barwę 0 na końcach
+krawędzi jednobarwnej. W obrębie każdego cyklu pierwsza, trzecia i piąta
+pozycja mają tę samą barwę, a druga i czwarta przeciwną.
+
+\begin{itemize}
+\item Dla \texttt{triangle} cykle to
+  \((0,3,4,5,1)\), \((1,6,7,8,2)\), \((2,9,10,11,0)\).
+  Wszystkie krawędzie jednobarwne mają barwę 0. Zmieniamy nazwy
+  wierzchołków trójkąta tak, by \(x_0\ge x_1\ge x_2\), i bierzemy
+  \(S=\{0\}\).
+\item Ścieżka \((0,1,2,3)\) używa wszystkich trzech krawędzi
+  jednobarwnych, każda ma barwę 0. Końce ścieżki mogą być blokowane
+  tylko na pozycji \(y\). Pierwszy cykl może blokować tylko 3,
+  ostatni tylko 0, środkowy tylko jeden z końców. Jeśli blokują
+  dwa skrajne cykle, mamy \texttt{three} z cyklami
+  \((0,4,3,5,1)\), \((1,6,9,7,2)\), \((2,8,0,10,3)\).
+  Odwrócenie ścieżki pozwala założyć \(x_1\ge x_2\), stąd \(S=\{1\}\).
+  W pozostałych przypadkach po ewentualnym odwróceniu blokują
+  pierwszy i środkowy cykl. Zapis to
+  \((0,4,3,5,1)\), \((1,6,0,7,2)\), \((2,8,9,10,3)\).
+  Przy \(x_1\ge x_2\) mamy \texttt{threea} i \(S=\{1\}\),
+  przy \(x_2\ge x_1\) mamy \texttt{threeb} i \(S=\{2\}\).
+\item Dla ścieżki długości jeden pierwszy cykl to \((0,2,3,4,1)\).
+  Gdy ten sam cykl blokuje oba końce, blokady zajmują w nim \(j,j'\),
+  więc drugi cykl to \((5,0,6,1,7)\). Trzeci to \((8,9,10,11,12)\).
+  Krawędzie jednobarwne cykli drugiego i trzeciego mają barwy
+  odpowiednio \(1,1\) w \texttt{jj1} oraz \(1,0\) w \texttt{jj2}.
+  Gdy blokują dwa różne cykle, symbole \texttt{jj0}, \texttt{jy0},
+  \texttt{yy0} wskazują pozycje blokad \(0,1\).
+  W drugim cyklu bierzemy \((5,0,6,7,8)\) dla \(j\) lub
+  \((5,6,0,7,8)\) dla \(y\). W trzecim odpowiednio
+  \((9,1,10,11,12)\) lub \((9,10,1,11,12)\).
+  Barwa krawędzi jednobarwnej jest 1 przy blokadzie \(j\), a 0
+  przy blokadzie \(y\).
+\end{itemize}
+
+W ostatniej grupie dopisujemy po jednej cyfrze dla cykli drugiego
+i trzeciego. Cyfra 0 oznacza \(x_c\ge x_d\), a 1 oznacza \(x_d\ge x_c\).
+Zbiór \(S\) zawiera po jednym końcu o większym \(x\) z tych dwóch
+cykli, zgodnie z cyfrą również przy remisie. Przy blokadzie \(y\)
+lub w swobodnym cyklu można odwrócić cykl i wybrać 0. W
+\texttt{jj1} i \texttt{jj2} odwrócenie drugiego cyklu wymaga jeszcze
+zamiany nazw 0 i 1 na pierwszej krawędzi, więc wystarcza para cyfr 00.
+W \texttt{jj0} zamiana cykli drugiego i trzeciego wraz z nazwami 0 i 1
+daje trzy pary 00, 01, 11. W \texttt{jj0\_00}, \texttt{jj0\_11}
+i \texttt{yy0\_00} ta symetria pozwala założyć \(x_0\ge x_1\).
+W \texttt{jy0} pozostają 00 i 10, a w \texttt{yy0} pozostaje 00.
+Łącznie mamy dwanaście układów. W każdym z nich co najmniej jeden
+cykl omija \(S\).
+
+\subsection{Nierówności dla całego przedziału}
+
+Dla każdego układu rozpatrujemy \(L\in[A,B]\), gdzie końcami są
+kolejno \(5,6,7\), z dodatkowym punktem podziału \(13/2\) w
+\texttt{triangle}. Kładziemy \(\theta=L-A\), \(V=\theta M\)
+i \(z_i=\theta h_i\), z \(z_P=z_Q=0\).
+Z tożsamości \((2L-1)(M-6d_0)=1+d_0\) mamy
+\begin{equation}\label{p5:l2}
+ \begin{aligned}
+ V&=\tfrac12+(\tfrac12-A)M-\tfrac52 d_0+6N,\\
+ 0&\le M\le\tfrac{174}{1000},\qquad
+ 0\le d_0\le\tfrac{11}{1000},\qquad Ad_0\le N\le Bd_0,\qquad
+ N\le\tfrac6{100},\\
+ 2N+7d_0&\le M,\qquad
+ k=d_0+\frac{M-6d_0}{2L+1}\le\widehat k
+ =d_0+\frac{M-6d_0}{2A+1}.
+ \end{aligned}
+\end{equation}
+W granicach liczbowych używamy \(D\ge49/50\) i
+\(0\le\delta\le a^2\le1/100\). W granicy na \(N\) używamy
+\(La^2=a/2\). Nierówność \(2N+7d_0\le M\) wynika z
+\((2L+1)\delta\le(2L+1)a^2=a+a^2\).
+Wiersze \texttt{min,max} ograniczają \(M,d_0,N\) jak wyżej, a
+\(p_{ij}\) i \(z_i\) do przedziału \([0,1]\). W kodzie \(d_0\)
+nosi nazwę \texttt{D}. Kody \texttt{Nl,Nh,dM} odpowiadają
+nierównościom na \(N\) i \(2N+7d_0\) z \eqref{p5:l2}.
+Z \(0\le\theta\le B-A\le1\) mamy
+\[
+ 0\le V\le(B-A)M,\qquad
+ 0\le z_i\le(B-A)h_i,\qquad
+ 0\le V-z_i\le(B-A)(M-h_i).
+\]
+To wiersze \texttt{Vl,Vh}, \texttt{zl,zh} oraz \texttt{vl,vh}.
+
+\paragraph{Przesunięty test mas.}
+Niech \(u_i\ge0\), także na \(P,Q\), mają sumę \(2A+1\).
+Dodajemy po \(\theta\) do \(P,Q\). Energia w skali \(p\) rośnie o
+\(\theta(2A+1)+\theta^2+\sum_i u_i z_i\), gdyż
+\(p_{iP}+p_{iQ}=1+h_i\). Górna granica z testu mas wynosi
+\[
+ (L+\tfrac12)^2(1+k)=L(L+1)+LM+L(L-5)d_0.
+\]
+Po odjęciu przyrostu używamy \(L^2\le(A+B)L-AB\), czyli
+\((L-A)(L-B)\le0\), i dostajemy
+\begin{equation}\label{p5:l3}
+ \sum_{i<j}u_i u_j p_{ij}+\sum_i u_i z_i
+ \le A(A+1)+AM+V+(A+B-5)N-ABd_0.
+\end{equation}
+Kod \texttt{m} normalizuje podany wektor mas do sumy \(2A+1\).
+Kod \texttt{aM} normalizuje do sumy 1 i zapisuje test w postaci
+\(4\sum_{i<j}u_i u_j p_{ij}\le1+\widehat k\).
+
+\paragraph{Mieszany test mas.}
+Dla listy \(C\) długości \(2j+1\), gdzie \(j=1,2\), piszemy
+\[
+ e_C=\sum_{uv\in C}p_{uv}-2j,\qquad
+ g_C=\sum_{i\in C}h_i-e_C\ge0 .
+\]
+Nierówność \(g_C\ge0\) oraz
+\(\sum_{\{i,i'\}\subset C}p_{ii'}\ge j e_C+j(j+1)\)
+wynikają z lematu 10 i twierdzenia 11 w \cite{wang}.
+Obie nierówności stosują się również do list z powtórzonymi punktami.
+Wybieramy \(f=0\) lub \(2/9\le f\le 1-7/[6(A-j)]\) i kładziemy
+\(\beta=(1-f)(1-j/A)\), \(c_f=2f^2+(24/7)f(1-f)\).
+Pokażemy, że
+\begin{equation}\label{p5:l4}
+ e_C+\beta g_C-M+(c_f-1)N+
+       \bigl(5+c_f(j^2/B-2j)\bigr)d_0\le0 .
+\end{equation}
+
+Niech \(A_0,B_0\) będą wektorami mas z sekcji~\ref{p5:miesz}.
+Wektor \(A_0\) daje po jednostce masy na \(P,Q\), a \(B_0\) po pół
+jednostki na czterech punktach kliki. Dla \(x=L-j\) dokładamy
+\(x((1-f)A_0+fB_0)\) do mas jednostkowych na pozycjach \(C\).
+Gdy \(\delta>0\) i \(f>0\), rozwinięcie jak w \eqref{p5:m7}
+w skali \(d\) daje
+\[
+ (L+\tfrac12)^2\ge
+ L\bigl(Y_C+(L+1-2j)D\bigr)+(1-f)xDg_C+G_f,\qquad
+ G_f=x^2\bigl(f^2K+f(1-f)H_K\bigr)-2fxt .
+\]
+Na mocy \eqref{p5:m4} i \eqref{p5:m6},
+\(K=2\delta+w\) i \(H_K\ge(12/7)(K+t)-2w\). W dolnej granicy
+na \(G_f/x^2\) współczynnik przy \(\delta\) to \(c_f\),
+a współczynniki przy \(w,t\) wynoszą
+\[
+ f^2-\tfrac27 f(1-f),\qquad
+ f\bigl(\tfrac{12}{7}(1-f)-2/x\bigr).
+\]
+Oba są nieujemne przez wybór \(f\) i \(x\ge A-j\).
+Zatem \(G_f\ge c_f x^2\delta\). Po podzieleniu przez \(LD\) mamy
+\[
+ e_C+(1-f)(1-j/L)g_C
+ \le M+(L-5)d_0-c_f(L-2j+j^2/L)d_0 .
+\]
+Dla \(f=0\) ten sam wzór daje test z samym \(A_0\), bez założeń
+o klice. Gdy \(\delta=0\), wynik dla \(f>0\) wynika z testu
+dla \(f=0\) przez \(g_C\ge0\). Teraz \(L\ge A\) w dolnej
+granicy współczynnika przy \(g_C\) oraz \(1/L\ge1/B\) dają
+\eqref{p5:l4}.
+
+Kod \texttt{mix} podaje licznik i mianownik \(f\), a
+\texttt{mix0} używa \(f=0\). Typ 1 oznacza listę \((i,P,Q)\),
+dla której \(e_C=h_i\) i \(g_C=0\). Typ 2 oznacza listę
+z dwóch podanych pozycji i jednego z \(P,Q\). Typ 5 wskazuje
+jeden z pięciokątów układu.
+
+\paragraph{Pozostałe wiersze cyklowe i liniowe.}
+Wiersz \texttt{w} to nierówność Wang i in.
+\(\sum_{\{i,j\}\subset C}p_{ij}\ge2e_C+6\), a
+\texttt{nE} wymaga \(e_C\ge0\). Kod \texttt{g} podaje
+liczbę \(z\ge2\) i używa
+\[
+ 2e_C+(z-2)\sum_{i\in C}h_i\le(z+\tfrac12)^2\widehat k+\tfrac14 .
+\]
+Aby to uzyskać, przykładamy jednostkowe masy na cyklu i po
+\(z-2\) na \(P,Q\). Ich energia jest co najmniej
+\[
+ 2e_C+6+(z-2)\Bigl(5+\sum_{i\in C}h_i\Bigr)+(z-2)^2
+ =2e_C+(z-2)\sum_{i\in C}h_i+z(z+1)
+\]
+w skali \(p\). Test dla \(z=4\) uzasadnia też użyte wcześniej
+oszacowanie na \(DJ_C\), gdy zachowamy \(k\) zamiast \(\widehat k\).
+Kod \texttt{t} oznacza nierówność trójkąta, \texttt{c} oznacza
+\(x_i\le1\), \texttt{r} sprawdza porządek \(x_i\ge x_j\)
+z katalogu, a \texttt{s} używa symetrii \(x_0\ge x_1\)
+w trzech układach wymienionych powyżej.
+
+\paragraph{Wiersze z ograniczeniami odległości.}
+Stosujemy rachunek z \cite[\S7.4]{pakowania}.
+Jeśli dana gałąź zapewnia \(a_i\le x_i\le b_i\), to
+\[
+ \frac{a_i}{2}\le\ell_i\le E_i:=\min(b_i,(b_i+H)/2),\qquad
+ 1-\frac{b_i}{2}\le p_{iQ_i}\le W_i:=\min(1,1-(a_i-H)/2).
+\]
+Wiersz \texttt{b} przyjmuje dolną lub górną granicę \(x_i\)
+z dotychczasowych podziałów gałęzi. Sprawdzian dopuszcza
+granice początkowe 0 i 1 wszędzie tam, gdzie wiersz korzysta
+z przedziału. Ptolemeusz dla \(i,j,P,Q\) daje
+\[
+ \begin{array}{ll}
+ p_{ij}\le\ell_i+\ell_j-x_i t_j-t_i h_j & (P_i=P_j),\\
+ p_{ij}\le 1-t_i-(1-x_i)t_j+\ell_i h_j & (P_i\ne P_j).
+ \end{array}
+\]
+W pierwszym wierszu kod \texttt{l3} zastępuje \(x_i,t_i\)
+przez \(a_i,\max(0,(a_i-H)/2)\). W drugim kod \texttt{a3}
+zastępuje \(x_i,\ell_i\) przez \(b_i,E_i\).
+Kody \texttt{o3,p3} ograniczają nadwyżkę nad \(1-t_i\)
+w drugim wierszu przez \(Uh_j\) i \(H\ell_i\).
+Gdy \(x_i\le1/2\), mamy \(1-x_i\ge\ell_i\). Ponadto
+\(h_j-t_j=2h_j-\ell_j\le4s\sqrt{\ell_j}-\ell_j\le4s^2\).
+Kod \texttt{px1} ogranicza wtedy nadwyżkę przez \(4\ell_i/49\).
+
+Inne uporządkowanie Ptolemeusza dla tych samych czterech pozycji daje
+\[
+ p_{iP_j}-p_{ij}\le p_{iP_j}t_j+p_{iQ_j}\ell_j.
+\]
+Kod \texttt{rv1} zastępuje współczynniki po prawej przez \(E_i,W_i\)
+w kolejności wynikającej z barw. Dla przeciwnych barw prawa strona
+to \((1+h_i)t_j+\ell_i h_j\). Kod \texttt{rv2} używa
+\(h_i\le\min(b_i,H)\) i \(\ell_i\le E_i\).
+
+Dla kodu \texttt{pp} bierzemy pozycję \(j\), jej bliższy koniec
+\(O=P_j\) oraz dwie pozycje \(c,s\). Dwie nierówności Ptolemeusza
+dają \(\lvert p_{Oc}p_{js}-p_{Os}p_{jc}\rvert\le\ell_j p_{cs}\).
+Przez nierówność trójkąta mamy
+\(\lvert p_{jc}-p_{Oc}\rvert\le\ell_j\) i
+\(\lvert p_{Os}-p_{Oc}\rvert\le p_{cs}\).
+Dodając iloczyn tych ograniczonych różnic, otrzymujemy
+\[
+ p_{Oc}\lvert p_{js}-p_{Os}-p_{jc}+p_{Oc}\rvert\le2\ell_j p_{cs}.
+\]
+Zamiana \(c,s\) pozwala zastąpić \(p_{Oc}\) przez
+\(\max(p_{Oc},p_{Os})\). Wiersz bierze jeden z dwóch znaków wyrażenia
+pod modułem, dzieli przez dodatnią dolną granicę tego maksimum i
+używa \(\ell_j\le E_j\).
+
+Dla kodu \texttt{pp2} bierzemy \(i,j\) tej samej barwy i dowolną
+pozycję \(s\). Ptolemeusz dla \(s,i,j,Q_i\) daje
+\[
+ p_{si}-p_{sj}\le p_{sQ_i}p_{ij}+p_{si}t_j-p_{sj}t_i.
+\]
+Stosujemy górną granicę \(p_{sQ_i}\) z zakresu \(x_s\).
+Jeśli zakres dla \(p_{sP_i}\) to \([l,r]\), nierówność trójkąta
+daje \(p_{si}\le\min(1,r+E_i)\) oraz
+\(p_{sj}\ge\max(0,l-E_j)\). To odpowiednie granice w dwóch ostatnich
+iloczynach. W obu kodach wszystkie dodatkowe granice przedziałów
+muszą wynikać z dotychczasowych podziałów bieżącej gałęzi.
+
+\subsection{Sprawdzanie reszt}
+
+Dla każdego układu i przedziału \([A,B]\) mamy drzewo, które
+zaczynamy od \(0\le x_i\le1\). Węzeł \([i,b,l,r]\)
+przekazuje do \(l\) warunek \(x_i\le b/10^4\), a do \(r\)
+warunek \(x_i\ge b/10^4\). Punkt podziału należy do obu części.
+Liść zawiera wiersze \([\text{waga},\text{kod},\text{argumenty}]\).
+Wszystkie wagi są dodatnimi liczbami całkowitymi. Dla każdego
+wiersza \(F_j\le0\) odejmujemy jego wielokrotność od celu
+\(10^{14}(\sum_C e_C-2M)\). Po rozwinięciu i podstawieniu \(V,\widehat k\)
+otrzymujemy formę afiniczną \(R\) w \(p_{ij},z_i,M,d_0,N\).
+W rachunku \(p_{ii}=0\), \(p_{PQ}=1\) i \(z_P=z_Q=0\).
+Na dopuszczalnej tabeli na tej gałęzi \(R\) jest co najmniej tak
+duża jak przeskalowany cel.
+
+W pierwszym teście wstawiamy górny koniec odpowiedniego przedziału
+przy współczynniku dodatnim, a dolny przy ujemnym. Przedziały to
+\([0,1]\) dla \(p_{ij},z_i\) i granice z \eqref{p5:l2}
+dla \(M,d_0,N\). Liść przechodzi ten test, jeżeli otrzymana
+górna granica na \(R\) jest ściśle ujemna.
+
+W drugim teście, dla pierwszej pozycji \(S_0\in S\), definiujemy
+\[
+ F_*=\sum_{i\notin S}\ell_i+\sum_{i\in S}(M-h_i)
+                  +\sum_{i\in S}p_{iS_0}\ge0 .
+\]
+Sumy biegną po pozycjach układu. Kładziemy
+\(R'=R+\varepsilon F_*\), gdzie \(\varepsilon=10^{10}\).
+Przy następującym podstawieniu każda zmienna zmienia się
+o najwyżej \(20F_*\).
+
+\begin{enumerate}
+\item Zastępujemy \(d_0,N\) zerami, a \(M\) przez \(M'=1/(2L-1)\).
+  Ponieważ \(h_{S_0}\le M-2d_0\), mamy \(2d_0\le F_*\).
+  Stąd \(N\le7d_0\) i \(M-M'=(6+M')d_0\le7d_0\).
+\item Każdą pozycję poza \(S\) przesuwamy do jej bliższego końca
+  średnicy, każdą pozycję z \(S\) do \(S_0\). Nierówność trójkąta
+  ogranicza zmianę każdej odległości przez \(2F_*\).
+\item Odległości od \(S_0\) do \(P,Q\) zastępujemy przez
+  \(((1+M'+v)/2,(1+M'-v)/2)\). Przy jednej barwie w \(S\)
+  zachowujemy znak starej różnicy \(p_{S_0P}-p_{S_0Q}\) i obcinamy
+  jej moduł do \(1-M'\). Ponieważ stary moduł jest najwyżej
+  \(1-h_{S_0}\), różnica zmienia się co najwyżej o
+  \(\lvert M'-h_{S_0}\rvert\).
+  Przy dwóch barwach bierzemy \(v=0\). Wtedy stary moduł jest
+  co najwyżej \(2p_{iS_0}\le2F_*\) dla pozycji \(i\in S\)
+  o barwie przeciwnej do \(S_0\). W obu przypadkach suma odległości
+  zmienia się o \(\lvert M'-h_{S_0}\rvert\le7d_0+F_*\).
+  Po obu operacjach odległości zmieniają się więc o najwyżej \(20F_*\).
+\item Zastępujemy \(z_i\) zerem poza \(S\), a na \(S\) przez
+  \((L-A)M'\). Poza \(S\) używamy \(h_i\le\ell_i\) i
+  \(L-A\le1\). Na \(S\) mamy \(\lvert M'-h_i\rvert\le7d_0+F_*\).
+\end{enumerate}
+
+Niech \(\|R'\|_1\) będzie sumą modułów współczynników
+wszystkich zmiennych w \(R'\), bez stałej. Sprawdzian potwierdza
+\(20\|R'\|_1<\varepsilon\) i niedodatniość \(R'\) po podstawieniu.
+W tym drugim kroku dla ustalonego \(L\) forma jest afiniczna
+w \(v\). Sprawdzamy \(v=0\), a przy jednej barwie również
+\(v=\pm(1-M')\) ze znakiem wynikającym z tej barwy.
+W każdym z tych przypadków forma jest afiniczna w \(M'\), gdyż
+\((L-A)M'=1/2+(1/2-A)M'\). Wystarczy zatem sprawdzić \(L=A,B\).
+Przed podstawieniem \(R'\le20\|R'\|_1 F_*\).
+W konsekwencji \(R\le0\), a przy \(F_*>0\) mamy \(R<0\).
+Oba testy wykluczają \eqref{p5:l1} na odpowiadających im gałęziach.
+To dowodzi \eqref{p5:m9}.
+
+\paragraph{Równość.}
+Przy \(\sum_C e_C=2M\) wszystkie \(e_C\ge0\), a redukcja do katalogu
+pozostaje ważna. Pierwszy test daje \(R<0\), więc równość może
+wystąpić tylko w liściu drugiego testu i wymaga \(F_*=0\).
+Wtedy każda pozycja poza \(S\) ma odległość zero do \(P\) lub \(Q\).
+W każdym z dwunastu układów co najmniej jeden cykl omija \(S\).
+Jego krawędzie mają długości 0 albo 1 w skali \(p\), a liczba
+przejść pomiędzy \(P\) i \(Q\) jest parzysta, więc obwód wynosi
+co najwyżej 4. Ponieważ \(e_C\ge0\), dla tego cyklu \(e_C=0\).
+W szczególności równość jest wykluczona przy trzech dodatnich \(e_C\).
+
+\subsection{Odtworzenie sprawdzenia}
+
+\href{../data/086-piec-duze-a/trojki.json.gz}{Certyfikat} zawiera dwanaście
+układów, 25 drzew i 257 liści. W 208 liściach wystarcza pierwszy test,
+w 49 drugi. \href{../data/086-piec-duze-a/sprawdz.py}{Sprawdzian} pobiera
+układy z \href{../data/027-trzy-pieciokaty/sprawdz.py}{katalogu 027},
+sprawdza klucze i liczbę drzew dla każdego układu, weryfikuje warunki
+wierszy na gałęziach, a następnie oblicza reszty opisanymi wyżej
+metodami. Wagi znaleziono przez programowanie liniowe. Sprawdzenie
+używa wyłącznie liczb całkowitych i ułamków.
+Polecenie uruchamiamy z katalogu głównego projektu w Pythonie 3.10
+lub nowszym.
+\begin{verbatim}
+python -B -X utf8 paper/v4.0/data/086-piec-duze-a/sprawdz.py
+\end{verbatim}
+Pozostałe parametry obejmuje dowód w sekcji~\ref{p5:small}.

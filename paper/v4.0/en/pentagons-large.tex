@@ -1,0 +1,496 @@
+\section{At least 27 pentagons}\label{sec:large}
+
+\subsection{Common bounds}\label{big:common}
+
+Assume that the length sum exceeds the threshold \(T\). Write \(\Delta_C=M-e_C\) and
+\(u_0=(L-2)/2\). Since \(T=4tD+(t-1)DM\), we have
+\begin{equation}\label{big:budget}
+ \sum_C\Delta_C<M,\qquad 0\le\delta<M/t,\qquad
+ 0\le (L-2)g_C\le L\Delta_C.
+\end{equation}
+Lemma~\ref{tr:main} with parameter \(L\) gives
+\begin{equation}\label{big:transfer}
+ h_i\le \frac{1+r}{L}\ell_i+\frac{\delta}{r}
+ \quad(0<r\le u_0),\qquad h_i\le\frac{\ell_i}{2}+\frac{\delta}{u_0}.
+\end{equation}
+
+In the mass test the energy on the \(p\) scale is
+\(\mathcal E(\mu)=\sum_{i<j}\mu_i\mu_jp_{ij}\), with upper bound
+\((\sum_i\mu_i)^2/(4D)\). With unit masses on \(C\) and additional masses \(z-2\) at
+\(P,Q\), the slack below this bound is at most
+\begin{equation}\label{big:mass-budget}
+ z(M_z-e_C)-(z-2)g_C .
+\end{equation}
+The theorem of Wang et al. on the sum of pairwise distances on a cycle gives
+\(\Phi_C=\sum_{i<j\in C}p_{ij}-2(e_C+4)+2\ge0\). The sum of distances from \(P,Q\) to
+the sites on the cycle is \(5+e_C+g_C\). Substituting into the energy gives the slack
+\eqref{big:mass-budget} less \(\Phi_C\). Add masses at coincident sites.
+
+Since \(g_C\ge0\), every \(z\ge2\) gives \(Y_C\le4+1/(4z)-(3-z)s^2\). The mean perimeter
+exceeds \(4+1/[L(L+1)]\). If \(s\ge1/4\), the test with \(z=2\) bounds the perimeter by
+\(4+1/16\). If \(s=0\), taking \(z\to\infty\) bounds the perimeter by \(4\). Thus
+\(0<s<1/4\) and substituting \(z=1/(2s)\) gives \(s-3s^2>1/[L(L+1)]\). The bounds below
+follow by checking the endpoints of the intervals for \(s,L\) and using
+\(M=((L+1)s^2+1/(4L))/(1-s^2)\) and \(s/(1-s)<H\). At the upper endpoint \(s=0.215\),
+the function \(M\) increases with \(L\). In the first row, the two terms in the
+numerator can be bounded separately.
+\[
+\begin{array}{c|c|c|c|cc}
+ t&L&s&M&H&U=(1+H)/2\\ \hline
+ t\ge48&(3,3.086]&(0.13,0.2034)&(0.151,0.264)&0.264&0.632\\
+ 27\le t\le47&[3.086,3+4/26]&(0.117,0.215)&(0.135,0.285)&0.274&0.637
+\end{array}
+\]
+We have \(h_i\le H\) and \(\ell_i\le U\) because \(2\ell_i\le1+h_i\). In the first
+range, \(\delta<0.0055\).
+
+For a cycle \(C=(c,j,y,j',d)\), set \(X=\ell_c,\ Y=\ell_d\), \(R=R_{cd}\) and
+\(a(j)=c,\ a(j')=d\). Use signed \(\xi_i=p_{a(i)i}-w_{a(i)}\) and let \(b_i=1-p_{iy}\).
+Let \(Z=\xi_j+\xi_{j'}-b_j-b_{j'}\) and \(Z_+=\max(Z,0)\). Summing the five edge lengths
+and using the geometry from the introduction gives
+\begin{align}
+ e_C&=h_c+h_d-R+Z,\qquad
+ R\ge Yt_c+Xt_d=2m_cm_d-h_ch_d/2,\label{big:geom}\\
+ \xi_i&\le\min(t_{a(i)},\ell_{a(i)}h_i-(1-2m_{a(i)})t_i),\label{big:xi}\\
+ b_i&\ge\max(0,t_i-\ell_i h_y,t_y-\ell_y h_i).\label{big:b}
+\end{align}
+The diameter gives \(\xi_i\le t_{a(i)}\) and \(b_i\ge0\). We also use the full Ptolemy
+expansion for sites of opposite colours.
+\begin{equation}\label{big:full-b}
+ b_i\ge t_i-\ell_i h_y+(1-2m_i)t_y
+ \ge t_i+(1-2\ell_i)\ell_y-(1-\ell_i)h_y .
+\end{equation}
+The second step uses \(t_y\ge0\).
+
+Let \(V=\ell_j+\ell_{j'}\). From \eqref{big:geom}--\eqref{big:b} we get
+\(g_C\ge R+h_y+\sum_{i=j,j'}((1-U)h_i+b_i)\). Hence
+\begin{align}
+ g_C&\ge R+(1-H)\ell_y+(1-U)(h_j+h_{j'}),\label{big:g1}\\
+ g_C&\ge R+(1-U)V+h_y/2 .\label{big:g2}
+\end{align}
+The first bound uses \(h_y+b_j+b_{j'}\ge(1-H)\ell_y\). The second uses
+\((1-U)h_i+b_i\ge(1-U)(1-h_y)\ell_i\) and \((1-U)V\le2(1-U)U\le1/2\). Both bounds apply
+to any common bound \(H\) with \(U=(1+H)/2\).
+
+Fix a cycle \(C_*=(a,j,y,j',b)\) with loss \(\delta\) and \(m_a\ge m_b\). Write
+\(R_*=R_{ab},\ g_*=g_{C_*}\) and \(f_0=\sqrt{L\delta}\). In the test with parameter
+\(L\), change the masses at \(P,Q\) by \(\tau,-\tau\). The energy increases by
+\(\tau F-\tau^2\), where we can label the sides so that
+\(F=1-2m_a-2m_b-2m_y+2m_j+2m_{j'}\). Choose \(\tau\) so that
+\(\tau F\ge0\) and \(|\tau|=\sqrt{f_0^2-(L-2)g_*}\le f_0<L-2\).
+By \eqref{big:mass-budget} we have
+\[
+ m_a+m_b\ge 1/2-\sqrt{f_0^2-(L-2)g_*}-m_y.
+\]
+If the slack is zero, arbitrarily small changes of either sign give \(F=0\). In both
+ranges, \((L-2)(1-H)>2f_0\). By \eqref{big:g1} we have \(g_*\ge R_*+(1-H)m_y\). The
+difference between the square roots \(\sqrt{f_0^2-(L-2)R_*}\) and
+\(\sqrt{f_0^2-(L-2)g_*}\) is at least \(m_y\), since their sum is at most \(2f_0\). If
+the sum is zero then \(m_y=0\). Thus
+\begin{equation}\label{big:localize}
+ f_0^2\ge [1/2-m_a-m_b]_+^2+(L-2)R_*,
+ \qquad [x]_+=\max(x,0).
+\end{equation}
+Also, \(\sum_{i\in C_*}h_i=M-\delta+g_*\le M+2\delta\). Hence \eqref{big:geom} gives
+\begin{equation}\label{big:rstar}
+ R_*\ge\max\big((2m_a-H)m_b,\ 2m_am_b-(M+2\delta)^2/8\big).
+\end{equation}
+
+The following transfer retains the distance bound to \(a\). Let \(P_i\) be the endpoint
+of the diameter pair nearer to \(i\). Transfer mass \(r\le z-2\) from \(P_i\) to \(i\)
+in the test \eqref{big:mass-budget} on \(C_*\). Apart from \(a\), the cycle has two
+sites of each colour. The change in the distance row at a site \(v\) with the colour of
+\(i\) is at least \(\ell_i-2\ell_v\) and at an opposite-colour site it is at least
+\(-t_i-h_v\). These bounds follow from the triangle inequalities through the endpoints
+of the diameter pair. Summing and including the contribution from those endpoints gives
+an increase of at least \(r(zh_i+p_{ai}-p_{aP_i}-E)-r^2\ell_i\), where
+\begin{equation}\label{big:E}
+ E=\begin{cases}
+ 2\ell_b+2\ell_y+h_j+h_{j'}&\text{if \(a,i\) have the same colour},\\
+ 2(\ell_j+\ell_{j'})+h_y+h_b&\text{otherwise}.
+ \end{cases}
+\end{equation}
+If \(M_z\le M\) and \(rE\le(z-2)g_*+rB_*\delta\), we obtain
+\begin{equation}\label{big:anchor}
+ p_{ai}\le p_{aP_i}+r\ell_i-zh_i+(z/r+B_*)\delta .
+\end{equation}
+For a same-colour pair \(c,d\), Ptolemy's inequality gives
+\(p_{aP_c}p_{cd}\le Yp_{ac}+Xp_{ad}\). Substitute \eqref{big:anchor} and add
+\(rR\ge r(2XY-Yh_c-Xh_d)\) to obtain
+\begin{equation}\label{big:pair}
+ R\ge K\big[X(h_d-N\delta)+Y(h_c-N\delta)\big],\qquad
+ K=\frac{z-r}{\lambda+r},\quad N=\frac{z/r+B_*}{z-r},
+\end{equation}
+where \(\lambda\ge w_a\). If the expression in brackets is negative, \(R\ge0\) suffices.
+We may therefore reduce \(K\) and increase \(N\).
+
+For any same-colour pair, transfer one unit to each site from the nearer endpoint,
+starting with masses \(L+1,L\) at the endpoints of the diameter pair. The initial slack
+is \(LM\), and the energy increase is \(L(h_c+h_d)-R\). In particular,
+\begin{equation}\label{big:two-masses}
+ h_c+h_d-R/L\le M .
+\end{equation}
+
+\subsection{Bounds for \texorpdfstring{\(t\ge48\)}{t ≥ 48}}\label{big:from48}
+
+By \eqref{big:transfer} with \(r=0.18\) we have \(h_i\le A\ell_i+B\delta\) with
+\(A=0.394,\ B=5.56\). Then \eqref{big:b} gives
+\[
+ b_i\ge0.868\max(h_i,h_y)-10.39\delta,
+ \qquad \gamma h_i-b_i\le12\gamma\delta
+ \quad(0\le\gamma\le0.868).
+\]
+For the first bound, \((1-H)/A-1\ge0.868\) and \((1-H)B/A\le10.39\) suffice. The second
+follows from the first and \(b_i\ge0\). For \(0\le\alpha\le1\),
+\(R\ge Y\xi_j+X\xi_{j'}\) gives
+\[
+ Z_+-\alpha R\le12(X+Y-2\alpha XY)\delta.
+\]
+Use coefficients \(\gamma=(1-\alpha Y)X,(1-\alpha X)Y\) for \(h_j,h_{j'}\). When
+\(Z<0\), \(R\ge0\) suffices. Checking the corners of \([0,U]^2\) gives
+\begin{equation}\label{big:largeZ}
+ Z_+\le24U\delta,\qquad Z_+-R\le7.6\delta,\qquad
+ Z_+-2R/3\le8.8\delta .
+\end{equation}
+
+Since \(f_0<0.131\), \eqref{big:localize} gives \(m_a+m_b>0.369\). If \(m_a\le0.263\),
+we would have \(m_a>0.1845,\ m_b>0.106\) and \(2m_am_b-(M+2\delta)^2/8>3\delta\),
+contradicting \(R_*\le g_*\le3\delta\). Now \((L-2)R_*\ge0.262m_b\ge2f_0m_b\). From
+\eqref{big:localize} we get \(m_a\ge1/2-f_0>0.369\) because
+\(\sqrt{f_0^2-(L-2)R_*}\le f_0-m_b\). The last bound follows from the difference of
+square roots. When \(f_0=0\), the preceding steps force \(m_b=0\). We have \(w_a<0.763\)
+and \(R_*\ge0.474m_b\ge0.237\ell_b\). In \eqref{big:E} take \(z=L,\ r=0.118,\ B_*=0\).
+Both cases give \(rE\le (L-2)g_*\) by \eqref{big:g1}--\eqref{big:g2} and
+\(2r\le\min(0.237,1-H,1-U,1/2)\). In \eqref{big:pair} we get \(K=3.25,\ N=8.85\).
+
+Order the endpoints so that \(h_c\ge h_d\). We prove
+\begin{equation}\label{big:large-d}
+ h_c+2h_d-R\le M+14\delta,\qquad e_C+h_d\le M+18.5\delta .
+\end{equation}
+For the first bound with \(h_d\le9\delta\), use \eqref{big:two-masses}. For the second
+bound with \(h_d\le9.5\delta\), also use \eqref{big:largeZ}. For the second bound
+consider \(9.5\delta<h_d<15\delta\). If \(h_c<15\delta\), apply
+\(h_c+2h_d+Z\le(45+24U)\delta\le M+18.5\delta\). If \(h_c\ge15\delta\), then
+\eqref{big:pair} and \eqref{big:two-masses} give
+\[
+ e_C+h_d-M\le
+ h_d+U[12\delta-2K(h_d-N\delta)/3]_+\le18.5\delta .
+\]
+The coefficient of \(Y\) is non-positive because \(2K(15-N)/3\ge12\). The last
+inequality follows by convexity in \(h_d\) and checking the endpoints of
+\([9.5\delta,15\delta]\).
+
+In the remaining range use the calculation below for \((p_0,q,J,C_1)=(9,0,0,14)\) and
+\((15,12,Z,18.5)\), where \(h_d\ge p_0\delta\) and \(J\le q(X+Y)\delta\). Take
+\(\theta=0.44\) and \(m=0.151\). The checker \texttt{023-koszty/sprawdz.py} verifies
+\eqref{big:edge} and \eqref{big:peak} at \(v=0,1/48\) and checks the coefficient
+inequality \(1+\theta-\alpha(2-(B+N)v)+\beta v<0\).
+
+
+\subsection{Bounds for \texorpdfstring{\(27\le t\le47\)}{27 ≤ t ≤ 47}}\label{big:from27}
+
+Let \(L_0=3.086,\ L_1=3+4/26,\ q=5.6\). For \(0\le\gamma\le U\) we prove
+\(\gamma h_i-b_i\le\gamma q\delta\) for \(i=j,j'\). Since \(b_i\ge0\), it suffices to
+take \(\gamma=U\). If \(\ell_i\le1/3\), then \(1-2m_i\ge\ell_i\). By \eqref{big:full-b}
+and \eqref{big:transfer}, we have
+\(b_i\ge t_i-2\delta/(3u_0)\ge h_i-8\delta/(3u_0)\ge h_i-q\delta\). If
+\(1/3<\ell_i\le0.4\) and \(h_i\le0.14\), the bounds \((1+U)0.14\le(1-H)/3\) and
+\eqref{big:b} suffice. If \(h_i>0.14\) in the same range, we have
+\(1-2m_i\ge0.85\ell_i\). The transfer test \eqref{big:transfer} on \(y\) with \(r=0.41\)
+gives \(h_y-0.85t_y\le1.85\delta/0.41\), since \(1.41/L_0\le0.85/1.85\). Substituting
+into \eqref{big:full-b} gives
+\(b_i\ge h_i-(2/u_0+0.4\cdot1.85/0.41)\delta\ge h_i-q\delta\). In both cases
+\(b_i\ge h_i-q\delta\) suffices because \(b_i\ge0\).
+
+For \(\ell_i>0.4\) use \eqref{big:transfer} with \(r=0.28\) and
+\(b_i\ge(1-H)\ell_i-h_i\). This gives \(Uh_i-b_i\le a_0\ell_i+(1+U)\delta/0.28\), where
+\(a_0=1.28(1+U)/L-(1-H)\). For the 21 values of \(t\), check
+\[
+ a_0<0,\qquad
+ 0.4a_0t/0.285+(1+U)/0.28\le qU .
+\]
+Since \(\delta<0.285/t\), this gives \(Uh_i-b_i\le qU\delta\). As in \eqref{big:largeZ},
+using \(\gamma=(1-\alpha Y)X,(1-\alpha X)Y\) yields
+\begin{equation}\label{big:smallZ}
+ Z_+-\alpha R\le q(X+Y-2\alpha XY)\delta
+ \quad(0\le\alpha\le1),\qquad Z_+-R\le qU\delta .
+\end{equation}
+The last step checks the corners of \([0,U]^2\).
+
+We sharpen the location bound for \(a\). We have \(f_0<0.183\). For
+\(x=m_a\le0.26,\ y=m_b\le x\) the minimum over \(y\) of \([1/2-x-y]_+^2+2xy\) is
+\((1/2-2x)^2+2x^2,\ x-3x^2,\ (1/2-x)^2\) on the intervals separated by \(1/6,1/4\),
+respectively. The minima occur at \(y=x,\ 1/2-2x,\ 0\), respectively. Each minimum is at
+least \(0.24^2\). By \eqref{big:localize}--\eqref{big:rstar} it would be at most
+\(L_1\cdot0.285/27+(L_1-2)(0.285+2\cdot0.285/27)^2/8 <0.24^2\). For \(0.26\le x\le0.31\)
+substitute into \eqref{big:localize} the bound \((L-2)R_*\ge k_0y\) with
+\(k_0=(L_0-2)(2x-H)\). We have \(0<k_0\le2(1/2-x)\). The minimum over \(y\ge0\) is
+\(k_0(1/2-x)-k_0^2/4\). This function is concave in \(x\) and exceeds
+\(L_1\cdot0.285/27\) at both endpoints. Hence \(m_a>0.31\). Thus
+\((L-2)R_*\ge2 f_0 m_b\) because \((L_0-2)(2\cdot0.31-H)\ge2\cdot0.183\). Using the
+difference of square roots in \eqref{big:localize} as before gives \(m_a\ge1/2-f_0\).
+
+For each \(t\), divide the range of \(M\) into intervals \([m,n]=[i/200,(i+1)/200]\) for
+\(i=27,\ldots,56\). In each of the 630 intervals set
+\begin{align*}
+ \bar h&=\min(H,n),\qquad
+ f=\bigl(1+\lfloor10^5\sqrt{Ln/t}\rfloor\bigr)/10^5,\\
+ \lambda&=(1+\bar h)/2+f,\qquad
+ z=\max\left(L,\frac{n+L+1}{4Ln-1}\right),\\
+ r&=\min\left(\frac{3(z-2)(1-2f-\bar h)}8,
+               \frac{(z-2)(1-\bar h)}4,0.42\right).
+\end{align*}
+We have \(w_a\le\lambda\) and \(R_*\ge(1-2f-\bar h)m_b\). Also,
+\(M_z-M=(z-L)(s^2-1/(4Lz))/D\le0\). When \(z>L\) this follows from
+\(s^2=(M-1/(4L))/(M+L+1)\le(n-1/(4L))/(n+L+1)\).
+
+By \eqref{big:transfer} we have \(2\ell_b\le8m_b/3+4\delta/(3u_0)\). Substitute into
+\eqref{big:E} using \(h_b\le2\ell_b\) in the second case. The bounds
+\eqref{big:g1}--\eqref{big:g2} with \(H=\bar h\) and the definition of \(r\) give
+\(rE\le(z-2)g_*+4r\delta/(3u_0)\). The contribution involving \(m_b\) is covered by
+\(R_*\), and the remaining contributions are covered by the terms in
+\(\ell_y,h_j,h_{j'}\) or \(V,h_y\). Apply \eqref{big:pair} with \(B_*=4/(3u_0)\). The
+checker \texttt{026-lokalizacja/sprawdz.py} verifies \(0<r\le z-2,\ K\ge3,\ N\le7.6\) on
+every interval.
+
+Order the endpoints so that \(h_c\ge h_d\). For \(C_1=10.2\) we prove
+\begin{equation}\label{big:small-d}
+ E_1=h_c+2h_d-R+Z_+-M\le C_1\delta .
+\end{equation}
+Set \(a_0=2K/3,\ p_0=N+q/a_0\) and \(S=C_1-q(2U-4U^2/3)>1/u_0\). For \(h_d\le S\delta\)
+use \eqref{big:two-masses} and \eqref{big:smallZ} with \(\alpha=2/3\). The maximum over
+\([0,U]^2\) is then \(2U-4U^2/3\). Assume \(S\delta<h_d<p_0\delta\). We have
+\(\delta>0\) and \(d'=h_d/\delta\in[S,p_0]\). If \(E_1>C_1\delta\), then
+\eqref{big:smallZ} gives
+\[
+ h_c>M+(C_1-qU-2d')\delta\ge p_0\delta ,
+\]
+where \(3p_0+qU\le t+C_1\) suffices. Substitute \eqref{big:pair} into
+\(E_1\le h_d+q(X+Y)\delta-2R/3\). The coefficient of \(X\) is non-negative and the
+coefficient of \(Y\) is non-positive. Substitute \(X\le U\) and
+\(Y\ge2\delta(d'-1/u_0)\). Since \(C_1-qU-p_0-2d'\le0\), using \(\delta\le M/t\) and
+\(M\ge m\) gives
+\[
+ \frac{E_1}{\delta}\le d'+U(q-a_0(d'-N))-
+ 2a_0m\left(1+\frac{C_1-qU-p_0-2d'}t\right)(d'-1/u_0).
+\]
+The right-hand side is convex in \(d'\). Compare it with \(C_1\) at both endpoints of
+\([S,p_0]\). The checker verifies these comparisons and the sign conditions on every
+interval where \(S<p_0\).
+
+For \(h_d\ge p_0\delta\) use the calculation below with \(J=Z_+\). On each interval the
+checker finds a pair among
+\[
+ (\theta,r_0)\in
+ \{(0.4,0.30),(0.7,0.34),(0.7,0.42),(0.5,0.38)\}
+\]
+satisfying \(B=1/r_0\le p_0\), \eqref{big:edge} and \eqref{big:peak} for \(v=0,1/t\),
+where \(A=(1+r_0)/L\).
+
+\subsection{Parabola check for the later endpoint}\label{big:parabola}
+
+In both ranges \(J\le q(X+Y)\delta\), \(h_d\ge p_0\delta\) and
+\(h_i\le A\ell_i+B\delta\). Combine the definition \(E=h_c+2h_d-R+J-M\) with
+\eqref{big:two-masses} using weights \(\theta,1-\theta\). Since \(L\ge3\), we have
+\[
+ E\le\theta(h_c-M)+(1+\theta)h_d-(2+\theta)R/3+q(X+Y)\delta .
+\]
+Applying \eqref{big:pair} makes the coefficients of \(X,Y\) non-positive because
+\((2+\theta)K(p_0-N)/3\ge q\). Substitute the lower bounds for \(X,Y\). Let
+\(x=h_c/M,\ y=h_d/M,\ v=\delta/M\). After division by \(M\), the factor \(M\)
+multiplying a non-positive sum can be replaced by its lower bound \(m\). We get
+\begin{align*}
+ E/M\le{}&
+ \theta(x-1)+(1+\theta)y \\
+ &-\alpha\big((x-Bv)(y-Nv)+(y-Bv)(x-Nv)\big)
+ +\beta v(x+y-2Bv),\\
+ \alpha={}&m(2+\theta)K/(3A),\qquad \beta=mq/A .
+\end{align*}
+The three-site test gives \(h_i\le M\), hence \(x\le1\). On \(p_0v\le y\le x\le1\) the
+expression is affine in \(x\). At \(x=1\) it is affine in \(y\), so \(y=p_0v\) and
+\(y=1\) suffice, with the latter case on the diagonal. At \(x=y\) take the maximum of
+the parabola in \(y-Bv\). Thus two inequalities suffice.
+\begin{align}
+ (1+\theta)p_0-\alpha\big((1-Bv)(p_0-N)&+(p_0-B)(1-Nv)\big)\notag\\
+      +\beta(1+(p_0-2B)v)&\le C_1,\label{big:edge}\\
+ (1+2\theta)Bv-\theta+
+ \frac{\big(1+2\theta+2(\alpha(N-B)+\beta)v\big)^2}{8\alpha}
+ &\le C_1v.\label{big:peak}
+\end{align}
+The first comes from \(x=1,\ y=p_0v\) after factoring out \(v\). By convexity it
+suffices to check both at the endpoints of the interval for \(v\). This proves
+\eqref{big:large-d} and \eqref{big:small-d}.
+
+\subsection{Three interior sites}\label{big:inner}
+
+Set \(\rho=R_{jj'}\). By the triangle inequality,
+\(0\le \rho\le 2\min(\ell_j,\ell_{j'})\). We prove the inequalities
+\begin{equation}\label{big:three}
+ e_C+h_j\le M+C_j\delta,\qquad
+ e_C+h_y\le M+C_y\delta,\qquad
+ e_C+h_j+h_{j'}-\rho\le M+C_{jj'}\delta ,
+\end{equation}
+where the costs are \(18,18,20\) for \(t\ge48\) and \(10,10,11\) for \(27\le t\le47\).
+The last bound requires \(\ell_j,\ell_{j'}\le0.32\) in the first range or
+\(\ell_j,\ell_{j'}\le1/3\) in the second. Reversing the cycle also gives the first
+inequality for \(j'\).
+
+After the transfers to \(c,d\) from \eqref{big:two-masses}, transfer masses \(u,v\) from
+the other endpoint of the diameter pair to \(j,j'\), and mass \(w\) from the nearer
+endpoint to \(y\). For the successive inequalities use
+\[
+ (u,v,w)=(3/4,1/4,3/4),\qquad (1/2,1/2,1/2),\qquad (3/4,3/4,3/4).
+\]
+The masses remain non-negative. Write \(r_j=u,\ r_{j'}=v\). The linear coefficient of
+\(u\) is \(Lh_j+t_j+\xi_j+p_{dj}-w_d\ge(L-1)h_j+\xi_j\) by the triangle inequality
+\(p_{dj}\ge w_d-\ell_j\). The calculation for \(v\) is symmetric. The coefficient of
+\(w\) is at least \(Lh_y-\ell_y-R\) because \(p_{cy}+p_{dy}\ge p_{cd}\). The mixed terms
+are \(-uv\rho\) and \(r_iw(t_i+t_y-b_i)\) for \(i=j,j'\). The pure quadratic terms are
+\(-u^2\ell_j-v^2\ell_{j'}-w^2\ell_y\). Subtracting \(Le_C\) from the slack \(LM\) gives
+\begin{align*}
+ L(M-e_C)\ge{}&
+ (L-1-w)R+wLh_y-w(1+w)\ell_y-uv\rho\\
+ &+\sum_{i=j,j'}\big((L-1)r_i h_i-(L-r_i)\xi_i+Lb_i-r_i^2\ell_i\\
+ &\hspace{35mm} +r_iw(t_i+t_y-b_i)\big).
+\end{align*}
+Let \(X_j=X,\ X_{j'}=Y\) and let \(\widehat i\) be the other index. Substitute
+\(R\ge Yt_c+Xt_d\). Take \(G(X)=X\) except for the first inequality for
+\(27\le t\le47\), where \(G(X)=\max(X,(X-H)/H)\). In both cases we have
+\[
+ (L-r_i)\xi_i-(L-1-w)X_{\widehat i}t_{a(i)}
+ \le \big((L-r_i)X_i-(L-1-w)X_{\widehat i}G(X_i)\big)h_i.
+\]
+If \(G(X_i)=X_i\), the bounds \(\xi_i\le t_{a(i)}\), \(\xi_i\le X_i h_i\) and
+\(L-r_i\ge(L-1-w)X_{\widehat i}\ge0\) suffice. If \(G(X_i)>X_i\), we also have
+\(t_{a(i)}\ge X_i-H\ge G(X_i)h_i\). Thus \(M-e_C\ge F\) for
+\begin{align*}
+ F={}&\left(w-\frac{w(u+v)}L\right)h_y
+     +\frac{w(u+v-1-w)}L\ell_y-\frac{uv}L\rho\\
+ &+\sum_{i=j,j'}\left[
+ \left(r_i-\frac{r_i(1+w)}L-\Pi_i\right)h_i
+ +\frac{r_i(w-r_i)}L\ell_i
+ +\left(1-\frac{r_iw}L\right)b_i\right],\\
+ \Pi_i={}&(1-r_i/L)X_i-(L-1-w)X_{\widehat i}G(X_i)/L .
+\end{align*}
+
+\paragraph{Checking the coefficients.}
+Let \(T_1=h_j,\ T_2=h_y,\ T_3=h_j+h_{j'}-\rho\). For each pair \(X,Y\) under
+consideration, choose non-negative weights \(a_\nu\) for the linear forms \(f_\nu\).
+Each form has a bound \(f_\nu\le p_\nu\delta\). Check, coefficient by coefficient in the
+nine variables
+\[
+ (\ell_j,h_j,\ell_{j'},h_{j'},\ell_y,h_y,b_j,b_{j'},\rho)
+\]
+that the following two inequalities hold.
+\begin{equation}\label{big:certificate}
+ \sum_\nu a_\nu f_\nu\ \ge\ T_i-F,\qquad
+ \sum_\nu a_\nu p_\nu \ \le\ C_i .
+\end{equation}
+For the first inequality, it suffices that each coefficient on the left dominate the
+corresponding coefficient on the right, since the variables are non-negative. Check this
+at both endpoints for \(L\) with the same weights. The function \(F\) is affine
+separately in \(1/L,X,Y\) on each rectangle obtained by splitting at the breakpoint of
+\(G\). The corner values suffice by interpolation.
+
+For \(t\ge48\), the table in \texttt{023-koszty/README.md} gives the weights in
+hundredths. The corner values are \(X,Y\in\{0,U\}\) and \(L\in\{3,3.086\}\). If \(X=0\)
+or \(Y=0\), the smallest \(F\) occurs at \(U\) in the other coordinate. In rows 2 and 3
+we may interchange \(j,j'\). This leaves three corners for \(T_1\) and two each for
+\(T_2,T_3\). The columns of the table correspond to five groups of forms.
+\begin{itemize}
+ \item \(\mathrm G\) contains \(h_i-A\ell_i\) for \(i=j,j',y\) with cost \(B\).
+ \item \(\mathrm B\) contains \((1-H)\ell_i-h_i-b_i\) and \((1-H)\ell_y-h_y-b_i\) for
+ \(i=j,j'\), two forms per index.
+ \item \(\mathrm T\) contains \(\ell_i-h_i-Uh_y-b_i\) for \(i=j,j'\).
+ \item \(\mathrm R\) contains \(\rho-2\ell_i\) for \(i=j,j'\).
+ \item \(\mathrm S\) contains \(h_y-\ell_y\) and the forms
+ \(\ell_i-h_i+0.36\ell_y-0.68h_y-b_i\) for \(i=j,j'\). The last two have positive
+ weights only in the third row.
+\end{itemize}
+The costs in columns \(\mathrm B,\mathrm T,\mathrm R,\mathrm S\) are zero by
+\eqref{big:b}, \eqref{big:full-b} and the triangle inequality. In \(\mathrm S\) use
+\(\ell_i\le0.32\), since the lower bound in \eqref{big:full-b} decreases with \(\ell_i\)
+for fixed \(t_i\). The checker \texttt{023-koszty/sprawdz.py} makes 14 comparisons of
+the form \eqref{big:certificate}.
+
+For \(27\le t\le47\), the table \texttt{weights} in \path{026-lokalizacja/sprawdz.py}
+gives the weights in units of \(10^{-4}\). In the first row take \(X,Y\in\{0,p,U\}\),
+where \(p=H/(1-H)\) is the breakpoint of \(G\). In the second and third rows take
+\(X,Y\in\{0,U\}\). In both cases use \(L\in\{L_0,L_1\}\). When one of \(X,Y\) is zero,
+the other can again be increased to \(U\). Symmetry applies in rows 2 and 3. This leaves
+six corners in row 1 and two each in rows 2 and 3. The checker uses the forms in the
+following order.
+\begin{itemize}
+ \item For \(i=j,j',y\), take four forms per index. First use \(h_i-\ell_i\) with cost
+ zero, then \(h_i-(1+r)\ell_i/L_0\) with cost \(1/r\) for \(r=0.25,\ 0.40,\ 0.54\), by
+ \eqref{big:transfer}.
+ \item For \(i=j,j'\) use, in order, the three forms from columns
+ \(\mathrm B,\mathrm T\) of the previous check, three per index.
+ \item In row 3, for \(i=j,j'\) add \(\ell_i-h_i+\ell_y/3-2h_y/3-b_i\), which follows
+ from \eqref{big:full-b} with \(\ell_i\le1/3\).
+ \item Finally take \(\rho-2\ell_j,\ \rho-2\ell_{j'}\).
+\end{itemize}
+The three forms with parameters \(r\) for each \(i=j,j',y\) have the stated costs, and
+all other costs are zero. The checker makes 20 comparisons of the form
+\eqref{big:certificate}. Both checkers use rational arithmetic throughout.
+
+\subsection{Combining the costs of greedy selection}\label{big:greedy}
+
+If the decomposition is incompatible, some cycle \(C_0\) has an uncovered edge \(fg\).
+Assign each of \(f,g\) to a cycle on which it is an interior site if it is blocked, or
+to a cycle on whose monochromatic edge it has a previously selected neighbour. Neither
+assignment uses \(C_0\). On each assigned cycle \(C\) call the earlier endpoint of its
+monochromatic edge \(c\), so \(h_c\ge h_d\). An assigned site lies in \(\{d,y,j,j'\}\).
+Since \(f,g\) have the same colour, if both are assigned to the same cycle their pair is
+\(\{d,y\}\) or \(\{j,j'\}\).
+
+Fix constants to combine the bounds. Let \(B_0\) bound the cost of \(Z_+-R\), \(B_1\)
+the cost of \(Z_+\), and \(B_2\) the cost of \(e_C+h_i-M\) for a single assigned site.
+Let \(B_3=C_{jj'}\), and let \(\eta\) be the length bound in the last test in
+\eqref{big:three}. The bounds above give
+\[
+\begin{array}{c|ccccc}
+ t&B_0&B_1&B_2&B_3&\eta\\ \hline
+ t\ge48&7.6&24U&18.5&20&0.32\\
+ 27\le t\le47&qU&2qU&10.2&11&1/3
+\end{array}
+\]
+The table gives costs in units of \(\delta\). Use \eqref{big:largeZ},
+\eqref{big:large-d}, \eqref{big:smallZ}, \eqref{big:small-d} and \eqref{big:three}. If
+the endpoints are assigned to distinct cycles, then \(e_{C_0}\le h_f+h_g+B_0\delta\),
+and on each assigned cycle \(e_C+h_i\le M+B_2\delta\). The sum of the losses is at least
+\(M+(t-3-2B_2-B_0)\delta\ge M\). The last comparison requires \(2B_2+B_0\le45\) for
+\(t\ge48\) or \(2B_2+B_0\le24\) for \(27\le t\le47\).
+
+For a single assigned cycle, it suffices to show \(e_C+e_{C_0}\le M+(t-2)\delta\). If
+one endpoint, say \(f\), satisfies \(\ell_f\ge\eta\), use \eqref{big:pair}, where
+\(\eta K\ge1\). If \(h_f\le N\delta\), add \(e_{C_0}\le h_f+h_g+B_1\delta\) and
+\(e_C+h_g\le M+B_2\delta\). If \(h_f>N\delta\), we have \(h_g-R_{fg}\le N\delta\). For
+\(h_g\ge N\delta\) this follows from \eqref{big:pair}, and for \(h_g<N\delta\) it
+follows from \(R_{fg}\ge0\). Now add \(e_{C_0}\le h_f+N\delta+B_1\delta\) and
+\(e_C+h_f\le M+B_2\delta\). In both cases the cost is at most \(B_2+N+B_1\).
+
+If \(\ell_f,\ell_g\le\eta\) and \(\{f,g\}=\{j,j'\}\), then \(\rho=R_{fg}\). The last
+bound in \eqref{big:three} together with \(e_{C_0}\le h_f+h_g-R_{fg}+B_1\delta\) gives a
+cost of \(B_3+B_1\).
+
+The remaining pair is \(\{d,y\}\) with \(\ell_d,\ell_y\le\eta\). For \(t\ge48\) we have
+\(\xi_{j'}\le0.32h_{j'}-0.36t_{j'}\le2.94\delta\). The last bound follows from
+\(h_i\le\min(\ell_i,A\ell_i+B\delta)\). Indeed, \(0.68h_i-0.36\ell_i\) is maximised at
+\(\ell_i=B\delta/(1-A)\) because \(0.68A<0.36\). The bound on \(b_j\) covers
+\(Uh_j+(0.868-U)h_y\) at cost \(10.39\delta\). The bound on \(b_{j'}\) covers
+\((1-0.868+U)h_y\) at cost \(12(1-0.868+U)\delta\). The sum of the costs is at most
+\(12(U+1)\delta\). Using \(\xi_j\le Uh_j\) gives \(h_y+Z\le(2.94+12(U+1))\delta\). The
+first bound in \eqref{big:large-d} together with \(e_{C_0}\le h_f+h_g+B_0\delta\) gives
+a cost of \(14+2.94+12(U+1)+7.6\).
+
+For \(27\le t\le47\) we have \(1-2m_i\ge\ell_i\) for \(i=d,y\). From \eqref{big:xi},
+\eqref{big:full-b} in the direction from \(y\) to \(j'\), and \eqref{big:transfer}, we
+get \(\xi_{j'}\le 2\delta/(3u_0)\) and \(b_{j'}\ge t_y-2\delta/(3u_0)\). Thus
+\(h_y+\xi_{j'}-b_{j'}\le10\delta/(3u_0)\). Also, \(\xi_j-b_j\le qU\delta\). Dropping
+\(Z_+\) in \eqref{big:small-d} and adding the cost \(B_0\) for \(C_0\) gives
+\(10.2+10/(3u_0)+2qU\).
+
+The three costs for a single assigned cycle are at most \(46\) for \(t\ge48\) or \(25\)
+for \(27\le t\le47\). In the second range use \(N\le7.6\) and \(u_0\ge(L_0-2)/2\). In
+each case \(\sum_C\Delta_C\ge M\), contradicting \eqref{big:budget}.

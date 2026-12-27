@@ -1,0 +1,174 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=23mm,bottom=23mm,headheight=15pt]{geometry}
+\usepackage{fontspec}
+\setmainfont{lmroman10-regular.otf}[
+ BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf,
+ BoldItalicFont=lmroman10-bolditalic.otf]
+\usepackage[english]{babel}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\usepackage[expansion=false]{microtype}
+\usepackage{hyperref}
+\definecolor{navy}{HTML}{15334B}
+\definecolor{teal}{HTML}{006C70}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,filecolor=teal,
+ pdfauthor={Przemysław Lepiarz},pdftitle={Odd-cycle packings without a length restriction}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Odd-cycle packings}
+\fancyhead[R]{\small\color{teal}Review draft}
+\fancyfoot[C]{\thepage}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\kP}{\kappa_{\rm P}}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\clubpenalty=10000 \widowpenalty=10000
+\raggedbottom
+\numberwithin{equation}{section}
+\setcounter{tocdepth}{1}
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{navy}Odd-cycle packings\\[4pt]
+without a length restriction\par}
+\vspace{7pt}
+{\large Przemysław Lepiarz\par}
+\vspace{4pt}
+{\small\color{teal}First review draft \enspace$\cdot$\enspace December 2026}
+\end{center}
+\begin{abstract}
+For a graph with non-negative edge weights totalling $W$ and a
+fractional packing of odd cycles of weight $b>0$, we prove
+$\kP\le W-b+b^2/[4(W-2b)]$. We remove the upper bound on cycle length
+from Theorem~23 of Wang, Cao, Li and Gao.
+For $W>3b$ we characterise equality and all optimal pseudometrics
+in the equality case. For any ratio $W/b>3$ and any odd $m>2W/b-3$
+we construct a connected example attaining the bound in which
+reaching packing weight $b$ requires a cycle of length $m$.
+The main step is a joint mass test for a triangle and a second cycle.
+We prove the local inequality in this step in two ways, by polynomial
+identities and by a direct inequality argument.
+\end{abstract}
+\tableofcontents
+
+\section{The theorem and the role of the weights}
+
+Let $G=(V,E)$ be a finite simple graph, $w_e\ge0$ and
+$W=\sum_{e\in E}w_e$. A pseudometric $d$ on $V$ is admissible if it
+satisfies the Ptolemy inequality for all quadruples of points and the
+mass test for all masses $a_i\ge0$, respectively,
+\begin{equation}\label{weights:mass}
+ d_{ij}d_{k\ell}\le d_{ik}d_{j\ell}+d_{i\ell}d_{jk},\qquad
+ \sum_{i<j}a_i a_j d_{ij}\le\frac{(\sum_i a_i)^2}{4}.
+\end{equation}
+Let $\kP(G,w)=\max_d\sum_{ij\in E}w_{ij}d_{ij}$ over such tables.
+Two unit masses give $d_{ij}\le1$, so compactness ensures that the
+maximum exists. Points at distance zero can be identified by adding
+their masses.
+
+A fractional packing assigns to each simple odd cycle $C$ a weight
+$\lambda_C\ge0$, subject to $\sum_{C\ni e}\lambda_C\le w_e$ on each edge.
+We call a cycle packed if it has positive weight. Let
+$b=\sum_C\lambda_C>0$. Summing the constraints over the edges gives
+$3b\le\sum_C\lambda_C |C|\le W$.
+
+\begin{thm}\label{weights:main}
+Every such packing gives
+\begin{equation}\label{weights:bound}
+ \boxed{\displaystyle\kP(G,w)\le W-b+\frac{b^2}{4(W-2b)}.}
+\end{equation}
+If $W>3b$, equality holds if and only if there is a partition of the
+vertices into three classes $A,B,S$ with total weights between the
+classes $(W_{AB},W_{AS},W_{BS})=(W-2b,b,b)$.
+Then $\operatorname{MaxCut}(G,w)=W-b$.
+After discarding vertices with no incident positive weight and identifying
+points at distance zero, every optimal pseudometric in the equality case
+has exactly three sites. With the classes labelled appropriately,
+its distances are
+\[
+ d_{AB}=1-u^2,\qquad d_{AS}=d_{BS}=(1+u)/2,\qquad
+ u=\frac{b}{2(W-2b)}.
+\]
+In such a partition each packed cycle visits $S$ once, and its remaining
+vertices alternate between $A,B$.
+\end{thm}
+
+\begin{proof}
+If $W=3b$, each packed cycle has three edges and every capacity is
+fully used. Three unit masses in~\eqref{weights:mass} give a perimeter
+of at most $9/4$. Multiplying by the cycle weights and adding gives
+$9b/4$, the right-hand side of~\eqref{weights:bound}.
+
+For $W/b\ge4$, the result follows from Section~7 of~\cite{parzyste}.
+For $3<W/b<4$ we apply Theorem~\ref{weights:mixed-range} below.
+In both ranges the distribution of each cycle among the classes also
+follows from the weight profile itself. Each packed odd cycle must use at least
+two edges incident with~$S$, since the positive-weight edges on $A,B$
+form a bipartite graph. The total capacity of those edges around $S$ is
+exactly $2b$. Hence each packed cycle uses exactly two such edges.
+\end{proof}
+
+\paragraph{Choosing a packing.}
+For fixed $W$, the right-hand side of~\eqref{weights:bound} is strictly
+decreasing on $0\le b\le W/3$. Its derivative is
+\[
+ -\frac{(2W-3b)(W-3b)}{2(W-2b)^2}.
+\]
+We may therefore maximise $b$. In the equality case there can be no
+packing of greater weight. Also, every cut leaves out weight at least
+$b$ because it omits at least one edge of each packed cycle.
+
+\paragraph{Scope of the result.}
+The bound in~\cite[Theorem~23]{wang} assumes $|C|\le2W/b-3$
+for each packed cycle. Corollary~\ref{weights:mixed-sharp} shows that
+this restriction excludes even some examples attaining the bound.
+We use the single-cycle estimates from~\cite{cykle,parzyste}.
+Some proofs in~\cite{parzyste} require rational arithmetic checks.
+The alternative argument in Section~\ref{wc:analytic} replaces only
+the local system of 216 identities from Section~\ref{wc:section}.
+All theorems concern $\kP$. A conclusion about asymptotic tensor rank
+requires a separate justification of the passage from pseudometrics
+to rank.
+
+\input{odd-mixing}
+\input{odd-two}
+\input{odd-analytic}
+
+\clearpage
+\section*{Scope and reproducibility}
+The ratio $h=W/b$ determines which proof is needed. A reviewer
+can check the three ranges independently.
+\begin{itemize}
+\item At $h=3$, Section~1 uses only unit masses on a triangle.
+\item For $3<h<4$, Section~\ref{weights:mixed} reduces the problem
+to a comparison involving a triangle and an odd cycle. The local
+inequality~\eqref{wc:local} has two proofs. Section~\ref{wc:section}
+uses 216 polynomial identities with 14\,796 terms.
+Section~\ref{wc:analytic} supplies an analytic alternative.
+\item For $h\ge4$, use Section~7 of~\cite{parzyste}. That argument
+uses the fixed-diameter estimates in the same supplement, including
+their separate finite checks.
+\end{itemize}
+The analytic alternative replaces only the 216 identities.
+The file \texttt{Weights.lean} checks algebraic steps in the middle
+range under explicit geometric hypotheses.
+\par
+The written arguments and computations appear in this paper and
+the supplements~\cite{cykle,parzyste}. From the repository root,
+run \texttt{python -B} \path{paper/v4.0/check.py} with Python 3.10 or later.
+The Lean files cover selected steps.
+OpenAI models developed the proofs and drafted the text.
+The paper awaits independent review.
+
+\begin{thebibliography}{9}
+\bibitem{wang}
+Z.~Wang, Y.~Cao, H.~Li and X.-S.~Gao,
+\emph{Three-Block Bounds for the Asymptotic Rank of Weighted Graph Tensors},
+2026. \href{https://arxiv.org/abs/2611.37796v1}{arXiv:2611.37796v1}.
+\bibitem{cykle}\emph{The Ptolemaic gap for cycle decompositions}.
+\href{decompositions.pdf}{The model and equality cases}.
+\bibitem{parzyste}\emph{The sharp packing bound for even cycles}.
+\href{even.pdf}{Perimeter estimates and proof for $W/b\ge4$}.
+\end{thebibliography}
+\end{document}

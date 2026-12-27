@@ -1,0 +1,103 @@
+\section{Wagi rzeczywiste i wspólne krawędzie}\label{packw:section}
+
+\begin{thm}\label{packw:main}
+Niech $C_i$ będą skończoną listą cykli tej samej długości $n\ge4$
+w grafie prostym $G$. Cykl $C_i$ ma wagę $c_i\ge0$. Niech
+\[
+  T=\sum_i c_i>0,\qquad w_e=\sum_{i:e\in C_i}c_i .
+\]
+Dopuszczamy powtórzenia i wspólne krawędzie. Pakowanie składa się
+z niezgodnych podrodzin $I$, w których cykle są rozłączne krawędziowo
+wewnątrz danego $I$. Wagi $a_I\ge0$ spełniają
+$\sum_{I\ni i}a_I\le c_i$. Dla $\nu=\sum_I a_I$ zachodzi
+\begin{equation}\label{packw:bound}
+ \kP(G,w)\le
+ \begin{cases}
+ nT-2\nu+\dfrac{\nu^2}{nT-4\nu},&n\ \text{parzyste},\\[4pt]
+ (n-1)T+\dfrac{(T-\nu)^2}{4((n-2)T+\nu)},&n\ \text{nieparzyste}.
+ \end{cases}
+\end{equation}
+Dla $n=5$ i $2\nu\le T\le3\nu$ mamy też $\kP(G,w)\le4T+(T-2\nu)/10$.
+\end{thm}
+
+\begin{proof}
+Dla rozkładów i wag jednostkowych korzystamy z~\cite{parzyste}
+dla parzystego $n$ i z twierdzeń~\ref{thm:nonlinear}, \ref{hep:main}
+oraz~\ref{packnew:all} dla nieparzystego $n$.
+Dla wymiernych $a_I$ i niewykorzystanych pojemności
+$q_i=c_i-\sum_{I\ni i}a_I$ wybierzmy wspólny mianownik $N$.
+Tworzymy rozłączną sumę $Na_I$ kopii każdej podrodziny $I$
+i $Nq_i$ kopii pojedynczych cykli $C_i$. W jednej kopii $I$
+zachowujemy wszystkie utożsamienia wierzchołków. To graf prosty
+z $NT$ cyklami i pakowaniem wagi $N\nu$.
+
+Na kopie przenosimy dowolną dopuszczalną tabelę z $G$. W tym celu
+każdemu wierzchołkowi przypisujemy jego oryginał. Trójkąty
+i Ptolemeusz pozostają prawdziwe, a w teście mas wystarczy dodać masy
+przy tym samym oryginale. Suma długości na kopiach to $N\sum_e w_ed_e$.
+Stosujemy wynik dla wag jednostkowych i dzielimy przez $N$.
+
+W ogólności przybliżamy osobno nieujemne $a_I,q_i$ nieujemnymi
+liczbami wymiernymi i odtwarzamy z nich $c_i$. Dla ustalonej tabeli
+obie strony zależą ciągle od tych liczb. Dowód \eqref{packnew:tight}
+daje tę nierówność także poza zakresem, w którym ją stosujemy.
+Przejście do granicy działa zatem też na brzegu $T=3\nu$.
+Na końcu maksymalizujemy po tabelach.
+\end{proof}
+
+Obie prawe strony w \eqref{packw:bound} ściśle maleją z $\nu$
+na $[0,T/2]$. Dla parzystych długości pochodna to $-2+2v+4v^2$
+z $v=\nu/(nT-4\nu)\le1/4$. Dla nieparzystych długości licznik
+ułamka maleje, a mianownik rośnie. Przy ustalonych $n,w$ mamy
+$T=\sum_e w_e/n$, więc można maksymalizować wagę pakowania także
+po wyborze rozkładu.
+
+\subsection{Przykłady osiągające granicę}
+Dla parzystych $n\ge4$ i nieparzystych $n\ge7$ granicę
+\eqref{packw:bound} osiągamy dla wszystkich $T\ge2\nu$.
+Przy $n=5$ osiągamy ją dla $T\ge3\nu$, a dla $T=2\nu$
+osiągamy $4T$ z \eqref{packnew:tight}.
+Stosujemy pary z~\cite{parzyste,cykle} przy $n\ne5$.
+Przy $n=5$ bierzemy trójkę
+\[
+ (0,1,2,3,4),\qquad (0,3,5,1,6),\qquad (1,4,6,3,7)
+\]
+albo, dla $T=2\nu$, parę o czterech wspólnych wierzchołkach
+z~\cite{cykle}. Niech $h$ będzie rozmiarem wybranej grupy.
+Każdy z jej cykli ma wagę $\nu$. Jeśli $T>h\nu$, dołączamy
+jeden cykl o wadze $T-h\nu$. Dla $\nu=0$ wystarczy jeden cykl.
+Łączymy składniki wyłącznie w jednym wierzchołku klasy A.
+Przy całkowitych $T,\nu$ można wziąć $\nu$ grup i $T-h\nu$
+pojedynczych cykli z wagami jednostkowymi.
+
+Wagi między A, B, S to odpowiednio
+\[
+ (nT-4\nu,2\nu,2\nu),\qquad
+ ((n-2)T+\nu,T-\nu,T-\nu),\qquad (4T,0,0)
+\]
+dla długości parzystych, dla nieparzystych z przykładem do
+\eqref{packw:bound} i dla par pięciokątów przy $T=2\nu$.
+Dla profilu $(A_0,B_0,B_0)$ trzy punkty z~\cite{cykle}
+o parametrze $B_0/(2A_0)$ dają $A_0+B_0+B_0^2/(4A_0)$.
+Jest to dokładnie wskazana wartość. Ścisła monotoniczność
+\eqref{packw:bound} lub ograniczenie pojemności przy $T=2\nu$
+wykluczają większą wagę pakowania.
+
+\subsection{Między parami i trójkami pięciokątów}
+Dla $2\nu<T<3\nu$ niech $p=3\nu-T$ i $r=T-2\nu$.
+Łączymy parę wagi $p$ i trójkę wagi $r$ w punkcie A.
+Daje to profil $(8p+10r,2r,2r)$, a zatem przykład o wartości co najmniej
+\begin{equation}\label{packw:open}
+ 4T+\frac{r^2}{8p+10r}=4T+\frac{(T-2\nu)^2}{2T+4\nu}.
+\end{equation}
+W trójce łączymy w $0$ i usuwamy drugi cykl. Po nadaniu S
+wierzchołkowi $4$ nadajemy na ścieżkach $0,1,2,3$ i $6,3,7,1$
+kolejno A, B, A, B. W parze zostawiamy jeden cykl i w punkcie
+połączenia dajemy A. Każda niezgodna podrodzina musi zawierać
+któryś z usuniętych cykli, których łączna pojemność to $\nu$.
+Jest to zatem optymalna waga pakowania w tym rozkładzie.
+
+Różnica między granicą liniową $4T+r/10$ z twierdzenia~\ref{packw:main}
+a \eqref{packw:open} wynosi $4pr/[5(8p+10r)]<T/100$, bo
+$16p^2-36pr+30r^2>0$. Twierdzenie~1 w~\cite{piatki} dowodzi,
+że \eqref{packw:open} jest dokładnym maksimum w całym przedziale.

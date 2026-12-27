@@ -1,0 +1,224 @@
+\section{Rozszerzenie zakresów średnicy}\label{len:diameter}
+
+\begin{thm}\label{len:ranges}
+Każdy cykl nieparzysty spełnia $e\le M_z(s)$ w poniższych zakresach.
+W każdym wierszu wymagamy $z\ge r$ i $0\le s\le s_0$.
+Wartości dziesiętne w tabeli są dokładne.
+\[
+\begin{array}{c|c@{\qquad}c|c}
+  r & s_0 & r & s_0 \\ \hline
+  2{,}50 & 0{,}310 & 3{,}48 & 0{,}360 \\
+  2{,}82 & 0{,}325 & 3{,}85 & 0{,}370 \\
+  2{,}93 & 0{,}335 & 3{,}96 & 0{,}374 \\
+  3{,}25 & 0{,}345 & 4 & 0{,}381
+\end{array}
+\]
+\end{thm}
+
+\begin{proof}
+Twierdzenie~\ref{dia:ranges} obejmuje $s\le 287/1000$ dla wszystkich
+podanych $r$. Przy większym $s$ funkcja $M_z(s)$ rośnie względem $z\ge2$,
+bo $s^2-1/(4z^2)>0$. Sprawdzamy kolejne przedziały $[s_-,s_+]$
+od $287/1000$ do górnych granic w tabeli. Na każdym z nich bierzemy
+$z=r$ dla odpowiedniego wiersza. Niektóre przedziały dzielimy na krótsze
+przy tym samym $z$. Parametry $r$ w kolejnych przedziałach tworzą
+ciąg niemalejący, więc monotoniczność w $z$ daje całe zakresy z tabeli.
+Oznaczamy
+\[
+  \kappa=\frac{s^2}{D},\quad H=\frac{s_+}{1-s_+},\quad
+  U=\frac{1+H}{2},\quad C=\frac{4s_+^2}{1-s_+^2},\quad
+  M_0=M_z(s_-),\quad M=M_z(s_+).
+\]
+Funkcja $M_z$ rośnie względem $s$, więc $M_0\le M_z(s)\le M$.
+Dla trójkąta stosujemy \eqref{dia:cycle-mass}. Dalej zakładamy
+$m\ge5$ i $e>M_z(s)$.
+
+\paragraph{Krawędź jednobarwna.}
+Zachowujemy skalę $p=d/D$, barwy i oznaczenia $P,Q,\ell_i,w_i,h_i,t_i$
+z dowodu twierdzenia~\ref{dia:high}. Na krawędzi jednobarwnej $ij$
+test mas $3/2,3/2,1,1$ na $P,Q,i,j$ daje pierwszą nierówność,
+a Ptolemeusz drugą.
+\[
+  \begin{gathered}
+  \tfrac32(h_i+h_j)\le\tfrac{25}4\kappa+1-p_{ij},\qquad
+  p_{ij}\le\tfrac12\left(1+\tfrac{h_i+h_j}{2}\right)^2
+  \le f_\kappa(p_{ij}),\\
+  f_\kappa(v)=\tfrac12\left(1+\frac{25\kappa/4+1-v}{3}\right)^2.
+  \end{gathered}
+\]
+Niech $v=(2+M_z(s))/3$. Na obu końcach przedziału dla $\kappa$
+sprawdzamy $v<1$ i $f_\kappa(v)<v$. Ponieważ $v$ jest funkcją afiniczną
+zmiennej $\kappa$, a $f_\kappa(v)$ jest wypukła, nierówności obowiązują
+w całym przedziale. Funkcja $f_\kappa$ maleje na $[0,1]$, więc $p_{ij}<v$.
+Trzy krawędzie jednobarwne dałyby łączną stratę większą niż $1-M_z(s)$.
+Liczba takich krawędzi jest nieparzysta, więc istnieje dokładnie jedna.
+Oznaczamy ją przez $ab$.
+
+Piszemy $X=\ell_a\ge Y=\ell_b$ i $R=X+Y-p_{ab}\ge Yt_a+Xt_b$.
+Po stronie końca $i$ bierzemy $x=\ell_i$, a przez $y$ oznaczamy drugą
+z liczb $X,Y$. Używamy danych $(h,t,\beta,\xi)$ przy krawędziach $iJ,JJ'$
+z~\eqref{dia:xi} i~\eqref{dia:path}. W tym dowodzie używamy strony
+przy $\xi>\beta$. Gdy $\xi\le\beta$, podstawiamy $h=t=\beta=\xi=0$.
+Rzeczywisty wkład $\xi-\beta$ jest wtedy niedodatni, więc
+\eqref{dia:path} nadal obowiązuje. Każda trójka $(h,t,\beta)$ należy
+do wielościanu \eqref{dia:poly-ranges} dla $l\le h+t\le u$ z naszymi
+$H,U,C$ i z $s_+$ w miejscu $s_0$. Nadal obowiązują
+\eqref{dia:R-ranges} i~\eqref{dia:gap-ranges}.
+Mamy też
+\begin{equation}\label{len:local}
+  M_0<e\le p_{ab}=X+Y-R,\qquad
+  e\le h_i+y-R+xh,\qquad \xi\le xh-(w_i-x)t .
+\end{equation}
+Pierwsze oszacowanie ogranicza pozostałe krawędzie przez $1$.
+Drugie wynika z \eqref{dia:path}, bo po przeciwnej stronie, przy końcu
+$j$, mamy $\xi_j\le t_j$ i $h_j+t_j=y$. Trzecie to \eqref{dia:xi}.
+
+\paragraph{Dolne granice na $w_i-x$.}
+Wybieramy jedną z trzech dolnych granic $d_i$ i stosujemy
+$\xi\le xh-d_i t$.
+Pierwsza granica to $d_i=[1-2x]_+$ jak w \eqref{dia:xi}.
+
+Drugą granicę zapisujemy jako $d_i=1-2x+A_0(x,y)-K_0(x,y)\min(H,u)$, gdzie
+\[
+  A_0(x,y)=M_0-y+\frac{y(x+y-M_0)}{1+U},\qquad
+  K_0(x,y)=x\left(1-\frac{y}{1+U}\right).
+\]
+Z \eqref{len:local} i $R\ge y(x-h_i)$ mamy
+\begin{equation}\label{len:h-bound}
+  h_i\ge M_0-y-xh+\frac{y(x+y+xh-M_0)}{1+y}
+       \ge A_0(x,y)-K_0(x,y)h .
+\end{equation}
+W drugiej nierówności korzystamy z $x+y>M_0$ i $y\le U$.
+Ponieważ $w_i-x=1-2x+h_i$, $K_0\ge0$ i $h\le\min(H,u)$, dostajemy
+podaną dolną granicę.
+
+Trzecia granica to $d_i=1-2x+h_*$. Na danym trójkącie parametrów
+$X,Y$ niech $x_*$ będzie minimum $x$, a $y^*$ maksimum $y$.
+Wybieramy $P_*\in[M_0,1]$ z $f_{C/4}(P_*)\le P_*$. Ponieważ
+$f_\kappa(v)$ rośnie względem $\kappa$ na $v\in[0,1]$ i maleje względem
+$v$, mamy $p_{ab}\le P_*$. Dla $W_*\le2\sqrt{2M_0}-2$ kładziemy
+\[
+  \delta=P_*-M_0,\qquad
+  h_*=\max\left(0,W_*-y^*,\frac{x_*(1-C)-(1+x_*)\delta}{1-x_*}\right).
+\]
+Z oszacowania Ptolemeusza dla $p_{ab}>M_0$ mamy $h_a+h_b\ge W_*$,
+a drugi koniec ma $h_j\le\ell_j=y\le y^*$. Na rzeczywistej krawędzi
+$iJ$ mamy $1-p_{iJ}\le p_{ab}-e\le\delta$, bo suma strat poza $ab$
+wynosi $p_{ab}-e$. Z testu mas jednostkowych na $P,Q,i,J$ otrzymujemy
+$h_i+h_J\le C+\delta$. Ptolemeusz daje
+\[
+  x-h_i=t_i\le\delta+xh_J\le\delta+x(C+\delta-h_i),\qquad
+  (1-x)h_i\ge x(1-C)-(1+x)\delta.
+\]
+Jeśli licznik dla $x_*$ jest dodatni, to $1-C-\delta>0$.
+Licznik rośnie wtedy wraz z $x$, a mianownik maleje i pozostaje dodatni.
+Stąd $h_i\ge h_*$.
+
+\paragraph{Przeniesienia mas.}
+Zaczynamy od mas $z-1,z,1,1$ na $P,Q,a,b$. Jak w~\eqref{dia:energy-ranges}
+przenosimy z $Q$ masę $r=p_*X$ do sąsiada $J$ po stronie $a$ i masę
+$q=o_*Y$ do sąsiada $V$ po stronie $b$. Przenosimy tylko na stronach
+używanych. Do stosowania \eqref{dia:energy-ranges} wystarczają
+\[
+  r,q\ge0,\qquad r+q\le z,\qquad 0\le\lambda\le1,\qquad
+  \lambda r\le1,\qquad (1-\lambda)q\le1 .
+\]
+Ostatnie dwie nierówności dają niedodatnie współczynniki przy
+$K_{aV}$ i $K_{bJ}$, więc można podstawić ich górne granice.
+Przy jedynej używanej stronie formalne dodanie masy drugiej strony
+pozostaje ważne jak w dowodzie \eqref{dia:energy-ranges}.
+
+Po stronie $a$ możemy dodatkowo przenieść masę $\alpha$ z $P$ do $J'$.
+Wybieramy $\alpha=0$ lub dodatnią wartość spełniającą
+\[
+  c=z-1-\alpha-q\ge0,\qquad c[1/u-2]_+\ge1+\alpha-r.
+\]
+Wtedy do \eqref{dia:energy-ranges} dodajemy dolną granicę
+\begin{equation}\label{len:G1}
+  G_1=\alpha\left[(c/u+r)(t-\beta)-2Y\right].
+\end{equation}
+Jeżeli strona $a$ jest używana i $t>\beta$, to z Ptolemeusza dla
+$L=h+t\le u$, $h'=h_{J'}$, $t'=t_{J'}$ mamy
+\[
+  t-\beta\le L\bigl(h'-[1/u-2]_+t'\bigr).
+\]
+Istotnie, $w_J\ge L$ oraz $w_J=1-t\ge1-L$, więc
+$w_J/L-1\ge[1/u-2]_+$. Rachunek z dowodu \eqref{dia:extra}
+z zachowaniem $z$ daje przyrost co najmniej
+$\alpha[c h'-(1+\alpha-r)t'+r(t-\beta)-2Y]$.
+Warunek na $c$ daje $c h'-(1+\alpha-r)t'\ge c(t-\beta)/u$,
+co prowadzi do \eqref{len:G1}. Gdy $t\le\beta$ lub strona $a$
+jest nieużywana, pomijamy to przeniesienie i mamy $G_1\le0$.
+
+Przenosimy też masę $\gamma\ge0$ z $P$ do $a$ przy
+$\alpha+\gamma\le z-1$. Niech $h_V$ będzie zmienną $h$ po stronie $b$,
+równą zeru przy stronie nieużywanej. Wybieramy $B_*=2X-1$ albo
+$B_*=A_0(X,Y)-K_0(X,Y)h$ z \eqref{len:h-bound}, gdzie $h$ pochodzi
+ze strony $a$. Przyrost energii jest co najmniej
+\begin{equation}\label{len:G2}
+  G_2=\gamma\bigl[zB_*-2X-Y+M_0-\gamma X+rt-qh_V-2\alpha X\bigr].
+\end{equation}
+Przy masach początkowych samo to przeniesienie daje
+$\gamma(zh_a-X-R-\gamma X)$. Mamy $h_a\ge B_*$ i
+$R\le X+Y-M_0$ z \eqref{len:local}. Wyraz mieszany z masą $r$ wynosi
+$\gamma r(t+\xi)\ge\gamma rt$. Gdy nie przenosimy $r$, mamy $t=0$.
+Wyraz z masą $q$ wynosi $-\gamma qK_{aV}\ge-\gamma qh_V$ z trójkąta.
+Koszt wyrazu mieszanego z $\alpha$ wynosi najwyżej
+$\gamma\alpha R_{aJ'}\le2\gamma\alpha X$, także z trójkąta.
+
+\paragraph{Końcowa nierówność.}
+Wybieramy jeden z dwóch zestawów $(N,B,m_b)$ spełniających
+$(z-1)NR\ge B+m_b\xi_b$.
+\[
+\begin{aligned}
+  &\bigl(1+Y/z,\ (z-1)Y[X+Y-M]_+,\ (z-1)(X-Y)\bigr),\\
+  &\bigl(1,\ (z-1)Y(X-H),\ (z-1)X\bigr).
+\end{aligned}
+\]
+Pierwszy wynika z \eqref{dia:R-ranges}, a drugi z $t_a\ge X-H$
+i $t_b\ge\xi_b$. Mnożymy \eqref{dia:gap-ranges} przez $N$ i korzystamy
+z $G\ge G_0+G_1+G_2$. Przyjmujemy $m_a=0$. Po stronie $b$ zamieniamy
+$r,q$ i zastępujemy $\lambda$ przez $1-\lambda$.
+\begin{align*}
+  T_i&=N(z-r(1+\lambda q))-m_i,\\
+  A_i&=T_i x-Nr\bigl(z-r-q-(1-(1-\lambda)q)y\bigr),\\
+  B_i&=Nr\bigl(r+\lambda q+(1-(1-\lambda)q)y\bigr)-T_i d_i,\\
+  F_i&=A_i h+B_i t-Nz\beta .
+\end{align*}
+Jeżeli $T_i\ge0$, podstawiamy $\xi\le xh-d_i t$. Do dowodu wystarczy
+wykazać
+\begin{equation}\label{len:cert}
+  F_a+F_b-N(G_1+G_2)\le B .
+\end{equation}
+
+\paragraph{Sprawdzenie na ułamkach.}
+Certyfikat \path{058-srednica-ogolna/sprawdz.py} używa wyłącznie
+ułamków i liczb całkowitych. Dla każdego przedziału sprawdza
+nierówności $v<1$ i $f_\kappa(v)<v$ na obu końcach przedziału $\kappa$.
+Wyznacza $P_*$ przez bisekcję i sprawdza warunki definiujące tę liczbę.
+Do obliczenia $W_*$ zaokrągla $\sqrt{2M_0}$ w dół do siedmiu miejsc
+po przecinku. Obszar $0\le Y\le X\le U$ tnie prostymi $X=1/2$,
+$Y=1/2$ i $X+Y=M$, a każdy otrzymany wielokąt dzieli na trójkąty.
+Wiersze \texttt{ROWS} określają $z,s_+,s_-$ oraz drzewa dalszego podziału.
+Znak \texttt{-} dzieli trójkąt na cztery przez połączenie środków boków.
+Znak \texttt{.} kończy gałąź, gdy $X+Y\le M_0$ w całym trójkącie,
+co wyklucza \eqref{len:local}. Litera wybiera zestaw z \texttt{PARAMS}.
+Sprawdzamy cały zapis drzewa i wszystkie wybrane parametry.
+
+Przedziały $[l,u]$ w wielościanach \eqref{dia:poly-ranges} ustala
+funkcja \texttt{layers}. Każdy wielościan opisujemy przez jego wierzchołki
+jak w dowodzie twierdzenia~\ref{dia:ranges}. Przy ustalonych wariantach
+różnica stron \eqref{len:cert} jest afiniczna w zmiennych obu
+wielościanów. Warunki na masy i na $c$ sprawdzamy w wierzchołkach
+trójkąta parametrów, bo są afiniczne w $X,Y$. Funkcje $T_a,T_b$
+i różnica stron \eqref{len:cert} mają stopień co najwyżej pięć w $X,Y$.
+Sprawdzamy nieujemność wszystkich $21$ współczynników Bernsteina
+każdego z tych wielomianów. Stosujemy metodę z \eqref{dia:coeff}
+dla stopnia piątego i znaku $(-1)^{5-\sum_j b_j}$.
+Przy każdym współczynniku od prawej strony odejmujemy największy
+wkład ze strony $b$. Na danym trójkącie dla każdego przedziału strony $a$
+wybieramy jedną $\alpha$ wspólną dla wszystkich jego wierzchołków
+i wszystkich współczynników. Wartości próbne to
+$0,1/20,1/10,1/5,3/10,2/5$. Otrzymujemy \eqref{len:cert}, co przeczy
+założeniu $e>M_z(s)$.
+\end{proof}

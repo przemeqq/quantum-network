@@ -1,0 +1,432 @@
+\section{Greedy selection for \texorpdfstring{\(10\le t\le26\)}{10 ≤ t ≤ 26}}\label{sec:medium}
+
+\begin{lem}\label{med:main}
+If \(10\le t\le26\) and the length sum exceeds the threshold \(T\), greedy selection
+covers every monochromatic edge. The decomposition is then compatible.
+\end{lem}
+
+\begin{proof}
+Let \(C_*\) be the cycle with the largest \(e_C\). We have
+\(\delta_z=\delta+M_z-M\ge0\). The identity \(T/D=4t+(t-1)M\) and the bound
+\(e_C\le M-\delta\) give
+\begin{equation}\label{med:budget}
+ \sum_C e_C>(t-1)M,\qquad
+ 0\le\delta<M/t,\qquad 0<e_C\le M-\delta .
+\end{equation}
+In the mass test on the best pentagon, assign unit masses to the cycle and add mass
+\(z-2\) to each endpoint of the diameter pair. The energy slack on the \(p\) scale is at
+most \(z\delta_z-(z-2)g_*\), where \(g_*=g_{C_*}\). The slack is the difference between
+\((\sum_i a_i)^2/(4D)\) and the energy \(\sum_{i<j}a_i a_j p_{ij}\). The transfer test
+in Lemma~\ref{tr:main} gives
+\begin{equation}\label{med:point}
+ h_i\le \frac{1+r}{z}\ell_i+\frac{\delta_z}{r}
+ \qquad(0<r\le(z-2)/2).
+\end{equation}
+
+\paragraph{Constants.}
+The bound \(Y_C\le4+1/(4z)-(3-z)s^2\) at \(z=2\) and the mean perimeter greater than
+\(4+1/[L(L+1)]\) yield \(s^2<1/8-1/[L(L+1)]\). For \(t\ge12\) this gives \(s<1/4\).
+Taking \(z=1/(2s)\) gives \(s-3s^2>1/[L(L+1)]\), and hence \(s<0.238\) for
+\(L\le37/11\). The case \(s=0\) already satisfies the last bound. For \(10\le t\le11\),
+\(L\le3.5\) and \(s^2<1/8-4/63\) suffice. Substituting these bounds into
+\(\kappa=s^2/(1-s^2)\), \(s/(1-s)\) and \(M=((L+1)s^2+1/(4L))/(1-s^2)\) gives the bounds
+below. With the upper bound on \(s^2\) fixed, the resulting function \(M\) is increasing
+for \(L\ge3\).
+\[
+\begin{array}{c@{\quad}ccc}
+\toprule
+ t & \kappa & M & h_i\\
+\midrule
+ 12\text{--}26 & <0.061 & <0.351 & \le0.313\\
+ 10\text{--}11 & <0.066 & <0.372 & \le0.330\\
+\bottomrule
+\end{array}
+\]
+For \(M\le0.226\) take \(H=0.226\) using \(h_i\le M\). For \(M\ge0.226\) take
+\(H=0.313\) or \(H=0.330\), respectively. In both ranges we have \(h_i\le H\) and
+\(\ell_i\le U=(1+H)/2\).
+
+\paragraph{An uncovered edge.}
+Let \(C_1\) have an uncovered edge \(12\). Section~\ref{sec:block} rules out blocking at
+both endpoints, so we may assume that site \(1\) was eligible. It has a previously
+selected neighbour \(0\) on the monochromatic edge of cycle \(C_0\), with
+\(h_0\ge h_1\). There are four cases.
+\begin{itemize}
+\item \textup{DD}. Site \(2\) is eligible and has a previously selected neighbour \(3\)
+on the monochromatic edge of cycle \(C_2\). We have \(h_3\ge h_2\). Swapping the
+endpoints of \(12\) and their witnesses lets us also assume \(h_1\ge h_2\).
+\item \textup{DJ}. Site \(2\) occurs as \(j\) on cycle \(C_2\). Orient the cycle so that
+this is the first neighbour of the monochromatic edge.
+\item \textup{DY}. Site \(2\) occurs as \(y\) on cycle \(C_2\ne C_0\).
+\item \textup{DY1}. Site \(2\) occurs as \(y\) on \(C_0\). This is the only interior
+position of that cycle with the colour of site \(1\).
+\end{itemize}
+In the first three cases the cycles are distinct. In the last case formally substitute
+\(e_{C_2}=M-\delta\). Other coincidences of sites are allowed. In a mass test, add the
+masses of occurrences at the same site. The bound on the remaining perimeters in
+\eqref{med:budget} gives
+\begin{equation}\label{med:target}
+ \mathcal C=e_{C_0}+e_{C_1}+e_{C_2}-2M-(t-3)\delta>0 .
+\end{equation}
+
+\paragraph{Bounds on the best cycle.}
+For a cycle \((i,j,y,j',d)\) write \(S=h_i+h_d\), \(W=\ell_i+\ell_d\) and \(R=R_{id}\).
+We have
+\begin{equation}\label{med:ec}
+ e_C=S-R+\xi_j+\xi_{j'}-b_j-b_{j'} .
+\end{equation}
+The triangle and Ptolemy inequalities give, for \(\ell_i\le u_i\) and \(\ell_j\le u_j\),
+\begin{align}
+ \ell_i t_d+\ell_d t_i&\le R\le2\min(\ell_i,\ell_d),\label{med:R}\\
+ \xi_j &\le\min(t_i,u_i h_j-[1-2u_i]_+t_j),\label{med:xi}\\
+ b_j &\ge t_j-u_j h_y+[1-2u_j]_+ t_y,\label{med:bsharp}\\
+ b_j &\ge t_j-Uh_y,\qquad b_j\ge(1-H)\ell_j-h_j.\label{med:b}
+\end{align}
+Here \([v]_+=\max(v,0)\). Apply the bounds also from the \(d\) side and with \(j,y\)
+interchanged in the bounds on \(b_j\). In \eqref{med:bsharp} use the exact Ptolemy bound
+\(b_j\ge t_j-\ell_j h_y+(1-2m_j)t_y\), followed by \(m_j\le\ell_j\) and \(m_j\le1/2\).
+
+By \eqref{med:ec} and \(\xi_v\le Uh_v\) for \(v=j,j'\), we have
+\[
+ g_C\ge R+h_y+(1-U)(h_j+h_{j'})+b_j+b_{j'} .
+\]
+Also, \(h_y+b_j\ge(1-H)\ell_y\) and \(h_v+b_v\ge(1-h_y)\ell_v\). The second inequality
+follows from \(b_v\ge t_v-\ell_v h_y\). Since
+\((1-U)(\ell_j+\ell_{j'})\le2U(1-U)\le1/2\), we obtain
+\begin{align}
+ g_C&\ge R+(1-H)\ell_y+(1-U)(h_j+h_{j'}),\label{med:g1}\\
+ g_C&\ge R+h_y/2+(1-U)(\ell_j+\ell_{j'}).\label{med:g2}
+\end{align}
+
+On cycle \(C_*=(a,j,y,j',b)\) set \(A=m_a\ge B=m_b\) and \(R_*=R_{ab}\). Since
+\(h_b\le2B\) and \(\sum_{v\in C_*}h_v=M-\delta+g_*\le M+2\delta\), we have
+\begin{equation}\label{med:Rstar}
+ R_*\ge2AB-h_a h_b/2
+ \ge\max\big((2A-H)B,2AB-(M+2\delta)^2/8\big).
+\end{equation}
+Changing the masses at the diameter pair by \(u,-u\) increases the energy by \(uJ-u^2\),
+where \(|J|=|1-2A-2B-2m_y+2m_j+2m_{j'}|\). Choose \(u\) so that
+\(uJ\ge0\) and \(|u|=[1/2-A-B-m_y]_+\). The magnitude is at most \(1/2\), so the masses stay non-negative
+for \(z\ge2.6\). Since \(|J|\ge 2[1/2-A-B-m_y]_+\), the slack and \eqref{med:g1} give
+\begin{equation}\label{med:anchor-mid}
+ z\delta_z\ge[1/2-A-B-m_y]_+^2+(z-2)(R_*+(1-H)m_y).
+\end{equation}
+
+Split the range of \(A\) at \(0,0.30,0.34,0.50\). Subdivide the first two intervals into
+intervals \([a_0,a_1]\) of length \(0.001\). On each, set \(\beta=(z-2)(1-H)\). For the
+first bound in \eqref{med:Rstar} take \(\alpha=\min(\beta,(z-2)[2a_0-H]_+)\), also using
+\(R_*\ge0\). For the second take \(\alpha=\min(\beta,2(z-2)a_0)\). In both cases
+minimise
+\[
+ f(B,v)=[1/2-a_1-B-v]_+^2+\alpha B+\beta v
+ \qquad(0\le B\le a_1,\ v\ge0).
+\]
+For fixed \(B+v\), increase the cheaper term \(B\) first. The minimum occurs at
+\(B=\min(a_1,[1/2-a_1-\alpha/2]_+)\) and \(v=[1/2-a_1-B-\beta/2]_+\). Denote the
+smallest minimum across the intervals by \(f_1\) or \(f_2\), according to the bound
+used. The certificate uses
+\begin{equation}\label{med:width}
+ z\delta_z\ge f_1,\qquad
+ z\delta_z\ge f_2-(z-2)H_0(M+2\delta)/8 .
+\end{equation}
+Take \(H_0=7H/6\) for \(H=0.226\) and \(t\ge12\), and take \(H_0=0.410\) for
+\(H=0.313\). For \(t=10,11\) take \(H_0=11H/9\) and \(H_0=0.455\), respectively. In
+every case, \eqref{med:budget} gives \(H_0\ge M+2\delta\).
+
+\paragraph{Comparing distances to site \(a\).}
+Let \(A_0\) be the lower endpoint of the interval for \(A\). If \(2A_0>H\), take
+\[
+ r=(z-2)\min\big(3(2A_0-H)/8,(1-H)/4\big),\qquad
+ E_z=\left(\frac z r+\frac8{3(z-2)}\right)\delta_z .
+\]
+For the nearer endpoint \(P_i\) to site \(i\), we have
+\begin{equation}\label{med:anchor}
+ 0\le T_i=\ell_i+p_{ai}-p_{aP_i}
+ \le \overline T_i=(1+r)\ell_i-zh_i+E_z .
+\end{equation}
+The triangle inequality gives the lower bound. Transfer \(r\) from \(P_i\) to \(i\) in
+the mass test on the best pentagon. Keep \(p_{ai}-p_{aP_i}\) in the distance row. Each
+of the four remaining sites \(v\) contributes at least \(\ell_i-2\ell_v\) by the
+triangle inequality if it has the colour of \(i\), and at least \(h_i-\ell_i-h_v\) if it
+has the opposite colour. Thus the increase in energy is at least
+\(r(zh_i+p_{ai}-p_{aP_i}-E)-r^2\ell_i\), where
+\[
+ E=\begin{cases}
+ 2\ell_b+2\ell_y+h_j+h_{j'}&\text{for the same colour as }a,\\
+ 2(\ell_j+\ell_{j'})+h_y+h_b&\text{for the opposite colour}.
+ \end{cases}
+\]
+By \eqref{med:point} with mass \((z-2)/2\), we have
+\(2\ell_b\le 8B/3+8\delta_z/(3(z-2))\). In the first case \eqref{med:Rstar} and
+\eqref{med:g1} give \(rE\le(z-2)g_*+8r\delta_z/(3(z-2))\). In the second case
+\(rE\le(z-2)g_*\) follows from \(h_b\le2B\), \eqref{med:Rstar} and \eqref{med:g2}.
+Comparing with the slack gives \eqref{med:anchor}.
+
+For a same-colour pair \(i,d\) with \(\ell_v\in[l_v,u_v]\), Ptolemy's inequality gives
+\(p_{aP_i}R_{id}\ge \ell_i(2\ell_d-T_d)-\ell_d T_i\). Using \(2\ell_d-T_d\ge0\) from the
+triangle inequality, along with \(T_i\ge0\) and \(p_{aP_i}\le w_a\le1-A_0+H/2\), yields
+\begin{equation}\label{med:pair-anchor}
+ (1-A_0+H/2)R_{id}\ge
+ l_i(2\ell_d-\overline T_d)-u_d\overline T_i .
+\end{equation}
+For \(t=10,11\), obtain the second version by substituting \eqref{med:anchor} before
+bounding \(\ell_i,\ell_d\). Adding \(rR_{id}\ge r(2\ell_i\ell_d-\ell_i h_d-\ell_d h_i)\)
+from \eqref{med:R} gives
+\begin{equation}\label{med:pair-anchor2}
+ (1-A_0+H/2+r)R_{id}\ge
+ (z-r)(l_i h_d+l_d h_i)-(u_i+u_d)E_z .
+\end{equation}
+
+\paragraph{Pairs \(01,12\) and, in DD, \(23\).}
+Adding any of the three lower bounds below for \(\ell_i t_d\) to any of their
+counterparts with \(i,d\) interchanged gives one of nine lower bounds for \(R_{id}\) by
+\eqref{med:R}.
+\begin{equation}\label{med:linear-R}
+\begin{aligned}
+ &l_i t_d+[l_d-H]_+(\ell_i-l_i),\\
+ &l_i t_d+\tfrac12 l_d(\ell_i-l_i)-(u_i-l_i)2\delta/(L-2),\\
+ &u_i t_d-u_d(u_i-\ell_i).
+\end{aligned}
+\end{equation}
+Expand \(\ell_i\) about \(l_i\) or \(u_i\) and use \(0\le t_d\le\ell_d\),
+\(t_d\ge\ell_d-H\) and \(t_d\ge\ell_d/2-2\delta/(L-2)\) from \eqref{med:point}.
+
+For pair \(01\) in DY1, retain \(y=2\) and the full formula \eqref{med:ec}. For the
+other pairs replace \(\xi_v-b_v\) by \(\chi_v=[\xi_v-b_v]_+\) for \(v=j,j'\). When
+\(\chi_v>0\), all upper bounds in \eqref{med:xi} apply to \(\chi_v\). From the bound
+containing \(h_v\) we can also subtract \((1-H)\ell_v-h_v\) using \eqref{med:b}. Use
+this bound with \(u_i=U\) and with the current \(u_i\), and with \(u_d\) on the \(d\)
+side. When \(\chi_v=0\), set \(h_v=\ell_v=0\) and the stated bounds still hold. For the
+special pair in DY1, use signed \(\chi_v=\xi_v\) and keep \(b_v\) separate. The triangle
+inequality gives \(\xi_v+\ell_v\ge0\), so use this sum as a certificate coordinate.
+
+For \(t=10,11\) outside DY1, the common endpoint of two pairs can have the same
+opposite-colour neighbour in both pairs. Choose the occurrence that maximises \(\chi_v\)
+on its own cycle. Substitute that value and its \(h_v,\ell_v\) into both pairs. The
+upper bound on \(e_C\) can only increase. After this substitution, pair tests outside
+DY1 use no distances to site \(y\) of the neighbouring cycle.
+
+Assign masses \(1,1,z-1-w,z+w\) to \(i,d,P,Q\), where \(P\) is the nearer endpoint of
+the diameter pair for \(i,d\). Expanding the slack gives the test
+\begin{equation}\label{med:pair-mass}
+ G=(z+1/2)^2\kappa+1/4-zS+R-w(1-2W+S)+w^2\ge0 .
+\end{equation}
+Transfer \(r\) from \(Q\) to the neighbour \(j\) of site \(i\). The increase in energy
+is \(r((z-w)h_j+\xi_j+(2w-r)\ell_j-\eta_j)\), where \(\eta_j=w_d+w_j-1-p_{dj}\). The
+triangle and Ptolemy inequalities give \(\eta_j\le h_j\) and
+\(\eta_j\le u_d h_j+H t_j\). Indeed, \(p_{dj}\ge w_d-\ell_j\) and
+\(p_{dj}\ge w_dw_j-\ell_d\ell_j\). The two bounds give, respectively,
+\begin{align}
+ G&\ge r((z-1-w)h_j+\chi_j+(2w-r)\ell_j),\label{med:pair-eta1}\\
+ G&\ge r((z-w-u_d+H)h_j+\chi_j+(2w-r-H)\ell_j).\label{med:pair-eta2}
+\end{align}
+For an actual site use \(\xi_j\ge\chi_j\). At a site whose coordinates have been set to
+zero, both right-hand sides vanish and \eqref{med:pair-mass} suffices. Swapping the
+sides gives the same tests for \(j'\). For \(t=10,11\) in DY1, also apply
+\eqref{med:pair-eta1} for pair \(01\) to the neighbour of site \(1\) from pair \(12\).
+The expansion of the energy increase only requires that this neighbour have the opposite
+colour and that \(\chi_j\) be a lower bound for its \(\xi_j\) at site \(1\).
+
+\paragraph{Additional pair tests for \(t=10,11\).}
+In the mass test on the best pentagon, transfer masses \(r,\sigma\) from the nearer
+endpoint of the diameter pair to \(i,d\). For \(r,\sigma\ge0\) and
+\(r+\sigma\le(z-2)/2\), we have
+\begin{align}
+ c_z(r)&=r\big(1+r+(1-2(1+r)/z)^2/8\big),\notag\\
+ z\delta_z&\ge z(rh_i+\sigma h_d)-c_z(r)\ell_i
+                  -c_z(\sigma)\ell_d-r\sigma R.\label{med:double}
+\end{align}
+If \(zrh_i-c_z(r)\ell_i\le0\), omit the transfer to \(i\). Dropping the mixed term as
+well can only increase the right-hand side. Do the same for \(d\). Each remaining
+transfer, say to \(i\), satisfies \(r>0\) and \(h_i>(1+r)\ell_i/z\). Use \(a=2\) in the
+proof of Lemma~\ref{tr:main}. On the side of the monochromatic edge of the best
+pentagon, \(B(i)-B(P_i)\ge2h_i-\ell_i-2g_*\) holds unconditionally by \eqref{tr:rowp}.
+On the other side, keep the term from \eqref{tr:comb}, which for \(S_*<1/2\), where
+\(S_*=\ell_a+\ell_b\), is at most
+\[
+ (1-2S_*)[S_*\ell_i-h_i]_+
+ \le \tfrac18(1-2(1+r)/z)^2\ell_i .
+\]
+The first bound uses \(\eta_a+\eta_b\le S_*\ell_i\). The second is the maximum of the
+parabola on \([(1+r)/z,1/2]\). For \(S_*\ge1/2\) the term vanishes. Accounting for the
+error, the transfer to \(i\) alone increases the energy by at least
+\(zrh_i-c_z(r)\ell_i-2rg_*\). The same argument applies to \(d\). The mixed term is
+\(r\sigma(p_{id}-\ell_i-\ell_d)=-r\sigma R\). Since \(2(r+\sigma)g_*\le(z-2)g_*\),
+comparison with the slack gives \eqref{med:double}.
+
+The next test assigns masses \(A',B',K-2+u,K-u\) to \(i,d,P,Q\) with \(A'+B'=2\).
+Expanding the slack gives
+\begin{equation}\label{med:unequal}
+\begin{aligned}
+ 0\le{}&K^2\kappa+u^2-(K-u)(A'h_i+B'h_d)+A'B'R\\
+ &-A'(2u-A')\ell_i-B'(2u-B')\ell_d .
+\end{aligned}
+\end{equation}
+
+In DD the sites \(0,1,2,3\) all have the same colour. For the pair \(i,d\), take a third
+position \(o\) among these four. Positions may represent the same vertex. Let
+\(X=\ell_i\), \(Y=\ell_d\) and \(b=\max(X,Y)>0\). Ptolemy's inequality gives
+\(Yp_{io}+Xp_{do}\ge\ell_o(X+Y-R)\). Also, \(p_{do}\ge\ell_o-Y\) for \(b=Y\), and for
+\(b=X\) use the analogous triangle inequality through \(i\). Add the inequalities and
+divide by \(b\) to get \(p_{io}+p_{do}\ge 2\ell_o-|X-Y|-\ell_oR/b\). In test
+\eqref{med:pair-mass} transfer \(r\) from \(P\) to \(o\). The energy increase is
+\[
+ r\big((z+w)h_o-(1+2w+r)\ell_o+p_{io}+p_{do}-X-Y\big).
+\]
+If \(\max(l_i,l_d)>0\), this gives
+\begin{equation}\label{med:third-dd}
+\begin{aligned}
+ G\ge r\bigg(& (z+w)h_o+(1-2w-r)\ell_o-X-Y\\
+ &-\max(u_i-l_d,u_d-l_i)-\frac{u_o}{\max(l_i,l_d)}R\bigg).
+\end{aligned}
+\end{equation}
+
+\paragraph{The third cycle in DJ and DY.}
+Let \(C_2=(c,j,y,j',d)\). In DJ write \(j=2,y=3\), and in DY write \(j=3,y=2\).
+Substitute into \((L-2)g_{C_2}\le L(M-e_{C_2})\) the three lower bounds on \(g_{C_2}\)
+from \eqref{med:ec}--\eqref{med:g2} after dropping \(R_{cd}\). Also use the bounds on
+\(b_j,b_{j'}\) and \(\rho=R_{jj'}\le2\min(\ell_j,\ell_{j'})\).
+
+Start with \eqref{med:pair-mass} for \(c,d\), with \(z=L\) and the original
+transfer parameter set to zero. Now transfer \(u,v\) from \(Q\) to \(j,j'\)
+and a new mass \(w\) from \(P\) to \(y\). Let \(r_j=u\) and
+\(r_{j'}=v\). The linear part for \(r_i\) is \(r_i(Lh_i+\xi_i-\eta_i)\), where
+\(\eta_i\) refers to the other endpoint of the monochromatic edge, as in
+\eqref{med:pair-eta1}. The linear part for \(w\) is at least \(w(Lh_y-\ell_y-R_{cd})\)
+by \(p_{cy}+p_{dy}\ge p_{cd}\). The mixed terms are \(-uv\rho\) and
+\(r_i w(t_i+t_y-b_i)\) for \(i=j,j'\). The pure quadratic terms are
+\(-u^2\ell_j-v^2\ell_{j'}-w^2\ell_y\). Compare the increase with \(L(M-h_c-h_d)+R_{cd}\)
+and use \eqref{med:ec}. With \(\eta_i\le h_i\) we obtain
+\begin{equation}\label{med:third-raw}
+\begin{aligned}
+ L(M-e_{C_2})\ge{}&(L-1-w)R_{cd}
+ +wLh_y-w(1+w)\ell_y-uv\rho\\
+ &+\sum_{i=j,j'}\big((L-1)r_i h_i-(L-r_i)\xi_i+Lb_i\big)\\
+ &+\sum_{i=j,j'}\big(-r_i^2\ell_i+r_iw(t_i+t_y-b_i)\big).
+\end{aligned}
+\end{equation}
+Dropping the first term and replacing \(\xi_i\) by \(Uh_i\) gives \(M-e_{C_2}\ge F\),
+where
+\begin{align}
+ F={}&\left(w-\frac{w(u+v)}L\right)h_y
+       +\frac{w(u+v-1-w)}L\ell_y-\frac{uv}L\rho\notag\\
+ &+\sum_{i=j,j'}\left[
+ \left(r_i-\frac{r_i(1+w)}L-U(1-r_i/L)\right)h_i
+ \right.\notag\\
+ &\hspace{30mm}\left.
+ +\frac{r_i(w-r_i)}L\ell_i+(1-r_iw/L)b_i\right].\label{med:F}
+\end{align}
+
+For \(t=10,11\) also use
+\begin{equation}\label{med:Fextra}
+ M-e_{C_2}\ge F+\sum_{i=j,j'}\frac{\beta_i}{L}(h_i-Ht_i),
+ \qquad \beta_i=\min(r_i,U(L-1-w),L-r_i).
+\end{equation}
+At \(j\), write \(X=\ell_c,Y=\ell_d\), and use \(\eta_j\le Yh_j+Ht_j\) for \(\beta_j\)
+units of mass and \(\eta_j\le h_j\) for the rest. At \(j'\) interchange \(X,Y\). In
+\eqref{med:third-raw} keep \(R_{cd}\ge Y\xi_j+X\xi_{j'}\), which follows from
+\eqref{med:R} and the bounds \(\xi_j\le t_c\) and \(\xi_{j'}\le t_d\). The coefficient
+of \(\xi_j\) is non-positive because \(r_j+(L-1-w)Y\le L\) for the parameters used.
+After substituting \(\xi_j\le Xh_j\), use
+\[
+ (L-r_j-(L-1-w)Y)X+\beta_j Y\le (L-r_j)U.
+\]
+The left-hand side is increasing in \(X\), and at \(X=U\) it is decreasing in \(Y\).
+Collecting terms from both sides gives \eqref{med:Fextra}.
+
+\paragraph{Checker parameters.}
+In both ranges the list of parameters \(z\) is
+\[
+ \mathcal Z=(2.6,2.9,3.2,L,3.6,4,4.5,5,6,7,9).
+\]
+For each value, use \(\delta_z\ge0\), \(h_i\le M_z\) and \eqref{med:point} with
+\(r/(z-2)\in\{1/8,1/4,3/8,1/2\}\). The site constraints also include \(t_i\ge0\),
+\(2t_i+h_i\le1\) and \(h_i\le H\). Apply them to sites \(0,1,2,3\), the neighbours used
+in the pair tests and the additional neighbour \(j'\) in DJ and DY. Use the full list
+\(\mathcal Z\) in \eqref{med:width} and \eqref{med:anchor} and in the resulting pair
+inequalities. The other parameters are as follows.
+\begin{itemize}
+\item In \eqref{med:pair-mass} take the first nine entries of \(\mathcal Z\) and
+\(w=-0.2,-0.1,0,0.1,0.2,0.3,0.4\).
+\item In \eqref{med:pair-eta1} take \(z=L\) and \(r=0.6,1.1,1.6\). In
+\eqref{med:pair-eta2} take \(r=1.35,1.65\) and \(z=L\), with the additional value
+\(z=3\) for \(t=10,11\). In both tests take \(w=0,0.15,0.3\).
+\item In \eqref{med:double} take \(z\) from \(\mathcal Z\), with \(r+\sigma=(z-2)/2\)
+and \(r/(r+\sigma)=1/4,1/2,3/4\).
+\item In \eqref{med:unequal} take \(A'=1,1.1,0.9,0.7,1.3\) and \(K=3,3.5,4,4.5\). For
+\(u\) take six values from \(0.15\) to \(0.65\) in steps of \(0.1\).
+\item In \eqref{med:third-dd} take \(z=3,3.5\), \(w=0,0.15\) and \(r=0.2,0.45\).
+\end{itemize}
+In the tests for the third cycle from \eqref{med:F} and \eqref{med:Fextra}, use the
+following triples \((u,v,w)\).
+\[
+\begin{array}{ccc}
+ (0,0,0)&(1.6,0.4,0.7)&(0.8,0.3,0.8)\\
+ (0.5,0.3,0.4)&(1,0.3,1)&(1.5,0.4,1.2)\\
+ (1.25,0,0.8)&(0.3,0.3,1)&(0.4,0.4,1.5)\\
+ (0.7,0.7,0.5)&(0.9,0.6,1.4)&(1.5,0,0)\\
+ (1,0,0)&(0.75,0,0.5)&
+\end{array}
+\]
+All these tests keep the masses non-negative. In particular, in the last test
+\(u+v\le2<L\) and \(w\le1.5<L-1\). For the sharper bounds \eqref{med:bsharp}, check each
+neighbour \(v=j,j'\) with the current \(u_y\) after interchanging \(v,y\). In DJ and DY
+also use the bound with the current \(u_j\) for \(b_j\). Apply \eqref{med:b} in both
+directions wherever \(b_j,b_{j'}\) are recorded separately.
+
+\paragraph{Certificates.}
+There is one tree for each choice of \(t\), case, \(M\) interval and \(A\) interval.
+Coordinates are indexed from zero. Both checkers use the same layout.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Indices & Contents \\
+\midrule
+0--7 & \(h_0,\ldots,h_3,\ell_0,\ldots,\ell_3\)\\
+8--14, 15--21 & \(R,\chi_j,\chi_{j'},\ell_j,h_j,\ell_{j'},h_{j'}\)
+                for pairs \(01,12\) \\
+22--28 in DD & Same layout for pair \(23\) \\
+22--26 in DJ and DY & \(h_{j'},\ell_{j'},b_j,b_{j'},\rho/2\) on \(C_2\) \\
+22--23 in DY1 & \(b_j,b_{j'}\) on \(C_0\) \\
+29--31 & \(e_{C_2},e_{C_1},e_{C_0}\) \\
+32--34 & \(\delta,\kappa,1\) \\
+\bottomrule
+\end{tabular}
+\end{center}
+In DY1 for pair \(01\) store \(\chi_v+\ell_v\) in place of \(\chi_v=\xi_v\), and
+substitute \(M-\delta\) directly for \(e_{C_2}\). For small \(t\), a shared neighbour
+uses the index assigned in the first pair. Unused coordinates can be set to zero. All
+but the last lie in \([0,2]\). In particular, \(\xi_v\le t_i\le1\), \(\ell_v\le1\) and
+\(0\le R_{id}\le2\).
+
+The four intervals for \(\ell_0,\ldots,\ell_3\) start at \([0,U]\). An internal node
+gives the index of the interval to bisect and the two subtrees. In a leaf the marker
+\(-1\) precedes the index and weight pairs. The checker reconstructs the left-hand sides
+\(B_i\le0\) from the inequalities above and the current intervals. It uses
+\eqref{med:budget}, the relevant bounds on \(\kappa,M\) and the height ordering for the
+case. For pairs it uses the upper bound from \eqref{med:ec} in the form described above
+and all bounds in \eqref{med:linear-R}. It also reconstructs inequalities with current
+interval endpoints, including \eqref{med:pair-anchor}, \eqref{med:pair-anchor2} and
+\eqref{med:third-dd} where applicable. The remainder
+\[
+ V=10^{11}\mathcal C-\sum_i w_iB_i
+\]
+is affine. The checker verifies that the integer weights \(w_i\) are positive and the
+indices are valid. Since \(10^{11}\mathcal C\le V\), it suffices to show \(V\le0\).
+Bound \(V\) from above by adding twice each positive variable coefficient to the
+constant. The other permitted calculation first substitutes \(x=M-x'\) for coordinates
+\(0,3,29,31\) in DD, \(0,29,31\) in DJ and DY, or \(0,31\) in DY1. These are heights and
+values of \(e_C\) in \([0,M]\), so the coordinates \(x'\) also lie in \([0,2]\).
+
+The script \texttt{036-dlugie-greedy/sprawdz.py} checks \(6731\) leaves in \(360\) trees
+for \(12\le t\le26\). The script \texttt{043-wybor/sprawdz.py} checks \(7370\) leaves in
+\(48\) trees for \(t=10,11\). Both scripts use \texttt{wagi.json.gz} in their own
+directories and use rational arithmetic. Every leaf gives \(\mathcal C\le0\), in
+contradiction with \eqref{med:target}. Thus greedy selection covers every monochromatic
+edge. Each such edge has at most one selected endpoint, and the interior sites are
+skipped. Each cycle therefore has exactly one vertex coloured \(S\). Removing it leaves an
+alternating-colour path.
+\end{proof}
+
+For \(t=9\), the file \texttt{043-wybor/dziewiec.md} describes a second proof using an
+additional test for two adjacent pairs.

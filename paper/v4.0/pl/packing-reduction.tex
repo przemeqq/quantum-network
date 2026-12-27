@@ -1,0 +1,107 @@
+\section{Wszystkie wagi pakowania pięciokątów}\label{packnew:section}
+
+\begin{thm}\label{packnew:all}
+Niech $G$ ma rozkład na $t\ge1$ pięciokątów.
+Dla każdego pakowania niezgodnych podrodzin o wadze $\nu$ mamy
+\begin{equation}\label{packnew:allbound}
+ \kP(G)\le4t+\frac{(t-\nu)^2}{4(3t+\nu)}.
+\end{equation}
+Gdy $2\nu\le t\le3\nu$, zachodzi także
+\begin{equation}\label{packnew:tight}
+ \kP(G)\le4t+\frac{t-2\nu}{10}.
+\end{equation}
+\end{thm}
+
+\subsection{Wybór parametru z jednej tabeli}\label{packnew:param}
+Używamy oznaczeń z sekcji~\ref{pack5:section}.
+Gdy $\nu=0$, wystarcza $Y_C\le49/12$. Dalej $\nu>0$.
+Ustalmy dopuszczalną tabelę o średnicy $D>0$, bo przy zerowej
+średnicy wniosek jest natychmiastowy. Z twierdzenia~\ref{pack5:tangent}
+wystarczy rozpatrywać $u<115/1444$. Dla każdej niezgodnej podrodziny
+$B$ rozmiaru $m$ piszemy $Z_B=\sum_{C\in B}(Y_C-4)$.
+
+Niech
+\[
+ a=\min(1/7,\max(s,1/10)),\qquad v(a)=a-3a^2,\qquad
+ G_m(a)=(m-1)a-(3m+1)a^2.
+\]
+Mamy $G_m(a)=m v(a)-a-a^2$ oraz
+\[
+ G_x(a)=F(x)-(3x+1)\left(a-\frac{x-1}{2(3x+1)}\right)^2,\qquad x\ge2.
+\]
+Ponieważ $v$ rośnie do $1/6$, z \eqref{pack5:single} dla $s\le1/7$
+i z $u<115/1444<4/49$ dla $s>1/7$ mamy $u\le v(a)$. Wystarczy wykazać
+\begin{equation}\label{packnew:common}
+ Z_B\le G_m(a).
+\end{equation}
+Istotnie, mnożymy \eqref{packnew:common} przez $a_B$ i dodajemy do
+sumy niewykorzystane pojemności cykli po $v(a)$ na jednostkę.
+Wynik to $\sum_C(Y_C-4)\le\nu G_{t/\nu}(a)\le\nu F(t/\nu)$.
+
+Przy $m=2$ mamy $Z_B\le0\le G_2(a)$ z~\cite[§6, Dwa cykle]{cykle}.
+Rozpatrzmy najpierw $s\ge1/7$. Wtedy $a=1/7$ i
+$G_m(a)=(4m-8)/49$. Dla $m\ge9$ stosujemy
+\eqref{pack5:deficit} z $x=9$, skąd
+\[
+ Z_B\le F(9)+(m-9)u\le(4m-8)/49.
+\]
+Pozostałe sześć rozmiarów rozpatrujemy w §\ref{packnew:small}.
+
+\subsection{Duża średnica i struktura przeszkody}
+Przy $s\le1/7$ i $m\ge3$ kładziemy $L=1/(2a)\in[7/2,5]$, $M=M_L$.
+Wystarczy oszacowanie
+\begin{equation}\label{packnew:key}
+ \sum_{C\in B}e_C\le(m-1)M .
+\end{equation}
+Rzeczywiście, $Z_B=D\sum_{C\in B}e_C-4ms^2$.
+Po odjęciu $G_m(a)$ od $D(m-1)M-4ms^2$ dostajemy zero przy
+$s\ge1/10$. Przy $s\le1/10$ otrzymujemy $(2m-6)(s^2-1/100)\le0$.
+Dla $s=0$ mamy $e_C\le0$ z \eqref{pack5:single}.
+
+Przypuśćmy, że \eqref{packnew:key} zawodzi przy $s>0$.
+Skoro $e_C\le M$ dla każdego cyklu, dla dowolnych $r\ge1$
+różnych cykli tej podrodziny zachodzi
+\begin{equation}\label{packnew:subset}
+ \sum_{i=1}^r e_{C_i}>(r-1)M .
+\end{equation}
+W szczególności $0<e_C\le M_2<1/2$. Jak w
+\cite[§1, jedna krawędź jednobarwna]{pieciokaty},
+z \eqref{pack5:energy} przy $z=4$ mamy
+\[
+ D[J_C-\tfrac89(e_C+1/2)]
+ \le \tfrac{94}9s^2-\tfrac{23}{72}-\tfrac{17}9 e_C D<0.
+\]
+Wobec tego każdy z cykli ma dokładnie jedną krawędź jednobarwną
+w kolorowaniu z §\ref{pack5:geometry}.
+
+Tworzymy graf krawędzi jednobarwnych. Wierzchołek jest
+zablokowany, jeżeli na dowolnym cyklu $B$ zajmuje jedną
+z pozycji $j,y,j'$ w zapisie $(c,j,y,j',d)$. Gdyby w każdej
+składowej można było wybrać podział dwudzielny ze wszystkimi
+blokadami po jednej stronie, wierzchołkom z drugiej strony
+nadalibyśmy S. Na każdym cyklu pozostałaby naprzemienna ścieżka,
+co przeczyłoby niezgodności. Zatem istnieje nieparzysta obręcz
+lub prosta nieparzysta ścieżka między dwoma zablokowanymi końcami.
+W dwóch kolejnych podrozdziałach wykluczamy te możliwości.
+
+\input{packing-rims}
+\input{packing-short}
+\input{packing-small}
+
+\subsection{Zakończenie dowodu}
+Wykluczenia z §§\ref{packnew:long} i \ref{packnew:short} dają
+\eqref{packnew:key}. Z lematem~\ref{small82:main} i rachunkiem
+z §\ref{packnew:param} dowodzi to \eqref{packnew:allbound}.
+
+Niech $p_0$ będzie sumą wag par. Z ograniczeń pojemności mamy
+$2p_0+3(\nu-p_0)\le t$, czyli $p_0\ge3\nu-t$.
+Według~\cite[§6, Dwa cykle]{cykle} para niezgodna traci co najmniej $1/6$ względem
+sumy osobnych optimów. Dla $m\ge3$ strata jest co najmniej równa
+\[
+ \frac{m}{12}-F(m)=\frac7{36}-\frac4{9(3m+1)}\ge\frac3{20}.
+\]
+Suma strat wynosi zatem przynajmniej $3\nu/20+p_0/60\ge(12\nu-t)/60$.
+Odejmujemy ją od $49t/12$ i dostajemy \eqref{packnew:tight}.
+Różnica prawych stron \eqref{packnew:allbound} i \eqref{packnew:tight}
+wynosi $(9\nu^2-t^2)/[20(3t+\nu)]$, więc druga granica jest silniejsza
+dla $t<3\nu$. To kończy dowód twierdzenia~\ref{packnew:all}.
