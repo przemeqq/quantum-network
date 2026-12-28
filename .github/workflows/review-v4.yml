@@ -46,3 +46,34 @@ jobs:
           lake exe cache get Mathlib.Algebra.BigOperators.Ring.Finset Mathlib.Algebra.Order.BigOperators.Group.Finset Mathlib.Data.Finset.Card Mathlib.Data.Real.Basic Mathlib.Tactic.FieldSimp Mathlib.Tactic.Linarith Mathlib.Tactic.NormNum Mathlib.Tactic.Positivity.Basic Mathlib.Tactic.Ring
       - name: Verify the five proof files and audit the axiom reports
         run: python3 -B paper/v4.0/check.py --lean "$(elan which lean)" --lean-only
+
+  publish:
+    needs: [certificates, independent, lean]
+    if: >-
+      github.event_name == 'push' && github.ref == 'refs/tags/v4.0' &&
+      github.repository == 'przemeqq/quantum-network'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Publish the verified preprints, reading selections and checksums
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir assets
+          for lang in en pl; do
+            for doc in cycles odd review-long review-five; do
+              cp "paper/v4.0/$lang/$doc.pdf" "assets/$doc-$lang.pdf"
+            done
+          done
+          git archive --format=zip --prefix=quantum-network-4.0/ \
+            -o assets/quantum-network-4.0.zip HEAD
+          (cd assets && sha256sum *.pdf *.zip > SHA256SUMS.txt)
+          gh release create v4.0 assets/* --verify-tag --latest \
+            --title "v4.0 · Sharp Ptolemaic bounds for cycle packings" \
+            --notes-file paper/v4.0/RELEASE.md

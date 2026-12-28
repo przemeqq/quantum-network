@@ -1,9 +1,15 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage[margin=26mm,top=23mm,bottom=23mm,headheight=15pt]{geometry}
+\usepackage{iftex}
+\ifPDFTeX
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\else
 \usepackage{fontspec}
 \setmainfont{lmroman10-regular.otf}[
  BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf,
  BoldItalicFont=lmroman10-bolditalic.otf]
+\fi
 \usepackage[english]{babel}
 \usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
 \usepackage{tikz}
@@ -16,7 +22,7 @@
  pdfauthor={Przemysław Lepiarz},
  pdftitle={Sharp Ptolemaic bounds for fractional packings of incompatible cycles}}
 \fancyhead[L]{\small\color{navy}Fractional packings of incompatible cycles}
-\fancyhead[R]{\small\color{teal}Review draft}
+\fancyhead[R]{\small\color{teal}Preprint v1}
 \newtheorem{thm}{Theorem}
 \newtheorem{lem}[thm]{Lemma}
 \newtheorem{cor}[thm]{Corollary}
@@ -35,7 +41,11 @@ packings of incompatible cycles\par}
 \vspace{7pt}
 {\large Przemysław Lepiarz\par}
 \vspace{4pt}
-{\small\color{teal}Revised review draft \enspace$\cdot$\enspace December 2026}
+{\small\color{teal}Preprint v1 \enspace$\cdot$\enspace Repository release v4.0 \enspace$\cdot$\enspace December 2026\par}
+\vspace{3pt}
+{\small \href{https://doi.org/10.5281/zenodo.25710913}{DOI 10.5281/zenodo.25710913}
+\enspace$\cdot$\enspace
+\href{https://github.com/przemeqq/quantum-network/tree/v4.0/paper/v4.0}{Supplements and certificates}\par}
 \end{center}
 \begin{abstract}
 A single cycle has a known maximum perimeter in an admissible
@@ -585,15 +595,15 @@ T.~S.~Tomar. \emph{Euclidean prices for tensors and graphs}.
 \bibitem{openai}
 OpenAI. \href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf}{\emph{Euclidean geometry in the asymptotic spectrum of tensors}}, 2026.
 \bibitem{odd}
-P.~Lepiarz. \href{odd.pdf}{\emph{Odd-cycle packings without a length restriction}}.
-Companion manuscript, 2026.
-\bibitem{decomp} Supplement A. \href{decompositions.pdf}{\emph{The Ptolemaic gap for cycle decompositions}}.
-\bibitem{long} Supplement B. \href{long-cycles.pdf}{\emph{Cycle decompositions. Proof of the upper bound}}.
-\bibitem{pentagons} Supplement C. \href{pentagons.pdf}{\emph{The exact gap for pentagon decompositions}}.
-\bibitem{packing} Supplement D. \href{packing.pdf}{\emph{Fractional packings of incompatible cycle subfamilies}}.
-\bibitem{even} Supplement E. \href{even.pdf}{\emph{The sharp packing bound for even cycles}}.
-\bibitem{pairs} Supplement F. \href{pairs.pdf}{\emph{A sharp bound for pentagon packings}}.
-\bibitem{polygons} Supplement G. \href{polygons.pdf}{\emph{Odd polygons in Ptolemaic pseudometrics}}.
+P.~Lepiarz. \emph{Odd-cycle packings without a length restriction}.
+Paper II, preprint v1, 2026. \href{https://doi.org/10.5281/zenodo.25710918}{DOI 10.5281/zenodo.25710918}.
+\bibitem{decomp} Supplement A. \href{https://github.com/przemeqq/quantum-network/blob/v4.0/paper/v4.0/en/decompositions.pdf}{\emph{The Ptolemaic gap for cycle decompositions}}.
+\bibitem{long} Supplement B. \href{https://github.com/przemeqq/quantum-network/blob/v4.0/paper/v4.0/en/long-cycles.pdf}{\emph{Cycle decompositions. Proof of the upper bound}}.
+\bibitem{pentagons} Supplement C. \href{https://github.com/przemeqq/quantum-network/blob/v4.0/paper/v4.0/en/pentagons.pdf}{\emph{The exact gap for pentagon decompositions}}.
+\bibitem{packing} Supplement D. \href{https://github.com/przemeqq/quantum-network/blob/v4.0/paper/v4.0/en/packing.pdf}{\emph{Fractional packings of incompatible cycle subfamilies}}.
+\bibitem{even} Supplement E. \href{https://github.com/przemeqq/quantum-network/blob/v4.0/paper/v4.0/en/even.pdf}{\emph{The sharp packing bound for even cycles}}.
+\bibitem{pairs} Supplement F. \href{https://github.com/przemeqq/quantum-network/blob/v4.0/paper/v4.0/en/pairs.pdf}{\emph{A sharp bound for pentagon packings}}.
+\bibitem{polygons} Supplement G. \href{https://github.com/przemeqq/quantum-network/blob/v4.0/paper/v4.0/en/polygons.pdf}{\emph{Odd polygons in Ptolemaic pseudometrics}}.
 \end{thebibliography}
 \endgroup
 \end{document}

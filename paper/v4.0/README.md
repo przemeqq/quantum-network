@@ -4,18 +4,18 @@
 
 ## English
 
-**Review draft for a proposed repository release 4.0 · Przemysław Lepiarz · December 2026**
+**Repository release 4.0 · Przemysław Lepiarz · December 2026**
 
-**Start with [Paper II](en/odd.pdf)** (30 pages). It now contains the diameter proof and the application to even cycles, including squares. The second stage is the odd-length part of Paper I. The two selections below collect the relevant sections with bookmarks and a linked contents page. The English manuscripts are authoritative.
+**Start with [Paper II](en/odd.pdf)** (30 pages). It contains the diameter proof and the application to even cycles, including squares. Next, read the odd-length part of Paper I. The two reading selections below collect the relevant sections with bookmarks and a linked contents page. The English texts are authoritative.
 
-| New manuscript | English | Polish |
-|---|---|---|
-| I. Sharp Ptolemaic bounds for fractional packings of incompatible cycles | [PDF](en/cycles.pdf) · [TeX](en/cycles.tex) | [PDF](pl/cycles.pdf) · [TeX](pl/cycles.tex) |
-| II. Odd-cycle packings without a length restriction | [PDF](en/odd.pdf) · [TeX](en/odd.tex) | [PDF](pl/odd.pdf) · [TeX](pl/odd.tex) |
+| Preprint | English | Polish | Zenodo DOI | Hexagon |
+|---|---|---|---|---|
+| I. Sharp Ptolemaic bounds for fractional packings of incompatible cycles | [PDF](en/cycles.pdf) · [TeX](en/cycles.tex) | [PDF](pl/cycles.pdf) · [TeX](pl/cycles.tex) | [10.5281/zenodo.25710913](https://doi.org/10.5281/zenodo.25710913) | [2612.10141v1](https://hexagonmath.org/2612.10141v1) |
+| II. Odd-cycle packings without a length restriction | [PDF](en/odd.pdf) · [TeX](en/odd.tex) | [PDF](pl/odd.pdf) · [TeX](pl/odd.tex) | [10.5281/zenodo.25710918](https://doi.org/10.5281/zenodo.25710918) | [2612.10140v1](https://hexagonmath.org/2612.10140v1) |
 
 ### Relationship to the earlier preprints
 
-The proposed release number applies to the repository. The two manuscripts are revised review drafts with no assigned preprint identifiers. They leave the previous editions intact. In [release 3.0](../v3.0/README.md), *Uniform* is [v3](https://hexagonmath.org/2612.01641v3), *Cubic* is [v2](https://hexagonmath.org/2612.02049v2) and *Fractional packing* is [v1](https://hexagonmath.org/2612.03802v1).
+The repository tag `v4.0` contains version 1 of each of the two separate preprints. [Release 3.0](../v3.0/README.md) contains *Uniform* [v3](https://hexagonmath.org/2612.01641v3), *Cubic* [v2](https://hexagonmath.org/2612.02049v2) and *Fractional packing* [v1](https://hexagonmath.org/2612.03802v1).
 
 - [Uniform v3](../v3.0/uniform/uniform.pdf) establishes a sharp gap of $11/20$ for triangle decompositions without a proper three-colouring. [Fractional packing v1](../v3.0/packing/packing.pdf) proves the $11\nu/20$ bound for packed triangle obstructions. [Tomar v10, §8.6](https://aixiv.online/pdf/2612.01066v10#page=52) discusses these results.
 - Paper I studies lengths $n\ge4$. For even cycles compatibility means bipartiteness. For odd cycles each cycle must have exactly one vertex labelled S and an alternating A, B path after its removal. These are simultaneous requirements on shared vertices.
@@ -34,7 +34,7 @@ The one-cycle excess over the maximum cut is known. Paper I measures loss relati
 
 All real parameters in Theorem 1 of Paper I admit connected extremisers with real weights. For integral $T,\nu$ there are unit-weight extremisers. For a fixed unit-weight decomposition and a non-integral packing weight, the formula is an upper bound.
 
-### Three review assignments
+### Reading guide
 
 1. **[Paper II and even cycles](en/odd.pdf)**. Start with [Theorem 1](en/odd.pdf#page=2). For $W/b=3$ the proof is immediate. For $W/b\ge4$ check [Theorem 18 in Appendix F](en/odd.pdf#page=29) and Appendices A–E. For $3<W/b<4$ also check §2, the example with $F=0$ in [Lemma 6](en/odd.pdf#page=7) and either proof of the local inequality. [Theorem 10](en/odd.pdf#page=14) applies the bound to even lengths. Two incompatible unit squares have maximum $25/4$ and loss $7/4$. The diameter certificates enter both the main result and this application. Supplement E is optional for this reading.
 2. **[Paper I, odd lengths from seven](en/review-long.pdf)**. Check [Theorem 1](en/cycles.pdf#page=2) and Lemma 3 against A, B and D. The key estimates are D §4 for lengths from nine and D §5 for seven. D §8 extends the result to real weights. The selection omits the pentagon estimates.
@@ -62,18 +62,18 @@ The author checked the statements of the main theorems. OpenAI models developed 
 
 ## Polski
 
-**Tekst do recenzji przed proponowanym wydaniem repozytorium 4.0 · Przemysław Lepiarz · grudzień 2026**
+**Wydanie repozytorium 4.0 · Przemysław Lepiarz · grudzień 2026**
 
-**Zacznij od [pracy II](pl/odd.pdf)** (30 stron). Zawiera już dowód oszacowań przy ustalonej średnicy i zastosowanie do cykli parzystych, w tym kwadratów. Część nieparzystą pracy I podzieliliśmy do recenzji na dwa zestawy. Każdy ma zakładki i aktywny spis treści. W razie rozbieżności rozstrzyga tekst angielski.
+**Zacznij od [pracy II](pl/odd.pdf)** (31 stron). Zawiera dowód oszacowań przy ustalonej średnicy i zastosowanie do cykli parzystych, w tym kwadratów. Następnie przeczytaj część pracy I o cyklach nieparzystych. Poniżej są dwa zestawy do lektury. Każdy ma zakładki i aktywny spis treści. W razie rozbieżności rozstrzyga tekst angielski.
 
-| Nowa praca | Polski | Angielski |
-|---|---|---|
-| I. Ostre granice ptolemejskie dla ułamkowych pakowań niezgodnych cykli | [PDF](pl/cycles.pdf) · [TeX](pl/cycles.tex) | [PDF](en/cycles.pdf) · [TeX](en/cycles.tex) |
-| II. Pakowania cykli nieparzystych bez ograniczenia długości | [PDF](pl/odd.pdf) · [TeX](pl/odd.tex) | [PDF](en/odd.pdf) · [TeX](en/odd.tex) |
+| Preprint | Polski | Angielski | DOI w Zenodo | Hexagon |
+|---|---|---|---|---|
+| I. Ostre granice ptolemejskie dla ułamkowych pakowań niezgodnych cykli | [PDF](pl/cycles.pdf) · [TeX](pl/cycles.tex) | [PDF](en/cycles.pdf) · [TeX](en/cycles.tex) | [10.5281/zenodo.25710913](https://doi.org/10.5281/zenodo.25710913) | [2612.10141v1](https://hexagonmath.org/2612.10141v1) |
+| II. Pakowania cykli nieparzystych bez ograniczenia długości | [PDF](pl/odd.pdf) · [TeX](pl/odd.tex) | [PDF](en/odd.pdf) · [TeX](en/odd.tex) | [10.5281/zenodo.25710918](https://doi.org/10.5281/zenodo.25710918) | [2612.10140v1](https://hexagonmath.org/2612.10140v1) |
 
 ### Związek z wcześniejszymi pracami
 
-Proponowany numer 4.0 dotyczy repozytorium. Obie prace są po poprawkach do recenzji. Nie mają jeszcze identyfikatorów preprintów. Wcześniejsze wydania zachowują swoje wersje. W [wydaniu 3.0](../v3.0/README.md#polski) ukazały się *Uniform* [v3](https://hexagonmath.org/2612.01641v3), *Cubic* [v2](https://hexagonmath.org/2612.02049v2) i *Fractional packing* [v1](https://hexagonmath.org/2612.03802v1).
+Wydanie repozytorium oznaczone etykietą `v4.0` zawiera pierwsze wersje dwóch osobnych preprintów. W [wydaniu 3.0](../v3.0/README.md#polski) ukazały się *Uniform* [v3](https://hexagonmath.org/2612.01641v3), *Cubic* [v2](https://hexagonmath.org/2612.02049v2) i *Fractional packing* [v1](https://hexagonmath.org/2612.03802v1).
 
 - [Uniform v3](../v3.0/uniform/uniform-pl.pdf) daje ostrą lukę $11/20$ dla rozkładów na trójkąty bez poprawnego kolorowania trzema barwami. [Fractional packing v1](../v3.0/packing/packing-pl.pdf) daje granicę $11\nu/20$ dla pakowań przeszkód trójkątnych. Wyniki te omawia [Tomar v10, §8.6](https://aixiv.online/pdf/2612.01066v10#page=52).
 - Praca I dotyczy długości $n\ge4$. Dla cykli parzystych zgodność oznacza dwudzielność. Na każdym cyklu nieparzystym dokładnie jeden wierzchołek ma oznaczenie S, a pozostała ścieżka ma na przemian oznaczenia A, B. Wspólny wierzchołek dostaje jedno oznaczenie we wszystkich cyklach.
@@ -92,9 +92,9 @@ Nadwyżka dla jednego cyklu względem maksymalnego cięcia jest znana. Praca I m
 
 Przy wszystkich rzeczywistych parametrach z twierdzenia 1 pracy I istnieją spójne przykłady osiągające granicę z wagami rzeczywistymi. Przy całkowitych $T,\nu$ istnieją przykłady z wagami jednostkowymi. Dla ustalonego rozkładu jednostkowego i niecałkowitej wagi pakowania wzór daje granicę górną.
 
-### Trzy zakresy recenzji
+### Przewodnik po lekturze
 
-1. **[Praca II i cykle parzyste](pl/odd.pdf)**. Zacznij od [twierdzenia 1](pl/odd.pdf#page=2). Dla $W/b=3$ dowód jest bezpośredni. Dla $W/b\ge4$ sprawdź [twierdzenie 18 w dodatku F](pl/odd.pdf#page=29) i dodatki A–E. Dla $3<W/b<4$ sprawdź też §2, przykład z $F=0$ przy [lemacie 6](pl/odd.pdf#page=7) i jeden z dwóch dowodów nierówności lokalnej. [Twierdzenie 10](pl/odd.pdf#page=14) dotyczy cykli parzystych. Dla dwóch niezgodnych kwadratów o wadze jednostkowej maksimum wynosi $25/4$, a strata $7/4$. Zarówno główny wynik, jak i to zastosowanie wymagają certyfikatów dla średnicy. Osobny suplement E można pominąć.
+1. **[Praca II i cykle parzyste](pl/odd.pdf)**. Zacznij od [twierdzenia 1](pl/odd.pdf#page=2). Dla $W/b=3$ dowód jest bezpośredni. Dla $W/b\ge4$ sprawdź [twierdzenie 18 w dodatku F](pl/odd.pdf#page=30) i dodatki A–E. Dla $3<W/b<4$ sprawdź też §2, przykład z $F=0$ przy [lemacie 6](pl/odd.pdf#page=7) i jeden z dwóch dowodów nierówności lokalnej. [Twierdzenie 10](pl/odd.pdf#page=14) dotyczy cykli parzystych. Dla dwóch niezgodnych kwadratów o wadze jednostkowej maksimum wynosi $25/4$, a strata $7/4$. Zarówno główny wynik, jak i to zastosowanie wymagają certyfikatów dla średnicy. Osobny suplement E można pominąć.
 2. **[Praca I, długości nieparzyste od siedmiu](pl/review-long.pdf)**. Sprawdź [twierdzenie 1](pl/cycles.pdf#page=2) i lemat 3 z dodatkami A, B i D. Kluczowe oszacowania zawiera D §4 dla długości od dziewięciu i D §5 dla siedmiokątów. D §8 obejmuje wagi rzeczywiste. Zestaw pomija oszacowania dla pięciokątów.
 3. **[Praca I, pięciokąty](pl/review-five.pdf)**. Sprawdź A §6 i C dla jednej przeszkody, D §§6–8 dla oszacowań ułamkowych oraz F §§2–5 i G §2 dla gęstych pakowań i równości. Dla $T=5,\nu=2$ granica liniowa wynosi $20+1/10$, a dokładna wartość to $20+1/18$.
 

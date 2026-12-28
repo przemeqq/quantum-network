@@ -2,14 +2,19 @@
 
 ## English
 
-### Drafts for review
+### Repository release 4.0
 
-[Proposed repository release 4.0](v4.0/README.md#english) contains two revised manuscripts and seven proof supplements.
-Start with [Paper II](v4.0/en/odd.pdf) on edge capacities, which includes the application to even cycles.
-[Paper I](v4.0/en/cycles.pdf) treats lengths from four onwards. The two selections cover [odd lengths from seven](v4.0/en/review-long.pdf) and [pentagons](v4.0/en/review-five.pdf).
-The papers have no assigned preprint identifiers. [Check the proofs](v4.0/VERIFY.md#english).
+[Repository release 4.0](v4.0/README.md#english) contains the first versions of two separate preprints and [seven proof supplements](v4.0/README.md#proof-supplements).
+Start with Paper II on edge capacities and the application to even cycles. Paper I treats lengths from four onwards.
 
-### Preprints
+| Preprint | English | Polish | Zenodo DOI | Hexagon |
+| --- | --- | --- | --- | --- |
+| **I · Sharp Ptolemaic bounds for fractional packings of incompatible cycles** | [PDF](v4.0/en/cycles.pdf) · [TeX](v4.0/en/cycles.tex) | [PDF](v4.0/pl/cycles.pdf) · [TeX](v4.0/pl/cycles.tex) | [10.5281/zenodo.25710913](https://doi.org/10.5281/zenodo.25710913) | [2612.10141v1](https://hexagonmath.org/2612.10141v1) |
+| **II · Odd-cycle packings without a length restriction** | [PDF](v4.0/en/odd.pdf) · [TeX](v4.0/en/odd.tex) | [PDF](v4.0/pl/odd.pdf) · [TeX](v4.0/pl/odd.tex) | [10.5281/zenodo.25710918](https://doi.org/10.5281/zenodo.25710918) | [2612.10140v1](https://hexagonmath.org/2612.10140v1) |
+
+The Paper I reading selections cover [odd lengths from seven](v4.0/en/review-long.pdf) and [pentagons](v4.0/en/review-five.pdf). [Check the proofs](v4.0/VERIFY.md#english).
+
+### Earlier preprints
 
 [Version 3.0](v3.0/README.md) gives the sharp uniform constant $c_* = \inf \Delta = 11/20$. The inequality is strict for decompositions with at least seven triangles.
 
@@ -33,14 +38,19 @@ Hexagon has published all three preprints submitted on 18 December 2026. It numb
 
 ## Polski
 
-### Do recenzji
+### Wydanie repozytorium 4.0
 
-[Proponowane wydanie repozytorium 4.0](v4.0/README.md#polski) zawiera dwie poprawione prace i siedem dodatków dowodowych.
-Zacznij od [pracy II](v4.0/pl/odd.pdf) o pojemnościach krawędzi i zastosowaniu do cykli parzystych.
-[Praca I](v4.0/pl/cycles.pdf) dotyczy długości od czterech. Dwa zestawy do recenzji obejmują [długości nieparzyste od siedmiu](v4.0/pl/review-long.pdf) i [pięciokąty](v4.0/pl/review-five.pdf).
-Prace nie mają jeszcze identyfikatorów preprintów. [Instrukcja weryfikacji](v4.0/VERIFY.md#polski).
+[Wydanie repozytorium 4.0](v4.0/README.md#polski) zawiera pierwsze wersje dwóch osobnych preprintów oraz [siedem dodatków dowodowych](v4.0/README.md#dodatki-dowodowe).
+Zacznij od pracy II o pojemnościach krawędzi i zastosowaniu do cykli parzystych. Praca I dotyczy długości od czterech.
 
-### Preprinty
+| Preprint | Polski | Angielski | DOI w Zenodo | Hexagon |
+| --- | --- | --- | --- | --- |
+| **I · Ostre granice ptolemejskie dla ułamkowych pakowań niezgodnych cykli** | [PDF](v4.0/pl/cycles.pdf) · [TeX](v4.0/pl/cycles.tex) | [PDF](v4.0/en/cycles.pdf) · [TeX](v4.0/en/cycles.tex) | [10.5281/zenodo.25710913](https://doi.org/10.5281/zenodo.25710913) | [2612.10141v1](https://hexagonmath.org/2612.10141v1) |
+| **II · Pakowania cykli nieparzystych bez ograniczenia długości** | [PDF](v4.0/pl/odd.pdf) · [TeX](v4.0/pl/odd.tex) | [PDF](v4.0/en/odd.pdf) · [TeX](v4.0/en/odd.tex) | [10.5281/zenodo.25710918](https://doi.org/10.5281/zenodo.25710918) | [2612.10140v1](https://hexagonmath.org/2612.10140v1) |
+
+Zestawy do lektury pracy I obejmują [cykle o długości nieparzystej od siedmiu](v4.0/pl/review-long.pdf) i [pięciokąty](v4.0/pl/review-five.pdf). [Instrukcja weryfikacji](v4.0/VERIFY.md#polski).
+
+### Wcześniejsze preprinty
 
 [Wersja 3.0](v3.0/README.md#polski) daje ostrą stałą ogólną $c_* = \inf \Delta = 11/20$. Dla podziałów na co najmniej siedem trójkątów nierówność jest ścisła.
 

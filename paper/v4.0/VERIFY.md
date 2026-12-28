@@ -99,9 +99,9 @@ tectonic -X compile cycles.tex
 tectonic -X compile odd.tex
 ~~~
 
-For each supplement use the master TeX file linked in the [index](README.md#english). To build the translations use the corresponding files in [pl](pl/). Keep sibling PDFs together and preserve the relative path to [data](data/). A browser's PDF viewer may not follow local file links. The index above supplies direct links.
+For each supplement use the master TeX file linked in the [index](README.md#english). To build the translations use the corresponding files in [pl](pl/). The two English article sources also support pdfLaTeX for Hexagon. Include all the TeX files referenced by the master file. Hyperlinks in the published PDFs lead to the tagged edition and its [data](data/).
 
-To regenerate the two optional review selections in both languages, first build all the master files. Then run `python -B paper/v4.0/review.py` from the repository root with PyMuPDF (tested with 1.27.2.2). This package is needed only for PDF assembly. The script retains the original printed page numbers and maps links to the selected pages. Keep the original PDFs alongside the selections.
+To regenerate the two optional reading selections in both languages, first build all the master files. Then run `python -B paper/v4.0/review.py` from the repository root with PyMuPDF (tested with 1.27.2.2). This package is needed only for PDF assembly. The script retains the original printed page numbers and maps links to the selected pages. Links to omitted sections open the full PDFs on GitHub.
 
 
 ## Polski
@@ -201,6 +201,6 @@ tectonic -X compile cycles.tex
 tectonic -X compile odd.tex
 ~~~
 
-Dla każdego dodatku użyj głównego pliku TeX ze [spisu](README.md#polski). Angielskie odpowiedniki znajdują się w [en](en/). Zachowaj wspólny katalog PDF-ów danego języka i ścieżkę względną do [danych](data/). Jeśli przeglądarka PDF nie obsługuje odsyłaczy do lokalnych plików, otwórz je bezpośrednio z tabeli powyżej.
+Dla każdego dodatku użyj głównego pliku TeX ze [spisu](README.md#polski). Angielskie odpowiedniki znajdują się w [en](en/). Źródła obu angielskich artykułów obsługują też pdfLaTeX wymagany w serwisie Hexagon. Dołącz wszystkie pliki TeX, które wczytuje plik główny. Odsyłacze w PDF-ach prowadzą do oznaczonego wydania i jego [danych](data/).
 
-Aby odtworzyć dwa dodatkowe zestawy do recenzji w obu językach, najpierw złóż wszystkie dokumenty źródłowe. Następnie z katalogu głównego repozytorium uruchom `python -B paper/v4.0/review.py` z pakietem PyMuPDF (sprawdzono wersję 1.27.2.2). Ten pakiet jest potrzebny tylko do łączenia PDF-ów. Program zachowuje numerację drukowaną i kieruje odsyłacze do wybranych stron. Trzymaj oryginalne PDF-y obok zestawów.
+Aby odtworzyć dwa dodatkowe zestawy do lektury w obu językach, najpierw złóż wszystkie dokumenty źródłowe. Następnie z katalogu głównego repozytorium uruchom `python -B paper/v4.0/review.py` z pakietem PyMuPDF (sprawdzono wersję 1.27.2.2). Ten pakiet jest potrzebny tylko do łączenia PDF-ów. Program zachowuje numerację drukowaną i kieruje odsyłacze do wybranych stron. Odsyłacze do pominiętych sekcji otwierają pełne PDF-y na GitHubie.

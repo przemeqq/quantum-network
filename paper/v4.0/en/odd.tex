@@ -1,9 +1,15 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage[margin=26mm,top=23mm,bottom=23mm,headheight=15pt]{geometry}
+\usepackage{iftex}
+\ifPDFTeX
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\else
 \usepackage{fontspec}
 \setmainfont{lmroman10-regular.otf}[
  BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf,
  BoldItalicFont=lmroman10-bolditalic.otf]
+\fi
 \usepackage[english]{babel}
 \usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
 \usepackage[expansion=false]{microtype}
@@ -14,7 +20,7 @@
  pdfauthor={Przemysław Lepiarz},pdftitle={Odd-cycle packings without a length restriction}}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\color{navy}Odd-cycle packings}
-\fancyhead[R]{\small\color{teal}Review draft}
+\fancyhead[R]{\small\color{teal}Preprint v1}
 \fancyfoot[C]{\thepage}
 \newtheorem{thm}{Theorem}
 \newtheorem{lem}[thm]{Lemma}
@@ -35,7 +41,11 @@ without a length restriction\par}
 \vspace{7pt}
 {\large Przemysław Lepiarz\par}
 \vspace{4pt}
-{\small\color{teal}Revised review draft \enspace$\cdot$\enspace December 2026}
+{\small\color{teal}Preprint v1 \enspace$\cdot$\enspace Repository release v4.0 \enspace$\cdot$\enspace December 2026\par}
+\vspace{3pt}
+{\small \href{https://doi.org/10.5281/zenodo.25710918}{DOI 10.5281/zenodo.25710918}
+\enspace$\cdot$\enspace
+\href{https://github.com/przemeqq/quantum-network/tree/v4.0/paper/v4.0}{Supplements and certificates}\par}
 \end{center}
 \begin{abstract}
 For a graph with non-negative edge weights totalling $W$ and a

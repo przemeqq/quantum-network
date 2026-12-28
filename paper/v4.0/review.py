@@ -8,6 +8,7 @@ def assemble(folder, five):
     def tr(en, pl):
         return pl if folder.name == "pl" else en
 
+    pdf_root = f"https://github.com/przemeqq/quantum-network/blob/v4.0/paper/v4.0/{folder.name}/"
     title = (tr("Pentagons", "Pięciokąty") if five else
              tr("Odd cycles of length at least seven", "Cykle nieparzyste długości co najmniej 7"))
     chapters = [
@@ -54,12 +55,16 @@ def assemble(folder, five):
     # Convert cross-references to local jumps where the target is present.
     for name, p, link in links:
         target = link.get("file", name), link.get("page", -1)
+        uri = link.get("uri", "")
+        if uri.startswith(pdf_root):
+            target = uri.removeprefix(pdf_root), 0
         if target in offsets:
             link = {"kind": pdf.LINK_GOTO, "page": offsets[target],
-                    "from": link["from"], "to": link["to"]}
+                    "from": link["from"], "to": link.get("to", pdf.Point(0, 0))}
         elif link["kind"] in (pdf.LINK_GOTO, pdf.LINK_NAMED):
-            link = {"kind": pdf.LINK_GOTOR, "file": name, "page": target[1],
-                    "from": link["from"], "to": link["to"]}
+            page_number = f"#page={target[1] + 1}" if target[1] >= 0 else ""
+            link = {"kind": pdf.LINK_URI, "uri": f"{pdf_root}{name}{page_number}",
+                    "from": link["from"]}
         out[offsets[name, p]].insert_link(link)
 
     page = out[0]
@@ -71,7 +76,7 @@ def assemble(folder, five):
         assert x + pdf.Font(font).text_length(text, fontsize=size) < 550
         page.insert_text((x, y), text, fontsize=size, fontname="f" + font, color=color)
 
-    heading = tr("PAPER I     /     REVIEW SELECTION", "PRACA I     /     MATERIAŁY DO RECENZJI")
+    heading = tr("PAPER I     /     SELECTED PAGES", "PRACA I     /     WYBRANE STRONY")
     line(60, 78, heading, 10, "hebo", teal)
     line(60, 137, title, 26, "tibo")
     line(60, 169, "Przemysław Lepiarz", 14)
@@ -90,9 +95,10 @@ def assemble(folder, five):
         page.insert_link({"kind": pdf.LINK_GOTO, "page": dest, "from": pdf.Rect(60, y-27, 535, y+16)})
     line(60, 702, tr("The numbers above are PDF pages. Printed pages retain their original numbering.",
                      "Spis podaje strony pliku PDF. Na stronach zachowano numerację z oryginałów."), 12)
-    line(60, 721, tr("Links outside this selection open the companion files in the original directory.",
-                     "Odsyłacze poza tym wyborem prowadzą do plików w oryginalnym katalogu."), 12)
-    line(60, 778, tr("REVIEW DRAFT     /     DECEMBER 2026", "DO RECENZJI     /     GRUDZIEŃ 2026"), 9, "hebo", teal)
+    line(60, 721, tr("Links to omitted pages open the original files in the repository.",
+                     "Odsyłacze do pominiętych stron otwierają pełne pliki w repozytorium."), 12)
+    line(60, 778, tr("PREPRINT V1     /     REPOSITORY RELEASE V4.0     /     DECEMBER 2026",
+                     "PREPRINT V1     /     WYDANIE REPOZYTORIUM V4.0     /     GRUDZIEŃ 2026"), 9, "hebo", teal)
     out.set_metadata({"author": "Przemysław Lepiarz", "title": heading + " · " + title})
     out.set_toc(outline)
     target = folder / ("review-five.pdf" if five else "review-long.pdf")
