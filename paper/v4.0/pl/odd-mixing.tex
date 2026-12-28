@@ -4,9 +4,7 @@
 Niech $h=W/b$ i $z=h-2$. W tej sekcji zakładamy $3<h<4$,
 czyli $1<z<2$. Warunek długości $m\le 2h-3$ z twierdzenia~23
 Wang, Cao, Li i Gao~\cite{wang} dopuszcza tu tylko trójkąty.
-Dla samych trójkątów oszacowanie i opis równości daje także
-sekcja~2 w~\cite{cykle}. Przy dłuższych cyklach wykorzystamy
-wspólny test masy dla dwóch długości.
+Każdy dłuższy cykl porównujemy z jednym trójkątem.
 
 \subsection{Rozkład na pary cykli}
 
@@ -47,7 +45,7 @@ Współczynnik przy liczbie odpowiadającej $C$ to $a_C/r_l$.
 Suma tych współczynników wynosi $\sum_{C:l\ge2}2a_C(l-1)/(z-1)\le1$.
 Resztę przypisujemy $e_T$.
 
-Test mas dla jednego cyklu z sekcji~1 w~\cite{cykle},
+Test mas dla jednego cyklu~\eqref{dia:cycle-mass},
 z parametrem $z$ i z $l=1$, daje $e_T\le M_z$.
 Dla $0<s\le1/2$ podstawienie parametru $a=1/(2s)$
 daje $e_T\le M_a=H$. Przy $s=0$ ta sama granica $e_T\le H=0$
@@ -112,7 +110,7 @@ oraz $\eta_i<2/5$ dla każdej pozycji $i$ trójkąta.
 
 \begin{proof}
 Niech $\epsilon=H-e_T\ge0$ i $t=2s-1/2\in(0,1/2)$.
-Oszacowanie z sekcji~5 w~\cite{parzyste} daje
+Oszacowanie~\eqref{len:Ek} z dodatku~\ref{len:small-diameter} daje
 $D(e_C-H)\le(l-1)t^2$. Dla $l=2$ test dla jednego cyklu
 z parametrem $2$ daje mocniejszą granicę $t^2/2$.
 Z założenia i~\eqref{weights:mixed-parameters} otrzymujemy
@@ -222,8 +220,7 @@ Dla każdego dłuższego cyklu wystarczy dowieść
 \eqref{weights:mixed-pair-bound}. Gdy $y\ge x$ mamy
 $e_C\le e_T\le M_z$, więc równość wymusza $e_T=M_z$.
 Zakładamy dalej $0\le y<x$ i $e(r)\ge M_z$.
-Gdy $s\le1/4$, oszacowanie dla pojedynczego cyklu
-z sekcji~2 w~\cite{parzyste} daje $e_C\le H$. Wtedy
+Gdy $s\le1/4$, twierdzenie~\ref{dia:high} daje $e_C\le H$. Wtedy
 $e(r)<e_C\le H\le M_z$. Gdy $s\ge1/2$, mamy $e(r)\le1$
 oraz $M_z\ge M_z|_{s=1/2}=(z+1+1/z)/3>1$.
 Pozostaje $1/4<s<1/2$. Lemat~\ref{weights:mixed-defects}
@@ -241,36 +238,12 @@ Mamy $s<1/2$, bo $e_T\le1$ i dla $s\ge1/2$ mieliśmy $M_z>1$.
 Z $e_T\le H\le M_z$ i~\eqref{weights:mixed-parameters} dostajemy
 $e_T=H$ i $s=1/(2z)>0$.
 
-Ustalmy parę średnicową $P,Q$. Test~\eqref{weights:mixed-test}
-przy $q=0$ daje $g_T=0$ i jest nasycony dla każdej pary średnicowej.
-W szczególności dla $h_i=p_{iP}+p_{iQ}-1$ mamy
-$J=\sum_{i\in T}h_i=e_T=H<1$. Stosujemy losowanie dwóch barw
-z sekcji~2 w~\cite{cykle}. Prawdopodobieństwa to
-$(1-p_{iP})/(1-h_i)$ i $(1-p_{iQ})/(1-h_i)$.
-Z nierówności dla zapasu $g/D$ wynika, że przy $g_T=0$
-każde barwienie o dodatnim prawdopodobieństwie ma dokładnie jedną
-krawędź jednobarwną. Na trójkącie co najwyżej jedna pozycja może
-przyjąć obie barwy. Gdyby dwie pozycje mogły zmieniać barwę,
-niezależność pozwoliłaby im przyjąć barwę trzeciej.
-
-Pozycja $i$ o ustalonej barwie ma jedną z odległości $d_{iP},d_{iQ}$
-równą $D$. Jeśli $d_{iQ}=D$, porównujemy nasycone testy dla par
-$(P,Q)$ i $(i,Q)$, z dodatkowymi masami po $z-1>0$.
-W obu testach ważona suma odległości od $i$ wynosi $z+1/2$.
-Wynika to z dodania i odjęcia małej masy w punkcie $i$,
-który już ma dodatnią masę. Różnica sum wynosi $(z-1)d_{iP}$,
-więc $d_{iP}=0$. Analogicznie, jeżeli $d_{iP}=D$, to $d_{iQ}=0$.
-Gdyby wszystkie trzy pozycje miały ustaloną barwę,
-obwód $X$ byłby co najwyżej $2$. Ponieważ $X=2+H>2$,
-jest jedna pozycja $S$ o obu barwach. Pozostałe dwie leżą
-w $P,Q$, gdyż muszą mieć różne barwy.
-Łączne masy w nasyconym teście to $z,z,1$ na $P,Q,S$.
-Wiersze $P,Q$ dają
-\[
- d_{PS}=d_{QS}=z+1/2-zD=(1+s)/2 .
-\]
-
-Lemat o trzech punktach z sekcji~6 w~\cite{parzyste}
+Wybrany trójkąt ma parametr $k=1<z$.
+Z lematu~\ref{len:short-equality} otrzymujemy trzy punkty $P,Q,S$
+o odległościach $p_{PQ}=1$ i $p_{PS}=p_{QS}=(1+H)/2$.
+W dowodzie wystarcza $z>1$ oraz $k<z$. W szczególności dodatkowa
+masa $z-k$ jest dodatnia także w tym zakresie.
+Lemat~\ref{len:three}
 daje $e_C\le H$ dla wszystkich pakowanych cykli oraz jedyność
 pary średnicowej w ilorazie. Przy równości średnia nadwyżek
 wynosi $M_z=H$, więc każdy cykl spełnia $e_C=H$.
@@ -284,7 +257,10 @@ z trzech klas. Pozostałe wierzchołki można przydzielić dowolnie.
 Otrzymujemy profil z tezy.
 
 Odwrotnie, dla podanego profilu używamy tabeli trzech punktów
-z sekcji~1 w~\cite{cykle}, z parametrem $u=1/(2z)$.
+z twierdzenia~\ref{weights:main}, z parametrem $u=1/(2z)$.
+Dla mas $\alpha,\beta,\gamma$ czterokrotność zapasu w teście mas wynosi
+$(\gamma-u(\alpha+\beta))^2+(1-u^2)(\alpha-\beta)^2$.
+Nierówności trójkąta zachodzą, a w każdej czwórce pewien punkt się powtarza.
 Ważona suma odległości wynosi
 \[
  (W-2b)(1-u^2)+b(1+u)=W-b+\frac{b^2}{4(W-2b)}.

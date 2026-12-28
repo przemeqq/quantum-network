@@ -46,7 +46,7 @@ nieparzysty cykl krawędzi jednobarwnych, a następnie nieparzystą
 sprawdzane przez cztery certyfikaty wymierne i polecenia do ich odtworzenia.
 \end{abstract}
 
-\section{Próg i wybór dwóch barw}
+\section{Próg i wybór dwóch barw}\label{sec:threshold}
 
 Niech \(\cs\) będzie rozkładem grafu prostego na \(t\ge2\) cykli
 tej samej nieparzystej długości \(n\ge7\). Cykle są rozłączne
@@ -60,6 +60,9 @@ jeśli spełnia nierówność Ptolemeusza i test mas
 \]
 W teście wolno powtórzyć punkt. Różne wystąpienia tego samego
 punktu mają wzajemną odległość zero, a ich masy się sumują.
+
+Graf jednobarwny zachowuje pierwotne wierzchołki. Sama zerowa
+odległość dwóch wierzchołków nie tworzy blokady.
 
 \begin{thm}\label{thm:main}
 Jeżeli \(\cs\) jest niezgodny, to dla każdej dopuszczalnej pseudometryki
@@ -935,10 +938,12 @@ python -B 017-siedem-krotka/check_short.py
 python -B 018-siedem-dluga/sprawdz.py
 \end{verbatim}
 Wszystkie porównania w certyfikatach wykonuje arytmetyka wymierna.
-Notatki \(004\), \(005\), \(012\) i \(015\) zawierają odpowiednio
-test pojedynczego cyklu, test trzech punktów, rachunek przenosin
-i sprowadzenie do ścieżki. Notatki \(014\) oraz \(016\)--\(018\)
-zawierają rozwinięcia czterech przypadków dowodu.
+Sekcja~\ref{sec:threshold} wyprowadza test pojedynczego cyklu i test trzech
+punktów. Wzór~\eqref{eq:transfers} podaje rachunek przenoszenia mas.
+Po wykluczeniu nieparzystych cykli jednobarwnych sekcja~\ref{sec:reduction}
+sprowadza zgodność do warunku na ścieżki. Cztery powyższe skrypty
+weryfikują nierówności odpowiednio z sekcji~\ref{sec:rim}, \ref{sec:nine},
+\ref{sec:short-seven} i \ref{sec:long-seven}.
 
 \begin{thebibliography}{1}
 \bibitem{wang}

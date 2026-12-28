@@ -35,7 +35,7 @@ packings of incompatible cycles\par}
 \vspace{7pt}
 {\large Przemysław Lepiarz\par}
 \vspace{4pt}
-{\small\color{teal}First review draft \enspace$\cdot$\enspace December 2026}
+{\small\color{teal}Revised review draft \enspace$\cdot$\enspace December 2026}
 \end{center}
 \begin{abstract}
 A single cycle has a known maximum perimeter in an admissible
@@ -48,8 +48,9 @@ $nT-2\nu+\nu^2/(nT-4\nu)$. For odd $n$ the correction above
 $(n-1)T$ is $(T-\nu)^2/[4((n-2)T+\nu)]$, except for pentagons
 when $2\nu\le T<3\nu$. There the correction is
 $(T-2\nu)^2/(2T+4\nu)$. Connected examples attain all the bounds.
-The proof uses a common diameter and mass tests shared by several
-cycles. Some inequalities are certified by exact rational computation.
+The proof combines common-diameter mass tests with exact rational
+certificates. Both parity cases depend on these computations,
+including the bound for squares.
 \end{abstract}
 
 \section{From one cycle to a network}
@@ -65,7 +66,7 @@ decompositions. In that setting, failure of three-colourability
 forces a sharp loss of at least $11/20$~\cite{uniform}. A fractional
 packing of obstructions gives a lower bound of $11\nu/20$ on the
 loss~\cite{triangles}. Tomar discusses these results
-in~\cite[§8.6]{tomar}. We keep the packing principle. The local
+in~\cite[§8.6, pp.~51--52, refs.~62 and 64]{tomar}. We keep the packing principle. The local
 condition now depends on parity, and the sharp bound depends
 nonlinearly on both $T$ and $\nu$.
 \subsection{The geometric optimisation problem}
@@ -132,7 +133,10 @@ The graph and the list both vary. A particular graph may have
 a strictly smaller value.
 
 \begin{thm}\label{main}
-For every $n\ge4$, $T>0$ and $0\le 2\nu\le T$,
+Fix $n\ge4$, $T>0$ and $0\le 2\nu\le T$. For every admissible
+graph and list, $\kP(G,w)\le P_n(T,\nu)$, or equivalently
+$\Delta_n\ge TU_n-P_n(T,\nu)$. The maximum over all such graphs and
+lists is
 \begin{equation}\label{formula}
 \boxed{\displaystyle
  P_n(T,\nu)=
@@ -200,8 +204,14 @@ packing weight $b>0$ and total edge weight $W$, it gives
 \begin{equation}\label{edge}
  \kP(G,w)\le W-b+\frac{b^2}{4(W-2b)} .
 \end{equation}
-Here we only need the case $W/b\ge4$, proved independently
-of the present theorem in~\cite[§7]{even}.
+We need only $W/b\ge4$. Appendix F of~\cite{odd} proves this case
+using the diameter estimates in its Appendices A--D. These require
+the rational certificates 051, 054, 058, 065 and 066. The same proof
+appears in~\cite[§§2--7]{even}.
+Grenfell~\cite[Theorem~A.1]{grenfell} proves the same expression with
+$b=W-\operatorname{MaxCut}(G,w)$ for CAT$(0)$ tables with four-label
+mass tests and $\operatorname{MaxCut}(G,w)\ge19W/20$. Here $b$ comes
+from a packing and may be smaller than the cut deficit.
 
 For each $I$ in the packing, its union has even degrees and an even
 number of edges. It contains an odd cycle since it is not bipartite.
@@ -225,25 +235,71 @@ admissible $d$,
 \end{equation}
 \end{lem}
 
-The proofs for $n\ge9$, $n=7$ and $n=5$ are in
-\cite[§§4, 5 and 7]{packing}, respectively. Here is why the same
-quadratic appears. Set $x=n-2$, $D=\max d_{ij}=1-s^2>0$ and
+\begin{proof}[Proof from the local estimates in Supplement D]
+The cases $v=0$ and $D=\max d_{ij}=0$ follow from~\eqref{single}
+and non-negativity, respectively. Otherwise put $x=n-2$, $s=\sqrt{1-D}$ and
 \[
- L=\frac{xt+v}{t-v},\qquad M=\frac{(L+1)s^2+1/(4L)}D,
- \qquad e_C=Y_C/D-(n-1).
+ L=\frac{xt+v}{t-v},\quad M=\frac{(L+1)s^2+1/(4L)}D,
+ \quad e_C=Y_C/D-(n-1),\quad d_C=M-e_C.
 \]
-A mass test on the cycle with additional masses
-$L-(n-1)/2$ at both ends of a diameter gives $e_C\le M$,
-by~\cite[§1]{decomp} using~\cite[Lemma~10 and Thm.~11]{wang}.
-As $(t-v)(L+1)=(n-1)t$, inequality~\eqref{ordinary} is equivalent to
+We have $L\ge x\ge(n-1)/2$. Unit masses on the cycle and masses
+$L-(n-1)/2$ on the two diameter endpoints give $d_C\ge0$ by
+\cite[§1]{decomp} and \cite[Lemma~10 and Theorem~11]{wang}.
+Since $(t-v)(L+1)=(n-1)t$, the right-hand side of~\eqref{ordinary}
+is $t(n-1)D+(t-v)DM$. We therefore need $\sum_C d_C\ge vM$.
+Suppose this fails. The following three arguments use the same
+capacity sum, with different charges on the cycles.
+
+\emph{Lengths $n\ge9$ (Supplement D, Theorem 3, §4).}
+Equation~(9) of~\cite{packing} selects an incompatible $I$ with
+$\sum_{C\in I}d_C<M$. Indeed, otherwise summing against $\alpha_I$
+and using the capacities gives at least $vM$. In particular every
+$e_C$ on this $I$ is positive. Section~4.1 of~\cite{packing}
+bounds $s$ from the assumed excess in the mean perimeter.
+It shows that each of these cycles has one monochromatic edge and
+excludes an odd rim using~\cite[§3]{long}. The remaining obstruction
+is an odd path with both ends blocked. The path test and its
+long-path estimates in~\cite[§4 and §§5.1--5.2]{long} exclude
+lengths at least three. For length one, apply the assignment
+and mass transfers in~\cite[§§4.2--4.6]{packing}.
+
+\emph{Length seven (Supplement D, Theorem 4, §5).}
+Here the path estimate requires a common shift $\Pi$. With
+$\tau=t/v$, formula~(24) of~\cite{packing} gives, under the assumed
+violation,
 \[
- \sum_C(M-e_C)\ge vM .
+ d_C\ge\Pi,\qquad
+ \sum_{C\in I}(d_C-\Pi)\ge M-\tau\Pi .
 \]
-The work lies in controlling this sum when individually near-optimal
-cycles impose incompatible labels on shared vertices. The estimates
-in~\cite{packing} use the same diameter for all the subfamilies.
-The single-obstruction estimates used there are proved in
-\cite{decomp,long,pentagons}. The case $D=0$ is immediate.
+The single-cycle test and the path and rim bounds are in §§5.2--5.8.
+The non-negative shifted charges may be summed against the packing.
+Thus $\sum_C d_C\ge t\Pi+v(M-\tau\Pi)=vM$, a contradiction.
+
+\emph{Length five (Supplement D, Theorems 6 and 7, §§6--7).}
+Use unscaled perimeters, put $u=\max_C(Y_C-4)$,
+$\tau=t/v$ and $F(q)=(q-1)^2/[4(3q+1)]$.
+If $u\ge115/1444$, (37) of~\cite{packing} gives
+$\sum_{C\in I}(4+u-Y_C)\ge\tau u-F(\tau)$ for each $I$.
+The summands are non-negative, so the capacity sum gives
+$\sum_C(Y_C-4)\le vF(\tau)$.
+Otherwise §7.1 takes $a=\min(1/7,\max(s,1/10))$ and
+$V=a-3a^2\ge u$. Sections 7.2--7.6 of~\cite{packing}, together with
+the cases settled in §7.1, prove (52) there,
+$\sum_{C\in I}(Y_C-4)\le |I|V-a-a^2$.
+The proof uses the pair estimate in~\cite[§6]{decomp} and
+the configurations in~\cite{pentagons} for the rim and path
+exclusions of~\cite[§7]{packing}. Allow $V$ for each unit of
+unused capacity in~\eqref{split}. Then
+\[
+ \sum_C(Y_C-4)\le tV-v(a+a^2)
+ =v\bigl((\tau-1)a-(3\tau+1)a^2\bigr)\le vF(\tau)
+\]
+by completing the square. In both cases this is~\eqref{ordinary}.
+The sharper result for dense pentagon packings is separate and
+does not enter this lemma.
+\end{proof}
+
+\paragraph{From unit to real capacities.}
 
 To pass to \eqref{weights}, first suppose all $\alpha_I,q_C$ in
 \eqref{split} are rational with common denominator $N$.
@@ -500,10 +556,12 @@ mixed test is proved in~\cite{polygons}.
 
 From the repository root, run \texttt{python -B paper/v4.0/check.py}
 with Python 3.10 or later. This checks the finite certificates and
-examples. Four optional Lean files verify selected steps. The
-geometric reductions and the assembly of the theorem require the
-written proofs. OpenAI models developed the proofs and drafted the
-papers and supplements. The results await independent review.
+examples. Run the same command with \texttt{--independent} for the
+second implementations. Five Lean files check selected steps.
+The geometric reductions and assembly require the written proofs.
+The author checked the statements of the main theorems.
+OpenAI models developed the proofs, code and drafts.
+The proofs and certificates still require independent review.
 \begingroup\small\raggedright
 \begin{thebibliography}{99}
 \bibitem{uniform}
@@ -517,6 +575,10 @@ P.~Lepiarz. \emph{Fractional obstruction packing and the Ptolemaic gap}.
 Z.~Wang, Y.~Cao, H.~Li, X.-S.~Gao.
 \emph{Three-Block Bounds for the Asymptotic Rank of Weighted Graph Tensors}.
 \href{https://arxiv.org/abs/2611.37796v1}{arXiv:2611.37796v1}, 2026.
+\bibitem{grenfell}
+M.~Grenfell, \emph{When three blocks determine the asymptotic rank
+of a graph tensor}, 2026.
+\href{https://github.com/macklpgr/three-block-graph-tensors/blob/v1/paper/cat-appendix.tex}{Version 1, Appendix A, Theorem A.1}.
 \bibitem{tomar}
 T.~S.~Tomar. \emph{Euclidean prices for tensors and graphs}.
 \href{https://aixiv.online/pdf/2612.01066v10}{aiXiv 2612.01066v10}, 2026.

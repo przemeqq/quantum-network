@@ -64,7 +64,7 @@ for p, q, cost in ((9, 0, 14), (15, 12, F("18.5"))):
         assert peak <= cost * v
 
 
-# §4. Tabela w README.md jest jedynym źródłem wag.
+# §4. Wiersz, narożnik i 14 wag w setnych z tabeli w dodatku C.
 class Form(tuple):
     """Forma liniowa w dziewięciu nieujemnych zmiennych."""
 
@@ -96,14 +96,13 @@ cases = {
     3: (F(".75"), F(".75"), F(".75"), hj + hk - rho, 20),
 }
 checked = set()
-for line in Path(__file__).with_name("README.md").read_text(encoding="utf-8").splitlines():
-    if not line.startswith(("| 1 |", "| 2 |", "| 3 |")):
-        continue
-    row, corner, *cols = (s.strip() for s in line.strip("|").split("|"))
+for line in Path(__file__).with_name("weights.txt").read_text(encoding="ascii").splitlines():
+    row, x_code, y_code, *cols = line.split()
     row = int(row)
-    X, Y = ({"0": F(0), "U": U}[s] for s in corner.strip("$").split(","))
+    X, Y = ({"0": F(0), "U": U}[s] for s in (x_code, y_code))
+    assert (row, X, Y) not in checked
     u, v, w, fee, cost = cases[row]
-    weights = [F(n) / 100 for col in cols for n in col.split(",")]
+    weights = [F(int(n), 100) for n in cols]
     assert len(weights) == len(forms) and min(weights) >= 0
     assert row == 3 or not any(weights[-2:])
     assert sum(weights[:3]) * B <= cost

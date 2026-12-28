@@ -1,8 +1,7 @@
 \section{Rational certificates}\label{sec:cert}
 
-In this part write \(B\) for the graph of monochromatic edges.
 Each edge of the path or rim under study comes from a distinct cycle
-of the decomposition. A rim is an odd cycle in \(B\).
+of the decomposition. A rim is an odd cycle in \(\mathcal H\).
 
 In the description of a case we identify only the occurrences
 specified by the path, the rim and the selected blocking witnesses.
@@ -169,7 +168,7 @@ Indeed, every omitted cycle contributes at most \(M-\delta\).
 
 \subsection{Three pentagons and blocking on one edge}
 
-For \(t=3\), the threshold is \(121/10\). An odd rim in \(B\) must
+For \(t=3\), the threshold is \(121/10\). A rim in \(\mathcal H\) must
 be a triangle. We can order its vertices so that \(x_0\ge x_1\ge x_2\)
 and distinguish 0. An odd path has length 1 or 3. For the path
 \(0,1,2,3\) call the successive cycles \(C_0,C_1,C_2\). The whole
@@ -405,15 +404,15 @@ contrary to \eqref{blk:budget}.
 
 \subsection{Reproducing the checks}
 
-In each proof directory for 027, 031, 034, 037, 039 and 041,
-the script \texttt{sprawdz.py} reconstructs the targets and the list
-of cases independently of the data. It verifies exact agreement of
+The set numbers identify directories under \path{paper/v4.0/data}.
+In each directory, \texttt{sprawdz.py} reconstructs the targets and the
+list of cases independently of the data. It verifies exact agreement of
 the tree list, checks the branch bounds and the conditions for each
 row, and finally checks the sign of the remainder. Python 3.10 or
 later with the standard library suffices. Run it without \texttt{-O}.
 In the directory for each set, run
 \texttt{python -B -X utf8 sprawdz.py}.
-The totals below refer to complete sets, including when the paper
+The table gives totals for complete sets, including when the paper
 uses a smaller range of \(t\).
 The last column counts leaves closed by the three-site test.
 A tree may have several such leaves.
@@ -422,15 +421,15 @@ A tree may have several such leaves.
 \toprule
  \text{Set}&\text{Trees}&\text{Leaves}&\text{Via three sites}\\
 \midrule
- 027&12&108&12\\
- 031&184&2241&184\\
- 034\ (t=4)&17&218&17\\
- 034\ (t=5)&26&1251&26\\
- 034\ (6\le t\le26)&210&1702&211\\
- 037&63&255&63\\
- 039&36&1302&36\\
- 041\ (t=5)&29&337&21\\
- 041\ (6\le t\le9)&89&1203&66\\
+ \texttt{027-trzy-pieciokaty}&12&108&12\\
+ \texttt{031-blokady}&184&2241&184\\
+ \texttt{034-sciezka-trzy}\ (t=4)&17&218&17\\
+ \texttt{034-sciezka-trzy}\ (t=5)&26&1251&26\\
+ \texttt{034-sciezka-trzy}\ (6\le t\le26)&210&1702&211\\
+ \texttt{037-oplaty}&63&255&63\\
+ \texttt{039-podzial}&36&1302&36\\
+ \texttt{041-piec-krawedzi}\ (t=5)&29&337&21\\
+ \texttt{041-piec-krawedzi}\ (6\le t\le9)&89&1203&66\\
 \bottomrule
 \end{array}
 \]

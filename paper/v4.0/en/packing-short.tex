@@ -19,8 +19,8 @@ Write \(x_i=\ell_i+t_i\) for the quantity \(2m_i\) of
 \((c,j,y,j',d)\) the monochromatic edge is \(cd\), and \(y\) is
 the only internal site with the colour of \(c,d\).
 Reversing the cycle notation turns a block at \(j'\) into a block at \(j\).
-In directories \texttt{027} and \texttt{034}, the digit \(0\)
-for an ordered pair of sites means that \(x\) at the first site is
+In the case keys below, the digit \(0\) for an ordered pair of sites
+means that \(x\) at the first site is
 at least as large as \(x\) at the second. The digit \(1\) denotes the
 reverse inequality.
 
@@ -86,11 +86,11 @@ In the mixed case we arrange the block for \(0\) at \(j\) and for \(3\)
 at \(y\). Both order digits on \(12\) and both digits for \(C_3\)
 give four cases.
 
-For the three rows from directory \texttt{027}, the cycles are
+When both ends are blocked by cycles of the path, the cycles are
 \((0,4,3,5,1)\), \((1,6,9,7,2)\), \((2,8,0,10,3)\)
 in \texttt{three}, and in \texttt{threea} and \texttt{threeb}
 the last two cycles are \((1,6,0,7,2)\), \((2,8,9,10,3)\).
-For the configurations from directory \texttt{034}, we begin with
+When at least one witness lies outside the path, we begin with
 indices \(0,1,2,3\) on the path. We fill the internal sites \(j,y,j'\)
 of \(C_0,C_1,C_2\) in order, using the specified path end at \(y\)
 for a prescribed block and the next free index at each other site.
@@ -100,8 +100,7 @@ In \texttt{joint} the sites \(j,j'\) have indices \(0,3\), respectively.
 The colours of all sites follow from the colours on the path and
 alternation along \(c,j,y,j',d\). For a single edge, the key gives
 the colour of the monochromatic edge of the third, free cycle.
-There are \(34\) configurations in total. We use both directories
-only to define the sites and their orders.
+There are \(34\) configurations in total.
 
 \subsubsection{Parameter intervals and mass tests}\label{short79:mass}
 
@@ -383,7 +382,7 @@ For length \(1\) configurations these are the first sites of the
 two ordered pairs of ends in the second and third cycles.
 In \texttt{three}, \texttt{threea}, \texttt{threeb} the list
 contains only the first site of the ordered pair \(12\).
-In the configurations from directory \texttt{034}, we take
+When at least one witness lies outside the path, we take
 that site of pair \(12\) first, then the first site of the ordered
 pair of ends of each external cycle, in cycle order.
 The additional order \(x_0\ge x_1\) from row \texttt{s}

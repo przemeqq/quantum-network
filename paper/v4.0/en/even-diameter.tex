@@ -15,10 +15,10 @@ diameter units. We use the function
   M_z(s)-\frac{s}{1-s}=\frac{(2zs-1)^2}{4zD}.
 \end{equation}
 
-Recall the single-cycle test from \cite[\S 1]{cykle}.
+We first derive the single-cycle test.
 Let $P,Q$ be a diameter pair, $S_0$ the sum of distances over all
 pairs of cycle vertices, and $R_0$ the sum of distances from $P,Q$ to
-the cycle vertices. The inequalities of Wang et al. give
+the cycle vertices. By \cite[Lemma~10 and Theorem~11]{wang},
 $g=R_0-Y_C-D\ge0$ and $\Phi=S_0-kY_C+k(k-1)D\ge0$.
 Put unit masses on the cycle and an additional mass on each of
 $P,Q$ of size $z-k$, where $z\ge k$. The mass test \eqref{dia:mass} gives
@@ -52,7 +52,7 @@ Write $p=d/D$ and choose $p_{PQ}=1$. Let $\ell_i,w_i$ be the smaller
 and larger distances to $P,Q$ in the scale $p$. Set
 $h_i=\ell_i+w_i-1$ and $t_i=1-w_i$, so $\ell_i=h_i+t_i$.
 Colour each point by the nearer endpoint of the diameter pair.
-Break all ties in favour of $P$. The three-point test of \cite{dodatek}
+Break all ties in favour of $P$. The three-point mass test
 gives
 \begin{equation}\label{dia:tri-test}
   0\le h_i,\qquad h_i^2\le4s^2\ell_iw_i,\qquad

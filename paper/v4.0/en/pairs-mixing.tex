@@ -88,8 +88,7 @@ Expanding the mass test gives
  (z+1/2)^2\ge S_C+(z-j)R_C+(z-j)^2D
  \ge z\bigl(Y_C+(z+1-2j)D\bigr)+(z-j)g_C.
 \]
-This is the inequality from \href{../data/004-rownosc/README.md}{004, equation (1)}
-after dropping the nonnegative term $S_C-jY_C+j(j-1)D$.
+The second bound drops the nonnegative term $S_C-jY_C+j(j-1)D$.
 When $s=0$, substitute $D=1$, rearrange to get
 $Y_C\le 2j+1/(4z)$ and take the limit as $z\to\infty$.
 If $a=0$, then $s=0$ or $b=1$, and the second case also gives
@@ -139,18 +138,19 @@ on $K_4$ give $8b=4(D+K)+4D-4w$ and $K\le1-D=s^2$. Thus
  0\le\delta\le a^2,\qquad s^2\le2a^2<1/50.
 \end{equation}
 
-The mass test on the sites $P,Q,i$ gives
-\[
- 0\le h_i/D\le\frac{s}{1-s}<\frac16,\qquad
- h_i/D\le2s\sqrt{\ell_i/D}.
-\]
-Indeed, for $u=d(P,i)/D$, $v=d(Q,i)/D$ and
-$h=u+v-1=h_i/D$, masses proportional to
-$v(1+u-v),u(1+v-u),h$ give $4Duv\le4uv-h^2$, as in
-\href{../data/005-nieparzyste/README.md}{005, equation (6)}.
-If $uv=0$, then $h=0$. Since $\max(u,v)\le1$, we obtain
-$h\le 2s\sqrt{uv}\le2s\sqrt{\ell_i/D}$.
-The inequality $2\sqrt{uv}\le u+v=1+h$ gives $h\le s/(1-s)$.
+For $u=d(P,i)/D$, $v=d(Q,i)/D$ and $h=u+v-1=h_i/D$,
+the three-site mass test gives
+\begin{equation}\label{p5:triangle-mass}
+ h^2\le4s^2uv,\qquad h\le2s\sqrt{\ell_i/D},\qquad h\le\frac{s}{1-s}.
+\end{equation}
+These bounds hold for any diameter pair with $D>0$.
+If $uv=0$, then $h=0$. Otherwise take masses
+$m_P=v(1+u-v)$, $m_Q=u(1+v-u)$, $m_i=h$.
+Their sum is $F=4uv-h^2>0$, and their energy is
+$D[m_Pm_Q+(um_P+vm_Q)h]=DuvF$.
+The mass test gives $4DuvF\le F^2$. The remaining bounds in
+\eqref{p5:triangle-mass} follow from $\max(u,v)\le1$ and
+$2\sqrt{uv}\le u+v=1+h$. Here $s^2<1/50$, so $h<1/6$.
 
 Ptolemy's inequality for $i,j,P,Q$ gives
 \begin{equation}\label{p5:m5}
@@ -213,10 +213,11 @@ The last equality follows from $d(i,P)+d(i,Q)=D+h_i$.
 
 For a list $C$ of length $2j+1$, $j\in\{1,2\}$, let $U$ place
 unit mass at each position. We have $\mathcal E(U)=S_C$ and
-$\langle\mathbf A,U\rangle=Y_C+D+g_C$. The two-row lemma for
-an arbitrary pair
-\href{../data/073-dwa-wiersze/README.md}{(073, equation (1))}
+$\langle\mathbf A,U\rangle=Y_C+D+g_C$. The two-row bound for
+an arbitrary pair in Supplement~G \cite[Thm.~1]{wielokaty}
 bounds the sum of the rows from $i,j$ below by $Y_C+2d(i,j)-D$.
+Its side-length and pair-distance hypotheses follow from the
+diameter bound $D$.
 Averaging over $i\in X$, $j\in Y$ gives
 \[
  \langle\mathbf B,U\rangle\ge Y_C+D-2t.
@@ -299,13 +300,15 @@ and from $s=a$ when $\delta=0$. Also, $e_C\le M_4<1/2$,
 since $a+a^2+4\delta\le a+5a^2<3/20$ and $D>49/50$.
 Hence $J_C<1$.
 
-As in \href{../data/019-piec/README.md}{019, §4}, write
-$\eta_i=h_i/D$ and $\rho_i=(D-t_i-\ell_i)/D\in[0,1]$.
-Ptolemy's inequality takes the form
-\[
+Write $\eta_i=h_i/D$ and $\rho_i=(D-t_i-\ell_i)/D\in[0,1]$.
+The sum of the two normalised distances to $P,Q$ is $1+\eta_i$.
+Their signed difference is $\rho_i$ or $-\rho_i$ according to
+the colour. Expressing the cross-products in Ptolemy's inequality
+in terms of these sums and differences gives
+\begin{equation}\label{p5:coloured-ptolemy}
  \frac{d(i,j)}{D}
  \le\frac{(1+\eta_i)(1+\eta_j)+\sigma_{ij}\rho_i\rho_j}{2},
-\]
+\end{equation}
 where $\sigma_{ij}=1$ for different colours and $\sigma_{ij}=-1$
 for the same colour. If at least three edges are monochromatic,
 the sum of signed terms is at most $2$. Also,
@@ -321,8 +324,8 @@ Summing Ptolemy's inequalities would then give
 The number of monochromatic edges in a two-coloured pentagon
 is odd, so it equals one.
 
-There remain twelve configurations of shared vertices, described
-in \href{../data/027-trzy-pieciokaty/README.md}{027, §1}.
+The twelve configurations of shared vertices are derived and listed
+in Subsection~\ref{p5:configurations}.
 The diameter and the best pair determine $a$, so the bound concerns
 at most five cycles in the same table. When $b\le D$, we have $a=s$
 and the triple alone suffices. Section~\ref{p5:small} proves

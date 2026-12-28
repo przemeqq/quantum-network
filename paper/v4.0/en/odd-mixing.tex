@@ -4,9 +4,7 @@
 Let $h=W/b$ and $z=h-2$. In this section we assume $3<h<4$,
 so $1<z<2$. The length condition $m\le 2h-3$ in Theorem~23
 of Wang, Cao, Li and Gao~\cite{wang} permits only triangles in this range.
-For triangles alone, Section~2 of~\cite{cykle} also gives the bound and
-the characterisation of equality. For longer cycles we use a joint mass
-test for the two lengths.
+We compare each longer cycle with a single triangle.
 
 \subsection{Decomposition into pairs of cycles}
 
@@ -49,7 +47,7 @@ The coefficient of the value for $C$ is $a_C/r_l$.
 These coefficients sum to $\sum_{C:l\ge2}2a_C(l-1)/(z-1)\le1$.
 The remaining coefficient goes to $e_T$.
 
-The single-cycle mass test in Section~1 of~\cite{cykle}, with
+The single-cycle mass test~\eqref{dia:cycle-mass}, with
 parameter $z$ and $l=1$, gives $e_T\le M_z$.
 For $0<s\le1/2$, using parameter $a=1/(2s)$ gives $e_T\le M_a=H$.
 At $s=0$, the same bound $e_T\le H=0$ follows by letting the
@@ -112,7 +110,7 @@ and $\eta_i<2/5$ for each triangle position $i$.
 
 \begin{proof}
 Let $\epsilon=H-e_T\ge0$ and $t=2s-1/2\in(0,1/2)$.
-The estimate in Section~5 of~\cite{parzyste} gives
+Estimate~\eqref{len:Ek} in Appendix~\ref{len:small-diameter} gives
 $D(e_C-H)\le(l-1)t^2$. For $l=2$, the single-cycle test with
 parameter $2$ gives the stronger bound $t^2/2$.
 The assumption and~\eqref{weights:mixed-parameters} give
@@ -220,8 +218,8 @@ alternate between $A,B$.
 For each longer cycle it suffices to prove~\eqref{weights:mixed-pair-bound}.
 When $y\ge x$ we have $e_C\le e_T\le M_z$, so equality forces $e_T=M_z$.
 Now assume $0\le y<x$ and $e(r)\ge M_z$.
-When $s\le1/4$, the single-cycle estimate in Section~2
-of~\cite{parzyste} gives $e_C\le H$. Then $e(r)<e_C\le H\le M_z$.
+When $s\le1/4$, Theorem~\ref{dia:high} gives $e_C\le H$.
+Then $e(r)<e_C\le H\le M_z$.
 When $s\ge1/2$, we have $e(r)\le1$ and
 $M_z\ge M_z|_{s=1/2}=(z+1+1/z)/3>1$.
 This leaves $1/4<s<1/2$. Lemma~\ref{weights:mixed-defects} gives
@@ -239,35 +237,12 @@ We have $s<1/2$, since $e_T\le1$ and $s\ge1/2$ would give $M_z>1$.
 From $e_T\le H\le M_z$ and~\eqref{weights:mixed-parameters} we obtain
 $e_T=H$ and $s=1/(2z)>0$.
 
-Fix a diameter pair $P,Q$. The test~\eqref{weights:mixed-test}
-at $q=0$ gives $g_T=0$ and is tight for every diameter pair.
-In particular, for $h_i=p_{iP}+p_{iQ}-1$ we have
-$J=\sum_{i\in T}h_i=e_T=H<1$. Use the random two-colouring
-from Section~2 of~\cite{cykle}. The probabilities are
-$(1-p_{iP})/(1-h_i)$ and $(1-p_{iQ})/(1-h_i)$.
-The inequality for the slack $g/D$ implies that at $g_T=0$ each
-colouring with positive probability has exactly one monochromatic edge.
-At most one position on the triangle can take both colours. If two
-positions could change colour, independence would let them both take
-the colour of the third.
-
-A position $i$ with fixed colour has one of the distances $d_{iP},d_{iQ}$
-equal to $D$. If $d_{iQ}=D$, compare the tight tests for pairs
-$(P,Q)$ and $(i,Q)$, with extra mass $z-1>0$ at each endpoint.
-In both tests the weighted sum of distances from $i$ is $z+1/2$.
-This follows by adding and subtracting a small mass at $i$, which
-already has positive mass. The difference of the sums is $(z-1)d_{iP}$,
-so $d_{iP}=0$. Similarly, if $d_{iP}=D$, then $d_{iQ}=0$.
-If all three positions had fixed colours, the perimeter $X$ would
-be at most $2$. Since $X=2+H>2$, there is one position $S$ that can
-take both colours. The other two lie at $P,Q$, since they must have
-different colours. The total masses in the tight test are $z,z,1$
-at $P,Q,S$. The rows for $P,Q$ give
-\[
- d_{PS}=d_{QS}=z+1/2-zD=(1+s)/2 .
-\]
-
-The three-point lemma in Section~6 of~\cite{parzyste} gives $e_C\le H$
+The chosen triangle has half-length parameter $k=1<z$.
+Thus Lemma~\ref{len:short-equality} gives three sites $P,Q,S$
+with $p_{PQ}=1$ and $p_{PS}=p_{QS}=(1+H)/2$. Its proof needs
+only $z>1$ and the strict inequality $k<z$. In particular the
+extra mass $z-k$ is positive even here.
+Lemma~\ref{len:three} gives $e_C\le H$
 for all packed cycles and uniqueness of the diameter pair in the quotient.
 At equality the mean of the excesses is $M_z=H$, so each cycle has
 $e_C=H$. By the same lemma, each cycle contributes one edge of each
@@ -279,7 +254,10 @@ weight thus lies in one of the three classes. The other vertices
 can be assigned arbitrarily. This gives the stated weight profile.
 
 Conversely, for the stated profile use the three-point table in
-Section~1 of~\cite{cykle}, with parameter $u=1/(2z)$.
+Theorem~\ref{weights:main}, with parameter $u=1/(2z)$. For
+masses $\alpha,\beta,\gamma$ its mass slack multiplied by four is
+$(\gamma-u(\alpha+\beta))^2+(1-u^2)(\alpha-\beta)^2$.
+The triangle inequalities hold and each quadruple repeats a site.
 The weighted sum of distances is
 \[
  (W-2b)(1-u^2)+b(1+u)=W-b+\frac{b^2}{4(W-2b)}.

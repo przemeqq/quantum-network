@@ -57,6 +57,35 @@ appears in a \href{even.pdf}{separate supplement}.
 
 \section{Pseudometrics, decompositions and the exact loss}
 
+\paragraph{Notation and reading guide.}
+The cycle length is $n$, the number of cycles is $t$, and $\nu$ is the
+weight of a fractional packing. The notation $\nu(\mathcal C)$ specifies
+the maximum over packings of a fixed decomposition. $Y_C$ is the perimeter
+of $C$ in the current pseudometric, $U_n$ is the maximum single-cycle
+perimeter, and $g_n(m)$ is the least loss for an incompatible family of
+$m$ cycles. The ratio $t/\nu$ is $T$ in Section~5 and $\tau$ in
+Sections~6--7. Section~8 uses $T$ for total cycle weight.
+
+In the odd-cycle proofs, $P,Q$ are endpoints of a diameter $D$,
+$p=d/D$, and $s=\sqrt{1-D}$. The nearer and farther distances from a
+point $i$ to $P,Q$ in scale $p$ are $l_i,w_i$ in Sections~4--5 and
+$\ell_i,w_i$ in Sections~6--7. The height $h_i$ is the sum of those two
+distances minus one. $H$ is an upper bound on the heights in the local
+estimates. The geometric parameter $L$ sets the upper bound $M$ for the
+normalised perimeter excess $e_C=Y_C/D-(n-1)$.
+
+The vertices of all auxiliary graphs are the original graph vertices.
+A blocked site means an occurrence at such a vertex. In deciding whether
+it lies on another cycle we use vertex identity, even when two distinct
+vertices have distance zero. We add the masses only when evaluating a test.
+
+Sections~4--5 use the common diameter estimate \eqref{eq:obwod}.
+For pentagons, Section~\ref{pack5:geometry} defines the distance notation
+and classifies witnesses. Sections~\ref{pack5:section} and
+\ref{packnew:section} prove the pentagon bounds. Section~8 extends the
+bounds to real weights and identifies the additional input from
+Supplement~F for the exact maximum between pairs and triples.
+
 Let $G=(V,E)$ be a finite simple graph. A pseudometric $d$ on $V$
 is admissible if it satisfies Ptolemy's inequality
 $d_{ij}d_{k\ell}\le d_{ik}d_{j\ell}+d_{i\ell}d_{jk}$ for every
@@ -277,6 +306,7 @@ incompatible block, and removing one $A'_0$ from each copy
 restores bipartiteness. Every incompatible block uses at least
 one of those $r$ capacities, so $\nu(\mathcal D)=r$.
 
+\clearpage
 \section{Nonlinear bound for odd lengths from nine onwards}
 
 \begin{thm}\label{thm:nonlinear}
@@ -762,10 +792,12 @@ the proof of the theorem.
 
 \input{packing-seven}
 
+\clearpage
 \input{packing-five}
 
 \input{packing-reduction}
 
+\clearpage
 \input{packing-weights}
 
 \clearpage

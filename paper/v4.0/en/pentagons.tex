@@ -269,25 +269,35 @@ g_C=R_{cd}+h_y+\sum_{i=j,j'}(h_i-\xi_i+b_i).
 If $i$ occurs more than once, $\xi_i,b_i$ refer to the
 specified cycle.
 
-Let $H$ be the graph of monochromatic edges. The choice S is
+Let $\mathcal H$ be the graph of monochromatic edges. The choice S is
 forbidden at a site that occurs in position $j,y,j'$ in any cycle.
 We call such a site blocked. If a single set of allowed vertices
-contains exactly one endpoint of every edge of $H$, recolouring
+contains exactly one endpoint of every edge of $\mathcal H$, recolouring
 its elements S makes the decomposition compatible. Incompatibility
 therefore gives the following obstructions.
 
 \begin{enumerate}
-\item If $H$ is bipartite and all blocked sites in each component
+\item If $\mathcal H$ is bipartite and all blocked sites in each component
 lie on one side, choose the other side. In a component with no
-blocked sites, choose either side. Thus $H$ contains an odd cycle
+blocked sites, choose either side. Thus $\mathcal H$ contains an odd cycle
 or an odd simple path between two blocked endpoints.
 \item Process the sites in non-increasing order of $h_i$.
-Choose each allowed site with no previously chosen neighbour in $H$.
+Choose each allowed site with no previously chosen neighbour in $\mathcal H$.
 This gives an independent set. Some edge must have neither endpoint
 chosen. Each allowed endpoint of that edge has a previously chosen
 neighbour.
 \end{enumerate}
 We use the first method for $3\le t\le9$ and the second for $t\ge10$.
+
+\paragraph{Notation used in the proof.}
+The diameter $D$ and perimeters $Y_C$ are in the scale $d$.
+The distances $p_{ij}$ and $e_C=Y_C/D-4$ are in the scale $p$.
+The per-cycle loss $M-e_C$ is at least $\delta$, and their sum
+is less than $M$ by \eqref{intro:sum}. The quantity $g_C=J_C-e_C$
+compares the excess with the sum $J_C$ of heights $h_i$ on $C$.
+Where used, $H$ bounds the heights in the current range.
+In $C=(c,j,y,j',d)$, the endpoints of the monochromatic edge are $c,d$,
+and the three interior sites are $j,y,j'$.
 
 \input{pentagons-transfer}
 \input{pentagons-blocks}
@@ -295,7 +305,7 @@ We use the first method for $3\le t\le9$ and the second for $t\ge10$.
 \input{pentagons-selection}
 \input{pentagons-large}
 
-\section{Completing the proof and reproducing the computations}
+\section{Completing the proof and reproducing the computations}\label{sec:pentagons-conclusion}
 
 For $t=3$, Section~\ref{sec:block} excludes every configuration.
 For $4\le t\le9$, Section~\ref{sec:rim} excludes every odd cycle.

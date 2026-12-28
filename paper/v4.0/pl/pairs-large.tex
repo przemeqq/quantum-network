@@ -7,7 +7,7 @@ zachodzi dla \(1/14\le a\le 1/10\). W układach rozpatrywanych
 poniżej równość wymaga, by co najmniej jeden pięciokąt miał obwód \(4D\).
 \end{thm}
 
-\subsection{Współrzędne i układy cykli}
+\subsection{Współrzędne i układy cykli}\label{p5:configurations}
 
 Dla \(a=1/10\) granica wynika już z oszacowania dla wszystkich wag
 \cite{pakowania}. Dowód poniżej obejmuje również ten koniec przedziału,
@@ -30,15 +30,8 @@ przez \(Q_i\). Barwą pozycji jest \(P_i\). W skali \(p\) kładziemy
  h_i=\ell_i-t_i,\qquad x_i=\ell_i+t_i .
 \]
 Z nierówności trójkąta mamy \(0\le t_i\le\ell_i\), a z wyboru barwy
-\(x_i\le1\). Test mas na trzech punktach daje
-\(h_i^2\le4s^2\ell_i(1-t_i)\). Istotnie, dla dwóch odległości
-\(u=\ell_i,\ v=1-t_i\) dodatnich bierzemy masy w \(P_i,Q_i,i\)
-proporcjonalne do \(v(1+u-v),u(1+v-u),u+v-1\).
-Czterokrotność energii w skali \(p\), po normalizacji mas do sumy 1,
-wynosi \(4uv/(4uv-h_i^2)\). Test w skali \(d\) daje żądaną
-nierówność. Gdy \(uv=0\), nierówność trójkąta daje \(h_i=0\).
-Ponieważ \(2\sqrt{uv}\le u+v=1+h_i\), mamy
-\(h_i\le s/(1-s)<1/6<H\), gdzie \(s^2\le1/50<1/49\).
+\(x_i\le1\). Z testu mas na trzech punktach \eqref{p5:triangle-mass}
+wynika \(h_i\le s/(1-s)<1/6<H\), ponieważ \(s^2\le1/50<1/49\).
 Z \eqref{p5:m8} dla listy \(P,Q,i\) dostajemy ponadto \(h_i\le M-2d_0\).
 W szczególności \(\ell_i=(x_i+h_i)/2\le U\).
 
@@ -56,9 +49,9 @@ W konsekwencji
  D\bigl(J_C-\tfrac89(e_C+\tfrac12)\bigr)
  \le \tfrac{94}{9}s^2-\tfrac{23}{72}-\tfrac{17}{9}De_C<0.
 \]
-Ponieważ \(e_C\le M-2d_0<1/2\), stąd \(J_C<1\). Rachunek
-ptolemejski z \href{../data/019-piec/README.md}{notatki 019, \S4}
-przy co najmniej trzech krawędziach jednobarwnych daje
+Ponieważ \(e_C\le M-2d_0<1/2\), stąd \(J_C<1\). Przy co najmniej
+trzech krawędziach jednobarwnych sumowanie
+\eqref{p5:coloured-ptolemy} daje
 \[
  e_C\le J_C-\tfrac12+\tfrac12\sum_{ij\in C}h_ih_j
  \le J_C-\tfrac12+\tfrac18 J_C^2\le \tfrac98 J_C-\tfrac12<e_C .
@@ -74,17 +67,20 @@ pozycji lub jednej krawędzi, gdzie granica \(J_C^2/4\) jest bezpośrednia.
 Każdy z trzech pięciokątów ma zatem jedną krawędź jednobarwną.
 
 Zapisujemy każdy cykl jako \((c,j,y,j',d)\), gdzie \(cd\) jest
-krawędzią jednobarwną. Pozycję występującą jako \(j,y,j'\)
-któregokolwiek cyklu nazywamy zablokowaną. Niech \(G_0\) składa się
-z trzech krawędzi jednobarwnych. Gdy \(G_0\) jest dwudzielny i wszystkie
+krawędzią jednobarwną. Graf \(G_0\) tworzą trzy krawędzie jednobarwne
+na pierwotnych wierzchołkach. Wierzchołek jest zablokowany, gdy
+występuje na pozycji \(j,y\) lub \(j'\) na dowolnym cyklu.
+Liczy się tożsamość wierzchołka, nawet gdy odległość różnych
+wierzchołków jest zerowa. Gdy \(G_0\) jest dwudzielny i wszystkie
 blokady w każdej składowej leżą po jednej stronie, nadajemy wyróżnioną
 barwę zgodności drugiej stronie tej składowej. W każdym cyklu otrzymuje
 ją dokładnie jeden koniec krawędzi jednobarwnej, a barwy pozostałych
 pozycji są naprzemienne. Niezgodność wymusza więc trójkąt albo prostą
 nieparzystą ścieżkę między dwiema blokadami.
 
-Poniżej podajemy pełny katalog
-z \href{../data/027-trzy-pieciokaty/README.md}{notatki 027, \S1}.
+Poniższy wykaz obejmuje trójkąt, prostą ścieżkę długości trzy
+i ścieżkę długości jeden. Przy trzech krawędziach są to wszystkie
+możliwości.
 Pozycje w nawiasach są kolejnymi pozycjami cyklu. Zachowujemy wskazane
 utożsamienia. Inne wystąpienia tego samego punktu można zapisać osobno
 z odległością zero. W teście mas dodajemy masy takich wystąpień.
@@ -411,7 +407,7 @@ W szczególności równość jest wykluczona przy trzech dodatnich \(e_C\).
 \href{../data/086-piec-duze-a/trojki.json.gz}{Certyfikat} zawiera dwanaście
 układów, 25 drzew i 257 liści. W 208 liściach wystarcza pierwszy test,
 w 49 drugi. \href{../data/086-piec-duze-a/sprawdz.py}{Sprawdzian} pobiera
-układy z \href{../data/027-trzy-pieciokaty/sprawdz.py}{katalogu 027},
+układy z \href{../data/027-trzy-pieciokaty/sprawdz.py}{modułu z układami},
 sprawdza klucze i liczbę drzew dla każdego układu, weryfikuje warunki
 wierszy na gałęziach, a następnie oblicza reszty opisanymi wyżej
 metodami. Wagi znaleziono przez programowanie liniowe. Sprawdzenie

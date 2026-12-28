@@ -14,6 +14,9 @@ HERE = Path(__file__).resolve().parent
 DATA = HERE / "data"
 ROOT = HERE.parents[1]
 AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
+SECOND = ("diameter", "mixed", "long", "short", "rims", "blocks",
+          "trees", "choices", "support", "paths", "triples")
+PAPER_II = {"051", "054", "058", "065", "066", "067", "072"}
 
 
 def inventory():
@@ -26,8 +29,8 @@ def inventory():
         if name in expected or not re.fullmatch("[0-9a-f]{64}", digest):
             raise ValueError(f"Invalid manifest entry for {name}")
         expected[name] = digest
-    if not expected or not files:
-        raise ValueError("Empty manifest or data directory")
+    if len(expected) != 96:
+        raise ValueError("Expected 96 proof inputs")
     for path in files:
         name = path.relative_to(HERE).as_posix()
         if sha256(path.read_bytes()).hexdigest() != expected.pop(name, None):
@@ -58,7 +61,7 @@ def audit_axioms(path, log):
     return len(targets)
 
 
-def replay(files, lean):
+def replay(files, lean, *, lean_only=False, independent=False, paper_ii=False):
     env = {**os.environ, "PYTHONIOENCODING": "utf-8"}
     env.pop("PYTHONOPTIMIZE", None)
     if lean:
@@ -66,18 +69,27 @@ def replay(files, lean):
         if not libraries:
             raise ValueError("Build or fetch the pinned Mathlib dependencies first")
         env["LEAN_PATH"] = os.pathsep.join(map(str, libraries))
-    jobs = [path for path in files if path.suffix == ".py"]
-    if lean:
-        jobs.extend(path for path in files if path.suffix == ".lean")
-    if len(jobs) != (71 if lean else 67):
+    primary = [path for path in files if path.suffix == ".py"]
+    formal = [path for path in files if path.suffix == ".lean"]
+    if len(primary) != 67 or len(formal) != 5:
         raise ValueError("Incomplete set of proof checks")
+    if paper_ii:
+        primary = [p for p in primary if p.relative_to(DATA).parts[0][:3] in PAPER_II]
+        if len(primary) != len(PAPER_II):
+            raise ValueError("Incomplete set of diameter and mixed checks")
+    jobs = [] if lean_only else primary
+    if independent:
+        chosen = ("diameter", "mixed") if paper_ii else SECOND
+        jobs = [HERE / "independent" / f"{stem}.py" for stem in chosen]
+    if lean:
+        jobs.extend(formal)
     start = perf_counter()
     reports = 0
     for number, path in enumerate(jobs, 1):
         is_lean = path.suffix == ".lean"
         command = ([lean, "-s262144", path.name] if is_lean else
                    [sys.executable, "-B", "-X", "utf8", path.name])
-        name = path.relative_to(DATA).as_posix()
+        name = path.relative_to(HERE).as_posix()
         print(f"[{number}/{len(jobs)}] {name}", end=" ", flush=True)
         before = perf_counter()
         result = subprocess.run(command, cwd=path.parent, env=env, encoding="utf-8",
@@ -89,8 +101,8 @@ def replay(files, lean):
         if is_lean:
             reports += audit_axioms(path, result.stdout)
         print(f"OK ({perf_counter() - before:.2f} s)", flush=True)
-    if lean and reports != 40:
-        raise ValueError(f"Expected 40 axiom reports, got {reports}")
+    if lean and reports != 45:
+        raise ValueError(f"Expected 45 axiom reports, got {reports}")
     if lean:
         print(f"Inspected {reports} Lean axiom reports.")
     print(f"Passed {len(jobs)} checks in {perf_counter() - start:.2f} s.")
@@ -101,8 +113,18 @@ def main():
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--files-only", action="store_true", help="check the input manifest only")
     mode.add_argument("--lean", metavar="PATH", type=Path,
-                      help="also check four Lean files with the pinned Lean executable")
+                      help="also check five Lean files with the pinned Lean executable")
+    mode.add_argument("--independent", action="store_true",
+                      help="run the second implementations instead of the primary programs")
+    parser.add_argument("--lean-only", action="store_true",
+                        help="with --lean PATH, omit the primary Python checks")
+    parser.add_argument("--paper-ii", action="store_true",
+                        help="run only the Python checks used for the stand-alone packing paper")
     args = parser.parse_args()
+    if args.lean_only and not args.lean:
+        parser.error("--lean-only requires --lean PATH")
+    if args.paper_ii and (args.lean or args.files_only):
+        parser.error("--paper-ii selects primary or independent Python checks only")
     if args.lean and (not args.lean.is_absolute() or not args.lean.is_file()):
         parser.error("--lean requires an absolute path to the Lean executable")
     if not __debug__:
@@ -110,7 +132,8 @@ def main():
     try:
         files = inventory()
         if not args.files_only:
-            replay(files, args.lean)
+            replay(files, args.lean, lean_only=args.lean_only,
+                   independent=args.independent, paper_ii=args.paper_ii)
     except (OSError, ValueError) as error:
         sys.exit(f"FAILED: {error}")
 

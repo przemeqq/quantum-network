@@ -346,7 +346,7 @@ wierzchołków między $P$ i $Q$.
 \end{proof}
 
 \begin{lem}\label{len:short-equality}
-Załóżmy $z=1/(2s)\ge2$. Jeżeli pewien cykl nieparzysty
+Załóżmy $z=1/(2s)>1$. Jeżeli pewien cykl nieparzysty
 spełnia $k<z$ i $e=H$, istnieją punkty $P,Q,S$
 spełniające założenia lematu~\ref{len:three}.
 \end{lem}
@@ -419,10 +419,6 @@ ma dokładnie trzy punkty o odległościach
 
 Wang, Cao, Li i Gao uzyskali \eqref{len:bound} przy $m_j\le2W/b-3$
 dla każdego $j$ w \href{https://arxiv.org/html/2611.37796v1\#Thmtheorem23}{twierdzeniu 23}.
-Przy $3<W/b<4$ twierdzenie bez ograniczenia długości
-wraz z charakterystyką równości dowodzimy
-w~\href{odd.pdf}{artykule o wagach}, korzystając z wyników
-poprzednich sekcji.
 
 \begin{proof}
 Piszemy $z=W/b-2\ge2$. Ustalamy dopuszczalną tabelę o średnicy
@@ -482,6 +478,7 @@ a ich wagi respektują pojemności. Cięcie $B$ przeciwko $A\cup S$
 traci dokładnie $b$.
 \end{proof}
 
+\ifdefined\FullPackingPaper\else
 \paragraph{Ostrość przy dwóch długościach.}
 Ustalmy $h\ge4$, $b>0$ oraz nieparzyste $m>2h-3$.
 Bierzemy trójkąt i cykl długości $m$ z jednym wspólnym wierzchołkiem.
@@ -508,6 +505,7 @@ Przy $0<b\le W/4$ pochodna prawej strony \eqref{len:bound}
 względem $b$ wynosi $-1+u+2u^2<0$, bo $u\le1/4$.
 \end{proof}
 
+\fi
 \paragraph{Sprawdzenia.}
 Z katalogu głównego repozytorium uruchamiamy polecenia
 \begin{verbatim}

@@ -142,8 +142,9 @@ the slack used in the supplement.
 If both endpoints of \(12\) are blocked, apply \cite[§4.1, formula (4.1), single-edge case]{pieciokaty}.
 With a shared witness in positions \(j,j'\), take one copy of \(C_*\) as the
 third cycle. Adding its \(e_C=M-\delta\) to \eqref{pack5:list} gives the same objective form
-for three cycles as with two distinct witnesses. The eight trees of
-set 031 at parameter \(9\) have \(150\) leaves and establish that the
+for three cycles as with two distinct witnesses. The eight single-edge
+trees from Supplement~C, \cite[§4.1]{pieciokaty}, at parameter \(9\)
+have \(150\) leaves and establish that the
 form is non-positive.
 
 If at least one endpoint is permitted, we have DD, DJ, DY or DY1.
@@ -152,9 +153,11 @@ Substituting \(e_{C_2}=M-\delta\) in DY1, inequality \eqref{pack5:list} gives ob
 The test for \(z=2\) gives \(s^2<1/8-4/63\), which yields these bounds on substitution
 in \(k\), \(M\), \(s/(1-s)\). Take \(H=0.226\) for \(M\le0.226\) and \(H=0.330\) for \(M\ge0.226\).
 In (7.13) of the supplement we can use \(H_0=11H/9\) in the first branch and
-\(H_0=0.455\) in the second, since \(M+2\delta<11M/9\). Use the rows from \cite[§7, formulas (7.4)--(7.26)]{pieciokaty} for a
-small number of cycles and the additional test in \href{../data/043-wybor/dziewiec.md}{\nolinkurl{043-wybor/dziewiec.md}}.
-Use that additional test only in DJ and DY1. It simultaneously
+\(H_0=0.455\) in the second, since \(M+2\delta<11M/9\). Use the rows from
+\cite[§7, formulas (7.4)--(7.26)]{pieciokaty} for a small number of cycles.
+In DJ and DY1, add the following test to those rows. Start with masses
+\(1,1,z-1-w,z+w\) at \(0,1,P,Q\), with \(P\) the nearer diameter
+endpoint for \(0,1,2\). The test simultaneously
 transfers mass \(r\) from \(P\) to \(2\) and mass \(s'\) from
 \(Q\) to neighbour \(j\) of pair \(01\). If \(G\) is the slack
 in (7.18) and \(d'\) is the other endpoint of the pair relative
@@ -170,12 +173,22 @@ Here \(R_{iv}=\ell_i+\ell_v-p_{iv}\) for points of the same colour. The notation
 denotes the correction used in the pair test, namely \(\chi_j\) in the
 supplement. For an actual neighbour, it satisfies \(x_j\le p_{ij}-w_i\), where
 \(i\) is the endpoint of the pair adjacent to \(j\).
-The first energy gain follows from \(p_{02}\ge\ell_0-\ell_2\) and \(p_{12}=\ell_1+\ell_2-R_{12}\). The second follows
-from (7.20). The mixed cost is \(rs'(w_2+w_j-1-p_{2j})\le rs'\ell_2\ell_j\) by Ptolemy's inequality.
+Expanding the mass test \eqref{eq:mass} in scale \(p\), the gain from the
+first transfer alone is
+\[
+ r\big((z+w)h_2-(1+2w+r)\ell_2+p_{02}+p_{12}-\ell_0-\ell_1\big).
+\]
+Substitute \(p_{02}\ge\ell_0-\ell_2\) and \(p_{12}=\ell_1+\ell_2-R_{12}\).
+The lower bound on the second gain alone is (7.20) of Supplement~C
+\cite[§7]{pieciokaty}, with transfer size \(s'\).
+The mixed cost is \(rs'(w_2+w_j-1-p_{2j})\).
+Ptolemy's inequality gives \(p_{2j}\ge w_2w_j-\ell_2\ell_j\), so the
+cost is at most \(rs'\ell_2\ell_j\le rs'u_2\ell_j\). The total mass
+stays fixed. Admissibility bounds the combined gain by \(G\).
 Omit the second transfer if the neighbour's coordinates have been
 set to zero. In DY1 also take the neighbour of point \(1\)
 from pair \(12\). Use \(z=3,L\), \(w=0.1,0.15,0.2\), \(r=0.65,1.05\), \(s'=1.5\). The masses
-remain non-negative. Set 043 for \(t=9\) splits the range \(A\) into
+remain non-negative. The checker for these cases at \(t=9\) splits the range \(A\) into
 the intervals \([0,0.300]\), \([0.300,0.340]\), \([0.340,0.500]\). It checks \(9614\) leaves in \(24\)
 trees and establishes non-positivity of objective (7.3).
 These exclusions need only the retained positions, the height
@@ -260,13 +273,13 @@ The last column gives \(H\) in the branch with \(M\ge0.2\). Set \(U=(1+H)/2\).
 \[
  \begin{array}{c@{\quad}rccr}
  \toprule
- \text{Set} & n & a & b & H\ (M\ge0.2)\\
+ \text{Range of }x & n & a & b & H\ (M\ge0.2)\\
  \midrule
- 060 &9&17/5&7/2&0.236\\
- 060 &11&13/4&17/5&0.236\\
- 060 &17&3&13/4&0.236\\
- 064 &6&11/3&19/5&0.253\\
- 064 &7&7/2&11/3&0.246\\
+ x\ge9 &9&17/5&7/2&0.236\\
+ x\ge9 &11&13/4&17/5&0.236\\
+ x\ge9 &17&3&13/4&0.236\\
+ 6\le x<9 &6&11/3&19/5&0.253\\
+ 6\le x<9 &7&7/2&11/3&0.246\\
  \bottomrule
  \end{array}
 \]
@@ -287,19 +300,19 @@ with \(L\) and are non-negative over the current range of \(L\).
 If the left bracket in \eqref{pack5:dbounds} is negative, \(\delta\ge0\) suffices.
 The function \(v\) decreases for \(z\ge3\). Both sets also use \(n\delta<M\).
 
-For 060, \(4/49\le u\le1/12\) suffices. We have \(1/7\le s\le4/21\), so \(k\le16/425<0.038\), \(0.165<M<0.245\) and \(\delta\le7/850<0.0083\).
+For \(x\ge9\), \(4/49\le u\le1/12\) suffices. We have \(1/7\le s\le4/21\), so \(k\le16/425<0.038\), \(0.165<M<0.245\) and \(\delta\le7/850<0.0083\).
 The lower bound on \(M\) comes from the minimum of \(M_z\),
 which for \(z=1/(2s)\) is \(s/(1-s)\ge1/6\). For the upper bound, substitute the
 maximum values of \(s\) and \(L=7/2\). Bound \(\delta\) at \(L=7/2\)
 in the same way, using \eqref{pack5:diam}. We also have \(s/(1-s)\le4/17<0.236\).
-For 064, substitute \(s\le1/3-1/(2b)\) in each row. This gives \(k\le0.045\), \(M\le0.300\)
+For \(6\le x<9\), substitute \(s\le1/3-1/(2b)\) in each row. This gives \(k\le0.045\), \(M\le0.300\)
 and \(\delta\le0.030\), as well as \(s/(1-s)\) below the values \(H\) in the last
 column. From \(h_i\le M\) and \(h_i\le s/(1-s)\) we get \(h_i\le H\) in both branches.
 Since \(2\ell_i\le1+h_i\), we have \(\ell_i\le U\).
 
 On \(C_*=(a_1,j,y,j',b_1)\) set \(A=m_{a_1}\ge
-B'=m_{b_1}\). We will show \(A\ge A_0=0.330\). For 060 take \(z=L\).
-For 064 take \(z=3\), so \(\delta_3=(1+k)(1/12-u)\). Let \(f=\sqrt{z\delta_z}\). In both cases \(z\ge3\),
+B'=m_{b_1}\). We will show \(A\ge A_0=0.330\). For \(x\ge9\) take \(z=L\).
+For \(6\le x<9\) take \(z=3\), so \(\delta_3=(1+k)(1/12-u)\). Let \(f=\sqrt{z\delta_z}\). In both cases \(z\ge3\),
 and \eqref{pack5:energy} gives
 \(J_{C_*}\le M_z+2\delta_z\).
 The test that shifts mass between the endpoints of the diameter
@@ -322,14 +335,14 @@ In both cases we get
 \end{equation}
 The second row follows from \(R_{a_1b_1}\ge2AB'-h_{a_1}h_{b_1}/2\), \(h_{b_1}\le 2B'\) and the bound on \(J_{C_*}\).
 
-For 060 we have \(f<0.170\), and for 064 we have \(f<0.110\).
+For \(x\ge9\) we have \(f<0.170\), and for \(6\le x<9\) we have \(f<0.110\).
 In each row, substitution of the bounds above verifies
 \[
  (z-2)(1-H)>2f,\qquad
  f^2+(M_z+2\delta_z)^2/8<0.2^2,\qquad 0.6-H>2f .
 \]
-For 060 use \(z\le7/2\) and the bounds on \(M,\delta\) at \(s=4/21\), \(L=7/2\).
-For 064 take \(z=3\), \(k\) from \(s=1/3-1/(2b)\) and \(u=v(b)\).
+For \(x\ge9\) use \(z\le7/2\) and the bounds on \(M,\delta\) at \(s=4/21\), \(L=7/2\).
+For \(6\le x<9\) take \(z=3\), \(k\) from \(s=1/3-1/(2b)\) and \(u=v(b)\).
 If \(B'\le A\le0.3\), the minimum of \(\pos{1/2-A-B'}^2+2AB'\) is \(0.2^2\).
 For fixed \(A\) the minimum occurs at \(B'=\min(A,\pos{1/2-2A})\).
 On the three intervals with endpoints \(0,1/6,1/4,0.3\), the resulting functions
@@ -347,7 +360,7 @@ In the proof for five or more cycles, the number of cycles is
 used only to obtain \(k<3/37\) and \(e_{C_*}\ge(1+81k)/20\). Here these bounds follow
 directly from \(k\le0.045\), \(e_{C_*}=4k+(1+k)u\) and \(u\ge115/1444>1/20\). These two hypotheses
 suffice for all bounds in the table in the proof of the lemma.
-In addition, \eqref{pack5:energy} gives \(g_*\le L\delta/(L-2)<0.0289\) for 060 and \(g_*\le3\delta_3<0.0121\) for 064.
+In addition, \eqref{pack5:energy} gives \(g_*\le L\delta/(L-2)<0.0289\) for \(x\ge9\) and \(g_*\le3\delta_3<0.0121\) for \(6\le x<9\).
 Hence \(e_{C_*}+2g_*<1/2\) in both ranges. In (2.13) of the supplement we
 obtain \(h_{a_1}+h_{b_1}+V<1/2\) for \(V=\ell_j+\ell_{j'}\). In the calculation for \(S=\ell_{a_1}+\ell_{b_1}>1/2\), the
 first subcase therefore suffices and gives \(R_{a_1b_1}\ge\min(\ell_{a_1},\ell_{b_1})V\).
@@ -446,7 +459,7 @@ the bound in the supplement. Choose \(\beta_i=\min\{r_i,U(a-1-w),a-r_i\}\) and a
 It suffices to check \(r_i+(L-1-w)U\le L\) at \(a\), since \(U<1\).
 Non-negativity of the masses requires \(r_j+r_{j'}\le a\), \(w\le a-1\).
 
-For \(n=6\) in 064, with type J blocking, add tests with \(w=0\),
+For \(n=6\), with type J blocking, add tests with \(w=0\),
 \(r_j=r\), \(r_{j'}=s'\) on the grid
 \[
  r\in\{0.6,0.9,1.2,1.5,1.7,1.9\},\qquad
@@ -467,7 +480,7 @@ This gives
 
 \subsection{Rational certificates and completion of the proof}\label{pack5:cert}
 
-Checkers 060 and 064 use the linear-form arithmetic in \cite[§3.2 and §7, ``Certificates'']{pieciokaty}.
+The checkers for these two ranges use the linear-form arithmetic in \cite[§3.2 and §7, ``Certificates'']{pieciokaty}.
 Keep the coordinate notation from §7 and add \(M\) at index \(35\).
 Indices \(0\)--\(7\) correspond to heights and lengths at the four
 positions \(0,1,2,3\). Subsequent blocks store pair data, including
@@ -511,9 +524,9 @@ and covers all subintervals. The weights can be reconstructed
 from the active equations of the linear programme. The checker
 requires only the Python standard library and the input data.
 
-Set 060 checks \(608\) leaves in \(48\) trees. The trees correspond
+The checker for \(x\ge9\) checks \(608\) leaves in \(48\) trees. The trees correspond
 to three intervals for \(L\), two branches for \(H\) and eight
-witness configurations. Set 064 replaces the bounds on \(k,M,\delta,u,H\)
+witness configurations. The checker for \(6\le x<9\) replaces the bounds on \(k,M,\delta,u,H\)
 according to the table and, in the branch \(n=6\) with type J
 blocking, adds \eqref{pack5:moreJ} before combining the blocking models.
 It checks \(1490\) leaves in \(32\) trees for two intervals of \(L\),
@@ -533,21 +546,30 @@ but \(u\) can fall below \(v(19/5)\). In this case the bound used on \(\delta_3\
 among others, ceases to apply. In Section~\ref{packnew:section} we settle all
 cases \(u<F'(6)\) by choosing a parameter that depends on the diameter.
 
-Two examples in
-\href{../data/064-piec-styczna/README.md}{\nolinkurl{064-piec-styczna/README.md}}
-show the limits of the chosen systems of inequalities.
+The following two rational points show the limits of the chosen
+systems of inequalities.
 The first satisfies \(1763\) rows of the DD model with \(x=n=7\), \(L=11/3\),
 \(H=0.2\), \(A\in[0.330,0.331]\) and \(\ell_0=\ell_1=\ell_2=\ell_3=0.21\) fixed. It uses \(1/[L(L+1)]\le u\le F'(7)\) without the tangency
 assumption, together with additional rows from (7.13) with \(H_0=9H/7\).
-The objective value is \(3589/3300000>0\). The second satisfies \(1826\) rows
+Take \(k=0.0271\), \(M=M_L\), \(\delta=0.01548\),
+\(h_0=h_1=h_2=h_3=0.0993\), \(R_{01}=R_{12}=R_{23}=0.0465\), and
+\(e_{C_0}=e_{C_1}=e_{C_2}=0.152\). The objective value is
+\(3589/3300000>0\). The second satisfies \(1826\) rows
 of the JJ model with distinct witnesses at \(x=n=5\), \(L=4\), \(u=F'(5)=5/64\),
-\(H=0.2\), including \eqref{pack5:moreJ}. Its objective value is \(281/3200000>0\).
+\(H=0.2\), including \eqref{pack5:moreJ}. Take \(k=0.02125\),
+\(M=M_L\), \(\delta=k-(1+k)/64\), \(h_1=h_2=0.01093\),
+\(\ell_1=\ell_2=0.015\), \(R_{12}=0.000123\), \(e_{C_0}=e_{C_2}=0.16455\),
+and \(e_{C_1}=0.02173\). In each blocking witness at site \(j\), take
+\(h_{j'}=\ell_{j'}=\rho/2=0.00532\) and \(b_j=0.00407\). Its objective
+value is \(281/3200000>0\). All other free model coordinates are zero in
+both examples.
 These points belong to the polyhedra defined by the rows used.
 The first shows that the chosen rows are insufficient for the
 argument at fixed \(7\). The second shows the limitation of
 these rows when the tangency condition is moved to \(5\).
 Neither example gives an admissible pseudometric or a counterexample
-to the packing bound. For \(x=5\), set 031 uses additional
+to the packing bound. For \(x=5\), the single-edge check in Supplement~C
+\cite[§4.1]{pieciokaty} uses additional
 relations between points to exclude an actual JJ configuration on
 a five-cycle list that exceeds the threshold.
 
@@ -561,7 +583,7 @@ python -B -X utf8 paper/v4.0/data/064-piec-styczna/sprawdz.py
 python -B -X utf8 paper/v4.0/data/064-piec-styczna/ograniczenie.py
 \end{verbatim}
 The first three commands check the list calculation and the
-exclusions required for \(x=9\). Set 031 also covers other numbers
-of cycles. The data for the continuous parameter are in files
-\texttt{wagi.json.gz} in directories 060 and 064. The last program checks both
+exclusions required for \(x=9\). The single-edge checker also covers other
+numbers of cycles. Each of the next two checkers reads the file
+\texttt{wagi.json.gz} in its own directory. The last program checks both
 examples that show the limits of these rows.

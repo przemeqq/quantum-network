@@ -1,0 +1,63 @@
+\section{Zastosowanie do cykli parzystych}\label{weights:even}
+Niech $G$ będzie skończonym grafem prostym z ustalonym rozkładem
+$\mathcal C$ krawędzi na $t\ge1$ cykli długości parzystych
+$n_1,\ldots,n_t\ge4$. Wierzchołki mogą być wspólne.
+Niech $\kP(G)$ oznacza wartość przy jednostkowych wagach krawędzi.
+
+Blok to podrodzina $I\subseteq\mathcal C$, której suma nie jest
+dwudzielna. W pakowaniu ułamkowym przypisujemy blokom wagi
+$w_I\ge0$ przy $\sum_{I\ni C}w_I\le1$ dla każdego $C\in\mathcal C$.
+Waga pakowania $\nu=\sum_I w_I$ wynosi co najwyżej $t/2$.
+Maksimum po pakowaniach oznaczamy przez $\nu(\mathcal C)$.
+
+\begin{thm}\label{even:main}
+Przy $W=\sum_{j=1}^t n_j$ dla każdego pakowania zachodzi
+\begin{equation}\label{even:goal}
+ \kP(G)\le W-2\nu+\frac{\nu^2}{W-4\nu}.
+\end{equation}
+Gdy $\nu=0$, równość jest równoważna dwudzielności. Przy $\nu>0$
+równość zachodzi wtedy i tylko wtedy, gdy istnieje trójpodział A, B, S
+o profilu
+\begin{equation}\label{even:profile}
+ (W_{AB},W_{AS},W_{BS})=(W-4\nu,2\nu,2\nu).
+\end{equation}
+W przypadku równości $\nu$ jest całkowite i
+$\operatorname{MaxCut}(G)=W-2\nu$. Przy równości i $\nu>0$ każda tabela optymalna
+po pominięciu wierzchołków izolowanych i utożsamieniu odległości
+zerowych ma trzy punkty. Po odpowiednim nazwaniu klas osiąga
+\[
+ d_{AB}=1-u^2,\qquad d_{AS}=d_{BS}=(1+u)/2,\qquad
+ u=\nu/(W-4\nu).
+\]
+Dla każdej listy długości parzystych $n_1,\ldots,n_t\ge4$ i każdej
+liczby całkowitej $\nu\ge0$ z $2\nu\le t$ istnieje spójny przykład
+z równością i z $\nu(\mathcal C)=\nu$.
+\end{thm}
+
+Dla kwadratów otrzymujemy w szczególności
+\[
+ 4t-\kP(G)\ge 2\nu-\frac{\nu^2}{4(t-\nu)}.
+\]
+Przy jednej przeszkodzie daje to $2-1/(4t-4)$,
+a przy $\nu=t/2$ otrzymujemy $7\nu/4$.
+
+\input{even-proof}
+
+\paragraph{Rzeczywiste pojemności i wspólne krawędzie.}
+Każdemu wystąpieniu $C$ na liście cykli parzystych nadajmy pojemność
+$c_C\ge0$. Niech $t_*=\sum_C c_C>0$ oraz $w_e=\sum_{C\ni e}c_C$.
+Wymagamy rozłączności krawędzi cykli wewnątrz każdego bloku oraz
+$\sum_{I\ni C}w_I\le c_C$. Różne bloki mogą użyć tej samej krawędzi.
+Dwa cykle nieparzyste wybrane w każdym bloku obciążają krawędź $e$
+łącznie co najwyżej o $\sum_{C\ni e}\sum_{I\ni C}w_I\le w_e$.
+Zatem $b=2\nu\le t_*$ i $W=\sum_C |C|c_C\ge4t_*$.
+Dla $\nu>0$ obowiązuje ta sama granica~\eqref{even:goal} dla $\kP(G,w)$
+i ten sam profil równości~\eqref{even:profile}.
+Argument z parzystości dający całkowitość dotyczy rozkładu jednostkowego.
+
+Przy wspólnej długości parzystej $n$ weźmy jedną parę z konstrukcji
+o obu pojemnościach $\nu$ i naprzemienny cykl o pojemności
+$t_*-2\nu$ dołączony we wspólnym wierzchołku. Pomijamy zerowe
+pojemności. To daje równość dla wszystkich $0\le 2\nu\le t_*$.
+Dla pary dwóch kwadratów o wadze jeden maksimum wynosi $25/4$,
+a strata względem sumy obu osobnych maksimów wynosi $7/4$.

@@ -121,28 +121,38 @@ We wszystkich trybach z \(N\ge5\) używamy \(e_*\le M_z\) dla
  M_z-e_*\ge b\left(h_i-\frac{1+b}{z}\ell_i\right)
  \qquad\bigl(z>2,\quad 0<b\le c_0(z-2)\bigr).
 \end{equation}
-Przy \(N\ge6\) bierzemy \(c_0=1/2\) z
-\href{../data/036-dlugie-greedy/dziewiec.md}{dodatku 036}.
-W jego rachunku wymagane są jedna krawędź jednobarwna na \(C_B\),
-\(k<3/37\) i \(e_*>4k+(1+k)/20\). Ostatnia granica wynika
-ze średniej na \(B\), bo \(2V/3>1/20\).
-Przy \(N=5\) bierzemy \(c_0=2/5\) z
-\href{../data/030-male-t/README.md}{030, §4}. Dla rachunku lokalnego
-z §1 tego źródła mamy \(H\le0.401\), \(U\le0.701\) i
-\(g_{C_B}<0.251\). Dokładniej, ze średniej oraz
-\eqref{pack5:energy} przy \(z=3\) wynika
+Stosujemy dowód lematu o przeniesieniu masy z
+\cite[§2, „Przeniesienie masy”]{pieciokaty}. W jego oznaczeniach
+\(Z=z\), \(r=b\), \(\kappa=k\) i \(\delta_Z=M_z-e_*\).
+Dowód lokalny dotyczy cyklu z jedną krawędzią jednobarwną.
+Przy \(N\ge6\) stosujemy zakres \(a=(z-2)/b\ge2\). Potrzebne
+są granice \(k<3/37\) i \(e_*>4k+(1+k)/20\). Pierwsza wynika
+z ostrej granicy na \(q\) dla \(N\ge6\), a druga ze średniej
+na \(B\), bo \(2V/3>1/20\). Przy \(N=5\) stosujemy \(a\ge5/2\).
+Oszacowania lokalne w tym zakresie wymagają \(H\le0.401\),
+\(U\le0.701\) i \(g_{C_B}<0.251\). Ze średniej i
+\eqref{pack5:energy} przy \(z=3\) mamy nawet
 \[
  g_{C_B}\le3(M_3-e_*)<3(1+k)(1/12-12/245)<0.112.
 \]
-Z \(g_{C_B}\ge R_{cd}+0.299(\ell_j+\ell_{j'})+h_y/2\)
-i \(R_{cd}\ge2\min(\ell_c,\ell_d)(\min(\ell_c,\ell_d)-H)\)
-wynikają granice \(\ell_j+\ell_{j'}<0.84\) i
-\(\min(\ell_c,\ell_d)<0.608\) potrzebne w 030.
+Oszacowania dla cyklu w tym samym dowodzie dają
+\[
+ \begin{gathered}
+ g_{C_B}\ge R_{cd}+0.299(\ell_j+\ell_{j'})+h_y/2,\\
+ R_{cd}=\ell_c+\ell_d-p_{cd}
+ \ge2\min(\ell_c,\ell_d)(\min(\ell_c,\ell_d)-H).
+ \end{gathered}
+\]
+Wynikają stąd dwie dalsze potrzebne granice,
+\(\ell_j+\ell_{j'}<0.84\) i \(\min(\ell_c,\ell_d)<0.608\).
+Zatem z dowodu lokalnego dostajemy \eqref{small82:transfer}
+z \(c_0=1/2\) dla \(N\ge6\) i \(c_0=2/5\) dla \(N=5\).
 
 \paragraph{Obręcze długości pięć i siedem.}
 Trójkąt rozpatrujemy poniżej. Dla obręczy długości \(r=2a+1\),
-\(a\in\{2,3\}\), stosujemy rachunek z
-\href{../data/035-obrecz-pelna/README.md}{035, §§1--5} przy \(L=7/2\).
+\(a\in\{2,3\}\), stosujemy dowód lematu o długich obręczach z
+\cite[§5, „Obręcz długości co najmniej pięć”]{pieciokaty}.
+Bierzemy \(L=7/2\), a parametr \(k\) obręczy z tego dowodu oznaczamy \(a\).
 Wymaga on dwóch granic na cyklach obręczy,
 \(\sum_C e_C/a>2M+O\) i \(\sum_C g_C/a\le G\), z \(O\ge0\).
 W tym zastosowaniu obie bierzemy bezpośrednio z
@@ -158,33 +168,50 @@ Dla przedziału \(s\in[s_0,s_1]\) i parametru \(z>2\) kładziemy
 Ekstrema występują na końcach, bo wyrażenia są afiniczne w \(k\).
 Nieujemność \(O\) wynika z drugiej postaci \(T_r\). Przedział
 z \(G<0\) jest pusty. W pozostałych przedziałach sprawdzian
-\texttt{obrecz} stosuje rachunek z 035, §6, z
-\(H=s_1/(1-s_1)\le2/5\). Pierwszy przedział zaczyna się w \(1/7\),
-a kwadrat ostatniego końca sięga co najmniej \(1/8-(r-2)V/r\).
-Końce zapisano w tysięcznych, a \(z\) w setnych.
-Węzły 0 i 1 dzielą na połowy odpowiednio przedziały sumy strat
-\(R\) i sumy wysokości \(v\) z 035. Znak \texttt{x} oznacza
-puste pole, co sprawdzian potwierdza z zachowanych granic.
-W pozostałych polach stałe \(B,c,P_0\) w skali \(10^8\)
-wyznaczają funkcję z 035, §4. Test lokalny dla niej działa
-w skali \(10^{15}\) z zaokrągleniem w kierunku osłabiającym
-granice. Łącznie 636 pól z wagami spełnia warunek wystarczający
-z 035, §4. Wynik przeczy \eqref{small82:target} na obręczy.
+\texttt{obrecz} stosuje granice z części „Certyfikat obręczy”
+w podanym podrozdziale, przy \(H=s_1/(1-s_1)\le2/5\).
+Pierwszy przedział zaczyna się w \(1/7\), a kwadrat ostatniego
+końca sięga co najmniej \(1/8-(r-2)V/r\). Końce zapisano
+w tysięcznych, a \(z\) w setnych. Węzły 0 i 1 dzielą na
+połowy odpowiednio przedziały
+\(R=a^{-1}\sum_{ij\text{ na obręczy}}(\ell_i+\ell_j-p_{ij})\)
+i \(v=a^{-1}\sum_{i\text{ na obręczy}}h_i\).
+Znak \texttt{x} oznacza puste pole, co sprawdzian potwierdza
+z zachowanych granic. W pozostałych polach stałe \(B,c,P_0\)
+w skali \(10^8\) wyznaczają ograniczenie
+\[
+ \mathcal B=B u-\frac ca\sum_{i\text{ na obręczy}}\ell_i^2
+                 +\frac{P_0}{a}\sum_{C\text{ na obręczy}}h_y,
+ \qquad u=\frac1a\sum_{i\text{ na obręczy}}\ell_i.
+\]
+Sprawdzian stosuje nierówności z części „Test lokalny” w skali
+\(10^{15}\), z zaokrągleniem w kierunku osłabiającym granice.
+We wszystkich 636 polach z wagami sprawdza też warunek
+wystarczający z części „Suma poprawek”,
+\[
+ \mathcal B\le 1/L+\frac{\lambda R+O}{2d_0},\qquad
+ d_0=L(M-v)+\beta R,\quad \beta=\frac{a+1}{2a},\quad
+ \lambda=1-\frac{2\beta}{L},
+\]
+używając górnej granicy na \(d_0\) w mianowniku. Dowód dla
+obręczy rozstrzyga \(d_0=0\) bezpośrednio. Wyklucza to każdą
+obręcz w wymaganym zakresie i przeczy \eqref{small82:target}.
 
 \paragraph{Trójkąt i ścieżki długości jeden lub trzy.}
-Bierzemy 12 układów z \href{../data/027-trzy-pieciokaty/README.md}{027, §1}
-oraz 23 układy \texttt{joint}, \texttt{middle}, \texttt{far},
-\texttt{outer} z \href{../data/034-sciezka-trzy/README.md}{034, §1}.
-Jeśli układ zajmuje dwa cykle, dobieramy dowolny trzeci cykl z \(B\).
-Daje to odpowiednio jeden trójkąt, osiem układów jednej krawędzi
-i trzy układy ścieżki długości trzy z oboma świadkami na ścieżce.
-Przy ścieżce długości trzy i zewnętrznych świadkach dochodzą dwa
-układy ze wspólnym świadkiem, dwanaście z jedną blokadą zewnętrzną
-i dziewięć z dwiema na różnych cyklach zewnętrznych. Przyjmujemy
-porządki wartości \(x_i\) wskazane w tych klasyfikacjach.
-Dla trójkąta, przypadku \texttt{three} i wszystkich 23 dodatkowych
-układów używamy trybu pełnego. Dla pozostałych dziesięciu układów
-z 027 używamy obu trybów \texttt{sm} i \texttt{lg}.
+Stosujemy położenia świadków i porządki opisane w
+\cite[§4, „Trzy pięciokąty i blokada jednej krawędzi”
+oraz „Ścieżka długości trzy”]{pieciokaty}. Potrzebna jest tu
+sama klasyfikacja. Jeśli układ zajmuje dwa cykle, dobieramy
+dowolny trzeci cykl z \(B\). Mamy jeden trójkąt i osiem
+układów jednej krawędzi. Przy ścieżce długości trzy są
+trzy porządki z oboma świadkami na ścieżce. W sprawdzianie
+\texttt{three} oznacza przypadek, w którym oba cykle skrajne
+blokują, a \texttt{threea} i \texttt{threeb} oznaczają dwa
+porządki, gdy blokuje środkowy cykl. Przy świadkach zewnętrznych
+są dwa porządki w \texttt{joint}, po sześć w \texttt{middle}
+i \texttt{far} oraz dziewięć w \texttt{outer}. Dla trójkąta,
+\texttt{three} i tych 23 układów stosujemy tryb pełny.
+Dla pozostałych dziesięciu stosujemy oba tryby \texttt{sm} i \texttt{lg}.
 Certyfikaty liniowe sprawdzają \(\sum_C e_C\le T_r\) na \(r\)
 wybranych cyklach, gdzie \(3\le r\le5\). Jest to sprzeczne
 z \eqref{small82:target}.
@@ -195,8 +222,10 @@ Mamy \(m\ge6\). W tym przypadku używamy opłaty
 \(e_C+t_i/2+h_i/4\le M\) dla jednego wybranego świadka \(i\)
 oraz \(e_C+Z(i)+Z(i')\le M\) dla dwóch świadków na jednym
 zewnętrznym cyklu \(C\). Pierwsza granica daje \(e_C+Z(i)\le M\).
-Jak w \href{../data/037-oplaty/README.md}{037, §1} przy \(i=j\)
-bierzemy oba porządki na \(c,d\), a przy \(i=y\) jeden.
+Przez odwrócenie cyklu zapisujemy pojedynczego świadka
+bocznego jako \(i=j\). Możliwe są oba porządki na \(c,d\).
+Dla \(i=y\) odwrócenie zachowuje pozycję świadka, więc wystarcza
+jeden porządek.
 Przy dwóch świadkach tej samej barwy pozycje to \(j,j'\),
 a symetria pozwala przyjąć \(x_c\ge x_d\).
 
@@ -206,10 +235,18 @@ potwierdza na samych pięciu cyklach ścieżki
 \[
  \sum_{C\text{ na ścieżce}}e_C-\sum_{i\in E}Z(i)\le T_5-|E|\alpha.
 \]
-Z \href{../data/041-piec-krawedzi/README.md}{041, §3} bierzemy
-16 przypadków \texttt{iE} oraz trzy przypadki \texttt{EE}.
-Wspólny cykl zewnętrzny także obejmuje \texttt{EE}, ponieważ
-test na ścieżce używa wyłącznie opłat od obu końców.
+Numerujemy wierzchołki ścieżki od 0 do 5 i oznaczamy cykl
+krawędzi \(i,i+1\) przez \(C_i\). Porównujemy \(x_1\) z \(x_2\)
+oraz \(x_3\) z \(x_4\). Dwa porządki zapisujemy bitami \(a,b'\),
+gdzie \(x_{1+a}\ge x_{2-a}\) i \(x_{3+b'}\ge x_{4-b'}\).
+Jeśli tylko jeden świadek jest zewnętrzny, odwracamy ścieżkę
+tak, by świadczył dla 5. Świadek dla 0 musi leżeć na pozycji
+\(y\) w jednym z cykli \(C_1,\ldots,C_4\). Cztery położenia
+i cztery porządki dają 16 przypadków \texttt{iE}.
+Przy dwóch świadkach zewnętrznych odwrócenie ścieżki zmienia
+\((a,b')\) w \((1-b',1-a)\), więc wystarczają trzy porządki
+z \(a+b'\le1\) (przypadki \texttt{EE}). Obejmują również wspólny
+cykl zewnętrzny, bo test używa tylko opłat od obu końców ścieżki.
 Po dodaniu \(b\) granic z trybu \texttt{cost} i anulowaniu opłat
 dostajemy co najwyżej
 \[
@@ -218,9 +255,10 @@ dostajemy co najwyżej
 gdyż \(b\le |E|\) i \(\alpha\ge0\). Przeczy to \eqref{small82:target}.
 
 \paragraph{Dwie blokady wewnętrzne przy \(s\le4/21\).}
-Dla \(r=5,7\) stosujemy rachunek z
-\href{../data/040-sciezka-wewnetrzna/README.md}{040, §§1--6}
-z pomocniczą wartością \(t=9\), która ustala \(L=7/2\).
+Dla \(r=5,7\) stosujemy dowód lematu o ścieżce wewnętrznej
+z \cite[§6, „Ścieżka z dwiema blokadami wewnętrznymi”]{pieciokaty}
+i jego certyfikat dla parametru pomocniczego \(t=9\),
+który ustala \(L=7/2\).
 Przy \(1/7\le s\le4/21\) mamy
 \[
  s-3s^2-V=3(s-1/7)(4/21-s)\ge0.
@@ -232,18 +270,19 @@ i wynosi \((s+s^2)/D\ge W\). Zatem
  \sum_{C\text{ na ścieżce}}e_C>
  (r-1)M+(9-r)\bigl(M-\min_{z\ge2}M_z\bigr).
 \]
-Jest to dolna granica na sumę po ścieżce, której używa 040 dla
-\(t=9\) do ustalenia \(O,G\). W każdym przedziale sprawdzianu
-040 wielkość \(O\) ogranicza od dołu drugi składnik po podzieleniu
-przez \((r-1)/2\). Wielkość \(G\) ogranicza z góry
-\(2\sum_C g_C/(r-1)\) przez \eqref{pack5:energy} i tę samą
-dolną granicę sumy \(e_C\). Pozostałe warunki 040 dotyczą
-wyłącznie pozycji oraz odległości na cyklach ścieżki. Zakres
-sprawdzianu \(0.01\le s\le0.28\) zawiera cały użyty tu przedział.
-Wynik dla \(t=9\) i \((r-1)/2=2,3\) wyklucza oba przypadki.
+Otrzymujemy dolną granicę potrzebną w certyfikacie.
+Dla \(a=(r-1)/2\) sprawdzian przyjmuje jako \(O\) minimum
+\((9-r)(M-\min_{z\ge2}M_z)/a\) na swoim przedziale dla \(s\).
+Jako \(G\) przyjmuje górną granicę
+\(z(rM_z/a-2M-O)/(z-2)\) dla wybranego \(z>2\).
+Z \eqref{pack5:energy} jest to granica na \(\sum_C g_C/a\).
+Kroki dowodu w podanej sekcji, od przypisania świadków po testy
+lokalne i globalne, używają tylko tych granic oraz pozycji
+i odległości na ścieżce. Sprawdzony zakres \(0.01\le s\le0.28\)
+zawiera cały potrzebny tu przedział. Certyfikat dla
+\((t,a)=(9,2),(9,3)\) wyklucza oba przypadki.
 
 \paragraph{Podział pozostałych długich ścieżek.}
-Stosujemy podział z \href{../data/039-podzial/README.md}{039, §§1--2}.
 Dla \(r=2a+1\) zapisujemy cykle w kolejności ścieżki
 \(B_0,A_1,B_1,\ldots,A_a,B_a\). Grupa przy \(A_i\) dostaje całe
 \(e_{A_i}\) i wkłady sąsiednich \(B_{i-1},B_i\). Dla \(B_0,B_a\)
@@ -266,14 +305,15 @@ Wtedy \(m=8\), a świadkowie zewnętrzni zajmują jeden cykl.
 Jeśli ten cykl blokuje oba końce, leżą one na pozycjach \(j,j'\).
 Ustawiamy zapis cyklu tak, by \(x_c\ge x_d\), i stosujemy \(Z\)
 dla \(j\), a \(Z'(v)=t_v+h_v/10\) dla \(j'\). W trybie
-\texttt{g8} sprawdzamy wszystkie 18 przypadków z 039, §§2--3.
+\texttt{g8} sprawdzamy 18 układów lokalnych z pozycjami i porządkami
+z \cite[§4, „Ścieżka długości siedem z blokadą zewnętrzną”]{pieciokaty}.
 Dla każdej grupy lub cyklu zewnętrznego, o wkładzie po zmianach
 \(H'\), celem jest \(H'-bM+a'\delta/10\le0\) z następującymi
 współczynnikami.
 \begin{center}
 \begin{tabular}{lrr}
 \toprule
-Kod z 039 & \(b\) & \(a'\)\\
+Kod & \(b\) & \(a'\)\\
 \midrule
 \texttt{j}, \texttt{y} & 1 & \(-1\)\\
 \texttt{jj} & 1 & \(-5\)\\
@@ -287,9 +327,15 @@ Kod z 039 & \(b\) & \(a'\)\\
 \end{center}
 Tryby \texttt{jj}, \texttt{lr} uwzględniają \(Z'\) w miejscu
 cyklu z dwoma świadkami i w odpowiedniej grupie skrajnej.
-Funkcja \texttt{check\_groups(8)} z 039 sprawdza siedem położeń
-z co najmniej jednym świadkiem zewnętrznym. Saldo \(a'\) jest
-nieujemne. Opłaty znoszą się w sumie trzech grup i wkładu cyklu
+Jeden wspólny cykl zewnętrzny daje sumę \(a'\) równą \(5-5=0\).
+W pozostałych przypadkach jeden świadek zewnętrzny wnosi \(-1\).
+Świadek wewnętrzny na całym cyklu w grupie skrajnej daje
+tam \(-4\), a w środkowej zostaje \(5\). Na całym cyklu
+w grupie środkowej daje w niej \(3\). Na rozdzielonym cyklu
+daje \(3\) w środkowej i \(-2\) w sąsiedniej skrajnej.
+Suma jest zawsze nieujemna. Funkcja \texttt{check\_groups(8)}
+sprawdza siedem możliwych położeń.
+Opłaty znoszą się w sumie trzech grup i wkładu cyklu
 zewnętrznego. Ponieważ \(\delta\ge0\), dostajemy dla ośmiu cykli
 sumę co najwyżej \(7M\le T_8\), sprzecznie z \eqref{small82:target}.
 
@@ -340,12 +386,7 @@ obręczy i ścieżek przy \(m\le8\).
 \end{proof}
 
 \paragraph{Wiersze certyfikatów liniowych.}
-Każdy wiersz ma postać \(f\le0\). Kody \texttt{m}, \texttt{t},
-\texttt{d}, \texttt{n}, \texttt{c}, \texttt{r}, \texttt{w},
-\texttt{e}, \texttt{g}, \texttt{b}, \texttt{H3} pochodzą z
-\href{../data/027-trzy-pieciokaty/README.md}{027, §2},
-\href{../data/031-blokady/README.md}{031} i
-\href{../data/037-oplaty/README.md}{037, §2}.
+Każdy wiersz ma postać \(f\le0\).
 W \texttt{m} stosujemy \eqref{eq:mass} w skali \(p=d/D\), więc
 \(4\sum_{i<j} w_i w_j p_{ij}\le(1+k)(\sum_i w_i)^2\).
 Kody \texttt{t}, \texttt{d}, \texttt{n} to odpowiednio trójkąt,

@@ -1,8 +1,7 @@
 \section{Certyfikaty wymierne}\label{sec:cert}
 
-W tej części oznaczamy graf krawędzi jednobarwnych przez \(B\).
 Każda krawędź badanej ścieżki lub obręczy pochodzi z innego cyklu
-rozkładu. Obręczą nazywamy nieparzysty cykl w \(B\).
+rozkładu. Obręczą nazywamy nieparzysty cykl w \(\mathcal H\).
 
 W opisie przypadku utożsamiamy tylko wystąpienia wskazane przez
 ścieżkę, obręcz i wybrane blokady. Inne wystąpienia mogą pozostać
@@ -169,7 +168,7 @@ Każdy pominięty cykl wnosi bowiem najwyżej \(M-\delta\).
 
 \subsection{Trzy pięciokąty i blokada jednej krawędzi}
 
-Dla \(t=3\) progiem jest \(121/10\). Nieparzysta obręcz w \(B\)
+Dla \(t=3\) progiem jest \(121/10\). Obręcz w \(\mathcal H\)
 musi być trójkątem. Można uporządkować jego wierzchołki tak, by
 \(x_0\ge x_1\ge x_2\), i wyróżnić 0. Nieparzysta ścieżka ma
 długość 1 albo 3. Dla ścieżki \(0,1,2,3\) oznaczmy kolejne
@@ -409,15 +408,15 @@ wnosi najwyżej \(M\), wbrew \eqref{blk:budget}.
 
 \subsection{Odtworzenie sprawdzeń}
 
-W każdym katalogu dowodu od 027, 031, 034, 037, 039 i 041
-skrypt \texttt{sprawdz.py} odbudowuje cele i listę przypadków
-niezależnie od danych. Weryfikuje pełną zgodność listy drzew,
+Numery zestawów wskazują katalogi w \path{paper/v4.0/data}.
+W każdym katalogu skrypt \texttt{sprawdz.py} odbudowuje cele
+i listę przypadków niezależnie od danych. Weryfikuje zgodność listy drzew,
 sprawdza granice gałęzi i warunki każdego wiersza, a na końcu
 znak reszty. Wystarczy Python od wersji 3.10 z biblioteką
 standardową, uruchomiony bez opcji \texttt{-O}.
 Polecenie dla każdego zestawu ma postać
 \texttt{python -B -X utf8 sprawdz.py} w jego katalogu.
-Poniższe sumy dotyczą kompletnych zestawów, także gdy
+Tabela podaje sumy dla kompletnych zestawów, także gdy
 w artykule wykorzystujemy mniejszy zakres \(t\).
 Ostatnia kolumna liczy liście zamknięte testem trzech punktów.
 Jedno drzewo może zawierać kilka takich liści.
@@ -426,15 +425,15 @@ Jedno drzewo może zawierać kilka takich liści.
 \toprule
  \text{Zestaw}&\text{Drzewa}&\text{Liście}&\text{Przez trzy punkty}\\
 \midrule
- 027&12&108&12\\
- 031&184&2241&184\\
- 034\ (t=4)&17&218&17\\
- 034\ (t=5)&26&1251&26\\
- 034\ (6\le t\le26)&210&1702&211\\
- 037&63&255&63\\
- 039&36&1302&36\\
- 041\ (t=5)&29&337&21\\
- 041\ (6\le t\le9)&89&1203&66\\
+ \texttt{027-trzy-pieciokaty}&12&108&12\\
+ \texttt{031-blokady}&184&2241&184\\
+ \texttt{034-sciezka-trzy}\ (t=4)&17&218&17\\
+ \texttt{034-sciezka-trzy}\ (t=5)&26&1251&26\\
+ \texttt{034-sciezka-trzy}\ (6\le t\le26)&210&1702&211\\
+ \texttt{037-oplaty}&63&255&63\\
+ \texttt{039-podzial}&36&1302&36\\
+ \texttt{041-piec-krawedzi}\ (t=5)&29&337&21\\
+ \texttt{041-piec-krawedzi}\ (6\le t\le9)&89&1203&66\\
 \bottomrule
 \end{array}
 \]

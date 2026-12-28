@@ -5,7 +5,7 @@
 ## English
 
 **[Cycle papers for review · proposed release 4.0](paper/v4.0/README.md#english)**
-Two new manuscripts cover [fractional packing of incompatible cycles](paper/v4.0/en/cycles.pdf) and [odd-cycle packing without a length restriction](paper/v4.0/en/odd.pdf).
+Start with [Paper II on odd-cycle packings and the even-cycle application](paper/v4.0/en/odd.pdf). [Paper I](paper/v4.0/en/cycles.pdf) has separate review selections for [odd lengths from seven](paper/v4.0/en/review-long.pdf) and [pentagons](paper/v4.0/en/review-five.pdf).
 The [verification guide](paper/v4.0/VERIFY.md#english) separates finite checks, Lean proofs and written arguments. The published triangle papers below retain their version numbers.
 
 **Version 3.0 · Przemysław Lepiarz · December 2026** · [DOI 10.5281/zenodo.25371984](https://doi.org/10.5281/zenodo.25371984)
@@ -90,7 +90,7 @@ Przemysław Lepiarz (2026). *Ptolemaic bounds for graphs with a triangle decompo
 ## Polski
 
 **[Prace o cyklach do recenzji · proponowane wydanie 4.0](paper/v4.0/README.md#polski)**
-Dwie nowe prace dotyczą [ułamkowego pakowania niezgodnych cykli](paper/v4.0/pl/cycles.pdf) i [pakowania cykli nieparzystych bez ograniczenia długości](paper/v4.0/pl/odd.pdf).
+Zacznij od [pracy II o pakowaniach cykli nieparzystych i zastosowaniu do cykli parzystych](paper/v4.0/pl/odd.pdf). Do [pracy I](paper/v4.0/pl/cycles.pdf) są dwa zestawy do recenzji dla [długości nieparzystych od siedmiu](paper/v4.0/pl/review-long.pdf) i [pięciokątów](paper/v4.0/pl/review-five.pdf).
 [Instrukcja weryfikacji](paper/v4.0/VERIFY.md#polski) rozdziela sprawdzenia skończone, dowody w Lean i argumenty pisemne. Wydane prace o trójkątach zachowują swoje numery wersji.
 
 **Wersja 3.0 · Przemysław Lepiarz · grudzień 2026** · [DOI 10.5281/zenodo.25371984](https://doi.org/10.5281/zenodo.25371984)

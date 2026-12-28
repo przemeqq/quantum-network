@@ -160,8 +160,9 @@ Jeżeli oba końce \(12\) mają blokady, stosujemy
 Przy wspólnym świadku (pozycje \(j,j'\)) bierzemy za trzeci cykl
 jedną kopię \(C_*\). Jego \(e_C=M-\delta\) po dodaniu do
 \eqref{pack5:list} daje tę samą formę celu z trzema cyklami
-co przy dwóch różnych świadkach. Osiem drzew zestawu 031 dla
-parametru \(9\) ma \(150\) liści i daje niedodatniość tej formy.
+co przy dwóch różnych świadkach. Osiem drzew dla jednej krawędzi
+z dodatku~C \cite[§4.1]{pieciokaty} ma przy parametrze \(9\)
+\(150\) liści i daje niedodatniość tej formy.
 
 Jeżeli co najmniej jeden koniec jest dozwolony, mamy DD, DJ,
 DY lub DY1. Po podstawieniu \(e_{C_2}=M-\delta\) w DY1
@@ -174,10 +175,10 @@ mamy \(s^2<1/8-4/63\), co daje te granice po podstawieniu do
 W (7.13) z dodatku wolno wziąć \(H_0=11H/9\) w pierwszej
 gałęzi i \(H_0=0.455\) w drugiej, bo \(M+2\delta<11M/9\).
 Stosujemy wiersze z \cite[§7, wzory (7.4)--(7.26)]{pieciokaty}
-w wariancie dla małej liczby cykli i dodatkowy test z pliku
-\href{../data/043-wybor/dziewiec.md}{\nolinkurl{043-wybor/dziewiec.md}}.
-Ten dodatkowy test stosujemy tylko w DJ i DY1.
-Przenosi jednocześnie masę \(r\) z \(P\) do \(2\)
+w wariancie dla małej liczby cykli. W DJ i DY1 dodajemy do nich
+następujący test. Najpierw kładziemy masy \(1,1,z-1-w,z+w\)
+w punktach \(0,1,P,Q\). Punkt \(P\) jest bliższym końcem średnicy
+dla punktów \(0,1,2\). Test przenosi jednocześnie masę \(r\) z \(P\) do \(2\)
 i masę \(s'\) z \(Q\) do sąsiada \(j\) pary \(01\).
 Jeśli \(G\) jest zapasem z (7.18), a \(d'\) drugim końcem
 pary względem sąsiada \(j\), to przy
@@ -193,14 +194,23 @@ Tu \(R_{iv}=\ell_i+\ell_v-p_{iv}\) dla tej samej barwy.
 Zapis \(x_j\) oznacza poprawkę używaną w teście par, czyli
 \(\chi_j\) w dodatku. Dla rzeczywistego sąsiada spełnia
 \(x_j\le p_{ij}-w_i\), gdzie \(i\) to koniec pary przy \(j\).
-Pierwszy przyrost energii pochodzi z \(p_{02}\ge\ell_0-\ell_2\)
-i \(p_{12}=\ell_1+\ell_2-R_{12}\). Drugi daje (7.20).
-Koszt mieszany to \(rs'(w_2+w_j-1-p_{2j})\le rs'\ell_2\ell_j\)
-z Ptolemeusza. Dla wyzerowanego sąsiada drugie przeniesienie
+Rozwijamy test mas \eqref{eq:mass} w skali \(p\). Przyrost od samego
+pierwszego przeniesienia wynosi
+\[
+ r\big((z+w)h_2-(1+2w+r)\ell_2+p_{02}+p_{12}-\ell_0-\ell_1\big).
+\]
+Podstawiamy \(p_{02}\ge\ell_0-\ell_2\) oraz \(p_{12}=\ell_1+\ell_2-R_{12}\).
+Dolną granicę przyrostu od samego drugiego przeniesienia daje wzór
+(7.20) z dodatku~C \cite[§7]{pieciokaty} dla przenoszonej masy \(s'\).
+Koszt mieszany to \(rs'(w_2+w_j-1-p_{2j})\).
+Z nierówności Ptolemeusza \(p_{2j}\ge w_2w_j-\ell_2\ell_j\), więc
+koszt jest co najwyżej \(rs'\ell_2\ell_j\le rs'u_2\ell_j\).
+Łączna masa jest stała, więc warunek dopuszczalności ogranicza łączny
+przyrost przez \(G\). Dla wyzerowanego sąsiada drugie przeniesienie
 pomijamy. W DY1 bierzemy również sąsiada punktu \(1\) z pary
 \(12\). Używamy \(z=3,L\), \(w=0.1,0.15,0.2\),
 \(r=0.65,1.05\), \(s'=1.5\). Masy pozostają nieujemne.
-Zestaw 043 dla \(t=9\) dzieli zakres \(A\) na przedziały
+Sprawdzian tych przypadków dla \(t=9\) dzieli zakres \(A\) na przedziały
 \([0,0.300]\), \([0.300,0.340]\), \([0.340,0.500]\).
 Weryfikuje \(9614\) liści w \(24\) drzewach i daje
 niedodatniość celu (7.3).
@@ -295,13 +305,13 @@ bierzemy \(H=0.2\). Ostatnia kolumna podaje \(H\) w gałęzi z
 \[
  \begin{array}{c@{\quad}rccr}
  \toprule
- \text{Zestaw} & n & a & b & H\ (M\ge0.2)\\
+ \text{Zakres }x & n & a & b & H\ (M\ge0.2)\\
  \midrule
- 060 &9&17/5&7/2&0.236\\
- 060 &11&13/4&17/5&0.236\\
- 060 &17&3&13/4&0.236\\
- 064 &6&11/3&19/5&0.253\\
- 064 &7&7/2&11/3&0.246\\
+ x\ge9 &9&17/5&7/2&0.236\\
+ x\ge9 &11&13/4&17/5&0.236\\
+ x\ge9 &17&3&13/4&0.236\\
+ 6\le x<9 &6&11/3&19/5&0.253\\
+ 6\le x<9 &7&7/2&11/3&0.246\\
  \bottomrule
  \end{array}
 \]
@@ -325,7 +335,7 @@ w \eqref{pack5:diam} rosną z \(L\) i są nieujemne w aktualnym
 wystarcza \(\delta\ge0\). Funkcja \(v\) maleje dla \(z\ge3\).
 Oba zestawy używają też \(n\delta<M\).
 
-Dla 060 wystarczy \(4/49\le u\le1/12\).
+Dla \(x\ge9\) wystarczy \(4/49\le u\le1/12\).
 Mamy \(1/7\le s\le4/21\), więc \(k\le16/425<0.038\),
 \(0.165<M<0.245\) oraz \(\delta\le7/850<0.0083\).
 Dolna granica na \(M\) wynika z minimum \(M_z\), które dla
@@ -333,7 +343,7 @@ Dolna granica na \(M\) wynika z minimum \(M_z\), które dla
 wstawiamy maksymalne \(s\) i \(L=7/2\). Tak samo ograniczamy
 \(\delta\) przy \(L=7/2\), korzystając z
 \eqref{pack5:diam}. Mamy też \(s/(1-s)\le4/17<0.236\).
-Dla 064 podstawiamy w każdym wierszu
+Dla \(6\le x<9\) podstawiamy w każdym wierszu
 \(s\le1/3-1/(2b)\). Daje to \(k\le0.045\), \(M\le0.300\)
 i \(\delta\le0.030\), a także \(s/(1-s)\) poniżej wartości
 \(H\) z ostatniej kolumny. Z \(h_i\le M\) i
@@ -341,8 +351,8 @@ i \(\delta\le0.030\), a także \(s/(1-s)\) poniżej wartości
 Ponieważ \(2\ell_i\le1+h_i\), mamy \(\ell_i\le U\).
 
 Na \(C_*=(a_1,j,y,j',b_1)\) ustawiamy \(A=m_{a_1}\ge
-B'=m_{b_1}\). Wykażemy \(A\ge A_0=0.330\). Dla 060 bierzemy
-\(z=L\). Dla 064 bierzemy \(z=3\), wtedy
+B'=m_{b_1}\). Wykażemy \(A\ge A_0=0.330\). Dla \(x\ge9\) bierzemy
+\(z=L\). Dla \(6\le x<9\) bierzemy \(z=3\), wtedy
 \(\delta_3=(1+k)(1/12-u)\). Niech \(f=\sqrt{z\delta_z}\).
 W obu przypadkach \(z\ge3\), a \eqref{pack5:energy} daje
 \(J_{C_*}\le M_z+2\delta_z\).
@@ -368,14 +378,14 @@ jest co najwyżej \(2fm_y\). W obu przypadkach dostajemy
 Drugi wiersz wynika z \(R_{a_1b_1}\ge2AB'-h_{a_1}h_{b_1}/2\),
 z \(h_{b_1}\le 2B'\) i z granicy na \(J_{C_*}\).
 
-W 060 mamy \(f<0.170\), a w 064 \(f<0.110\). W każdym
+Dla \(x\ge9\) mamy \(f<0.170\), a dla \(6\le x<9\) \(f<0.110\). W każdym
 wierszu podstawienie powyższych granic sprawdza
 \[
  (z-2)(1-H)>2f,\qquad
  f^2+(M_z+2\delta_z)^2/8<0.2^2,\qquad 0.6-H>2f .
 \]
-Dla 060 używamy \(z\le7/2\) i granic na \(M,\delta\)
-przy \(s=4/21\), \(L=7/2\). Dla 064 bierzemy \(z=3\),
+Dla \(x\ge9\) używamy \(z\le7/2\) i granic na \(M,\delta\)
+przy \(s=4/21\), \(L=7/2\). Dla \(6\le x<9\) bierzemy \(z=3\),
 \(k\) z \(s=1/3-1/(2b)\) i \(u=v(b)\).
 Jeżeli \(B'\le A\le0.3\), minimum
 \(\pos{1/2-A-B'}^2+2AB'\) wynosi \(0.2^2\).
@@ -402,7 +412,7 @@ Tutaj mamy te granice wprost z \(k\le0.045\),
 Z tych dwóch przesłanek pozostają prawdziwe wszystkie
 granice tabeli w dowodzie lematu. Dodatkowo z
 \eqref{pack5:energy} mamy \(g_*\le L\delta/(L-2)<0.0289\)
-dla 060 i \(g_*\le3\delta_3<0.0121\) dla 064.
+dla \(x\ge9\) i \(g_*\le3\delta_3<0.0121\) dla \(6\le x<9\).
 Stąd \(e_{C_*}+2g_*<1/2\) w obu zakresach.
 W (2.13) z dodatku dostajemy \(h_{a_1}+h_{b_1}+V<1/2\)
 dla \(V=\ell_j+\ell_{j'}\). W rachunku dla \(S=\ell_{a_1}+\ell_{b_1}>1/2\)
@@ -525,7 +535,7 @@ Warunek \(r_i+(L-1-w)U\le L\) wystarczy sprawdzić w \(a\),
 bo \(U<1\). Z nieujemności mas wymagamy
 \(r_j+r_{j'}\le a\), \(w\le a-1\).
 
-Dla \(n=6\) w 064 przy blokadzie typu J dodajemy testy
+Dla \(n=6\) przy blokadzie typu J dodajemy testy
 z \(w=0\), \(r_j=r\), \(r_{j'}=s'\) na siatce
 \[
  r\in\{0.6,0.9,1.2,1.5,1.7,1.9\},\qquad
@@ -549,7 +559,7 @@ Daje to
 
 \subsection{Ułamkowe certyfikaty i złożenie dowodu}\label{pack5:cert}
 
-Sprawdziany 060 i 064 korzystają z arytmetyki form z
+Sprawdziany dla obu zakresów korzystają z arytmetyki form z
 \cite[§3.2 i §7, „Certyfikaty”]{pieciokaty}. Zachowujemy
 zapis współrzędnych z §7, dodając \(M\) pod indeksem \(35\).
 Indeksy \(0\)--\(7\) odpowiadają wysokościom i długościom na
@@ -598,10 +608,10 @@ podprzedziały. Wagi można odtworzyć z aktywnych równań
 programowania liniowego. Sam sprawdzian potrzebuje
 wyłącznie standardowej biblioteki Pythona i danych wejściowych.
 
-Zestaw 060 sprawdza \(608\) liści w \(48\) drzewach.
+Sprawdzian dla \(x\ge9\) weryfikuje \(608\) liści w \(48\) drzewach.
 Drzewa odpowiadają trzem przedziałom \(L\), dwóm
 gałęziom \(H\) i ośmiu układom świadków.
-Zestaw 064 podmienia granice na \(k,M,\delta,u,H\) zgodnie
+Sprawdzian dla \(6\le x<9\) zmienia granice na \(k,M,\delta,u,H\) zgodnie
 z tabelą i, w gałęzi \(n=6\) z blokadą typu J, dodaje
 \eqref{pack5:moreJ} przed złożeniem modeli blokad.
 Sprawdza \(1490\) liści w \(32\) drzewach dla dwóch
@@ -624,25 +634,33 @@ Wtedy między innymi odpada użyta granica na \(\delta_3\).
 W sekcji~\ref{packnew:section} rozstrzygamy wszystkie przypadki
 \(u<F'(6)\) przez wybór parametru zależnego od średnicy.
 
-Dwa przykłady z
-\href{../data/064-piec-styczna/README.md}{\nolinkurl{064-piec-styczna/README.md}}
-pokazują ograniczenia wybranych układów nierówności.
+Dwa poniższe punkty o współrzędnych wymiernych pokazują ograniczenia
+wybranych układów nierówności.
 Pierwszy spełnia \(1763\) wiersze modelu DD przy stałym
 \(x=n=7\), \(L=11/3\), \(H=0.2\), \(A\in[0.330,0.331]\)
 i \(\ell_0=\ell_1=\ell_2=\ell_3=0.21\).
 Używa \(1/[L(L+1)]\le u\le F'(7)\) bez założenia styczności
 oraz dodatkowych wierszy z (7.13) z \(H_0=9H/7\).
-Cel ma wartość \(3589/3300000>0\). Drugi spełnia
+Bierzemy \(k=0.0271\), \(M=M_L\), \(\delta=0.01548\),
+\(h_0=h_1=h_2=h_3=0.0993\), \(R_{01}=R_{12}=R_{23}=0.0465\) oraz
+\(e_{C_0}=e_{C_1}=e_{C_2}=0.152\). Cel ma wartość \(3589/3300000>0\).
+Drugi spełnia
 \(1826\) wierszy modelu JJ z różnymi świadkami przy
 \(x=n=5\), \(L=4\), \(u=F'(5)=5/64\), \(H=0.2\),
-łącznie z \eqref{pack5:moreJ}. Cel ma wartość
-\(281/3200000>0\). Są to punkty wielościanów określonych
+łącznie z \eqref{pack5:moreJ}. Bierzemy \(k=0.02125\), \(M=M_L\),
+\(\delta=k-(1+k)/64\), \(h_1=h_2=0.01093\), \(\ell_1=\ell_2=0.015\),
+\(R_{12}=0.000123\), \(e_{C_0}=e_{C_2}=0.16455\) oraz \(e_{C_1}=0.02173\).
+U każdego świadka blokującego w pozycji \(j\) przyjmujemy
+\(h_{j'}=\ell_{j'}=\rho/2=0.00532\) oraz \(b_j=0.00407\).
+Cel ma wartość \(281/3200000>0\). Pozostałe swobodne współrzędne modeli są
+zerowe w obu przykładach. Są to punkty wielościanów określonych
 przez użyte wiersze. Pierwszy pokazuje, że wybrane wiersze
 nie wystarczą do argumentu przy stałym \(7\). Drugi pokazuje
 ograniczenie tych wierszy przy przesunięciu warunku
 styczności do \(5\). Przykłady nie dają dopuszczalnych
 pseudometryk ani kontrprzykładów do granicy pakowania.
-Dla \(x=5\) zestaw 031 używa dodatkowych zależności między
+Dla \(x=5\) sprawdzian dla jednej krawędzi z dodatku~C
+\cite[§4.1]{pieciokaty} używa dodatkowych zależności między
 punktami i wyklucza rzeczywistą konfigurację JJ przy
 przekroczeniu progu na liście pięciu cykli.
 
@@ -656,7 +674,7 @@ python -B -X utf8 paper/v4.0/data/064-piec-styczna/sprawdz.py
 python -B -X utf8 paper/v4.0/data/064-piec-styczna/ograniczenie.py
 \end{verbatim}
 Pierwsze trzy polecenia sprawdzają rachunek listy i
-wykluczenia potrzebne dla \(x=9\). Zestaw 031 obejmuje
-też inne liczby cykli. Dane dla parametru ciągłego są
-w plikach \texttt{wagi.json.gz} w katalogach 060 i 064.
+wykluczenia potrzebne dla \(x=9\). Sprawdzian dla jednej krawędzi obejmuje
+też inne liczby cykli. Każdy z dwóch następnych sprawdzianów czyta plik
+\texttt{wagi.json.gz} ze swojego katalogu.
 Ostatni program sprawdza oba przykłady ograniczeń wierszy.

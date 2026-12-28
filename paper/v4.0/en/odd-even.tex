@@ -1,0 +1,63 @@
+\section{An application to even cycles}\label{weights:even}
+Let $G$ be a finite simple graph with a fixed decomposition
+$\mathcal C$ of its edges into $t\ge1$ cycles of even lengths
+$n_1,\ldots,n_t\ge4$. The cycles may share vertices.
+Write $\kP(G)$ for the value with unit edge weights.
+
+A block is a subfamily $I\subseteq\mathcal C$ whose union is
+non-bipartite. A fractional packing assigns weights
+$w_I\ge0$ to blocks with $\sum_{I\ni C}w_I\le1$ for every $C\in\mathcal C$.
+The packing weight $\nu=\sum_I w_I$ is at most $t/2$.
+Write $\nu(\mathcal C)$ for the maximum packing weight.
+
+\begin{thm}\label{even:main}
+With $W=\sum_{j=1}^t n_j$, every packing satisfies
+\begin{equation}\label{even:goal}
+ \kP(G)\le W-2\nu+\frac{\nu^2}{W-4\nu}.
+\end{equation}
+When $\nu=0$, equality is equivalent to bipartiteness.
+When $\nu>0$, equality holds if and only if there is a tripartition A, B, S
+with profile
+\begin{equation}\label{even:profile}
+ (W_{AB},W_{AS},W_{BS})=(W-4\nu,2\nu,2\nu).
+\end{equation}
+At equality, $\nu$ is an integer and
+$\operatorname{MaxCut}(G)=W-2\nu$. At equality with $\nu>0$, every optimal
+array has three sites after we discard isolated vertices and identify
+points at zero distance. After relabelling the classes, it satisfies
+\[
+ d_{AB}=1-u^2,\qquad d_{AS}=d_{BS}=(1+u)/2,\qquad
+ u=\nu/(W-4\nu).
+\]
+For every list of even lengths $n_1,\ldots,n_t\ge4$ and every integer
+$\nu\ge0$ with $2\nu\le t$, there is a connected example with equality
+and $\nu(\mathcal C)=\nu$.
+\end{thm}
+
+For squares, in particular, we have
+\[
+ 4t-\kP(G)\ge 2\nu-\frac{\nu^2}{4(t-\nu)}.
+\]
+For one obstruction this gives $2-1/(4t-4)$,
+and for $\nu=t/2$ it gives $7\nu/4$.
+
+\input{even-proof}
+
+\paragraph{Real capacities and shared edges.}
+Give each occurrence $C$ in a list of even cycles a capacity $c_C\ge0$,
+with $t_*=\sum_C c_C>0$, and put $w_e=\sum_{C\ni e}c_C$.
+Require the cycles within each block to be edge-disjoint and
+$\sum_{I\ni C}w_I\le c_C$. Different blocks may reuse an edge.
+The two odd cycles chosen in each block put load at most
+$\sum_{C\ni e}\sum_{I\ni C}w_I\le w_e$ on edge $e$.
+Hence $b=2\nu\le t_*$ and $W=\sum_C |C|c_C\ge4t_*$.
+For $\nu>0$ the same bound~\eqref{even:goal} holds for $\kP(G,w)$
+with the same equality profile~\eqref{even:profile}.
+The parity argument for integrality concerns the unit decomposition only.
+
+For a common even length $n$, take one pair from the construction
+with both capacities $\nu$ and an alternating cycle of capacity
+$t_*-2\nu$ at the common vertex, omitting zero capacities.
+This attains the bound for all $0\le 2\nu\le t_*$. For two unit squares
+in the pair the maximum is $25/4$, a loss of $7/4$ from the sum of
+the two separate maxima.

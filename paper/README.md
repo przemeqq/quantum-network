@@ -4,9 +4,9 @@
 
 ### Drafts for review
 
-[Proposed repository release 4.0](v4.0/README.md#english) contains two first drafts and seven proof supplements.
-The [cycle paper](v4.0/en/cycles.pdf) treats lengths from four onwards.
-Its [companion](v4.0/en/odd.pdf) concerns odd-cycle packings with edge capacities.
+[Proposed repository release 4.0](v4.0/README.md#english) contains two revised manuscripts and seven proof supplements.
+Start with [Paper II](v4.0/en/odd.pdf) on edge capacities, which includes the application to even cycles.
+[Paper I](v4.0/en/cycles.pdf) treats lengths from four onwards. The two selections cover [odd lengths from seven](v4.0/en/review-long.pdf) and [pentagons](v4.0/en/review-five.pdf).
 The papers have no assigned preprint identifiers. [Check the proofs](v4.0/VERIFY.md#english).
 
 ### Preprints
@@ -35,9 +35,9 @@ Hexagon has published all three preprints submitted on 18 December 2026. It numb
 
 ### Do recenzji
 
-[Proponowane wydanie repozytorium 4.0](v4.0/README.md#polski) zawiera dwie prace w pierwszej wersji i siedem dodatków dowodowych.
-[Praca o cyklach](v4.0/pl/cycles.pdf) dotyczy długości od czterech.
-[Druga praca](v4.0/pl/odd.pdf) dotyczy pakowania cykli nieparzystych przy pojemnościach krawędzi.
+[Proponowane wydanie repozytorium 4.0](v4.0/README.md#polski) zawiera dwie poprawione prace i siedem dodatków dowodowych.
+Zacznij od [pracy II](v4.0/pl/odd.pdf) o pojemnościach krawędzi i zastosowaniu do cykli parzystych.
+[Praca I](v4.0/pl/cycles.pdf) dotyczy długości od czterech. Dwa zestawy do recenzji obejmują [długości nieparzyste od siedmiu](v4.0/pl/review-long.pdf) i [pięciokąty](v4.0/pl/review-five.pdf).
 Prace nie mają jeszcze identyfikatorów preprintów. [Instrukcja weryfikacji](v4.0/VERIFY.md#polski).
 
 ### Preprinty

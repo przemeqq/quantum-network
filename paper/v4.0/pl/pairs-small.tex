@@ -29,18 +29,18 @@ krawędź jednobarwną. Zapisujemy cykl jako \(C=(i,J,y,Z,j)\),
 z krawędzią jednobarwną \(ij\). Punkty \(i,y,j\) mają jedną barwę,
 a \(J,Z\) drugą.
 
-W grafie trzech krawędzi jednobarwnych punkt jest zablokowany,
+W grafie trzech krawędzi jednobarwnych wierzchołek jest zablokowany,
 gdy występuje jako \(J,y\) lub \(Z\) na którymś z cykli. Gdyby graf
 był dwudzielny i wszystkie blokady w każdej składowej leżały po
 jednej stronie dwupodziału, nadanie barwy \(S\) drugiej stronie
 dałoby zgodność. W składowej bez blokad można wybrać dowolną stronę.
 Wybór obejmuje wówczas dokładnie jeden koniec krawędzi jednobarwnej
-każdego cyklu, więc po usunięciu wybranego punktu barwy na
+każdego cyklu, więc po usunięciu wybranego wierzchołka barwy na
 pozostałej ścieżce zmieniają się naprzemiennie. Graf zawiera zatem
 trójkąt albo prostą nieparzystą ścieżkę między zablokowanymi końcami.
 Przy trzech krawędziach ścieżka ma długość jeden lub trzy.
-Te trzy przypadki obejmują wszystkie dwanaście układów
-z \href{../data/027-trzy-pieciokaty/README.md}{notatki 027, §1}.
+Podsekcja~\ref{p5:configurations} podaje dwanaście układów
+objętych tymi trzema przypadkami.
 Możemy liczyć każde wystąpienie punktu osobno. Przy testach mas
 sumujemy masy wystąpień tego samego punktu.
 
@@ -56,11 +56,11 @@ otrzymujemy
 Użyliśmy \(\delta\le a^2\), \(D\ge97/98\) i
 \(\ell_i=(x_i+h_i)/2\). W trójkącie \(P,Q,i\) wielkość \(g\)
 wynosi zero, a obwód w nowej skali to \(2+h_i\).
-Test mas na trzech punktach
-\href{../data/005-nieparzyste/README.md}{(notatka 005, wzór (6))}
-daje \(h_i^2\le4s^2\ell_i w_i\le E\ell_i\), gdyż
+Test mas na trzech punktach \eqref{p5:triangle-mass}
+daje \(h_i^2\le4s^2\ell_i w_i\le E\ell_i\), ponieważ
 \(4s^2\le8a^2=2q^2\). Wobec
 \((h_i-t_i)\ell_i=h_i^2-t_i^2\) dostajemy \(h_i-t_i\le E\).
+Przy \(\ell_i=0\) zachodzi \(h_i=t_i=0\).
 Przez \([z]_+\) oznaczamy \(\max(0,z)\).
 
 Dla punktów tej samej barwy i dla punktów przeciwnych barw
@@ -396,10 +396,13 @@ Koszt par między końcami i punktami głównymi jest co najwyżej
 \(\eta(2m+2R'-2R_{fg})\). Istotnie,
 \(R_{fj}+R_{fg}\le2\ell_f+R_{jg}\) i
 \(R_{gi}+R_{fg}\le2\ell_g+R_{fi}\).
-Dodajemy koszt \(\eta^2R_{fg}\) między końcami i pomijamy
-nieujemny składnik \((2\eta-\eta^2)R_{fg}\) w dolnej granicy
-przyrostu. Jest to rachunek z
-\href{../data/018-siedem-dluga/README.md}{notatki 018, §2} dla \(k=1\).
+Po odjęciu tych kosztów oraz \(\eta^2R_{fg}\) za parę końców
+otrzymujemy dolną granicę przyrostu
+\[
+ Lv-R+\eta Lh-\eta(1+\eta)m-2\eta R'+(2\eta-\eta^2)R_{fg}.
+\]
+Pomijamy ostatni składnik, odejmujemy \(zF\) i dzielimy przez \(L\).
+Otrzymujemy wzór na \(V_0\) dla ścieżki.
 
 Przeniesienie jednostki z \(Q\) do \(J\) zwiększa dolną granicę o
 \[

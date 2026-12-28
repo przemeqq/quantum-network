@@ -120,28 +120,38 @@ and the mass transfer test
  M_z-e_*\ge b\left(h_i-\frac{1+b}{z}\ell_i\right)
  \qquad\bigl(z>2,\quad 0<b\le c_0(z-2)\bigr).
 \end{equation}
-For \(N\ge6\), take \(c_0=1/2\) from
-\href{../data/036-dlugie-greedy/dziewiec.md}{supplement 036}.
-Its argument requires one monochromatic edge on \(C_B\),
-\(k<3/37\) and \(e_*>4k+(1+k)/20\). The last bound follows
-from the mean over \(B\) since \(2V/3>1/20\).
-For \(N=5\), take \(c_0=2/5\) from
-\href{../data/030-male-t/README.md}{030, §4}.
-For the local argument in §1 of that source we have
-\(H\le0.401\), \(U\le0.701\) and \(g_{C_B}<0.251\).
-More precisely, the mean and \eqref{pack5:energy} with \(z=3\) give
+We use the proof of the mass-transfer lemma in
+\cite[§2, “Mass transfer”]{pieciokaty}, with \(Z=z\), \(r=b\),
+\(\kappa=k\) and \(\delta_Z=M_z-e_*\) in its notation.
+Its local proof applies to a cycle with one monochromatic edge.
+For \(N\ge6\) use the range \(a=(z-2)/b\ge2\). The proof in
+this range uses \(k<3/37\) and \(e_*>4k+(1+k)/20\).
+The former follows from the strict bound on \(q\) for \(N\ge6\)
+and the latter from the mean over \(B\), since \(2V/3>1/20\).
+For \(N=5\) use \(a\ge5/2\). The local estimates in that range
+use \(H\le0.401\), \(U\le0.701\) and \(g_{C_B}<0.251\).
+In fact the mean and \eqref{pack5:energy} at \(z=3\) give
 \[
  g_{C_B}\le3(M_3-e_*)<3(1+k)(1/12-12/245)<0.112.
 \]
-The bounds \(g_{C_B}\ge R_{cd}+0.299(\ell_j+\ell_{j'})+h_y/2\)
-and \(R_{cd}\ge2\min(\ell_c,\ell_d)(\min(\ell_c,\ell_d)-H)\)
-give \(\ell_j+\ell_{j'}<0.84\) and \(\min(\ell_c,\ell_d)<0.608\),
-as required in 030.
+The bounds on the cycle in the same mass-transfer proof give
+\[
+ \begin{gathered}
+ g_{C_B}\ge R_{cd}+0.299(\ell_j+\ell_{j'})+h_y/2,\\
+ R_{cd}=\ell_c+\ell_d-p_{cd}
+ \ge2\min(\ell_c,\ell_d)(\min(\ell_c,\ell_d)-H).
+ \end{gathered}
+\]
+They imply \(\ell_j+\ell_{j'}<0.84\) and
+\(\min(\ell_c,\ell_d)<0.608\), the two further bounds used there.
+Thus the local proof gives \eqref{small82:transfer} with
+\(c_0=1/2\) for \(N\ge6\) and \(c_0=2/5\) for \(N=5\).
 
 \paragraph{Rims of lengths five and seven.}
 We treat the triangle below. For a rim of length \(r=2a+1\),
-\(a\in\{2,3\}\), we use the argument of
-\href{../data/035-obrecz-pelna/README.md}{035, §§1--5} with \(L=7/2\).
+\(a\in\{2,3\}\), use the proof of the long-rim lemma in
+\cite[§5, “Rims of length at least five”]{pieciokaty}, with \(L=7/2\)
+and \(a\) in place of its rim parameter \(k\).
 It requires two bounds on the rim cycles,
 \(\sum_C e_C/a>2M+O\) and \(\sum_C g_C/a\le G\), with \(O\ge0\).
 Here both follow directly from \eqref{small82:target}
@@ -157,34 +167,48 @@ and parameter \(z>2\), put
 The extrema occur at the endpoints since the expressions are
 affine in \(k\). The non-negativity of \(O\) follows from the
 second form of \(T_r\). An interval with \(G<0\) is empty. On the other intervals
-the verifier \texttt{obrecz} uses the argument of 035, §6, with
-\(H=s_1/(1-s_1)\le2/5\). The first interval starts at \(1/7\),
-and the square of the final endpoint is at least \(1/8-(r-2)V/r\).
-The endpoints are in thousandths and \(z\) in hundredths.
-Nodes 0 and 1 bisect the intervals for the total loss \(R\)
-and total height \(v\) from 035, respectively.
+the verifier \texttt{obrecz} uses the bounds in “Rim certificate”
+in the same subsection, with \(H=s_1/(1-s_1)\le2/5\). The first
+interval starts at \(1/7\), and the square of the final endpoint
+is at least \(1/8-(r-2)V/r\). The endpoints are in thousandths
+and \(z\) in hundredths. Nodes 0 and 1 bisect the intervals for
+\(R=a^{-1}\sum_{ij\text{ on the rim}}(\ell_i+\ell_j-p_{ij})\)
+and \(v=a^{-1}\sum_{i\text{ on the rim}}h_i\), respectively.
 The mark \texttt{x} denotes an empty cell. The verifier confirms
-this from the retained bounds. In the other cells the constants
-\(B,c,P_0\) at scale \(10^8\) determine the function of 035, §4.
-The local test for that function uses scale \(10^{15}\), rounding
-in the direction that weakens the bounds. All 636 weighted cells
-satisfy the sufficient condition of 035, §4.
-This contradicts \eqref{small82:target} on the rim.
+this from the retained bounds. In each remaining cell the constants
+\(B,c,P_0\) at scale \(10^8\) give the bound
+\[
+ \mathcal B=B u-\frac ca\sum_{i\text{ on the rim}}\ell_i^2
+                 +\frac{P_0}{a}\sum_{C\text{ on the rim}}h_y,
+ \qquad u=\frac1a\sum_{i\text{ on the rim}}\ell_i.
+\]
+It checks the local inequalities in “Local test” at scale \(10^{15}\)
+with outward rounding. It also checks the sufficient inequality from
+“Sum of the adjustments” on all 636 cells with weights,
+\[
+ \mathcal B\le 1/L+\frac{\lambda R+O}{2d_0},\qquad
+ d_0=L(M-v)+\beta R,\quad \beta=\frac{a+1}{2a},\quad
+ \lambda=1-\frac{2\beta}{L},
+\]
+using an upper bound on \(d_0\) in the denominator. The long-rim proof
+treats \(d_0=0\) directly. This excludes every rim in the required
+range and contradicts \eqref{small82:target}.
 
 \paragraph{The triangle and paths of length one or three.}
-We take 12 configurations from \href{../data/027-trzy-pieciokaty/README.md}{027, §1}
-and 23 configurations \texttt{joint}, \texttt{middle}, \texttt{far},
-\texttt{outer} from \href{../data/034-sciezka-trzy/README.md}{034, §1}.
-If a configuration uses two cycles, we add any third cycle from \(B\).
-The 12 configurations consist of one triangle, eight single-edge
-configurations and three length-three path configurations with both
-witnesses on the path. Length-three paths with external witnesses add
-two configurations with a shared witness, twelve with one external
-block and nine with two blocks on different external cycles.
-We use the orders of the values \(x_i\) specified in these
-classifications. For the triangle, case \texttt{three} and all 23
-additional configurations we use full mode. For the other ten
-configurations from 027 we use both \texttt{sm} and \texttt{lg}.
+We use the witness positions and orders from
+\cite[§4, “Three pentagons and blocking on one edge” and
+“Path of length three”]{pieciokaty}. Only the classification is
+needed here. If a configuration uses two cycles, add any third
+cycle from \(B\). There is one triangle and there are eight
+single-edge configurations. For a length-three path there are
+three orders with both witnesses on the path. The verifier's
+\texttt{three} is the case in which both end cycles block,
+and \texttt{threea}, \texttt{threeb} are the two orders when the middle
+cycle blocks. With external witnesses there are two orders in
+\texttt{joint}, six each in \texttt{middle} and \texttt{far}, and nine
+in \texttt{outer}. For the triangle, \texttt{three} and these
+23 external configurations, use full mode. For the other ten,
+use both \texttt{sm} and \texttt{lg}.
 The linear certificates check \(\sum_C e_C\le T_r\) on the \(r\)
 selected cycles, where \(3\le r\le5\). This contradicts \eqref{small82:target}.
 
@@ -193,9 +217,10 @@ Here \(m\ge6\). We use the charge \(Z(i)=t_i/2+6h_i/25\).
 Mode \texttt{cost} checks \(e_C+t_i/2+h_i/4\le M\) for one
 chosen witness \(i\) and \(e_C+Z(i)+Z(i')\le M\) for two
 witnesses on one external cycle \(C\). The first bound gives
-\(e_C+Z(i)\le M\). As in \href{../data/037-oplaty/README.md}{037, §1},
-for \(i=j\) we take both orders on \(c,d\), and for \(i=y\)
-we take one. For two witnesses of the same colour the sites are
+\(e_C+Z(i)\le M\). By reversal we write a single side witness as
+\(i=j\). Both orders on \(c,d\) are then possible. If \(i=y\),
+reversal preserves the witness, so one order suffices. For two
+witnesses of the same colour the sites are
 \(j,j'\), and by symmetry we may assume \(x_c\ge x_d\).
 
 Let \(E\) be the set of ends with a chosen external block,
@@ -204,10 +229,18 @@ Mode \texttt{ext} confirms on the five path cycles alone that
 \[
  \sum_{C\text{ on the path}}e_C-\sum_{i\in E}Z(i)\le T_5-|E|\alpha.
 \]
-From \href{../data/041-piec-krawedzi/README.md}{041, §3} we take
-16 cases \texttt{iE} and three cases \texttt{EE}.
-The \texttt{EE} cases also cover a shared external cycle,
-since the path test uses only the charges from the two ends.
+Number the vertices \(0,\ldots,5\) in path order and let \(C_i\)
+correspond to \(i,i+1\). Compare \(x_1\) with \(x_2\) and \(x_3\)
+with \(x_4\). Write the two orders using bits \(a,b'\), where
+\(x_{1+a}\ge x_{2-a}\) and \(x_{3+b'}\ge x_{4-b'}\).
+With one external witness, reverse the path if necessary so that
+it is for 5. The witness for 0 must be at \(y\) on one of
+\(C_1,\ldots,C_4\), giving four positions and four orders
+(the 16 cases \texttt{iE}). With both witnesses external, reversing
+the path changes \((a,b')\) to \((1-b',1-a)\), so three orders
+with \(a+b'\le1\) suffice (cases \texttt{EE}). They also cover a
+shared external cycle because this test uses only the two charges
+at the path ends.
 Adding \(b\) bounds from mode \texttt{cost} and cancelling the
 charges gives an upper bound of
 \[
@@ -216,9 +249,10 @@ charges gives an upper bound of
 since \(b\le |E|\) and \(\alpha\ge0\). This contradicts \eqref{small82:target}.
 
 \paragraph{Two internal blocks for \(s\le4/21\).}
-For \(r=5,7\), we use the argument of
-\href{../data/040-sciezka-wewnetrzna/README.md}{040, §§1--6}
-with the auxiliary value \(t=9\), which sets \(L=7/2\).
+For \(r=5,7\), use the proof of the internal-path lemma in
+\cite[§6, “Paths with two internal blocking witnesses”]{pieciokaty}
+and its certificate boxes for the auxiliary parameter \(t=9\),
+which sets \(L=7/2\).
 For \(1/7\le s\le4/21\), we have
 \[
  s-3s^2-V=3(s-1/7)(4/21-s)\ge0.
@@ -230,18 +264,19 @@ and equals \((s+s^2)/D\ge W\). Thus
  \sum_{C\text{ on the path}}e_C>
  (r-1)M+(9-r)\bigl(M-\min_{z\ge2}M_z\bigr).
 \]
-This is the lower bound on the path sum that 040 uses for
-\(t=9\) to set \(O,G\). On each interval of verifier 040,
-\(O\) bounds the second term from below after division by
-\((r-1)/2\). The quantity \(G\) bounds \(2\sum_C g_C/(r-1)\)
-from above by \eqref{pack5:energy} and the same lower bound on
-the sum of \(e_C\). The remaining conditions of 040 involve only
-sites and distances on the path cycles. The verifier range
-\(0.01\le s\le0.28\) covers the whole interval used here.
-The result for \(t=9\) and \((r-1)/2=2,3\) excludes both cases.
+This supplies the lower bound used in the certificate. With
+\(a=(r-1)/2\), the checker takes \(O\) to be the minimum over its
+\(s\)-interval of \((9-r)(M-\min_{z\ge2}M_z)/a\).
+It takes \(G\) as an upper bound for
+\(z(rM_z/a-2M-O)/(z-2)\) for its chosen \(z>2\).
+By \eqref{pack5:energy} this bounds \(\sum_C g_C/a\).
+The proof in the cited section from the witness assignment
+through the local and global tests uses only these bounds and
+the sites and distances on the path. The checked range
+\(0.01\le s\le0.28\) covers the interval needed here. The
+certificate for \((t,a)=(9,2),(9,3)\) excludes both cases.
 
 \paragraph{Splitting the remaining long paths.}
-We use the split of \href{../data/039-podzial/README.md}{039, §§1--2}.
 For \(r=2a+1\) list the cycles in path order
 \(B_0,A_1,B_1,\ldots,A_a,B_a\). The group at \(A_i\) receives all
 of \(e_{A_i}\) and contributions from the adjacent
@@ -264,13 +299,14 @@ Here \(m=8\), and the external witnesses occupy one cycle.
 If this cycle blocks both ends, they lie at sites \(j,j'\).
 We order the cycle so that \(x_c\ge x_d\) and use \(Z\) for \(j\)
 and \(Z'(v)=t_v+h_v/10\) for \(j'\). In mode \texttt{g8}
-we check all 18 cases of 039, §§2--3.
+we check the 18 local configurations with the positions and orders
+specified in \cite[§4, “Path of length seven with external blocking”]{pieciokaty}.
 For each group or external cycle with adjusted contribution \(H'\),
 the target is \(H'-bM+a'\delta/10\le0\) with the coefficients below.
 \begin{center}
 \begin{tabular}{lrr}
 \toprule
-Code from 039 & \(b\) & \(a'\)\\
+Code & \(b\) & \(a'\)\\
 \midrule
 \texttt{j}, \texttt{y} & 1 & \(-1\)\\
 \texttt{jj} & 1 & \(-5\)\\
@@ -284,8 +320,15 @@ Code from 039 & \(b\) & \(a'\)\\
 \end{center}
 Modes \texttt{jj}, \texttt{lr} account for \(Z'\) at the cycle
 with two witnesses and at the corresponding end group.
-The function \texttt{check\_groups(8)} from 039 checks seven locations
-with at least one external witness. The total \(a'\) is non-negative.
+One shared external cycle gives \(5-5=0\) for the sum of \(a'\).
+Otherwise there is one external witness, contributing \(-1\).
+An internal witness on a whole end-group cycle leaves \(5\)
+in the middle group and contributes \(-4\) at its end group.
+On the whole middle-group cycle it gives \(3\) in the middle.
+On a split cycle it gives \(3\) in the middle and \(-2\) at the
+adjacent end group. In every case the sum is non-negative.
+The verifier function \texttt{check\_groups(8)} checks the seven
+possible locations.
 The charges cancel in the sum of the three group contributions and
 the external cycle contribution. Since \(\delta\ge0\), the sum for
 the eight cycles is at most \(7M\le T_8\), contrary to \eqref{small82:target}.
@@ -338,12 +381,7 @@ path lengths for \(m\le8\).
 \end{proof}
 
 \paragraph{Rows of the linear certificates.}
-Each row has form \(f\le0\). Codes \texttt{m}, \texttt{t},
-\texttt{d}, \texttt{n}, \texttt{c}, \texttt{r}, \texttt{w},
-\texttt{e}, \texttt{g}, \texttt{b}, \texttt{H3} come from
-\href{../data/027-trzy-pieciokaty/README.md}{027, §2},
-\href{../data/031-blokady/README.md}{031} and
-\href{../data/037-oplaty/README.md}{037, §2}.
+Each row has form \(f\le0\).
 In \texttt{m} we use \eqref{eq:mass} at scale \(p=d/D\), so
 \(4\sum_{i<j} w_i w_j p_{ij}\le(1+k)(\sum_i w_i)^2\).
 Codes \texttt{t}, \texttt{d}, \texttt{n} are the triangle

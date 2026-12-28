@@ -45,7 +45,7 @@ endpoints. We give the inequalities checked by four rational
 certificates and the commands to reproduce the checks.
 \end{abstract}
 
-\section{The threshold and the two-colour assignment}
+\section{The threshold and the two-colour assignment}\label{sec:threshold}
 
 Let \(\cs\) be a decomposition of a simple graph into \(t\ge2\)
 edge-disjoint cycles of the same odd length \(n\ge7\).
@@ -59,6 +59,9 @@ if it satisfies Ptolemy's inequality and the mass test
 \]
 A site can appear more than once in the test. Its occurrences
 are at distance zero from one another, and their masses add.
+
+The monochromatic graph retains the original vertices. Coincidence
+of metric sites alone never creates a blocking incidence.
 
 \begin{thm}\label{thm:main}
 If \(\cs\) is incompatible, then in every admissible pseudometric
@@ -922,10 +925,12 @@ python -B 017-siedem-krotka/check_short.py
 python -B 018-siedem-dluga/sprawdz.py
 \end{verbatim}
 The certificates use rational arithmetic for all comparisons.
-Notes \(004\), \(005\), \(012\) and \(015\) give the single-cycle
-test, the three-site test, the mass transfer calculation, and
-the reduction to paths, respectively. Notes \(014\) and
-\(016\)--\(018\) expand the four cases of the proof.
+Section~\ref{sec:threshold} derives the single-cycle and three-site
+tests. Equation~\eqref{eq:transfers} gives the mass transfer calculation,
+and Section~\ref{sec:reduction} reduces compatibility to paths once
+odd monochromatic cycles have been excluded. The four scripts above
+check the inequalities in Sections~\ref{sec:rim}, \ref{sec:nine},
+\ref{sec:short-seven} and \ref{sec:long-seven}, respectively.
 
 \begin{thebibliography}{1}
 \bibitem{wang}

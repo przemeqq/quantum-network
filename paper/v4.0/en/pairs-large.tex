@@ -8,7 +8,7 @@ configurations below, equality requires at least one pentagon
 to have perimeter \(4D\).
 \end{thm}
 
-\subsection{Coordinates and cycle configurations}
+\subsection{Coordinates and cycle configurations}\label{p5:configurations}
 
 At \(a=1/10\) the bound already follows from the estimate for
 all weights \cite{pakowania}. The proof below also covers this
@@ -32,15 +32,8 @@ colour of a position is \(P_i\). In the scale \(p\), set
 \]
 The triangle inequality gives \(0\le t_i\le\ell_i\), and the
 choice of colour gives \(x_i\le1\). The three-site mass test
-gives \(h_i^2\le4s^2\ell_i(1-t_i)\). Indeed, for positive
-distances \(u=\ell_i,\ v=1-t_i\), choose masses at \(P_i,Q_i,i\)
-proportional to \(v(1+u-v),u(1+v-u),u+v-1\).
-After normalising the masses to sum to 1, four times the energy
-in the scale \(p\) is \(4uv/(4uv-h_i^2)\). The test in the
-scale \(d\) gives the desired inequality. If \(uv=0\), the
-triangle inequality gives \(h_i=0\). Since
-\(2\sqrt{uv}\le u+v=1+h_i\), we have \(h_i\le s/(1-s)<1/6<H\),
-where \(s^2\le1/50<1/49\). From \eqref{p5:m8} for the list
+\eqref{p5:triangle-mass} gives \(h_i\le s/(1-s)<1/6<H\),
+since \(s^2\le1/50<1/49\). From \eqref{p5:m8} for the list
 \(P,Q,i\) we also obtain \(h_i\le M-2d_0\). In particular,
 \(\ell_i=(x_i+h_i)/2\le U\).
 
@@ -58,9 +51,8 @@ masses 2 at \(P,Q\) gives \(DJ_C\le10s^2+1/8-De_C\). Hence
  \le \tfrac{94}{9}s^2-\tfrac{23}{72}-\tfrac{17}{9}De_C<0.
 \]
 Since \(e_C\le M-2d_0<1/2\), we get \(J_C<1\).
-The Ptolemaic calculation from
-\href{../data/019-piec/README.md}{note 019, \S4} gives,
-with at least three monochromatic edges,
+With at least three monochromatic edges, summing
+\eqref{p5:coloured-ptolemy} gives
 \[
  e_C\le J_C-\tfrac12+\tfrac12\sum_{ij\in C}h_ih_j
  \le J_C-\tfrac12+\tfrac18 J_C^2\le \tfrac98 J_C-\tfrac12<e_C .
@@ -76,18 +68,21 @@ where the bound \(J_C^2/4\) follows directly. Each of the three
 pentagons therefore has one monochromatic edge.
 
 Write each cycle as \((c,j,y,j',d)\), where \(cd\) is the
-monochromatic edge. A position is blocked if it occurs as
-\(j,y,j'\) in any cycle. Let \(G_0\) consist of the three
-monochromatic edges. If \(G_0\) is bipartite and all blocked
-positions in each component lie on one side, give the other
+monochromatic edge. Form \(G_0\) on the original vertices with
+the three monochromatic edges. A vertex is blocked if it occurs
+in position \(j,y\) or \(j'\) on any cycle. This refers to the same
+vertex, even when several vertices have distance zero.
+If \(G_0\) is bipartite and all blocked
+vertices in each component lie on one side, give the other
 side of that component the distinguished compatibility colour.
 In each cycle exactly one endpoint of the monochromatic edge
 receives it, and colours alternate on the remaining positions.
 Thus incompatibility forces a triangle or a simple odd path
-between two blocked positions.
+between two blocked vertices.
 
-We give the full catalogue from
-\href{../data/027-trzy-pieciokaty/README.md}{note 027, \S1}.
+The following catalogue separates a triangle, a simple path
+of length three and a path of length one. These are all the
+possibilities with three edges.
 The entries in parentheses are consecutive cycle positions.
 Keep the indicated identifications. Other occurrences of the same
 site can be listed separately at distance zero. The mass test adds
@@ -414,7 +409,7 @@ contains twelve configurations, 25 trees and 257 leaves.
 The first test suffices at 208 leaves, and the second at 49.
 The \href{../data/086-piec-duze-a/sprawdz.py}{checker} reads the
 configurations from the
-\href{../data/027-trzy-pieciokaty/sprawdz.py}{catalogue 027},
+\href{../data/027-trzy-pieciokaty/sprawdz.py}{configuration module},
 checks the keys and the number of trees per configuration,
 verifies the row conditions on each branch and computes the
 residuals by the methods above. The weights were found by

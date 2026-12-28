@@ -35,7 +35,7 @@ without a length restriction\par}
 \vspace{7pt}
 {\large Przemysław Lepiarz\par}
 \vspace{4pt}
-{\small\color{teal}First review draft \enspace$\cdot$\enspace December 2026}
+{\small\color{teal}Revised review draft \enspace$\cdot$\enspace December 2026}
 \end{center}
 \begin{abstract}
 For a graph with non-negative edge weights totalling $W$ and a
@@ -49,6 +49,9 @@ reaching packing weight $b$ requires a cycle of length $m$.
 The main step is a joint mass test for a triangle and a second cycle.
 We prove the local inequality in this step in two ways, by polynomial
 identities and by a direct inequality argument.
+The fixed-diameter estimates use exact rational certificates.
+They are required both for the unrestricted packing theorem and
+for its application to incompatible even cycles.
 \end{abstract}
 \tableofcontents
 
@@ -100,7 +103,7 @@ fully used. Three unit masses in~\eqref{weights:mass} give a perimeter
 of at most $9/4$. Multiplying by the cycle weights and adding gives
 $9b/4$, the right-hand side of~\eqref{weights:bound}.
 
-For $W/b\ge4$, the result follows from Section~7 of~\cite{parzyste}.
+For $W/b\ge4$, apply Theorem~\ref{len:main} in Appendix~\ref{len:packing}.
 For $3<W/b<4$ we apply Theorem~\ref{weights:mixed-range} below.
 In both ranges the distribution of each cycle among the classes also
 follows from the weight profile itself. Each packed odd cycle must use at least
@@ -119,56 +122,84 @@ We may therefore maximise $b$. In the equality case there can be no
 packing of greater weight. Also, every cut leaves out weight at least
 $b$ because it omits at least one edge of each packed cycle.
 
-\paragraph{Scope of the result.}
-The bound in~\cite[Theorem~23]{wang} assumes $|C|\le2W/b-3$
-for each packed cycle. Corollary~\ref{weights:mixed-sharp} shows that
-this restriction excludes even some examples attaining the bound.
-We use the single-cycle estimates from~\cite{cykle,parzyste}.
-Some proofs in~\cite{parzyste} require rational arithmetic checks.
-The alternative argument in Section~\ref{wc:analytic} replaces only
-the local system of 216 identities from Section~\ref{wc:section}.
-All theorems concern $\kP$. A conclusion about asymptotic tensor rank
-requires a separate justification of the passage from pseudometrics
-to rank.
+\paragraph{Relation to earlier bounds.}
+Theorem~23 of Wang, Cao, Li and Gao~\cite{wang} assumes
+$|C|\le 2W/b-3$ for every packed cycle and gives a sufficient
+condition for equality. Corollary~\ref{weights:mixed-sharp} below
+shows that some extremisers require a cycle violating that restriction.
+
+Grenfell~\cite[Theorem~A.1]{grenfell} proves a related bound for
+distances realised in a CAT$(0)$ space, with the mass test on at most
+four labels. Write $M=\operatorname{MaxCut}(G,w)$ and $\delta=W-M$.
+Assuming $M\ge19W/20$, he obtains $M+\delta^2/[4(W-2\delta)]$
+without a packing hypothesis and classifies equality for $\delta>0$.
+Here $b\le\delta$ by the cut argument above. If $b=\delta$, the
+two expressions and the three-class profiles agree. If $b<\delta$,
+substitution of $\delta$ for $b$ would strengthen our estimate and
+is not justified by the packing. Our proof uses Ptolemy's inequality
+and the mass test for arbitrary supports. It imposes no lower bound
+on $M/W$. The conclusion concerns $\kP$. A tensor-rank bound requires
+a separate transfer argument.
+
+\paragraph{How to check the proof.}
+For $W/b=3$ the argument above is complete. For $W/b\ge4$ go directly
+to Appendix~\ref{len:packing}, which uses the perimeter bounds in
+Appendices~\ref{dia:high-section}--\ref{len:small-diameter} and the
+equality lemmas in Appendix~\ref{len:three-section}.
+The middle range in Section~\ref{weights:mixed} needs the same
+perimeter and equality estimates and one additional comparison.
+Section~\ref{wc:section} reduces that comparison to~\eqref{wc:local}.
+Either the polynomial certificate there or the analytic argument of
+Section~\ref{wc:analytic} suffices for this step.
+Section~\ref{weights:even} applies the large-ratio case to even cycles.
+
+\paragraph{Conventions.}
+In Sections~\ref{weights:mixed}--\ref{wc:analytic}, $T$ is a triangle,
+$W$ the total edge weight and $W(f)$ a local function of a column.
+The symbol $D$ always denotes the unscaled diameter. In Section~\ref{weights:mixed}
+perimeters are divided by $D$. In the appendices $Y_C$ is unscaled,
+so the same normalised excess is $Y_C/D-(|C|-1)$. The half-length
+parameter $l$ there becomes $k$ in the appendices.
 
 \input{odd-mixing}
 \input{odd-two}
 \input{odd-analytic}
+\input{odd-even}
 
-\clearpage
-\section*{Scope and reproducibility}
-The ratio $h=W/b$ determines which proof is needed. A reviewer
-can check the three ranges independently.
-\begin{itemize}
-\item At $h=3$, Section~1 uses only unit masses on a triangle.
-\item For $3<h<4$, Section~\ref{weights:mixed} reduces the problem
-to a comparison involving a triangle and an odd cycle. The local
-inequality~\eqref{wc:local} has two proofs. Section~\ref{wc:section}
-uses 216 polynomial identities with 14\,796 terms.
-Section~\ref{wc:analytic} supplies an analytic alternative.
-\item For $h\ge4$, use Section~7 of~\cite{parzyste}. That argument
-uses the fixed-diameter estimates in the same supplement, including
-their separate finite checks.
-\end{itemize}
-The analytic alternative replaces only the 216 identities.
-The file \texttt{Weights.lean} checks algebraic steps in the middle
-range under explicit geometric hypotheses.
-\par
-The written arguments and computations appear in this paper and
-the supplements~\cite{cykle,parzyste}. From the repository root,
-run \texttt{python -B} \path{paper/v4.0/check.py} with Python 3.10 or later.
-The Lean files cover selected steps.
-OpenAI models developed the proofs and drafted the text.
-The paper awaits independent review.
+\begingroup\small
+\paragraph{Reproducibility and review.}
+The appendices contain the full diameter argument. To check this paper
+from the repository root, run both commands with Python 3.10 or later.
+\begin{verbatim}
+python -B paper/v4.0/check.py --paper-ii
+python -B paper/v4.0/check.py --paper-ii --independent
+\end{verbatim}
+The alternative proof in Section~\ref{wc:analytic} replaces the 216
+polynomial identities with 14\,796 terms. The fixed-diameter
+checks remain necessary. In particular, the estimates for~\eqref{len:Ek}
+rely on certificates 058, 065 and 066. The second command checks the
+diameter estimates and the identities by separate implementations.
+\path{Geometry.lean} and \path{Weights.lean} cover selected geometric
+and algebraic steps.
+The author checked the statements of the main theorems.
+OpenAI models developed the proofs, code and drafts.
+The proofs and certificates still require independent review.
 
 \begin{thebibliography}{9}
 \bibitem{wang}
 Z.~Wang, Y.~Cao, H.~Li and X.-S.~Gao,
 \emph{Three-Block Bounds for the Asymptotic Rank of Weighted Graph Tensors},
 2026. \href{https://arxiv.org/abs/2611.37796v1}{arXiv:2611.37796v1}.
-\bibitem{cykle}\emph{The Ptolemaic gap for cycle decompositions}.
-\href{decompositions.pdf}{The model and equality cases}.
-\bibitem{parzyste}\emph{The sharp packing bound for even cycles}.
-\href{even.pdf}{Perimeter estimates and proof for $W/b\ge4$}.
+\bibitem{grenfell}
+M.~Grenfell, \emph{When three blocks determine the asymptotic rank
+of a graph tensor}, 2026.
+\href{https://github.com/macklpgr/three-block-graph-tensors/blob/v1/paper/cat-appendix.tex}{Version 1, Appendix A, Theorem A.1}.
 \end{thebibliography}
+\endgroup
+\clearpage
+\appendix
+\newcommand{\FullPackingPaper}{}
+\input{even-diameter}
+\input{even-lengths}
+\input{even-four}
 \end{document}

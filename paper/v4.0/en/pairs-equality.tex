@@ -51,12 +51,29 @@ must be zero.
 
 Fix the diameter endpoints \(P,Q\). In this paragraph, divide distances
 by \(D\). Let \(u_i=d(P,i)/D\), \(v_i=d(Q,i)/D\) and
-\(h_i=u_i+v_i-1\). From \(g_C=0\) we get \(\sum_i h_i=M<1\).
+\(h_i=u_i+v_i-1\). From \(g_C=0\) we get \(J=\sum_i h_i=M<1\).
 Colour the vertices of the cycle independently with P and Q, with
 probabilities \((1-u_i)/(1-h_i)\) and \((1-v_i)/(1-h_i)\).
-Estimate~(2) in the \href{../data/004-rownosc/README.md}{note on equality
-in the mass test} bounds \(g_C/D\) below by the expected number of
-monochromatic edges minus \(1\), multiplied by \(1-\sum_i h_i\).
+Let \(c_{ij}\) be the probability that \(ij\) is monochromatic.
+Ptolemy's inequality gives
+\[
+ d(i,j)/D\le u_iv_j+v_iu_j
+ =1+h_ih_j-(1-h_i)(1-h_j)c_{ij}.
+\]
+Summing and using \(g_C/D=4+J-Y_C/D\) bounds \(g_C/D\) below
+by the expectation of
+\[
+ J-1+\sum_{ij\ \mathrm{monochromatic}}(1-h_i-h_j)
+       -\sum_{ij\ \mathrm{bichromatic}}h_ih_j,
+\]
+where both sums run over edges of \(C\). In each colouring, let
+\(ab\) be one of its \(N\ge1\) monochromatic edges.
+Each bichromatic edge has an endpoint outside \(\{a,b\}\).
+Charge its product to such an endpoint \(i\). The total charge
+to \(i\) is at most \(h_iJ\), so the second sum is at most
+\(J(J-h_a-h_b)\). Each monochromatic edge other than \(ab\)
+contributes at least \(1-J\). Thus the displayed expression is at
+least \((1-J)(N-1+J-h_a-h_b)\ge(1-J)(N-1)\).
 Every possible colouring therefore has exactly one monochromatic edge.
 Changing the colour of a point that admits both colours must move that
 edge to the other edge incident with the point. If two positions

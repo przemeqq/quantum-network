@@ -392,11 +392,26 @@ at both endpoints for \(L\) with the same weights. The function \(F\) is affine
 separately in \(1/L,X,Y\) on each rectangle obtained by splitting at the breakpoint of
 \(G\). The corner values suffice by interpolation.
 
-For \(t\ge48\), the table in \texttt{023-koszty/README.md} gives the weights in
-hundredths. The corner values are \(X,Y\in\{0,U\}\) and \(L\in\{3,3.086\}\). If \(X=0\)
-or \(Y=0\), the smallest \(F\) occurs at \(U\) in the other coordinate. In rows 2 and 3
-we may interchange \(j,j'\). This leaves three corners for \(T_1\) and two each for
-\(T_2,T_3\). The columns of the table correspond to five groups of forms.
+For \(t\ge48\), the corner values are \(X,Y\in\{0,U\}\) and \(L\in\{3,3.086\}\).
+If \(X=0\) or \(Y=0\), the smallest \(F\) occurs at \(U\) in the other coordinate.
+For \(T_2,T_3\) we may interchange \(j,j'\). This leaves three corners for \(T_1\)
+and two each for \(T_2,T_3\). The table gives the weights \(a_\nu\) in hundredths,
+in the order of the forms listed below.
+\[
+\begin{array}{ccccccc}
+\toprule
+ \text{Target} & (X,Y) & \mathrm G & \mathrm B & \mathrm T & \mathrm R & \mathrm S\\
+\midrule
+ T_1 & (0,U) & 147,104,2 & 76,0,19,27 & 2,37 & 0,7 & 0,0,0\\
+ T_1 & (U,0) & 197,8,45 & 9,1,18,49 & 71,0 & 0,7 & 0,0,0\\
+ T_1 & (U,U) & 180,62,70 & 4,1,17,62 & 76,14 & 4,3 & 0,0,0\\
+ T_2 & (0,U) & 0,59,171 & 25,66,29,37 & 0,2 & 9,0 & 0,0,0\\
+ T_2 & (U,U) & 57,29,171 & 47,42,21,61 & 2,0 & 7,2 & 0,0,0\\
+ T_3 & (0,U) & 114,194,13 & 0,0,1,0 & 0,0 & 0,0 & 32,45,76\\
+ T_3 & (U,U) & 166,166,17 & 2,0,2,0 & 0,0 & 0,0 & 33,64,64\\
+\bottomrule
+\end{array}
+\]
 \begin{itemize}
  \item \(\mathrm G\) contains \(h_i-A\ell_i\) for \(i=j,j',y\) with cost \(B\).
  \item \(\mathrm B\) contains \((1-H)\ell_i-h_i-b_i\) and \((1-H)\ell_y-h_y-b_i\) for
@@ -405,7 +420,7 @@ we may interchange \(j,j'\). This leaves three corners for \(T_1\) and two each 
  \item \(\mathrm R\) contains \(\rho-2\ell_i\) for \(i=j,j'\).
  \item \(\mathrm S\) contains \(h_y-\ell_y\) and the forms
  \(\ell_i-h_i+0.36\ell_y-0.68h_y-b_i\) for \(i=j,j'\). The last two have positive
- weights only in the third row.
+ weights only for \(T_3\).
 \end{itemize}
 The costs in columns \(\mathrm B,\mathrm T,\mathrm R,\mathrm S\) are zero by
 \eqref{big:b}, \eqref{big:full-b} and the triangle inequality. In \(\mathrm S\) use

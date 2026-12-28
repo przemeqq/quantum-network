@@ -470,13 +470,27 @@ Funkcja \(F\) jest afiniczna osobno w \(1/L,X,Y\)
 na każdym prostokącie rozciętym w punkcie zmiany \(G\).
 Wartości w rogach wystarczą przez interpolację.
 
-Dla \(t\ge48\) wagi w setnych podaje tabela w pliku
-\texttt{023-koszty/README.md}. Zakresy rogu to \(X,Y\in\{0,U\}\),
-\(L\in\{3,3{,}086\}\). Gdy \(X=0\) lub \(Y=0\),
+Dla \(t\ge48\) współrzędne rogów to \(X,Y\in\{0,U\}\)
+oraz \(L\in\{3,3{,}086\}\). Gdy \(X=0\) lub \(Y=0\),
 najmniejsze \(F\) przypada przy \(U\) w drugiej współrzędnej.
-W wierszach 2 i 3 można zamienić \(j,j'\).
+Dla \(T_2,T_3\) można zamienić \(j,j'\).
 Pozostają trzy rogi dla \(T_1\) i po dwa dla \(T_2,T_3\).
-Kolumny tabeli odpowiadają pięciu grupom form.
+Tabela podaje wagi \(a_\nu\) w setnych, w kolejności form podanej niżej.
+\[
+\begin{array}{ccccccc}
+\toprule
+ \text{Cel} & (X,Y) & \mathrm G & \mathrm B & \mathrm T & \mathrm R & \mathrm S\\
+\midrule
+ T_1 & (0,U) & 147,104,2 & 76,0,19,27 & 2,37 & 0,7 & 0,0,0\\
+ T_1 & (U,0) & 197,8,45 & 9,1,18,49 & 71,0 & 0,7 & 0,0,0\\
+ T_1 & (U,U) & 180,62,70 & 4,1,17,62 & 76,14 & 4,3 & 0,0,0\\
+ T_2 & (0,U) & 0,59,171 & 25,66,29,37 & 0,2 & 9,0 & 0,0,0\\
+ T_2 & (U,U) & 57,29,171 & 47,42,21,61 & 2,0 & 7,2 & 0,0,0\\
+ T_3 & (0,U) & 114,194,13 & 0,0,1,0 & 0,0 & 0,0 & 32,45,76\\
+ T_3 & (U,U) & 166,166,17 & 2,0,2,0 & 0,0 & 0,0 & 33,64,64\\
+\bottomrule
+\end{array}
+\]
 \begin{itemize}
  \item \(\mathrm G\) zawiera \(h_i-A\ell_i\) dla \(i=j,j',y\)
  z ceną \(B\).
@@ -486,7 +500,7 @@ Kolumny tabeli odpowiadają pięciu grupom form.
  \item \(\mathrm R\) zawiera \(\rho-2\ell_i\) dla \(i=j,j'\).
  \item \(\mathrm S\) zawiera \(h_y-\ell_y\) i formy
  \(\ell_i-h_i+0{,}36\ell_y-0{,}68h_y-b_i\) dla \(i=j,j'\).
- Ostatnie dwie mają dodatnie wagi tylko w trzecim wierszu.
+ Ostatnie dwie mają dodatnie wagi tylko dla \(T_3\).
 \end{itemize}
 Ceny w kolumnach \(\mathrm B,\mathrm T,\mathrm R,\mathrm S\)
 wynoszą zero przez \eqref{big:b}, \eqref{big:full-b} i trójkąt.

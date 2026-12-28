@@ -342,7 +342,7 @@ the diameter pair, the remaining vertices alternate between $P$ and $Q$.
 \end{proof}
 
 \begin{lem}\label{len:short-equality}
-Assume $z=1/(2s)\ge2$. If some odd cycle satisfies $k<z$ and $e=H$,
+Assume $z=1/(2s)>1$. If some odd cycle satisfies $k<z$ and $e=H$,
 there are points $P,Q,S$ as in Lemma~\ref{len:three}.
 \end{lem}
 
@@ -415,10 +415,6 @@ incident edges and identify points at zero distance. Their distances are
 Wang, Cao, Li and Gao obtained \eqref{len:bound} under the condition
 $m_j\le2W/b-3$ for every $j$ in
 \href{https://arxiv.org/html/2611.37796v1\#Thmtheorem23}{Theorem 23}.
-For $3<W/b<4$ we prove the theorem without a length restriction,
-together with the equality characterisation, in the
-\href{odd.pdf}{paper on weighted graphs}, using the results of the
-preceding sections.
 
 \begin{proof}
 Write $z=W/b-2\ge2$. Fix an admissible array of diameter $D=1-s^2$.
@@ -474,6 +470,7 @@ packed cycle lies outside the cut and the cycle weights respect
 the capacities. The cut between $B$ and $A\cup S$ loses exactly $b$.
 \end{proof}
 
+\ifdefined\FullPackingPaper\else
 \paragraph{Sharpness with two lengths.}
 Fix $h\ge4$, $b>0$ and odd $m>2h-3$.
 Take a triangle and a cycle of length $m$ with one common vertex.
@@ -499,6 +496,7 @@ For $0<b\le W/4$, the derivative of the right-hand side of
 \eqref{len:bound} with respect to $b$ is $-1+u+2u^2<0$, since $u\le1/4$.
 \end{proof}
 
+\fi
 \paragraph{Verification.}
 Run the following commands from the repository root.
 \begin{verbatim}

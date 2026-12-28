@@ -55,6 +55,10 @@ Pozostały zakres obejmuje \href{odd.pdf}{osobny artykuł}.
 Opisujemy również równość dla rzeczywistych wag. Część nierówności sprawdzamy
 na komputerze, wykonując rachunki na liczbach wymiernych.
 \end{abstract}
+\noindent\textbf{Wskazówka.} Sekcje 2--7 wchodzą także jako dodatki A--F
+do \href{odd.pdf}{pracy o cyklach nieparzystych}. Obie wersje korzystają
+z tych samych plików źródłowych. Zastosowanie w sekcji~\ref{even:proof}
+wymaga sprawdzeń skończonych z sekcji 2--5.
 \tableofcontents
 
 \section{Twierdzenie i układ dowodu}
@@ -119,54 +123,7 @@ dowolnych wag i dowolnych nieparzystych długości cykli w pakowaniu.
 \input{even-four}
 
 \section{Dowód dla rozkładów na cykle parzyste}\label{even:proof}
-\begin{proof}[Dowód twierdzenia~\ref{even:main}]
-Jeżeli $\nu=0$, ograniczenie $d_{ij}\le1$ daje tezę. W~przypadku
-dwudzielnym tabela z dwiema klasami w odległości 1 daje równość.
-W przeciwnym razie istnieje cykl nieparzysty. Przy równości
-wszystkie jego krawędzie miałyby długość $1$, czemu przeczy
-twierdzenie~\ref{dia:high} dla $s=0$.
-
-\paragraph{Dwa cykle w bloku.}
-Niech $\nu>0$. W każdym bloku o dodatniej wadze wybieramy
-prosty cykl nieparzysty. Po usunięciu jego krawędzi pozostaje
-graf o stopniach parzystych i nieparzystej liczbie krawędzi,
-bo wszystkie cykle w rozkładzie mają parzyste długości.
-Pozostały graf rozkłada się na cykle proste, wśród których
-co najmniej jeden jest nieparzysty. Wybieramy go jako drugi cykl
-i obu cyklom przypisujemy wagę bloku. W jednym bloku ich krawędzie
-są rozłączne. Krawędź oryginalnego cyklu $C$ dostaje więc łączną
-wagę najwyżej $\sum_{I\ni C}w_I\le1$.
-
-Otrzymujemy pakowanie cykli nieparzystych o wadze $b=2\nu\le t$.
-Ponieważ $W\ge4t$, mamy $W/b\ge4$. Wstawiamy $b=2\nu$
-do twierdzenia~\ref{len:main}. Otrzymujemy \eqref{even:goal}
-oraz opis wszystkich równości włącznie z \eqref{even:profile}
-i~$\operatorname{MaxCut}(G)=W-2\nu$.
-W grafie o stopniach parzystych każde cięcie ma parzystą wielkość.
-Istotnie, po jednej stronie cięcia od sumy stopni odejmujemy
-dwukrotną liczbę krawędzi wewnętrznych. Ponieważ $W$ też jest
-parzyste, przy równości $2\nu$ musi być parzystą liczbą całkowitą.
-
-\paragraph{Ostrość dla każdej listy długości.}
-Ustalmy $\nu\in\mathbb Z_{\ge0}$ oraz $2\nu\le t$. Dzielimy
-$2\nu$ cykli na pary. Dla pary o długościach $n,n'$ tworzymy drogi
-długości $1,n-1,2,n'-2$ o dwóch wspólnych końcach i rozłącznych
-wnętrzach. Pierwsze dwie tworzą jeden cykl, pozostałe dwie drugi.
-Suma jest niedwudzielna, bo drogi długości $1,2$ tworzą cykl
-nieparzysty. Końce każdej pary umieszczamy w A i B.
-Obie drogi nieparzyste kolorujemy naprzemiennie. Na każdej drodze
-parzystej pierwszy punkt wewnętrzny od A dostaje S, a pozostałe
-punkty kolorujemy naprzemiennie od końca B. Utożsamiamy początki
-A wszystkich par i tylko tam dołączamy $t-2\nu$ cykli naprzemiennych.
-Gdy $\nu=0$, wystarcza sam wspólny punkt z dołączonymi cyklami.
-
-Graf jest prosty i spójny. Z każdej pary pochodzą dwie krawędzie
-AS i dwie BS. Wszystkie pozostałe krawędzie są typu AB.
-Daje to \eqref{even:profile}. Każda para jest blokiem, a usunięcie
-jednego cyklu z każdej pary wystarcza do dwudzielności. Każdy blok
-musi więc zawierać co najmniej jeden z tych usuniętych cykli,
-co przez ograniczenia pojemności daje $\nu(\mathcal C)=\nu$.
-\end{proof}
+\input{even-proof}
 
 \paragraph{Porównanie z oszacowaniem liniowym.}
 Prawa strona~\eqref{even:goal} maleje ściśle z~$\nu$,
@@ -181,10 +138,9 @@ Po lewej występuje granica oparta na rozmiarach bloków
 z~\cite{pakowania}.
 
 \begin{thebibliography}{9}
-\bibitem{cykle}\emph{Luka ptolemejska dla rozkładów na cykle}.
-\href{decompositions.pdf}{Dodatek o pojedynczej przeszkodzie}.
-\bibitem{dodatek}\emph{Rozkłady na cykle. Dowód górnej granicy}.
-\href{long-cycles.pdf}{Dodatek techniczny}.
+\bibitem{wang} Z.~Wang, Y.~Cao, H.~Li, X.-S.~Gao.
+\emph{Three-Block Bounds for the Asymptotic Rank of Weighted Graph Tensors}.
+\href{https://arxiv.org/abs/2611.37796v1}{arXiv:2611.37796v1}, 2026.
 \bibitem{pakowania}\emph{Ułamkowe pakowania niezgodnych podrodzin cykli}.
 \href{packing.pdf}{Twierdzenia o pakowaniu}.
 \end{thebibliography}

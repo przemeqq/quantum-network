@@ -19,7 +19,7 @@ z \S\ref{pack5:geometry}. Przypominamy, że w zapisie
 \((c,j,y,j',d)\) krawędzią jednobarwną jest \(cd\),
 a spośród pozycji wewnętrznych tylko \(y\) ma barwę \(c,d\).
 Blokadę na \(j'\) można zapisać jako blokadę na \(j\) po odwróceniu
-zapisu cyklu. W katalogach \texttt{027} i \texttt{034} cyfra \(0\)
+zapisu cyklu. W poniższych kluczach układów cyfra \(0\)
 przy parze uporządkowanych pozycji oznacza, że \(x\) pierwszej
 pozycji jest co najmniej tak duże jak \(x\) drugiej. Cyfra \(1\)
 oznacza odwrotną nierówność.
@@ -86,11 +86,11 @@ Dla układu mieszanego ustawiamy blokadę \(0\) na \(j\) i \(3\)
 na \(y\). Obie cyfry porządku na \(12\) i obie cyfry dla \(C_3\)
 dają cztery przypadki.
 
-W trzech wierszach z katalogu \texttt{027} cykle są kolejno
+Gdy oba końce blokują cykle ze ścieżki, cykle są kolejno
 \((0,4,3,5,1)\), \((1,6,9,7,2)\), \((2,8,0,10,3)\)
 dla \texttt{three}, a w \texttt{threea} i \texttt{threeb}
 ostatnie dwa cykle to \((1,6,0,7,2)\), \((2,8,9,10,3)\).
-W układach z katalogu \texttt{034} zaczynamy od numerów \(0,1,2,3\)
+Gdy co najmniej jeden świadek jest spoza ścieżki, zaczynamy od numerów \(0,1,2,3\)
 na ścieżce. Wypełniamy kolejno pozycje wewnętrzne \(j,y,j'\)
 cykli \(C_0,C_1,C_2\), używając wskazanego końca ścieżki
 w pozycji \(y\) dla zadanej blokady i kolejnego wolnego numeru
@@ -101,8 +101,7 @@ mają odpowiednio numery \(0,3\).
 Barwy wszystkich pozycji wynikają z barw ścieżki i naprzemienności
 na \(c,j,y,j',d\). Trzeci, swobodny cykl przy jednej krawędzi
 otrzymuje barwę krawędzi jednobarwnej według klucza.
-Otrzymujemy łącznie \(34\) układy. Z obu katalogów korzystamy
-wyłącznie przy definiowaniu pozycji i porządków.
+Otrzymujemy łącznie \(34\) układy.
 
 \subsubsection{Przedziały parametru i testy mas}\label{short79:mass}
 
@@ -387,7 +386,7 @@ W układach długości \(1\) są to pierwsze pozycje z dwóch
 uporządkowanych par końców w drugim i trzecim cyklu.
 W \texttt{three}, \texttt{threea}, \texttt{threeb} lista
 zawiera tylko pierwszą pozycję uporządkowanej pary \(12\).
-W układach z katalogu \texttt{034} bierzemy najpierw tę
+Gdy co najmniej jeden świadek jest spoza ścieżki, bierzemy najpierw tę
 pozycję pary \(12\), a potem pierwszą pozycję z uporządkowanej
 pary końców każdego cyklu zewnętrznego w kolejności cykli.
 Dodatkowy porządek \(x_0\ge x_1\) z wiersza \texttt{s}

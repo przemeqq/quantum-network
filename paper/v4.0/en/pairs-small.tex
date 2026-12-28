@@ -28,18 +28,18 @@ edge in each cycle of \(I\). Write the cycle as \(C=(i,J,y,Z,j)\),
 with monochromatic edge \(ij\). The sites \(i,y,j\) have one
 colour and \(J,Z\) have the other.
 
-In the graph of three monochromatic edges, a site is blocked
+In the graph of three monochromatic edges, a vertex is blocked
 if it occurs as \(J,y\) or \(Z\) on any cycle. If the graph
-were bipartite and all blocked sites in each component lay on
+were bipartite and all blocked vertices in each component lay on
 one side of the bipartition, assigning colour \(S\) to the
 other side would give compatibility. Either side is available
 in a component without blocking. This choice includes exactly
 one endpoint of the monochromatic edge of each cycle, so deleting
-the chosen site leaves a path of alternating colours. The graph
+the chosen vertex leaves a path of alternating colours. The graph
 therefore contains a triangle or a simple odd path between blocked
 endpoints. With three edges the path has length one or three.
-These three cases cover all twelve configurations in
-\href{../data/027-trzy-pieciokaty/README.md}{note 027, §1}.
+Subsection~\ref{p5:configurations} lists the twelve configurations
+that these three cases cover.
 We can count each occurrence of a site separately. In the mass
 tests we add the masses at all occurrences of the same site.
 
@@ -55,10 +55,10 @@ three pentagons gives
 We used \(\delta\le a^2\), \(D\ge97/98\) and \(\ell_i=(x_i+h_i)/2\).
 In the triangle \(P,Q,i\) the quantity \(g\) is zero and the
 perimeter in the new scale is \(2+h_i\). The three-site mass test
-\href{../data/005-nieparzyste/README.md}{(note 005, equation (6))}
-gives \(h_i^2\le4s^2\ell_i w_i\le E\ell_i\), since
+\eqref{p5:triangle-mass} gives \(h_i^2\le4s^2\ell_i w_i\le E\ell_i\), since
 \(4s^2\le8a^2=2q^2\). The identity
 \((h_i-t_i)\ell_i=h_i^2-t_i^2\) gives \(h_i-t_i\le E\).
+When \(\ell_i=0\), both \(h_i\) and \(t_i\) vanish.
 Write \([z]_+\) for \(\max(0,z)\).
 
 For sites of the same and opposite colours, respectively, write
@@ -384,10 +384,13 @@ The pair cost between the endpoints and the main sites is at
 most \(\eta(2m+2R'-2R_{fg})\). Indeed,
 \(R_{fj}+R_{fg}\le2\ell_f+R_{jg}\) and
 \(R_{gi}+R_{fg}\le2\ell_g+R_{fi}\).
-Add the cost \(\eta^2R_{fg}\) between the endpoints and drop
-the nonnegative term \((2\eta-\eta^2)R_{fg}\) from the lower
-bound on the increase. This is the calculation from
-\href{../data/018-siedem-dluga/README.md}{note 018, §2} for \(k=1\).
+Subtracting those costs and \(\eta^2R_{fg}\) for the endpoint pair
+gives the lower bound on the increase
+\[
+ Lv-R+\eta Lh-\eta(1+\eta)m-2\eta R'+(2\eta-\eta^2)R_{fg}.
+\]
+Drop the last term, subtract \(zF\) and divide by \(L\) to obtain
+the path expression for \(V_0\).
 
 Moving one unit from \(Q\) to \(J\) increases the lower bound by
 \[

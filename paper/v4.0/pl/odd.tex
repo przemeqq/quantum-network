@@ -35,7 +35,7 @@ bez ograniczenia długości\par}
 \vspace{7pt}
 {\large Przemysław Lepiarz\par}
 \vspace{4pt}
-{\small\color{teal}Pierwszy tekst do recenzji \enspace$\cdot$\enspace Grudzień 2026}
+{\small\color{teal}Wersja po uwagach do recenzji \enspace$\cdot$\enspace grudzień 2026}
 \par{\footnotesize Przekład polski. W razie rozbieżności rozstrzyga tekst angielski.}
 \end{center}
 \begin{abstract}
@@ -51,6 +51,9 @@ pakowania $b$ wymaga cyklu długości $m$.
 Kluczowy krok to wspólny test masy dla trójkąta i drugiego cyklu.
 Nierówność lokalną w tym kroku dowodzimy na dwa sposoby,
 przez tożsamości wielomianowe i bezpośrednio przez rachunek nierówności.
+Oszacowania przy ustalonej średnicy wymagają certyfikatów
+sprawdzanych na liczbach wymiernych. Korzysta z nich zarówno
+twierdzenie o pakowaniach, jak i zastosowanie do niezgodnych cykli parzystych.
 \end{abstract}
 \tableofcontents
 
@@ -102,7 +105,7 @@ pojemności są wykorzystane. Trzy jednostkowe masy w~\eqref{weights:mass}
 dają obwód co najwyżej $9/4$. Po przemnożeniu przez wagi cykli
 i dodaniu dostajemy $9b/4$, czyli prawą stronę~\eqref{weights:bound}.
 
-Dla $W/b\ge4$ tezę daje sekcja~7 w~\cite{parzyste}.
+Dla $W/b\ge4$ stosujemy twierdzenie~\ref{len:main} z dodatku~\ref{len:packing}.
 Dla $3<W/b<4$ stosujemy twierdzenie~\ref{weights:mixed-range}
 poniżej. W obu zakresach udział każdego cyklu w klasach wynika
 też z samego profilu. Każdy pakowany cykl nieparzysty musi użyć przynajmniej
@@ -123,55 +126,86 @@ jest niemożliwe. Dodatkowo każde cięcie pozostawia poza sobą
 wagę co najmniej $b$, ponieważ pomija co najmniej jedną krawędź
 każdego pakowanego cyklu.
 
-\paragraph{Zakres wyniku.}
-W~\cite[tw.~23]{wang} granica zakłada $|C|\le2W/b-3$
-dla każdego pakowanego cyklu. Wniosek~\ref{weights:mixed-sharp}
-pokazuje, że takie ograniczenie wyklucza nawet niektóre przykłady
-ostre. Używamy oszacowań pojedynczego cyklu z~\cite{cykle,parzyste}.
-Część dowodów w~\cite{parzyste} wymaga sprawdzeń na liczbach
-wymiernych. Alternatywny argument w sekcji~\ref{wc:analytic}
-zastępuje tylko lokalny układ 216 tożsamości z sekcji~\ref{wc:section}.
-Wszystkie twierdzenia dotyczą $\kP$. Wniosek o asymptotycznej randze
-tensorów wymaga osobnego uzasadnienia przejścia od pseudometryk do rangi.
+\paragraph{Związek z wcześniejszymi wynikami.}
+Twierdzenie~23 Wang, Cao, Li i Gao~\cite{wang} zakłada
+$|C|\le 2W/b-3$ dla każdego pakowanego cyklu i podaje warunek
+wystarczający równości. Wniosek~\ref{weights:mixed-sharp} pokazuje,
+że w niektórych przykładach osiągających granicę trzeba użyć cyklu
+niespełniającego tego ograniczenia.
+
+Grenfell~\cite[tw.~A.1]{grenfell} podaje pokrewną granicę dla
+odległości realizowanych w przestrzeni CAT$(0)$ przy teście mas
+na co najwyżej czterech etykietach. Niech $M=\operatorname{MaxCut}(G,w)$
+i $\delta=W-M$. Przy $M\ge19W/20$ uzyskuje
+$M+\delta^2/[4(W-2\delta)]$ bez założenia o pakowaniu, a dla
+$\delta>0$ opisuje przypadki równości. Z argumentu o cięciu powyżej
+mamy $b\le\delta$. Jeżeli $b=\delta$, oba wyrażenia i profile trzech
+klas są zgodne. Jeżeli $b<\delta$, wstawienie $\delta$ w miejsce
+$b$ wzmocniłoby naszą granicę i nie wynika z istnienia pakowania.
+Korzystamy z nierówności Ptolemeusza i testu mas na dowolnym nośniku.
+Nie zakładamy dolnej granicy na $M/W$. Wniosek dotyczy $\kP$.
+Przejście do rangi tensorów wymaga osobnego uzasadnienia.
+
+\paragraph{Jak sprawdzić dowód.}
+Dla $W/b=3$ dowód powyżej jest pełny. Dla $W/b\ge4$ można przejść
+do dodatku~\ref{len:packing}. Korzysta on z oszacowań obwodów
+w dodatkach~\ref{dia:high-section}--\ref{len:small-diameter} i lematów
+o równości z dodatku~\ref{len:three-section}. Zakres pośredni
+w sekcji~\ref{weights:mixed} wymaga tych samych oszacowań i lematów
+oraz dodatkowego porównania. Sekcja~\ref{wc:section} sprowadza je
+do~\eqref{wc:local}. W tym kroku wystarcza certyfikat wielomianowy
+z tej sekcji albo argument analityczny z sekcji~\ref{wc:analytic}.
+Sekcja~\ref{weights:even} stosuje przypadek dużego ilorazu do cykli parzystych.
+
+\paragraph{Oznaczenia.}
+W sekcjach~\ref{weights:mixed}--\ref{wc:analytic} symbol $T$ oznacza trójkąt,
+$W$ całkowitą wagę krawędzi, a $W(f)$ lokalną funkcję kolumny.
+Symbol $D$ zawsze oznacza średnicę przed przeskalowaniem.
+W sekcji~\ref{weights:mixed} dzielimy obwody przez $D$.
+W dodatkach $Y_C$ oznacza obwód przed skalowaniem, więc ta sama
+znormalizowana nadwyżka wynosi $Y_C/D-(|C|-1)$. Parametrowi $l$
+w zapisie długości $2l+1$ odpowiada w dodatkach $k$.
 
 \input{odd-mixing}
 \input{odd-two}
 \input{odd-analytic}
+\input{odd-even}
 
-\clearpage
-\section*{Zakres i odtwarzanie wyników}
-Wybór dowodu zależy od stosunku $h=W/b$. Każdy z trzech zakresów
-można sprawdzić osobno.
-\begin{itemize}
-\item Przy $h=3$ wystarczają jednostkowe masy na trójkącie z sekcji~1.
-\item Dla $3<h<4$ sekcja~\ref{weights:mixed} sprowadza problem
-do porównania trójkąta z cyklem nieparzystym. Nierówność lokalna
-\eqref{wc:local} ma dwa dowody. Sekcja~\ref{wc:section} używa
-216 tożsamości wielomianowych z 14\,796 składnikami.
-Sekcja~\ref{wc:analytic} podaje dowód analityczny.
-\item Dla $h\ge4$ stosujemy sekcję~7 z~\cite{parzyste}. Ten dowód
-korzysta z oszacowań przy ustalonej średnicy w tym samym dodatku
-wraz z osobnymi sprawdzeniami skończonymi.
-\end{itemize}
-Dowód analityczny zastępuje wyłącznie 216 tożsamości.
-Plik \texttt{Weights.lean} sprawdza kroki algebraiczne w środkowym
-zakresie przy jawnych założeniach geometrycznych.
-\par
-Dowody analityczne i obliczenia są częścią tej pracy oraz
-dodatków~\cite{cykle,parzyste}. Z katalogu głównego repozytorium
-uruchom \texttt{python -B} \path{paper/v4.0/check.py} z Pythonem 3.10
-lub nowszym. Pliki Lean obejmują wybrane kroki.
-Modele OpenAI opracowały dowody i przygotowały tekst.
-Praca czeka na niezależną recenzję.
+\begingroup\small
+\paragraph{Odtwarzanie wyników i kontrola.}
+Dodatki zawierają cały argument dotyczący średnicy. Aby sprawdzić tę pracę,
+uruchom oba polecenia z katalogu głównego repozytorium. Użyj Pythona 3.10
+lub nowszego.
+\begin{verbatim}
+python -B paper/v4.0/check.py --paper-ii
+python -B paper/v4.0/check.py --paper-ii --independent
+\end{verbatim}
+Alternatywny dowód w sekcji~\ref{wc:analytic} zastępuje 216 tożsamości
+wielomianowych o 14\,796 wyrazach. Nadal trzeba sprawdzić oszacowania
+przy ustalonej średnicy. W szczególności~\eqref{len:Ek} korzysta
+z certyfikatów 058, 065 i 066. Drugie polecenie sprawdza oszacowania
+dla średnicy i tożsamości za pomocą osobnych implementacji.
+Pliki \path{Geometry.lean} i \path{Weights.lean} obejmują wybrane
+kroki geometryczne i algebraiczne.
+Autor sprawdził sformułowania głównych twierdzeń.
+Modele OpenAI opracowały dowody, kod i teksty.
+Dowody i certyfikaty wymagają jeszcze niezależnej recenzji.
 
 \begin{thebibliography}{9}
 \bibitem{wang}
 Z.~Wang, Y.~Cao, H.~Li i X.-S.~Gao,
 \emph{Three-Block Bounds for the Asymptotic Rank of Weighted Graph Tensors},
 2026. \href{https://arxiv.org/abs/2611.37796v1}{arXiv:2611.37796v1}.
-\bibitem{cykle}\emph{Luka ptolemejska dla rozkładów na cykle}.
-\href{decompositions.pdf}{Model i przypadki równości}.
-\bibitem{parzyste}\emph{Ostra granica pakowania dla cykli parzystych}.
-\href{even.pdf}{Oszacowania obwodu i dowód dla $W/b\ge4$}.
+\bibitem{grenfell}
+M.~Grenfell, \emph{When three blocks determine the asymptotic rank
+of a graph tensor}, 2026.
+\href{https://github.com/macklpgr/three-block-graph-tensors/blob/v1/paper/cat-appendix.tex}{Wersja 1, dodatek A, twierdzenie A.1}.
 \end{thebibliography}
+\endgroup
+\clearpage
+\appendix
+\newcommand{\FullPackingPaper}{}
+\input{even-diameter}
+\input{even-lengths}
+\input{even-four}
 \end{document}

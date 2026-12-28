@@ -1,0 +1,47 @@
+\begin{proof}[Proof of Theorem~\ref{even:main}]
+If $\nu=0$, the bound $d_{ij}\le1$ gives the inequality. In the bipartite
+case, the array with two classes at distance 1 attains equality.
+Otherwise, there is an odd cycle. At equality all its edges would
+have length $1$, which contradicts Theorem~\ref{dia:high} for $s=0$.
+
+\paragraph{Two cycles in each block.}
+Let $\nu>0$. In each block of positive weight we choose a simple
+odd cycle. After removing its edges, the remaining graph has even
+degrees and an odd number of edges, since all cycles in the
+decomposition have even lengths. The remaining graph decomposes
+into simple cycles, at least one of which is odd. We choose it
+as the second cycle and assign the weight of the block to both
+cycles. Within each block their edges are disjoint. Thus an edge
+of an original cycle $C$ receives total weight at most
+$\sum_{I\ni C}w_I\le1$.
+
+This gives a packing of odd cycles of weight $b=2\nu\le t$.
+Since $W\ge4t$, we have $W/b\ge4$. Substituting $b=2\nu$
+in Theorem~\ref{len:main} gives \eqref{even:goal} and all the equality
+conditions, including \eqref{even:profile} and
+$\operatorname{MaxCut}(G)=W-2\nu$.
+In a graph of even degrees, each cut has even size. Indeed, the cut
+size is the sum of the degrees on one side minus twice the number
+of edges within that side. Since $W$ is also even, equality forces
+$2\nu$ to be an even integer.
+
+\paragraph{Sharpness for every list of lengths.}
+Fix $\nu\in\mathbb Z_{\ge0}$ with $2\nu\le t$. Divide
+$2\nu$ cycles into pairs. For a pair of lengths $n,n'$, construct paths
+of lengths $1,n-1,2,n'-2$ with two common endpoints and disjoint
+interiors. The first two form one cycle, and the last two form the
+other. Their union is non-bipartite because the paths of lengths
+$1,2$ form an odd cycle. Put the endpoints of each pair in A and B.
+Colour both odd paths alternately. On each even path, put the first
+internal vertex from A in S and colour the remaining vertices
+alternately from B. Identify the A endpoints of all pairs and
+attach $t-2\nu$ alternating cycles at that vertex alone.
+When $\nu=0$, a common vertex with the cycles attached suffices.
+
+The graph is simple and connected. Each pair contributes two edges
+of type AS and two of type BS. All remaining edges are of type AB.
+This gives \eqref{even:profile}. Each pair is a block, and deleting
+one cycle from each pair makes the graph bipartite. Every block
+must therefore contain at least one deleted cycle. The capacity
+constraints give $\nu(\mathcal C)=\nu$.
+\end{proof}

@@ -53,13 +53,32 @@ z sekcji~\ref{p5:miesz} musi być zerem.
 
 Ustalmy końce średnicy \(P,Q\). W tym akapicie odległości dzielimy
 przez \(D\). Niech \(u_i=d(P,i)/D\), \(v_i=d(Q,i)/D\)
-oraz \(h_i=u_i+v_i-1\). Z \(g_C=0\) wynika \(\sum_i h_i=M<1\).
+oraz \(h_i=u_i+v_i-1\). Z \(g_C=0\) wynika \(J=\sum_i h_i=M<1\).
 Przypisujemy wierzchołkom cyklu niezależnie barwy P, Q
 z prawdopodobieństwami \((1-u_i)/(1-h_i)\) i \((1-v_i)/(1-h_i)\).
-Oszacowanie~(2) z \href{../data/004-rownosc/README.md}{notatki o równości
-w teście mas} ogranicza \(g_C/D\) od dołu przez różnicę między
-oczekiwaną liczbą krawędzi jednobarwnych a \(1\), pomnożoną przez
-\(1-\sum_i h_i\). Każde możliwe kolorowanie ma więc dokładnie jedną
+Niech \(c_{ij}\) będzie prawdopodobieństwem, że krawędź \(ij\) jest
+jednobarwna. Z nierówności Ptolemeusza mamy
+\[
+ d(i,j)/D\le u_iv_j+v_iu_j
+ =1+h_ih_j-(1-h_i)(1-h_j)c_{ij}.
+\]
+Sumujemy po krawędziach i korzystamy z \(g_C/D=4+J-Y_C/D\).
+Otrzymujemy dolną granicę \(g_C/D\) równą wartości oczekiwanej
+wyrażenia
+\[
+ J-1+\sum_{ij\ \mathrm{jednobarwne}}(1-h_i-h_j)
+       -\sum_{ij\ \mathrm{różnobarwne}}h_ih_j,
+\]
+gdzie obie sumy biegną po krawędziach cyklu \(C\).
+W każdym kolorowaniu wybieramy jedną z \(N\ge1\) jednobarwnych
+krawędzi \(ab\). Każda krawędź różnobarwna ma koniec poza
+\(\{a,b\}\). Przypisujemy jej iloczyn do jednego takiego końca \(i\).
+Suma iloczynów przypisanych do \(i\) wynosi co najwyżej \(h_iJ\),
+więc druga suma nie przekracza \(J(J-h_a-h_b)\).
+Każda krawędź jednobarwna poza \(ab\) daje co najmniej \(1-J\).
+Zapisane wyrażenie wynosi zatem co najmniej
+\((1-J)(N-1+J-h_a-h_b)\ge(1-J)(N-1)\).
+Każde możliwe kolorowanie ma więc dokładnie jedną
 krawędź jednobarwną. Zmiana barwy w punkcie, który dopuszcza obie
 barwy, musi przenieść tę krawędź na drugą krawędź przy tym punkcie.
 Gdyby dwie pozycje dopuszczały zmianę, musiałyby być końcami jedynej

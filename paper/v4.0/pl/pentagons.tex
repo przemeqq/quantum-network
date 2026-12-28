@@ -269,25 +269,35 @@ g_C=R_{cd}+h_y+\sum_{i=j,j'}(h_i-\xi_i+b_i).
 Przy wielokrotnym wystąpieniu $i$ wielkości $\xi_i,b_i$ odnoszą się
 do wskazanego cyklu.
 
-Niech $H$ będzie grafem krawędzi jednobarwnych. Wybór S jest zabroniony
+Niech $\mathcal H$ będzie grafem krawędzi jednobarwnych. Wybór S jest zabroniony
 w punkcie występującym w którymkolwiek cyklu na pozycji $j,y,j'$.
 Taki punkt nazywamy zablokowanym. Jeżeli istnieje jeden zbiór dozwolonych
-wierzchołków zawierający dokładnie jeden koniec każdej krawędzi $H$,
+wierzchołków zawierający dokładnie jeden koniec każdej krawędzi $\mathcal H$,
 zmieniamy barwę jego elementów na S i otrzymujemy zgodność.
 Skoro jej nie ma, muszą wystąpić
 następujące przeszkody.
 
 \begin{enumerate}
-\item Jeżeli $H$ jest dwudzielny i wszystkie zakazy w każdej składowej
+\item Jeżeli $\mathcal H$ jest dwudzielny i wszystkie zakazy w każdej składowej
 leżą po jednej stronie, wybieramy drugą stronę. Przy braku zakazów
-w składowej wybieramy dowolną stronę. Zatem $H$ zawiera nieparzysty
+w składowej wybieramy dowolną stronę. Zatem $\mathcal H$ zawiera nieparzysty
 cykl lub nieparzystą prostą ścieżkę między dwoma zablokowanymi końcami.
 \item Rozpatrzmy punkty w porządku nierosnących $h_i$.
-Wybieramy każdy dozwolony punkt bez wcześniej wybranego sąsiada w $H$.
+Wybieramy każdy dozwolony punkt bez wcześniej wybranego sąsiada w $\mathcal H$.
 Tak powstaje zbiór niezależny. Pewna krawędź musi pozostać bez wybranego
 końca. Każdy jej dozwolony koniec ma wcześniej wybranego sąsiada.
 \end{enumerate}
 Pierwszej metody użyjemy dla $3\le t\le9$, drugiej dla $t\ge10$.
+
+\paragraph{Oznaczenia w dowodzie.}
+Średnicę $D$ i obwody $Y_C$ podajemy w skali $d$.
+Odległości $p_{ij}$ oraz nadwyżkę $e_C=Y_C/D-4$ podajemy w skali $p$.
+Strata $M-e_C$ na cyklu wynosi co najmniej $\delta$, a suma strat
+jest mniejsza niż $M$ na mocy \eqref{intro:sum}. Wielkość $g_C=J_C-e_C$
+porównuje nadwyżkę z sumą $J_C$ wysokości $h_i$ na cyklu $C$.
+Gdy używamy $H$, jest to górna granica wysokości w danym zakresie.
+W cyklu $C=(c,j,y,j',d)$ końce krawędzi jednobarwnej to $c,d$,
+a trzy punkty wewnętrzne to $j,y,j'$.
 
 \input{pentagons-transfer}
 \input{pentagons-blocks}
@@ -295,7 +305,7 @@ Pierwszej metody użyjemy dla $3\le t\le9$, drugiej dla $t\ge10$.
 \input{pentagons-selection}
 \input{pentagons-large}
 
-\section{Złożenie dowodu i odtwarzanie obliczeń}
+\section{Złożenie dowodu i odtwarzanie obliczeń}\label{sec:pentagons-conclusion}
 
 Przy $t=3$ wszystkie konfiguracje wyklucza rozdział~\ref{sec:block}.
 Dla $4\le t\le9$ rozdział~\ref{sec:rim} usuwa wszystkie nieparzyste

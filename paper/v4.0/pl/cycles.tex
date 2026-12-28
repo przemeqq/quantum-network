@@ -35,7 +35,7 @@ pakowań niezgodnych cykli\par}
 \vspace{7pt}
 {\large Przemysław Lepiarz\par}
 \vspace{4pt}
-{\small\color{teal}Pierwszy tekst do recenzji \enspace$\cdot$\enspace Grudzień 2026}
+{\small\color{teal}Wersja po uwagach do recenzji \enspace$\cdot$\enspace grudzień 2026}
 \par{\footnotesize Przekład polski. W razie rozbieżności rozstrzyga tekst angielski.}
 \end{center}
 \begin{abstract}
@@ -49,8 +49,9 @@ $nT-2\nu+\nu^2/(nT-4\nu)$. Dla nieparzystego $n$ nadwyżka
 ponad $(n-1)T$ wynosi $(T-\nu)^2/[4((n-2)T+\nu)]$ z wyjątkiem
 pięciokątów przy $2\nu\le T<3\nu$. W tym zakresie wynosi
 $(T-2\nu)^2/(2T+4\nu)$. Wszystkie granice osiągają grafy spójne.
-W dowodzie wykorzystujemy wspólną średnicę i testy mas obejmujące
-kilka cykli. Część nierówności sprawdzamy na liczbach wymiernych.
+Dowód łączy testy mas przy wspólnej średnicy z certyfikatami
+sprawdzanymi na liczbach wymiernych. Obliczeń wymagają oba przypadki
+parzystości, w tym granica dla kwadratów.
 \end{abstract}
 
 \section{Od pojedynczego cyklu do sieci}
@@ -66,7 +67,7 @@ Pytanie rozwija badania luki ptolemejskiej dla rozkładów na trójkąty.
 W tamtym modelu brak poprawnego kolorowania trzema barwami wymusza
 ostrą stratę co najmniej $11/20$~\cite{uniform}. Ułamkowe pakowanie
 przeszkód daje dolną granicę straty $11\nu/20$~\cite{triangles}.
-Tomar omawia oba wyniki w~\cite[§8.6]{tomar}. Zachowujemy zasadę
+Tomar omawia oba wyniki w~\cite[§8.6, s.~51--52, poz.~62 i 64]{tomar}. Zachowujemy zasadę
 pakowania. Warunek lokalny zależy teraz od parzystości, a ostra
 granica zależy nieliniowo od $T$ i $\nu$.
 
@@ -138,7 +139,10 @@ $\nu$. Zmieniamy zarówno graf, jak i listę. Dla konkretnego grafu
 wartość może być ściśle mniejsza.
 
 \begin{thm}\label{main}
-Dla każdych $n\ge4$, $T>0$ i $0\le 2\nu\le T$ zachodzi
+Ustalmy $n\ge4$, $T>0$ i $0\le 2\nu\le T$. Dla każdego dopuszczalnego
+grafu i listy mamy $\kP(G,w)\le P_n(T,\nu)$, czyli
+$\Delta_n\ge TU_n-P_n(T,\nu)$. Maksimum po wszystkich takich grafach
+i listach wynosi
 \begin{equation}\label{formula}
 \boxed{\displaystyle
  P_n(T,\nu)=
@@ -208,8 +212,14 @@ Dla łącznej wagi pakowania $b>0$ i sumy wag krawędzi $W$ daje
 \begin{equation}\label{edge}
  \kP(G,w)\le W-b+\frac{b^2}{4(W-2b)} .
 \end{equation}
-Potrzebujemy tylko przypadku $W/b\ge4$, udowodnionego niezależnie
-od obecnego twierdzenia w~\cite[§7]{even}.
+Potrzebujemy tylko $W/b\ge4$. Dowód z dodatku F pracy~\cite{odd}
+korzysta z oszacowań średnicy w jej dodatkach A--D. Wymagają one
+certyfikatów 051, 054, 058, 065 i 066. Ten sam dowód zawierają
+§§2--7 w~\cite{even}.
+Grenfell~\cite[tw.~A.1]{grenfell} uzyskał to samo wyrażenie dla
+$b=W-\operatorname{MaxCut}(G,w)$ przy odległościach CAT$(0)$,
+teście mas na czterech etykietach i $\operatorname{MaxCut}(G,w)\ge19W/20$.
+Tutaj $b$ pochodzi z pakowania i może być mniejsze niż deficyt cięcia.
 
 Suma cykli każdej podrodziny $I$ z pakowania ma parzyste stopnie
 i parzystą liczbę krawędzi. Brak dwudzielności daje cykl nieparzysty.
@@ -234,26 +244,72 @@ jednostkowych. Dla każdej dopuszczalnej pseudometryki $d$ zachodzi
 \end{equation}
 \end{lem}
 
-Dowody dla $n\ge9$, $n=7$ oraz $n=5$ zawierają odpowiednio
-sekcje 4, 5 i 7 w~\cite{packing}. Wyjaśnimy pochodzenie wspólnego
-wyrażenia kwadratowego. Niech $x=n-2$, $D=\max d_{ij}=1-s^2>0$ oraz
+\begin{proof}[Dowód na podstawie lokalnych oszacowań z dodatku D]
+Przypadek $v=0$ wynika z~\eqref{single}, a przy $D=\max d_{ij}=0$
+lewa strona jest zerowa. W pozostałych przypadkach niech $x=n-2$,
+$s=\sqrt{1-D}$ oraz
 \[
- L=\frac{xt+v}{t-v},\qquad M=\frac{(L+1)s^2+1/(4L)}D,
- \qquad e_C=Y_C/D-(n-1).
+ L=\frac{xt+v}{t-v},\quad M=\frac{(L+1)s^2+1/(4L)}D,
+ \quad e_C=Y_C/D-(n-1),\quad d_C=M-e_C.
 \]
-Test na cyklu z dodatkowymi masami $L-(n-1)/2$ na obu końcach
-średnicy daje $e_C\le M$. Stosujemy~\cite[§1]{decomp}
-oraz~\cite[lem.~10 i tw.~11]{wang}.
-Ponieważ $(t-v)(L+1)=(n-1)t$, nierówność~\eqref{ordinary} jest
-równoważna warunkowi
+Mamy $L\ge x\ge(n-1)/2$. Masy jednostkowe na cyklu i masy
+$L-(n-1)/2$ na obu końcach średnicy dają $d_C\ge0$ na mocy
+\cite[§1]{decomp} i \cite[lem.~10 i tw.~11]{wang}.
+Ponieważ $(t-v)(L+1)=(n-1)t$, prawa strona~\eqref{ordinary}
+wynosi $t(n-1)D+(t-v)DM$. Trzeba więc wykazać $\sum_C d_C\ge vM$.
+Załóżmy przeciwnie. W trzech przypadkach stosujemy te same ograniczenia
+pojemności do różnych wielkości przypisanych cyklom.
+
+\emph{Długości $n\ge9$ (dodatek D, twierdzenie 3, §4).}
+Wzór~(9) z~\cite{packing} wskazuje niezgodną podrodzinę $I$ o
+$\sum_{C\in I}d_C<M$. Gdyby takiej nie było, po zsumowaniu z wagami
+$\alpha_I$ i użyciu pojemności otrzymalibyśmy co najmniej $vM$.
+W szczególności każde $e_C$ w $I$ jest dodatnie.
+Sekcja 4.1 w~\cite{packing} ogranicza $s$ na podstawie założonego
+przekroczenia średniego obwodu. Wynika stąd, że każdy z tych cykli
+ma jedną krawędź jednobarwną. Wykluczamy nieparzystą obręcz za pomocą
+\cite[§3]{long}. Pozostaje nieparzysta ścieżka o obu końcach
+zablokowanych. Test dla ścieżek i oszacowania z~\cite[§4 i §§5.1--5.2]{long}
+wykluczają długości od trzech. Dla długości jeden stosujemy
+przypisanie i przeniesienia mas z~\cite[§§4.2--4.6]{packing}.
+
+\emph{Długość siedem (dodatek D, twierdzenie 4, §5).}
+Tutaj oszacowanie ścieżki wymaga wspólnego przesunięcia $\Pi$.
+Przy $\tau=t/v$ wzór~(24) z~\cite{packing} daje przy założonym
+naruszeniu
 \[
- \sum_C(M-e_C)\ge vM .
+ d_C\ge\Pi,\qquad
+ \sum_{C\in I}(d_C-\Pi)\ge M-\tau\Pi .
 \]
-Trudność polega na kontroli tej sumy, gdy cykle bliskie własnym
-maksimom wymuszają sprzeczne oznaczenia wspólnych wierzchołków.
-Oszacowania w~\cite{packing} stosują tę samą średnicę dla wszystkich
-podrodzin. Wykorzystują granice dla jednej przeszkody udowodnione
-w~\cite{decomp,long,pentagons}. Przypadek $D=0$ jest natychmiastowy.
+Test dla jednego cyklu i granice dla ścieżek i obręczy zawierają
+§§5.2--5.8. Nieujemne wyrazy po przesunięciu sumujemy z wagami
+pakowania. Dostajemy $\sum_C d_C\ge t\Pi+v(M-\tau\Pi)=vM$, sprzeczność.
+
+\emph{Długość pięć (dodatek D, twierdzenia 6 i 7, §§6--7).}
+Wracamy do obwodów przed skalowaniem. Niech $u=\max_C(Y_C-4)$,
+$\tau=t/v$ i $F(q)=(q-1)^2/[4(3q+1)]$.
+Jeżeli $u\ge115/1444$, to (37) z~\cite{packing} daje
+$\sum_{C\in I}(4+u-Y_C)\ge\tau u-F(\tau)$ dla każdego $I$.
+Składniki są nieujemne, więc po użyciu ograniczeń pojemności
+$\sum_C(Y_C-4)\le vF(\tau)$.
+W przeciwnym przypadku w §7.1 bierzemy $a=\min(1/7,\max(s,1/10))$
+i $V=a-3a^2\ge u$. Sekcje 7.2--7.6 w~\cite{packing} wraz z przypadkami
+rozstrzygniętymi w §7.1 dowodzą podanej tam nierówności (52),
+$\sum_{C\in I}(Y_C-4)\le |I|V-a-a^2$.
+Dowód wykorzystuje granicę dla par z~\cite[§6]{decomp} oraz
+konfiguracje z~\cite{pentagons} do wykluczenia obręczy i ścieżek
+w~\cite[§7]{packing}. Każdą jednostkę niewykorzystanej pojemności
+w~\eqref{split} szacujemy przez $V$. Wtedy
+\[
+ \sum_C(Y_C-4)\le tV-v(a+a^2)
+ =v\bigl((\tau-1)a-(3\tau+1)a^2\bigr)\le vF(\tau)
+\]
+po uzupełnieniu kwadratu. W obu przypadkach otrzymaliśmy~\eqref{ordinary}.
+Ostrzejszy wynik dla gęstych pakowań pięciokątów uzasadniamy osobno.
+Dowód lematu z niego nie korzysta.
+\end{proof}
+
+\paragraph{Od pojemności jednostkowych do rzeczywistych.}
 
 Aby przejść do~\eqref{weights}, załóżmy najpierw, że wszystkie
 $\alpha_I,q_C$ w~\eqref{split} są wymierne o wspólnym mianowniku $N$.
@@ -520,11 +576,13 @@ wierszy w teście mieszanym udowodniono w~\cite{polygons}.
 
 Z katalogu głównego repozytorium uruchom
 \texttt{python -B paper/v4.0/check.py} z Pythonem 3.10 lub nowszym.
-Program sprawdza certyfikaty skończone i przykłady. Cztery opcjonalne
-pliki Lean weryfikują wybrane kroki. Redukcje geometryczne i złożenie
-twierdzenia wymagają dowodów pisemnych. Modele OpenAI opracowały
-dowody i przygotowały teksty prac oraz dodatków. Wyniki czekają
-na niezależną recenzję.
+Program sprawdza certyfikaty skończone i przykłady. Z opcją
+\texttt{--independent} uruchamia drugie implementacje.
+Pięć plików Lean sprawdza wybrane kroki. Redukcje geometryczne
+i złożenie twierdzenia wymagają dowodów pisemnych.
+Autor sprawdził sformułowania głównych twierdzeń.
+Modele OpenAI opracowały dowody, kod i teksty.
+Dowody i certyfikaty wymagają jeszcze niezależnej recenzji.
 
 \begingroup\small\raggedright
 \begin{thebibliography}{99}
@@ -539,6 +597,10 @@ P.~Lepiarz. \emph{Fractional obstruction packing and the Ptolemaic gap}.
 Z.~Wang, Y.~Cao, H.~Li, X.-S.~Gao.
 \emph{Three-Block Bounds for the Asymptotic Rank of Weighted Graph Tensors}.
 \href{https://arxiv.org/abs/2611.37796v1}{arXiv:2611.37796v1}, 2026.
+\bibitem{grenfell}
+M.~Grenfell, \emph{When three blocks determine the asymptotic rank
+of a graph tensor}, 2026.
+\href{https://github.com/macklpgr/three-block-graph-tensors/blob/v1/paper/cat-appendix.tex}{Wersja 1, dodatek A, twierdzenie A.1}.
 \bibitem{tomar}
 T.~S.~Tomar. \emph{Euclidean prices for tensors and graphs}.
 \href{https://aixiv.online/pdf/2612.01066v10}{aiXiv 2612.01066v10}, 2026.

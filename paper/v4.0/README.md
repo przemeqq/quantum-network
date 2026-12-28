@@ -6,7 +6,7 @@
 
 **Review draft for a proposed repository release 4.0 · Przemysław Lepiarz · December 2026**
 
-Start with [Theorem 1 of the cycle paper](en/cycles.pdf#page=2). Its three lines give the sharp maximum for even cycles, for densely packed pentagons and for the remaining odd cases. The [companion paper](en/odd.pdf) concerns a different packing problem with capacities on edges. The English texts are authoritative.
+**Start with [Paper II](en/odd.pdf)** (30 pages). It now contains the diameter proof and the application to even cycles, including squares. The second stage is the odd-length part of Paper I. The two selections below collect the relevant sections with bookmarks and a linked contents page. The English manuscripts are authoritative.
 
 | New manuscript | English | Polish |
 |---|---|---|
@@ -15,7 +15,7 @@ Start with [Theorem 1 of the cycle paper](en/cycles.pdf#page=2). Its three lines
 
 ### Relationship to the earlier preprints
 
-The proposed release number applies to the repository. The two manuscripts are first drafts with no assigned preprint identifiers. They leave the previous editions intact. In [release 3.0](../v3.0/README.md), *Uniform* is [v3](https://hexagonmath.org/2612.01641v3), *Cubic* is [v2](https://hexagonmath.org/2612.02049v2) and *Fractional packing* is [v1](https://hexagonmath.org/2612.03802v1).
+The proposed release number applies to the repository. The two manuscripts are revised review drafts with no assigned preprint identifiers. They leave the previous editions intact. In [release 3.0](../v3.0/README.md), *Uniform* is [v3](https://hexagonmath.org/2612.01641v3), *Cubic* is [v2](https://hexagonmath.org/2612.02049v2) and *Fractional packing* is [v1](https://hexagonmath.org/2612.03802v1).
 
 - [Uniform v3](../v3.0/uniform/uniform.pdf) establishes a sharp gap of $11/20$ for triangle decompositions without a proper three-colouring. [Fractional packing v1](../v3.0/packing/packing.pdf) proves the $11\nu/20$ bound for packed triangle obstructions. [Tomar v10, §8.6](https://aixiv.online/pdf/2612.01066v10#page=52) discusses these results.
 - Paper I studies lengths $n\ge4$. For even cycles compatibility means bipartiteness. For odd cycles each cycle must have exactly one vertex labelled S and an alternating A, B path after its removal. These are simultaneous requirements on shared vertices.
@@ -34,12 +34,15 @@ The one-cycle excess over the maximum cut is known. Paper I measures loss relati
 
 All real parameters in Theorem 1 of Paper I admit connected extremisers with real weights. For integral $T,\nu$ there are unit-weight extremisers. For a fixed unit-weight decomposition and a non-integral packing weight, the formula is an upper bound.
 
-### Suggested review order
+### Three review assignments
 
-1. Check Paper I, Sections 1–2 and 4. For two incompatible squares the maximum is $25/4$, giving a loss of $7/4$. The figure shows the two graph cycles and their three metric sites.
-2. Check Paper II, Theorem 1 and its sharpness examples. The case $W/b\ge4$ uses Supplement E, Section 7. That estimate precedes the application to even decompositions. The proof of the latter does not enter the former.
-3. For the odd cases in Paper I, read Supplement D, Sections 4, 5, 7 and 8. For $n=5$ and $2\nu\le T\le3\nu$, use Supplement F. At $T=5,\nu=2$ the linear estimate gives $20+1/10$ and the sharp value is $20+1/18$.
-4. Check the equality argument in Supplement F, Section 5. Paper I, Section 5 leaves two questions open, on rigidity for the remaining odd lengths and on packing subfamilies of different odd lengths. Neither question is used in the proofs.
+1. **[Paper II and even cycles](en/odd.pdf)**. Start with [Theorem 1](en/odd.pdf#page=2). For $W/b=3$ the proof is immediate. For $W/b\ge4$ check [Theorem 18 in Appendix F](en/odd.pdf#page=29) and Appendices A–E. For $3<W/b<4$ also check §2, the example with $F=0$ in [Lemma 6](en/odd.pdf#page=7) and either proof of the local inequality. [Theorem 10](en/odd.pdf#page=14) applies the bound to even lengths. Two incompatible unit squares have maximum $25/4$ and loss $7/4$. The diameter certificates enter both the main result and this application. Supplement E is optional for this reading.
+2. **[Paper I, odd lengths from seven](en/review-long.pdf)**. Check [Theorem 1](en/cycles.pdf#page=2) and Lemma 3 against A, B and D. The key estimates are D §4 for lengths from nine and D §5 for seven. D §8 extends the result to real weights. The selection omits the pentagon estimates.
+3. **[Paper I, pentagons](en/review-five.pdf)**. Check A §6 and C for single obstructions, D §§6–8 for the fractional estimates, F §§2–5 and G §2 for the dense range and equality. At $T=5,\nu=2$ the linear bound gives $20+1/10$ and the sharp value is $20+1/18$.
+
+Paper I §5 leaves two questions open, on rigidity at other odd lengths and on packing mixed odd lengths. Neither enters the proofs. The selections reproduce pages of Paper I and its supplements. The letters A–F inside Paper II refer to its own appendices.
+
+[Grenfell, Appendix A, Theorem A.1](https://github.com/macklpgr/three-block-graph-tensors/blob/v1/paper/cat-appendix.tex) treats CAT(0) distances under a maximum-cut hypothesis $M\ge19W/20$. Paper II §1 compares the two bounds and explains when the packing parameter $b$ equals the cut deficit $W-M$.
 
 ### Proof supplements
 
@@ -55,13 +58,13 @@ All real parameters in Theorem 1 of Paper I admit connected extremisers with rea
 
 [Verification guide](VERIFY.md#english) · [Proof inputs](inputs.sha256) · [Run the checks](check.py)
 
-OpenAI models developed the arguments, code and drafts. The results await independent review. This package contains 188 pages in English and 190 in Polish. The two versions use the same section and equation numbers.
+The author checked the statements of the main theorems. OpenAI models developed the proofs, both sets of verification programs and the drafts. Independent review of the proofs and certificates is still needed. The Polish working notes in the data directories are optional.
 
 ## Polski
 
 **Tekst do recenzji przed proponowanym wydaniem repozytorium 4.0 · Przemysław Lepiarz · grudzień 2026**
 
-Zacznij od [twierdzenia 1 w pracy o cyklach](pl/cycles.pdf#page=2). Trzy wiersze wzoru podają ostre maksimum dla cykli parzystych, dla pięciokątów przy dużej wadze pakowania i dla pozostałych przypadków nieparzystych. [Druga praca](pl/odd.pdf) dotyczy pakowania z pojemnościami na krawędziach. W razie rozbieżności rozstrzyga tekst angielski.
+**Zacznij od [pracy II](pl/odd.pdf)** (30 stron). Zawiera już dowód oszacowań przy ustalonej średnicy i zastosowanie do cykli parzystych, w tym kwadratów. Część nieparzystą pracy I podzieliliśmy do recenzji na dwa zestawy. Każdy ma zakładki i aktywny spis treści. W razie rozbieżności rozstrzyga tekst angielski.
 
 | Nowa praca | Polski | Angielski |
 |---|---|---|
@@ -70,7 +73,7 @@ Zacznij od [twierdzenia 1 w pracy o cyklach](pl/cycles.pdf#page=2). Trzy wiersze
 
 ### Związek z wcześniejszymi pracami
 
-Proponowany numer 4.0 dotyczy repozytorium. Obie prace są w pierwszej wersji do recenzji. Nie mają jeszcze identyfikatorów preprintów. Wcześniejsze wydania zachowują swoje wersje. W [wydaniu 3.0](../v3.0/README.md#polski) ukazały się *Uniform* [v3](https://hexagonmath.org/2612.01641v3), *Cubic* [v2](https://hexagonmath.org/2612.02049v2) i *Fractional packing* [v1](https://hexagonmath.org/2612.03802v1).
+Proponowany numer 4.0 dotyczy repozytorium. Obie prace są po poprawkach do recenzji. Nie mają jeszcze identyfikatorów preprintów. Wcześniejsze wydania zachowują swoje wersje. W [wydaniu 3.0](../v3.0/README.md#polski) ukazały się *Uniform* [v3](https://hexagonmath.org/2612.01641v3), *Cubic* [v2](https://hexagonmath.org/2612.02049v2) i *Fractional packing* [v1](https://hexagonmath.org/2612.03802v1).
 
 - [Uniform v3](../v3.0/uniform/uniform-pl.pdf) daje ostrą lukę $11/20$ dla rozkładów na trójkąty bez poprawnego kolorowania trzema barwami. [Fractional packing v1](../v3.0/packing/packing-pl.pdf) daje granicę $11\nu/20$ dla pakowań przeszkód trójkątnych. Wyniki te omawia [Tomar v10, §8.6](https://aixiv.online/pdf/2612.01066v10#page=52).
 - Praca I dotyczy długości $n\ge4$. Dla cykli parzystych zgodność oznacza dwudzielność. Na każdym cyklu nieparzystym dokładnie jeden wierzchołek ma oznaczenie S, a pozostała ścieżka ma na przemian oznaczenia A, B. Wspólny wierzchołek dostaje jedno oznaczenie we wszystkich cyklach.
@@ -89,12 +92,15 @@ Nadwyżka dla jednego cyklu względem maksymalnego cięcia jest znana. Praca I m
 
 Przy wszystkich rzeczywistych parametrach z twierdzenia 1 pracy I istnieją spójne przykłady osiągające granicę z wagami rzeczywistymi. Przy całkowitych $T,\nu$ istnieją przykłady z wagami jednostkowymi. Dla ustalonego rozkładu jednostkowego i niecałkowitej wagi pakowania wzór daje granicę górną.
 
-### Sugerowana kolejność recenzji
+### Trzy zakresy recenzji
 
-1. Sprawdź sekcje 1–2 i 4 pracy I. Dwa niezgodne kwadraty mają maksimum $25/4$ i stratę $7/4$. Rysunek pokazuje dwa cykle w grafie i ich trzy pozycje w pseudometryce.
-2. Sprawdź twierdzenie 1 i przykłady ostre w pracy II. Dla $W/b\ge4$ dowód korzysta z sekcji 7 dodatku E. To oszacowanie poprzedza zastosowanie do rozkładów na cykle parzyste i jest od niego niezależne.
-3. Dla nieparzystych długości w pracy I przeczytaj sekcje 4, 5, 7 i 8 dodatku D. Dla $n=5$ i $2\nu\le T\le3\nu$ przejdź do dodatku F. Przy $T=5,\nu=2$ granica liniowa wynosi $20+1/10$, a dokładna wartość to $20+1/18$.
-4. Sprawdź przypadki równości w sekcji 5 dodatku F. Sekcja 5 pracy I pozostawia dwa pytania otwarte. Dotyczą one przypadków równości dla pozostałych długości nieparzystych i pakowania podrodzin o różnych długościach nieparzystych. Dowody nie zależą od odpowiedzi na te pytania.
+1. **[Praca II i cykle parzyste](pl/odd.pdf)**. Zacznij od [twierdzenia 1](pl/odd.pdf#page=2). Dla $W/b=3$ dowód jest bezpośredni. Dla $W/b\ge4$ sprawdź [twierdzenie 18 w dodatku F](pl/odd.pdf#page=29) i dodatki A–E. Dla $3<W/b<4$ sprawdź też §2, przykład z $F=0$ przy [lemacie 6](pl/odd.pdf#page=7) i jeden z dwóch dowodów nierówności lokalnej. [Twierdzenie 10](pl/odd.pdf#page=14) dotyczy cykli parzystych. Dla dwóch niezgodnych kwadratów o wadze jednostkowej maksimum wynosi $25/4$, a strata $7/4$. Zarówno główny wynik, jak i to zastosowanie wymagają certyfikatów dla średnicy. Osobny suplement E można pominąć.
+2. **[Praca I, długości nieparzyste od siedmiu](pl/review-long.pdf)**. Sprawdź [twierdzenie 1](pl/cycles.pdf#page=2) i lemat 3 z dodatkami A, B i D. Kluczowe oszacowania zawiera D §4 dla długości od dziewięciu i D §5 dla siedmiokątów. D §8 obejmuje wagi rzeczywiste. Zestaw pomija oszacowania dla pięciokątów.
+3. **[Praca I, pięciokąty](pl/review-five.pdf)**. Sprawdź A §6 i C dla jednej przeszkody, D §§6–8 dla oszacowań ułamkowych oraz F §§2–5 i G §2 dla gęstych pakowań i równości. Dla $T=5,\nu=2$ granica liniowa wynosi $20+1/10$, a dokładna wartość to $20+1/18$.
+
+W §5 pracy I pozostają dwa pytania otwarte. Dotyczą sztywności dla pozostałych długości nieparzystych i pakowania cykli o różnych długościach nieparzystych. Dowody nie zależą od odpowiedzi. Zestawy zawierają strony pracy I i jej dodatków. Litery A–F w pracy II oznaczają jej własne dodatki.
+
+[Grenfell, dodatek A, twierdzenie A.1](https://github.com/macklpgr/three-block-graph-tensors/blob/v1/paper/cat-appendix.tex) bada odległości CAT(0) przy założeniu o maksymalnym cięciu $M\ge19W/20$. Praca II w §1 porównuje oba oszacowania i omawia przypadek, gdy waga pakowania $b$ jest równa deficytowi cięcia $W-M$.
 
 ### Dodatki dowodowe
 
@@ -110,4 +116,4 @@ Przy wszystkich rzeczywistych parametrach z twierdzenia 1 pracy I istnieją spó
 
 [Instrukcja weryfikacji](VERIFY.md#polski) · [Dane dowodowe](inputs.sha256) · [Program sprawdzający](check.py)
 
-Modele OpenAI opracowały dowody, kod i teksty. Wyniki czekają na niezależną recenzję. Pakiet zawiera 188 stron po angielsku i 190 po polsku. Obie wersje stosują tę samą numerację sekcji i wzorów.
+Autor sprawdził sformułowania głównych twierdzeń. Modele OpenAI opracowały dowody, oba zestawy programów sprawdzających i teksty. Dowody i certyfikaty wymagają jeszcze niezależnej recenzji. Można pominąć polskie notatki robocze w katalogach z danymi.

@@ -58,6 +58,35 @@ podajemy w \href{even.pdf}{osobnym dodatku}.
 
 \section{Pseudometryki, rozkłady i dokładna strata}
 
+\paragraph{Oznaczenia i przewodnik po dowodach.}
+$n$ to długość cyklu, $t$ to liczba cykli, a $\nu$ to waga pakowania
+ułamkowego. Zapis $\nu(\mathcal C)$ oznacza maksimum po pakowaniach
+ustalonego rozkładu. $Y_C$ to obwód cyklu $C$ w rozpatrywanej
+pseudometryce, $U_n$ to największy obwód pojedynczego cyklu, a $g_n(m)$
+to najmniejsza strata niezgodnej rodziny $m$ cykli. Iloraz $t/\nu$ to $T$
+w sekcji~5 i $\tau$ w sekcjach~6--7. W sekcji~8 zapis $T$ oznacza
+całkowitą wagę cykli.
+
+W dowodach dla cykli nieparzystych $P,Q$ to końce średnicy $D$,
+$p=d/D$ i $s=\sqrt{1-D}$. Bliższą i dalszą odległość punktu $i$ od
+końców średnicy w skali $p$ oznaczamy przez $l_i,w_i$ w sekcjach~4--5
+i przez $\ell_i,w_i$ w sekcjach~6--7. Wysokość $h_i$ to suma tych
+odległości pomniejszona o jeden. $H$ ogranicza wysokości od góry
+w lokalnych oszacowaniach. Parametr geometryczny $L$ wyznacza granicę
+$M$ dla znormalizowanej nadwyżki obwodu $e_C=Y_C/D-(n-1)$.
+
+Grafy pomocnicze budujemy na wierzchołkach grafu wyjściowego.
+Gdy badamy, czy zablokowany punkt leży na innym cyklu, sprawdzamy
+tożsamość wierzchołków. Różne wierzchołki pozostają różne nawet
+przy odległości zero. Ich masy sumujemy dopiero w teście.
+
+Sekcje~4--5 używają oszacowania \eqref{eq:obwod} ze wspólną średnicą.
+Dla pięciokątów sekcja~\ref{pack5:geometry} ustala oznaczenia odległości
+i klasyfikuje świadków. Sekcje~\ref{pack5:section} i \ref{packnew:section}
+dowodzą granic dla pięciokątów. Sekcja~8 rozszerza granice na wagi
+rzeczywiste i wskazuje wynik z dodatku~F potrzebny do wyznaczenia
+dokładnego maksimum między parami a trójkami.
+
 Niech $G=(V,E)$ będzie skończonym grafem prostym. Pseudometryka
 $d$ na $V$ jest dopuszczalna, jeśli spełnia nierówność Ptolemeusza
 $d_{ij}d_{k\ell}\le d_{ik}d_{j\ell}+d_{i\ell}d_{jk}$ dla każdych
@@ -275,6 +304,7 @@ niezgodny, a usunięcie jednego $A'_0$ w każdej kopii przywraca
 dwudzielność. Wszystkie bloki niezgodne zużywają co najmniej
 jedną z tych $r$ pojemności, więc $\nu(\mathcal D)=r$.
 
+\clearpage
 \section{Granica nieliniowa dla długości nieparzystych od dziewięciu}
 
 \begin{thm}\label{thm:nonlinear}
@@ -755,10 +785,12 @@ $s=(t-\nu)/[2(tx+\nu)]$ otrzymujemy prawą stronę
 
 \input{packing-seven}
 
+\clearpage
 \input{packing-five}
 
 \input{packing-reduction}
 
+\clearpage
 \input{packing-weights}
 
 \clearpage

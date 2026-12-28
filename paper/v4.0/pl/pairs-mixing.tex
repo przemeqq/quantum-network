@@ -88,8 +88,7 @@ Po rozwinięciu testu mas otrzymujemy
  (z+1/2)^2\ge S_C+(z-j)R_C+(z-j)^2D
  \ge z\bigl(Y_C+(z+1-2j)D\bigr)+(z-j)g_C.
 \]
-Jest to nierówność z \href{../data/004-rownosc/README.md}{004, wzór (1)}
-po pominięciu nieujemnego składnika $S_C-jY_C+j(j-1)D$.
+W drugim oszacowaniu pomijamy nieujemny składnik $S_C-jY_C+j(j-1)D$.
 Przy $s=0$ wstawiamy $D=1$ i bierzemy granicę dla
 $z\to\infty$ po przekształceniu
 $Y_C\le 2j+1/(4z)$. Jeżeli $a=0$, to $s=0$ lub $b=1$,
@@ -139,18 +138,19 @@ $8b=4(D+K)+4D-4w$ i $K\le1-D=s^2$. Zatem
  0\le\delta\le a^2,\qquad s^2\le2a^2<1/50.
 \end{equation}
 
-Test mas na punktach $P,Q,i$ daje
-\[
- 0\le h_i/D\le\frac{s}{1-s}<\frac16,\qquad
- h_i/D\le2s\sqrt{\ell_i/D}.
-\]
-Istotnie, przy $u=d(P,i)/D$, $v=d(Q,i)/D$ i
-$h=u+v-1=h_i/D$, masy proporcjonalne do
-$v(1+u-v),u(1+v-u),h$ spełniają $4Duv\le4uv-h^2$,
-jak w \href{../data/005-nieparzyste/README.md}{005, wzór (6)}.
-Przy $uv=0$ mamy $h=0$. Ponieważ $\max(u,v)\le1$,
-otrzymujemy $h\le 2s\sqrt{uv}\le2s\sqrt{\ell_i/D}$.
-Z $2\sqrt{uv}\le u+v=1+h$ wynika $h\le s/(1-s)$.
+Dla $u=d(P,i)/D$, $v=d(Q,i)/D$ i $h=u+v-1=h_i/D$
+test mas na trzech punktach daje
+\begin{equation}\label{p5:triangle-mass}
+ h^2\le4s^2uv,\qquad h\le2s\sqrt{\ell_i/D},\qquad h\le\frac{s}{1-s}.
+\end{equation}
+Te granice obowiązują dla każdej pary średnicowej przy $D>0$.
+Jeżeli $uv=0$, to $h=0$. W przeciwnym razie bierzemy masy
+$m_P=v(1+u-v)$, $m_Q=u(1+v-u)$, $m_i=h$.
+Ich suma to $F=4uv-h^2>0$, a energia wynosi
+$D[m_Pm_Q+(um_P+vm_Q)h]=DuvF$.
+Test mas daje $4DuvF\le F^2$. Pozostałe granice
+w \eqref{p5:triangle-mass} wynikają z $\max(u,v)\le1$
+oraz $2\sqrt{uv}\le u+v=1+h$. Tutaj $s^2<1/50$, więc $h<1/6$.
 
 Nierówność Ptolemeusza dla $i,j,P,Q$ daje
 \begin{equation}\label{p5:m5}
@@ -218,9 +218,10 @@ Ostatnia równość wynika z $d(i,P)+d(i,Q)=D+h_i$.
 Dla listy $C$ długości $2j+1$, $j\in\{1,2\}$, niech
 $U$ daje po jednostce masy na każdej pozycji. Mamy
 $\mathcal E(U)=S_C$ i $\langle\mathbf A,U\rangle=Y_C+D+g_C$.
-Lemat o dwóch wierszach dla dowolnej pary
-\href{../data/073-dwa-wiersze/README.md}{(073, wzór (1))}
-ogranicza sumę wierszy od $i,j$ przez $Y_C+2d(i,j)-D$ od dołu.
+Z nierówności dla dwóch wierszy dowolnej pary z Dodatku~G
+\cite[tw.~1]{wielokaty} wynika, że suma wierszy od $i,j$
+wynosi co najmniej $Y_C+2d(i,j)-D$. Średnica $D$ ogranicza
+długości boków listy i odległość $d(i,j)$.
 Uśredniamy po $i\in X$, $j\in Y$. Daje to
 \[
  \langle\mathbf B,U\rangle\ge Y_C+D-2t.
@@ -306,13 +307,15 @@ i z $s=a$ przy $\delta=0$. Ponadto
 $e_C\le M_4<1/2$, bo $a+a^2+4\delta\le a+5a^2<3/20$
 i $D>49/50$. A więc $J_C<1$.
 
-Jak w \href{../data/019-piec/README.md}{019, §4}, piszemy
-$\eta_i=h_i/D$ i $\rho_i=(D-t_i-\ell_i)/D\in[0,1]$.
-Nierówność Ptolemeusza ma postać
-\[
+Piszemy $\eta_i=h_i/D$ i $\rho_i=(D-t_i-\ell_i)/D\in[0,1]$.
+Suma dwóch odległości do $P,Q$ podzielonych przez $D$ wynosi
+$1+\eta_i$. Ich różnica to $\rho_i$ lub $-\rho_i$, zależnie
+od barwy. Zapis iloczynów w nierówności Ptolemeusza za pomocą
+tych sum i różnic daje
+\begin{equation}\label{p5:coloured-ptolemy}
  \frac{d(i,j)}{D}
  \le\frac{(1+\eta_i)(1+\eta_j)+\sigma_{ij}\rho_i\rho_j}{2},
-\]
+\end{equation}
 gdzie $\sigma_{ij}=1$ dla różnych barw, a $\sigma_{ij}=-1$ dla
 tej samej barwy. Gdy co najmniej trzy krawędzie są jednobarwne,
 suma składników ze znakiem wynosi co najwyżej $2$. Ponadto
@@ -329,8 +332,8 @@ nierówności Ptolemeusza mielibyśmy
 Liczba krawędzi jednobarwnych w dwubarwnym pięciokącie jest
 nieparzysta, więc wynosi jeden.
 
-Pozostaje dwanaście układów wspólnych wierzchołków, opisanych
-w \href{../data/027-trzy-pieciokaty/README.md}{027, §1}. Parametr
+Wyprowadzenie i listę dwunastu układów wspólnych wierzchołków
+podaje podsekcja~\ref{p5:configurations}. Parametr
 $a$ jest wyznaczony przez średnicę i najlepszą parę, więc
 oszacowanie dotyczy co najwyżej pięciu cykli w tej samej tabeli.
 Przy $b\le D$ mamy $a=s$ i wystarczy sama trójka.
