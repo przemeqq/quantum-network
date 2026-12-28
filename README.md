@@ -67,7 +67,9 @@ We gave an OpenAI model [new work on the geometry of the asymptotic spectrum of 
 | 18 Dec, 08:12:54 | [v3.0](https://github.com/przemeqq/quantum-network/tree/v3.0) brought together the uniform gap, cubic line graphs and fractional triangle packing. |
 | 27 Dec, 22:42:12 | [Two cycle manuscripts](https://github.com/przemeqq/quantum-network/commit/67c7cc09a7d6602a853be3ed76fcda9b98e843cb) extended the problem to lengths from four onwards and to odd-cycle packings with edge capacities. |
 | 28 Dec, 08:09:17 | [The revision](https://github.com/przemeqq/quantum-network/commit/4c9509e34d559643b790d221129aa6abfe05f4f1) integrated the diameter proof into Paper II and added a second set of certificate checks and a Lean proof of triangle estimates. |
-| 28 Dec, 08:44 | Hexagon received [Paper I](https://hexagonmath.org/2612.10141v1) and [Paper II](https://hexagonmath.org/2612.10140v1) as separate preprints. |
+| 28 Dec, 08:44 | Hexagon received the two manuscripts as separate submissions. |
+| 28 Dec, 08:54:36 | [Release v4.0](https://github.com/przemeqq/quantum-network/releases/tag/v4.0) brought together both papers in English and Polish, seven supplements and the verification files. |
+| 28 Dec | Hexagon published [Paper I](https://hexagonmath.org/2612.10141v1) ([PDF](https://hexagonmath.org/pdf/2612.10141v1)) and [Paper II](https://hexagonmath.org/2612.10140v1) ([PDF](https://hexagonmath.org/pdf/2612.10140v1)) as preprints. |
 
 Git records elapsed time. The author estimates about four hours of hands-on work for v1. The combined estimate for v1 and v2 excludes v3 and subsequent moderation. The author set the goal, requested formal verification, checked parts of the work and asked for stronger bounds.
 
@@ -177,7 +179,9 @@ Daliśmy modelowi OpenAI [nową pracę o geometrii asymptotycznego spektrum tens
 | 18 grudnia, 08:12:54 | Wydanie [v3.0](https://github.com/przemeqq/quantum-network/tree/v3.0) objęło stałą ogólną, grafy krawędziowe grafów sześciennych i ułamkowe pakowanie przeszkód trójkątnych. |
 | 27 grudnia, 22:42:12 | [Dwie prace o cyklach](https://github.com/przemeqq/quantum-network/commit/67c7cc09a7d6602a853be3ed76fcda9b98e843cb) rozszerzyły problem na długości od czterech i pakowania cykli nieparzystych przy pojemnościach krawędzi. |
 | 28 grudnia, 08:09:17 | [Po recenzji](https://github.com/przemeqq/quantum-network/commit/4c9509e34d559643b790d221129aa6abfe05f4f1) włączyliśmy dowód dla ustalonej średnicy do pracy II. Dodaliśmy drugi zestaw programów sprawdzających certyfikaty i dowód oszacowań dla trójkąta w Lean. |
-| 28 grudnia, 08:44 | Hexagon przyjął zgłoszenia [pracy I](https://hexagonmath.org/2612.10141v1) i [pracy II](https://hexagonmath.org/2612.10140v1) jako osobnych preprintów. |
+| 28 grudnia, 08:44 | Hexagon przyjął dwa osobne zgłoszenia. |
+| 28 grudnia, 08:54:36 | [Wydanie v4.0](https://github.com/przemeqq/quantum-network/releases/tag/v4.0) objęło obie prace po angielsku i po polsku, siedem dodatków oraz pliki do weryfikacji. |
+| 28 grudnia | Hexagon opublikował [pracę I](https://hexagonmath.org/2612.10141v1) ([PDF](https://hexagonmath.org/pdf/2612.10141v1)) i [pracę II](https://hexagonmath.org/2612.10140v1) ([PDF](https://hexagonmath.org/pdf/2612.10140v1)) jako preprinty. |
 
 Daty w Git pokazują upływ czasu. Autor szacuje, że nad v1 pracował około czterech godzin. Łączny szacunek dla v1 i v2 pomija pracę nad v3 i późniejszą moderację. Autor wyznaczył cel, zlecił formalizację, sprawdził część pracy i poprosił o mocniejsze ograniczenia.
 
